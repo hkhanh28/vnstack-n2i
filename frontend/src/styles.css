@@ -951,6 +951,108 @@ a { color: var(--link); }
 }
 
 /* ------------------------------------------------------------------ */
+/* /tour — chronological visit, one exhibit per screen                 */
+/* ------------------------------------------------------------------ */
+
+.tour {
+  position: relative;
+  max-width: 74rem;
+  margin: 0 auto;
+  outline: none;
+}
+
+.tour-screen {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  animation: tour-in 0.25s ease;
+}
+
+@keyframes tour-in {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+.tour-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 17, 22, 0) 35%, rgba(14, 17, 22, 0.78) 100%);
+}
+
+.tour-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.tour-info h1 {
+  font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+  color: var(--text);
+  margin: 0;
+}
+
+.tour-info p {
+  color: var(--muted);
+  max-width: 46ch;
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+}
+
+.tour-bar {
+  height: 3px;
+  background: var(--hairline);
+  border-radius: 2px;
+  margin: 1.1rem 0 0.9rem;
+  overflow: hidden;
+}
+
+.tour-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--room-c);
+  transition: width 0.3s ease;
+}
+
+.tour-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.tour-arrow {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.tour-arrow:hover { border-color: var(--room-c); transform: translateY(-1px); }
+.tour-arrow:active { transform: scale(0.95); transition-duration: 0.05s; }
+
+.tour-counter {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+  min-width: 4.5rem;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------------------------ */
 /* /salles — plain list fallback                                      */
 /* ------------------------------------------------------------------ */
 
@@ -1303,4 +1405,7 @@ a { color: var(--link); }
   .lightbox { animation: none; }
   .exhibit-overlay { transition: none; }
   .sib-item { transition: none; }
+  .tour-screen { animation: none; }
+  .tour-bar-fill { transition: none; }
+  .tour-arrow { transition: none; }
 }

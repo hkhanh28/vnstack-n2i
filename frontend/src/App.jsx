@@ -5,6 +5,7 @@ import ListPage from './pages/ListPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import RoomPage from './pages/RoomPage.jsx'
 import ExhibitPage from './pages/ExhibitPage.jsx'
+import TourPage from './pages/TourPage.jsx'
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/room/:id" element={<RoomPage />} />
           <Route path="/exhibit/:id" element={<ExhibitPage />} />
           <Route path="/salles" element={<ListPage />} />
+          <Route path="/tour" element={<TourPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
