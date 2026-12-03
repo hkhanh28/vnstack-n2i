@@ -1,0 +1,40 @@
+# Autonomous content run
+
+Started 2026-12-03 at 21:53 Paris. Resume at the first TODO; preserve all DONE work.
+Scope: public JSON content, the root validator, and the documentation requested in gpt-autonomous-run.md.
+
+- DONE U01 — Added validate_data.py, manifest.json, and ten licensed, visually inspected image records in frontend/public/data; partial check: zero errors.
+- TODO U02 — Historical objects 2006–2010, ten bilingual records and four reading registers.
+- TODO U03 — Historical objects 2011–2014, ten bilingual records and four reading registers.
+- TODO U04 — Historical objects 2015–2017, ten bilingual records and four reading registers.
+- TODO U05 — Historical objects 2018–2020, ten bilingual records and four reading registers.
+- TODO U06 — Historical objects 2020–2022, ten bilingual records and four reading registers.
+- TODO U07 — Historical objects 2023–2026, ten bilingual records and four reading registers.
+- TODO U08 — Chapter: La nuit où le monde s'est arrêté, 8–12 sourced illustrated steps, 800–1200 words.
+- TODO U09 — Chapter: Voir l'invisible, 8–12 sourced illustrated steps, 800–1200 words.
+- TODO U10 — Chapter: Quitter la Terre, 8–12 sourced illustrated steps, 800–1200 words.
+- TODO U11 — Chapter: Réparer le vivant, 8–12 sourced illustrated steps, 800–1200 words.
+- TODO U12 — Chapter: Le climat, année après année, 8–12 sourced illustrated steps, 800–1200 words.
+- TODO U13 — Twenty-five conditional future objects, explicit fiction and missing-image status.
+- TODO U14 — Forty glossary terms and twelve explicitly fictional first-person museum texts.
+- TODO U15 — Three ordered eight-stop tours and twenty explained quiz answers.
+- TODO U16 — Full editorial, schema, links and image-rights verification; frontend build.
+- TODO U17 — Jury notes and honest accessibility report with integration instructions.
+- TODO U18 — Final close reading, corrections, validated commits and push.
+
+## Decisions
+
+- 2026-12-03: No existing ledger or autonomous public/data content was found. Existing backend catalogue is a separate fictional collection.
+- 2026-12-03: Add content under frontend/public/data without modifying backend, frontend/src, workflows, API.md or other people's changes.
+- 2026-12-03: These JSON files are deliverable static resources. Existing React/API code does not consume them; no UI integration will be claimed.
+- 2026-12-03: Historical coverage stops at verified events available by 3 December 2026; no future announcement is treated as history.
+- 2026-12-03: Initial git fetch failed because sandbox DNS could not resolve github.com. Retry through authorized network escalation before pushing.
+- 2026-12-03: Escalated fetch succeeded. Local main and origin/main diverge; use isolated worktree vnstack-content on content/autonomous-museum from origin/main (61292f6).
+- 2026-12-03: Wikimedia metadata and downloaded thumbnails were inspected individually. Reused contextual images must carry a caption; never suggest they document a different experiment.
+- 2026-12-03: Audio timing uses 120 French / 135 English words per minute; these are text estimates, not measured recordings.
+- 2026-12-03: Simplified French is an editorial draft, not certified FALC; review by the intended readers remains necessary.
+
+## Verification log
+
+- Initial inventory: local main has unrelated edits to frontend/src/App.jsx and styles.css, plus untracked backend curl files. Leave them untouched and unstaged.
+- U01: python validate_data.py --partial, python -m py_compile validate_data.py, git diff --check all passed. Full release check deliberately requires all packages.

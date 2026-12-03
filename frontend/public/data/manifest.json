@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "language": "fr",
+  "second_language": "en",
+  "historical_cutoff": "2026-12-03",
+  "history": "milestones.json",
+  "projections": "future.json",
+  "chapters": "chapters.json",
+  "glossary": "glossaire.json",
+  "testimonies": "temoignages.json",
+  "tours": "parcours.json",
+  "quiz": "quiz.json",
+  "images": "images.json",
+  "status": "authoring",
+  "integration_status": "static-resources-only",
+  "truth_policy": "2006–2026 : histoire documentée ; 2027–2046 : fiction au conditionnel.",
+  "projection_label": "Projection — ce musée imagine",
+  "audio_rates_wpm": {
+    "fr": 120,
+    "en": 135
+  },
+  "audio_note": "Durées estimées sur le texte. Aucun enregistrement sonore n'est livré.",
+  "falc_note": "Textes simplifiés non évalués par des lecteurs concernés ; aucune certification FALC revendiquée.",
+  "image_note": "Les illustrations de contexte doivent garder leur légende et leurs crédits visibles."
+}
