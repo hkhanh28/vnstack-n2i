@@ -12,7 +12,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U07 — Ten records (2023–2026) complete the 60-record history collection; every year covered; zero partial validation errors.
 - DONE U08 — Documentary chapter pandemic-night in chapters.json: ten illustrated, sourced steps and an explicitly editorial pull quote; length and editorial checks passed.
 - DONE U09 — seeing-invisible: ten illustrated, sourced steps and editorial pull quote; 800–1200-word and sentence checks passed.
-- TODO U10 — Chapter: Quitter la Terre, 8–12 sourced illustrated steps, 800–1200 words.
+- DONE U10 — leaving-earth: ten sourced illustrated steps, 800–1200 narrative words; all editorial checks passed.
 - TODO U11 — Chapter: Réparer le vivant, 8–12 sourced illustrated steps, 800–1200 words.
 - TODO U12 — Chapter: Le climat, année après année, 8–12 sourced illustrated steps, 800–1200 words.
 - TODO U13 — Twenty-five conditional future objects, explicit fiction and missing-image status.
