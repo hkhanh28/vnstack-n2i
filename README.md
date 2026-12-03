@@ -60,8 +60,10 @@ quand `NO_COLOR`/`TERM=dumb` est défini). Les séquences ANSI comptent pour une
 largeur nulle : chaque ligne fait au plus 80 caractères visibles.
 
 Sur le site Vercel, les réponses terminales sont servies depuis la racine du site
-(rewrite par `User-Agent` dans `frontend/vercel.json`) : un navigateur voit le
-site, `curl` voit le musée. Les autres chemins gardent le comportement SPA.
+(Edge Middleware dans `frontend/middleware.js`, qui intercepte `curl`/`wget`/
+`httpie` avant le système de fichiers ; `frontend/vercel.json` ne garde que le
+repli SPA) : un navigateur voit le site, `curl` voit le musée. Les autres
+chemins gardent le comportement SPA.
 
 ### Garder le backend éveillé
 
