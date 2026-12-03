@@ -13,7 +13,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U08 — Documentary chapter pandemic-night in chapters.json: ten illustrated, sourced steps and an explicitly editorial pull quote; length and editorial checks passed.
 - DONE U09 — seeing-invisible: ten illustrated, sourced steps and editorial pull quote; 800–1200-word and sentence checks passed.
 - DONE U10 — leaving-earth: ten sourced illustrated steps, 800–1200 narrative words; all editorial checks passed.
-- TODO U11 — Chapter: Réparer le vivant, 8–12 sourced illustrated steps, 800–1200 words.
+- DONE U11 — repairing-life: ten illustrated, sourced steps and editorial pull quote; length and editorial checks passed after shortening one sentence.
 - TODO U12 — Chapter: Le climat, année après année, 8–12 sourced illustrated steps, 800–1200 words.
 - TODO U13 — Twenty-five conditional future objects, explicit fiction and missing-image status.
 - TODO U14 — Forty glossary terms and twelve explicitly fictional first-person museum texts.
@@ -42,3 +42,4 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - U01 pushed successfully as 3f89816 to origin/content/autonomous-museum.
 - U02 pushed as a7e1668. U03 distinguishes US survey populations, 2012 laboratory CRISPR from treatment, and Rosetta arrival from Philae landing; captions date later diagrams explicitly.
 - U03 pushed as 4fbbf5b. An automatic publication review initially rejected a combined commit/push command. Verified the existing remote and the explicit push instruction at work-order lines 40 and 190; reviewed retry succeeded.
+- U10 commit f52cb2c inadvertently included the draft U11 chapter with one sentence over 25 words because a PowerShell command continued after validation failed. Corrected immediately; subsequent validation/commit commands explicitly stop on nonzero exit codes. Current partial validation has zero errors.
