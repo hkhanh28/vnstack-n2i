@@ -82,12 +82,14 @@ def search_exhibits(query: str | None = None, room: str | None = None) -> list[d
 # --------------------------------------------------------------------------- #
 
 def exhibit_compact_list() -> str:
-    """One-line-per-exhibit summary used in the AI system prompt."""
+    """Full context block for the AI system prompt: one entry per exhibit with
+    id, name, year, room, inventor, summary, story and impact."""
     rows = []
     for e in EXHIBITS:
         rows.append(
             f"- id: {e['id']} | name: {e['name']} | year: {e['year']} "
-            f"| room: {e['room']} | summary: {e['summary']}"
+            f"| room: {e['room']} | inventor: {e['inventor']} "
+            f"| summary: {e['summary']} | story: {e['story']} | impact: {e['impact']}"
         )
     return "\n".join(rows)
 

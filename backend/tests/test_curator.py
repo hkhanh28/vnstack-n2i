@@ -203,6 +203,26 @@ def test_system_prompt_contains_injection_guard():
     assert "solar-skin" in prompt  # the exhibit list is injected
 
 
+def test_system_prompt_guides_museum_guide_format():
+    prompt = ai_client.build_system_prompt()
+    assert "4 to 6 sentences" in prompt
+    assert "Always end with one short suggestion" in prompt
+    assert "visitor's language" in prompt
+    assert "Return strict JSON" in prompt
+
+
+def test_system_prompt_includes_full_exhibit_context():
+    prompt = ai_client.build_system_prompt()
+    lines = [l for l in prompt.splitlines() if l.startswith("- id:")]
+    assert len(lines) == 36  # one entry per exhibit
+    for line in lines:
+        for label in ("id:", "name:", "year:", "room:", "inventor:",
+                      "summary:", "story:", "impact:"):
+            assert label in line, f"{label} missing in: {line[:80]}"
+    solar = next(l for l in lines if l.startswith("- id: solar-skin"))
+    assert "| story:" in solar and "| impact:" in solar
+
+
 def test_prompt_injection_stays_in_character(mock_provider):
     # The model answers in character; the endpoint passes the envelope through
     # exactly (only ids are sanitized) and never follows injected commands.
