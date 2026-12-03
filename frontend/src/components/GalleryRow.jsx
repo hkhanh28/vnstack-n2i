@@ -5,6 +5,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import ExhibitVisual from './ExhibitVisual.jsx'
+import StatusLine from './StatusLine.jsx'
 import { peephole } from '../fog.js'
 import * as revealStore from '../revealStore.js'
 
@@ -106,6 +107,7 @@ export default function GalleryRow({ exhibits }) {
                 <span className="wall-label-name">{ex.name}</span>
                 <span className="wall-label-year">{ex.year}</span>
               </span>
+              <StatusLine id={ex.id} className="gallery-status" />
             </Link>
             <label htmlFor={`g-fog-${ex.id}`} className="fog-veil" aria-hidden="true">
               <span className="fog-grain" />

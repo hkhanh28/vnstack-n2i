@@ -80,6 +80,9 @@ export default function ExhibitPage() {
       </Reveal>
 
       <div className="exhibit-body">
+        <aside className="exhibit-marginalia" aria-label="Fragment du souvenir">
+          <p className="exhibit-fragment">{data.fragment}</p>
+        </aside>
         <div className="exhibit-main">
           <Reveal>
             <section>
@@ -102,7 +105,7 @@ export default function ExhibitPage() {
               <dt>Année</dt>
               <dd>{data.year}</dd>
               <dt>Salle</dt>
-              <dd><Link to={`/room/${data.room}`}>{data.room}</Link></dd>
+              <dd><Link to={`/room/${data.room}`} className="room-badge">{data.room}</Link></dd>
               <dt>Inventeur</dt>
               <dd>{data.inventor}</dd>
             </dl>

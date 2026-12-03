@@ -7,6 +7,7 @@ import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
+import StatusLine from '../components/StatusLine.jsx'
 import Reveal from '../Reveal.jsx'
 import * as revealStore from '../revealStore.js'
 import { peephole } from '../fog.js'
@@ -67,9 +68,20 @@ export default function RoomPage() {
 
   return (
     <>
-      <Link to="/" className="back-link">Retour à l’accueil</Link>
-      <h1>{room ? room.name : id}</h1>
-      {room && <p className="lead">{room.description}</p>}
+      <div className="room-cover">
+        <img
+          src={`${import.meta.env.BASE_URL}rooms/${id}.webp`}
+          alt=""
+          decoding="async"
+          className="room-cover-img"
+        />
+        <div className="room-cover-shade" aria-hidden="true" />
+        <div className="room-cover-inner">
+          <Link to="/" className="back-link">Retour à l’accueil</Link>
+          <h1>{room ? room.name : id}</h1>
+          {room && <p className="lead">{room.description}</p>}
+        </div>
+      </div>
 
       {list.length === 0 && (
         <p>Aucune exposition dans cette salle pour le moment.</p>
@@ -120,6 +132,7 @@ export default function RoomPage() {
                       <h2>{ex.name}</h2>
                       <p className="card-summary">{ex.summary}</p>
                       <span className="read-more">Lire la suite</span>
+                      <StatusLine id={ex.id} />
                     </div>
                   </Link>
                   <label htmlFor={`fog-${ex.id}`} className="fog-veil" aria-hidden="true">

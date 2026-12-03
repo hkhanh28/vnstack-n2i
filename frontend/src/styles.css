@@ -1043,9 +1043,24 @@ main.container {
 
 .exhibit-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 17rem;
   gap: 2.5rem;
   align-items: start;
+}
+
+/* the fragment sentence, set as marginalia in the LEFT margin */
+.exhibit-marginalia { position: relative; }
+.exhibit-fragment {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ex-c, var(--room-c));
+  border-top: 1px solid var(--hairline);
+  padding-top: 0.7rem;
+  margin: 0;
+  position: sticky;
+  top: 1.2rem;
 }
 
 .exhibit-main section { margin-top: 1.8rem; }
@@ -1421,6 +1436,66 @@ main.container {
 .carnet-empty p { margin: 0; color: var(--muted); line-height: 1.6; }
 
 .fog-card:hover .card { border-color: var(--ex-c, var(--room-c)); }
+
+.status-line {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.status-restored { color: var(--ex-c, var(--room-c)); }
+.status-fading { color: var(--muted); }
+
+/* room badge in the exhibit's colour (meta card) */
+.room-badge {
+  display: inline-block;
+  border: 1px solid var(--ex-c, var(--room-c));
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--ex-c, var(--room-c));
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Room page: full-bleed cover with the name over it                   */
+/* ------------------------------------------------------------------ */
+
+.room-cover {
+  position: relative;
+  min-height: 44vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-top: -2.25rem;
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
+  margin-bottom: 1.6rem;
+}
+.room-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.room-cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 17, 22, 0.88) 0%, rgba(14, 17, 22, 0.25) 60%);
+}
+.room-cover-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.8rem;
+}
+.room-cover .back-link { color: var(--paper); }
+.room-cover h1 { margin: 0.2rem 0 0.4rem; }
+.room-cover .lead { margin: 0; }
 
 /* ------------------------------------------------------------------ */
 /* Fog-reveal (behavior unchanged)                                     */
