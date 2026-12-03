@@ -2,10 +2,19 @@
 // fall back to the local dev server.
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
+// The site is French; the API defaults to fr but honours Accept-Language,
+// so we pin lang=fr explicitly — otherwise an English browser would get
+// the _en catalogue fields (name_en, summary_en, ...).
+export function withLang(path) {
+  if (path.includes('lang=')) return path
+  const sep = path.includes('?') ? '&' : '?'
+  return `${path}${sep}lang=fr`
+}
+
 // Fetch a JSON endpoint; throws a human-readable Error on 4xx/5xx using the
 // contract's { "error": "message" } body when present.
 export async function fetchJson(path, { signal } = {}) {
-  const res = await fetch(`${API_URL}${path}`, { signal })
+  const res = await fetch(`${API_URL}${withLang(path)}`, { signal })
   let body = null
   try {
     body = await res.json()
