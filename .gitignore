@@ -4,6 +4,11 @@ venv/
 __pycache__/
 *.pyc
 
+# Secrets
+.env
+backend/.env
+.env.local
+
 # Logs
 logs
 *.log
