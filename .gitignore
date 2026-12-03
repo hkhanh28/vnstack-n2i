@@ -9,6 +9,10 @@ __pycache__/
 backend/.env
 .env.local
 
+# Coverage
+coverage.xml
+frontend/coverage/
+
 # Logs
 logs
 *.log

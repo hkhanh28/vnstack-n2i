@@ -14,4 +14,11 @@ export default defineConfig({
       interval: 300,
     },
   },
+  test: {
+    environment: 'jsdom',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+    },
+  },
 })
