@@ -81,13 +81,8 @@ def test_exhibit_missing_404():
 
 # --------------------------------------------------------------------------- #
 # Step 1: the remaining contract routes must answer 501
+# (POST /curator/ask is implemented — see test_curator.py)
 # --------------------------------------------------------------------------- #
-
-def test_curator_ask_501():
-    r = client.post("/curator/ask", json={"question": "hello"})
-    assert r.status_code == 501
-    assert r.json() == {"error": "not implemented"}
-
 
 def test_collection_post_501():
     r = client.post("/collection", json={"session_id": "s", "exhibit_id": "solar-skin"})

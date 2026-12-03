@@ -19,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
+import ai_client
 import store
 
 # --------------------------------------------------------------------------- #
@@ -85,15 +86,24 @@ def exhibit_detail(exhibit_id: str) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- #
-# Not implemented yet — return 501 per step-1 scope (built in later steps)
+# POST /curator/ask — AI guide "Copilote" (server-side key only)
 # --------------------------------------------------------------------------- #
 
-_NOT_IMPLEMENTED = ["/curator/ask", "/collection", "/wheel", "/quiz"]
+class CuratorRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=500)
 
 
 @app.post("/curator/ask")
-def curator_ask() -> None:
-    raise HTTPException(status_code=501, detail="not implemented")
+async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
+    client_ip = request.client.host if request.client else "unknown"
+    return await ai_client.curator_answer(req.question, client_ip)
+
+
+# --------------------------------------------------------------------------- #
+# Not implemented yet — return 501 per step-1 scope (built in later steps)
+# --------------------------------------------------------------------------- #
+
+_NOT_IMPLEMENTED = ["/collection", "/wheel", "/quiz"]
 
 
 @app.post("/collection")

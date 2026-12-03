@@ -75,3 +75,69 @@ def search_exhibits(query: str | None = None, room: str | None = None) -> list[d
                    or q in e["inventor"].lower()]
     return [{k: e[k] for k in ("id", "name", "year", "room", "summary", "image")}
             for e in results]
+
+
+# --------------------------------------------------------------------------- #
+# Curator helpers (Copilote): compact exhibit list + degraded keyword mode
+# --------------------------------------------------------------------------- #
+
+def exhibit_compact_list() -> str:
+    """One-line-per-exhibit summary used in the AI system prompt."""
+    rows = []
+    for e in EXHIBITS:
+        rows.append(
+            f"- id: {e['id']} | name: {e['name']} | year: {e['year']} "
+            f"| room: {e['room']} | summary: {e['summary']}"
+        )
+    return "\n".join(rows)
+
+
+_EXHIBIT_IDS = frozenset(e["id"] for e in EXHIBITS)
+
+
+def valid_exhibit_ids() -> frozenset[str]:
+    return _EXHIBIT_IDS
+
+
+def keyword_score(question: str) -> list[tuple[int, dict[str, Any]]]:
+    """Score exhibits by how many question keywords appear in name+summary."""
+    import re
+    stopwords = {"et", "ou", "le", "la", "les", "un", "une", "des", "de", "du",
+                 "en", "au", "aux", "pour", "sur", "dans", "avec", "que", "qui",
+                 "est", "quoi", "comment", "parle", "moi", "ton", "ta", "tes"}
+    tokens = {w for w in re.findall(r"[a-z0-9àâæçéèêëîïôœùûüÿ'-]+", question.lower())
+              if len(w) > 2 and w not in stopwords}
+    scored = []
+    for e in EXHIBITS:
+        hay = f"{e['name']} {e['summary']}".lower()
+        n = sum(1 for t in tokens if t in hay)
+        if n:
+            scored.append((n, e))
+    scored.sort(key=lambda t: -t[0])
+    return scored
+
+
+def keyword_answer(question: str) -> dict[str, Any]:
+    """Degraded-mode answer: simple keyword search over name + summary.
+
+    Never claims high confidence, and says so honestly when nothing matches.
+    """
+    note = ("L'assistant IA est momentanément indisponible : voici une réponse "
+            "par recherche simple dans le catalogue.")
+    scored = keyword_score(question)
+    if not scored:
+        return {
+            "answer": f"{note} Le musée ne possède pas d'exposition qui "
+                      f"corresponde à votre question.",
+            "confidence": "low",
+            "exhibit_ids": [],
+        }
+    best, exhibit = scored[0]
+    ids = [e["id"] for n, e in scored if n == best][:3]
+    return {
+        "answer": (f"{note} D'après le catalogue, l'exposition la plus proche "
+                   f"est « {exhibit['name']} » ({exhibit['year']}) : "
+                   f"{exhibit['summary']}"),
+        "confidence": "medium" if best >= 2 else "low",
+        "exhibit_ids": ids,
+    }

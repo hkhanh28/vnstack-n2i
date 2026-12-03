@@ -18,3 +18,24 @@ export async function fetchJson(path, { signal } = {}) {
   }
   return body
 }
+
+// POST JSON, same contract errors as fetchJson.
+export async function postJson(path, body, { signal } = {}) {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal,
+  })
+  let data = null
+  try {
+    data = await res.json()
+  } catch {
+    data = null
+  }
+  if (!res.ok) {
+    const detail = data && data.error ? data.error : `Erreur ${res.status}`
+    throw new Error(detail)
+  }
+  return data
+}

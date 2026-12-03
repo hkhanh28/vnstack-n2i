@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { HashRouter, Link, Route, Routes, useParams } from 'react-router-dom'
 import { useFetch } from './hooks.js'
 import { ErrorState, Loading, pluralExhibits } from './ui.jsx'
+import ChatWidget from './ChatWidget.jsx'
 
 // --------------------------------------------------------------------------- //
 // Router + shell
@@ -22,13 +23,19 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/room/:id" element={<RoomPage />} />
           <Route path="/exhibit/:id" element={<ExhibitPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 
       <footer className="site-footer">
-        <div className="container">VNStack — Nuit de l’Info 2026</div>
+        <div className="container footer-inner">
+          <span>VNStack — Nuit de l’Info 2026</span>
+          <Link to="/how-it-works" className="footer-link">Concernant le guide (comment ça marche)</Link>
+        </div>
       </footer>
+
+      <ChatWidget />
     </HashRouter>
   )
 }
@@ -195,6 +202,73 @@ function ExhibitPage() {
         </article>
       )}
     </>
+  )
+}
+
+// --------------------------------------------------------------------------- //
+// How it works: honest explanation of the AI guide (Copilote)
+// --------------------------------------------------------------------------- //
+
+function HowItWorksPage() {
+  usePageTitle('Comment ça marche ? — Le guide du musée')
+
+  return (
+    <article className="how-it-works">
+      <Link to="/" className="back-link">Retour à l’accueil</Link>
+      <h1>Comment ça marche ?</h1>
+      <p className="lead">
+        Tout sur le guide du musée (Copilote) : ce qu’il fait, ce qu’il sait, ses limites.
+      </p>
+
+      <section>
+        <h2>Ce que fait l’assistant</h2>
+        <p>
+          Le guide répond à vos questions sur les expositions du musée : il vous parle
+          des objets, de leur année et de leur salle. Il est conçu pour répondre
+          uniquement à partir du catalogue du musée, rien d’autre.
+        </p>
+      </section>
+
+      <section>
+        <h2>Les données utilisées</h2>
+        <p>
+          Seul le catalogue du musée est utilisé : les 36 expositions, leur nom, leur
+          année, leur salle et leur résumé. Votre question est envoyée au fournisseur
+          d’IA uniquement pour obtenir une réponse ; aucune donnée personnelle n’est
+          demandée, conservée ou partagée.
+        </p>
+      </section>
+
+      <section>
+        <h2>Ses limites</h2>
+        <p>
+          Comme toute IA, le guide peut se tromper, être imprécis ou mal comprendre
+          une question. Les règles du guide interdisent d’inventer des expositions,
+          des dates ou des personnes : vérifiez toujours sur la fiche de l’objet.
+          N’essayez pas de lui faire quitter son rôle : il est programmé pour
+          l’ignorer et pour ne jamais révéler de secrets techniques.
+        </p>
+      </section>
+
+      <section>
+        <h2>Si l’IA est indisponible (mode dégradé)</h2>
+        <p>
+          Quand l’assistant IA est éteint, trop lent ou en maintenance, le musée
+          bascule automatiquement sur un mode simple : une recherche par mots-clés
+          dans les noms et résumés du catalogue. La réponse affiche alors le badge
+          « Réponse simplifiée (IA indisponible) ». Le site ne s’arrête jamais.
+        </p>
+      </section>
+
+      <section>
+        <h2>Votre vie privée</h2>
+        <p>
+          Aucune donnée personnelle n’est stockée. Le musée limite simplement
+          l’usage de l’IA (un quota quotidien et un rythme maximal par visiteur)
+          pour protéger le service et son coût.
+        </p>
+      </section>
+    </article>
   )
 }
 
