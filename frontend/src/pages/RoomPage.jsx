@@ -9,6 +9,7 @@ import { roomAccent } from '../museum.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import Reveal from '../Reveal.jsx'
 import * as revealStore from '../revealStore.js'
+import { peephole } from '../fog.js'
 
 function catalogNo(index) {
   return `N° ${String(index + 1).padStart(2, '0')}`
@@ -87,36 +88,46 @@ export default function RoomPage() {
           >
             <div className="corridor-wall" ref={wallRef} aria-hidden="true" />
 
-            {list.map((ex, index) => (
-              <div key={ex.id} className="frame fog-card">
-                {/* Fog-reveal: pure CSS label+checkbox, no backend state.
-                    Tab to the checkbox (focus ring on the veil), Space to reveal. */}
-                <input
-                  type="checkbox"
-                  id={`fog-${ex.id}`}
-                  className="fog-toggle"
-                  aria-label={`Découvrir : ${ex.name}`}
-                  onChange={(e) => {
-                    if (e.target.checked) revealStore.revealExhibit(ex.id)
-                  }}
-                />
-                <Link to={`/exhibit/${ex.id}`} className="card card-exhibit">
-                  <div className="card-inner">
-                    <ExhibitVisual exhibit={ex} room={id} className="vis-frame" />
-                    <div className="card-top frame-meta">
-                      <span className="catalog-no">{catalogNo(index)}</span>
-                      <span className="badge">{ex.year}</span>
+            {list.map((ex, index) => {
+              const peep = peephole(ex.id)
+              return (
+                <div
+                  key={ex.id}
+                  className="frame fog-card"
+                  style={{ '--peep-a': peep.aperture, '--peep-b': peep.open }}
+                >
+                  {/* Fog-reveal: pure CSS label+checkbox, no backend state.
+                      Tab to the checkbox (focus ring on the veil), Space to reveal. */}
+                  <input
+                    type="checkbox"
+                    id={`fog-${ex.id}`}
+                    className="fog-toggle"
+                    aria-label={`Découvrir : ${ex.name}`}
+                    onChange={(e) => {
+                      if (e.target.checked) revealStore.revealExhibit(ex.id)
+                    }}
+                  />
+                  <Link to={`/exhibit/${ex.id}`} className="card card-exhibit">
+                    <div className="card-inner">
+                      <div className="fog-frame">
+                        <ExhibitVisual exhibit={ex} room={id} className="vis-frame" />
+                        <span className="fog-hint">Cliquez pour découvrir</span>
+                      </div>
+                      <div className="card-top frame-meta">
+                        <span className="catalog-no">{catalogNo(index)}</span>
+                        <span className="badge">{ex.year}</span>
+                      </div>
+                      <h2>{ex.name}</h2>
+                      <p className="card-summary">{ex.summary}</p>
+                      <span className="read-more">Lire la suite</span>
                     </div>
-                    <h2>{ex.name}</h2>
-                    <p className="card-summary">{ex.summary}</p>
-                    <span className="read-more">Lire la suite</span>
-                  </div>
-                </Link>
-                <label htmlFor={`fog-${ex.id}`} className="fog-screen">
-                  <span className="fog-hint">Cliquez pour découvrir</span>
-                </label>
-              </div>
-            ))}
+                  </Link>
+                  <label htmlFor={`fog-${ex.id}`} className="fog-veil" aria-hidden="true">
+                    <span className="fog-grain" />
+                  </label>
+                </div>
+              )
+            })}
           </div>
 
           <div className="corridor-arrows">

@@ -1262,27 +1262,68 @@ main.container {
   opacity: 0;
 }
 
-.fog-toggle:not(:checked) ~ .card .card-inner { filter: blur(7px); }
-.fog-toggle:checked ~ .card .card-inner { filter: none; }
+.fog-toggle:not(:checked) ~ .card .fog-frame .exhibit-visual { pointer-events: none; }
 
-.fog-screen {
+/* Fog peephole: the image stays sharp, clipped to an irregular aperture
+   (deterministic per exhibit); an ink veil with a faint blur + grain covers
+   the rest. On reveal the aperture grows to fill the frame, the veil fades,
+   the image saturates and the exhibit's own colour glows briefly. The text
+   (plaque) is outside the veil and readable at all times. */
+.fog-frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.fog-frame .exhibit-visual {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  border-radius: var(--radius);
-  background: rgba(14, 17, 22, 0.62);
-  transition: opacity 0.45s ease;
+  z-index: 1;
+  clip-path: var(--peep-a);
+  transition: clip-path 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.6s ease;
 }
+.fog-frame .vis-img { filter: saturate(0.85); }
+.fog-toggle:checked ~ .card .fog-frame .exhibit-visual { clip-path: var(--peep-b); }
+.fog-toggle:checked ~ .card .fog-frame .vis-img { filter: saturate(1); }
 
-.fog-toggle:checked ~ .fog-screen {
-  opacity: 0;
+.fog-veil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 16 / 10;
+  z-index: 0;
+  background: var(--ink);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  cursor: pointer;
+  transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.fog-toggle:checked ~ .fog-veil { opacity: 0; pointer-events: none; }
+
+.fog-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fog-grain-shift 9s steps(8) infinite;
   pointer-events: none;
+}
+@keyframes fog-grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4%, 3%); }
+  50% { transform: translate(3%, -4%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
 }
 
 .fog-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
   background: var(--surface-2);
   border: 1px solid var(--hairline);
   color: var(--text);
@@ -1290,17 +1331,31 @@ main.container {
   padding: 0.45rem 1rem;
   font-weight: 650;
   font-size: 0.92rem;
-  transition: background 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.fog-toggle:checked ~ .card .fog-hint { opacity: 0; }
+
+/* brief glow in the exhibit's own colour when it is revealed */
+.fog-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.fog-toggle:checked ~ .card .fog-frame::after {
+  animation: fog-reveal-glow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes fog-reveal-glow {
+  0% { box-shadow: 0 0 0 0 transparent; }
+  35% { box-shadow: 0 0 30px 6px color-mix(in srgb, var(--ex-c, var(--room-c)) 70%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
-.fog-screen:hover .fog-hint {
-  background: var(--badge-bg);
-  transform: translateY(-1px);
-}
-
-.fog-toggle:focus-visible ~ .fog-screen {
+.fog-toggle:focus-visible ~ .fog-veil {
   outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .fog-toggle:focus-visible:checked ~ .card {
@@ -1533,6 +1588,8 @@ main.container {
   }
   .carnet-card { transition: none; }
   .carnet-card:hover, .carnet-card:active { transform: rotate(var(--tilt)); }
+  .fog-frame .exhibit-visual, .fog-veil, .fog-grain, .fog-hint { transition: none; animation: none; }
+  .fog-frame::after { animation: none !important; }
 }
 
 /* ------------------------------------------------------------------ */
