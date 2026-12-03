@@ -1,0 +1,152 @@
+{
+  "rooms": [
+    {
+      "id": "energy",
+      "name": "Energy",
+      "description": "How we will power the world past the fossil era."
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics & AI",
+      "description": "Machines that see, decide, and act alongside humans."
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "description": "Moving people and goods faster, cleaner, everywhere."
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "description": "Medicine that repairs rather than merely treats."
+    },
+    {
+      "id": "computing",
+      "name": "Computing",
+      "description": "The next leaps in information, memory, and intelligence."
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "solar-skin",
+      "name": "Solar Skin",
+      "year": 2031,
+      "room": "energy",
+      "summary": "A spray-on photovoltaic film that turns any building facade into a power plant.",
+      "image": "/img/solar-skin.svg",
+      "story": "Solar Skin is a self-healing perovskite film printed in rolls. One coat over a skyscraper yields enough energy to run the building's grid during daylight, and the film repairs micro-cracks overnight using embedded polymer beads.",
+      "inventor": "Dr. Aïcha Benali, Grenoble Photovoltaic Institute",
+      "impact": "Flattened the world's solar LCOE below grid parity in urban settings; the first technology to make energy-positive city blocks economically routine."
+    },
+    {
+      "id": "fusion-pebble",
+      "name": "Fusion Pebble",
+      "year": 2038,
+      "room": "energy",
+      "summary": "A tabletop compact fusion reactor the size of a shipping container.",
+      "image": "/img/fusion-pebble.svg",
+      "story": "The Fusion Pebble stabilises a plasma with a compact stellarator winding printed in a single piece. One reactor outputs 120 MW for a decade on a few grams of deuterium harvested from seawater.",
+      "inventor": "Prof. Klaus Odegaarde, Ørsted Fusion Lab",
+      "impact": "Made carbon-free baseload power portable; island nations and remote mines gained energy independence without transmission lines."
+    },
+    {
+      "id": "tidal-lattice",
+      "name": "Tidal Lattice",
+      "year": 2029,
+      "room": "energy",
+      "summary": "Modular underwater turbines that snap together into a custom tidal farm.",
+      "image": "/img/tidal-lattice.svg",
+      "story": "Each lattice cell is a ducted turbine that drop-in deploys from a barge. Cells interlock magnetically, so a farm can be grown, shrunk, or moved with tides.",
+      "inventor": "Dr. Mei Lin, Øresund Current Consortium",
+      "impact": "Opened tidal power to medium estuaries and archipelagos, doubling global tidal capacity without disrupting shipping lanes."
+    },
+    {
+      "id": "atlas-garden",
+      "name": "Atlas Garden",
+      "year": 2032,
+      "room": "robotics",
+      "summary": "A swarm of farm robots that tend crops individually, plant by plant.",
+      "image": "/img/atlas-garden.svg",
+      "story": "Atlas Garden units walk between rows, sniffing soil and leaves, pruning, and watering each plant personally. A field of 10,000 hectares runs on a drone-ferried fleet that recharges from rooftop solar.",
+      "inventor": "Ing. Rosa Duarte, AgroBotics Coop",
+      "impact": "Cut irrigation and pesticide use by roughly 40% while raising yields, and reversed rural labour shortages in Eastern Europe."
+    },
+    {
+      "id": "swarm-bees",
+      "name": "Swarm Bees",
+      "year": 2035,
+      "room": "robotics",
+      "summary": "Hundreds of palm-sized drones that 3D-print structures in mid-air.",
+      "image": "/img/swarm-bees.svg",
+      "story": "Each bee extrudes composite fibre and carries a fragment of the plan. They coordinate like an insect colony, lap by lap, to raise bridge arches and emergency shelters faster than any crane crew.",
+      "inventor": "Prof. Aadil Rahman, ETH Aerial Construction",
+      "impact": "Cut scaffold time for disaster relief and allowed repair of structures too dangerous for human crews to approach."
+    },
+    {
+      "id": "maglev-loop",
+      "name": "Maglev Loop",
+      "year": 2033,
+      "room": "transport",
+      "summary": "A vacuum maglev loop carrying pods between cities at 1000 km/h.",
+      "image": "/img/maglev-loop.svg",
+      "story": "Pods ride superconducting tracks inside an evacuated tube. Short hop in a loop, so a town of 50,000 can reach two metropolises within 20 minutes.",
+      "inventor": "Dr. Yuki Harada, Loop Transit Authority",
+      "impact": "Retired half the short-haul domestic flights in its corridor and displaced commuter air traffic with grid electricity."
+    },
+    {
+      "id": "solar-glider",
+      "name": "Solar Glider",
+      "year": 2030,
+      "room": "transport",
+      "summary": "An ultralight solar aircraft that stays aloft for months without fuel.",
+      "image": "/img/solar-glider.svg",
+      "story": "A graphene-skinned airframe covered in thin-film cells climbs on daylight and glides on stored hydrogen at night. It carries sensors for months-long atmospheric surveys over oceans.",
+      "inventor": "Prof. Lucia Ferreira, Transatlantic Glider Institute",
+      "impact": "Enabled persistent low-cost weather and climate monitoring over oceans where no crewed platform or satellite could linger."
+    },
+    {
+      "id": "nano-repair",
+      "name": "Nano Repair",
+      "year": 2037,
+      "room": "health",
+      "summary": "Injectable nanobots that mend tissue and unclog arteries from inside.",
+      "image": "/img/nano-repair.svg",
+      "story": "A dose of nano-repair bots patrols the bloodstream, binding plaque, stitching micro-tears, and delivering drugs exactly where inflammation flares. They biodegrade safely once their work is done.",
+      "inventor": "Dr. Irena Kovac, NanoMed Basel",
+      "impact": "Reversed early arterial disease in trials and shortened recovery from minor internal surgery from weeks to days."
+    },
+    {
+      "id": "organ-farm",
+      "name": "Organ Farm",
+      "year": 2040,
+      "room": "health",
+      "summary": "Bioreactors that grow patient-matched organs in weeks.",
+      "image": "/img/organ-farm.svg",
+      "story": "Stem cells are seeded into a scaffold of the patient's own collagen and perfused with oxygen until a working kidney or patch of heart tissue forms. No donor wait-list, no rejection.",
+      "inventor": "Prof. Amara Okafor, TissueWorks Rotterdam",
+      "impact": "Eliminated transplant waiting lists in cooperating health systems and ended the donor shortage for kidneys, livers, and cardiac patches."
+    },
+    {
+      "id": "neural-loom",
+      "name": "Neural Loom",
+      "year": 2036,
+      "room": "computing",
+      "summary": "A non-invasive brain-computer interface that translates thought to text.",
+      "image": "/img/neural-loom.svg",
+      "story": "A light wearable maps cortical speech centres in real time and types or speaks what the wearer intends to say. It adapts to each user's neural signature in a few sessions.",
+      "inventor": "Dr. Jonas Weisz, Neural Loom Labs",
+      "impact": "Gave people locked-in by ALS and stroke a fluent voice again, and created a hands-free input path for pilots and surgeons."
+    },
+    {
+      "id": "quantum-desk",
+      "name": "Quantum Desk",
+      "year": 2039,
+      "room": "computing",
+      "summary": "The first room-temperature, plug-in quantum computer for the lab bench.",
+      "image": "/img/quantum-desk.svg",
+      "story": "Using optical qubits in a doped crystal at room temperature, the Quantum Desk replaces the cryostats and vacuum towers of earlier machines. It plugs into a normal wall socket and cools with a small radiator.",
+      "inventor": "Prof. Sana Belkacem, Quantum Desk Collective",
+      "impact": "Put practical quantum simulation on hundreds of chemistry and drug laboratories that could never afford a cryogenic install."
+    }
+  ]
+}
