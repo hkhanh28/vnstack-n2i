@@ -34,6 +34,33 @@
 
 .site-brand:hover { color: var(--link); }
 
+/* "Mémoire du musée" thin progress bar */
+.memory-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0 0.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.memory-bar-label { white-space: nowrap; }
+
+.memory-bar-track {
+  flex: 1;
+  height: 2px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.memory-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  transition: width 0.4s ease;
+}
+
 .site-nav {
   display: flex;
   align-items: center;

@@ -1,5 +1,6 @@
 import { HashRouter, Link, Route, Routes } from 'react-router-dom'
 import ChatWidget from './ChatWidget.jsx'
+import MemoryBar from './components/MemoryBar.jsx'
 import { usePageTitle } from './usePageTitle.js'
 import ListPage from './pages/ListPage.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -35,9 +36,15 @@ export default function App() {
         <div className="container header-inner">
           <Link to="/" className="site-brand">Le Musée des Réussites de l’Humanité</Link>
           <nav className="site-nav" aria-label="Navigation principale">
-            <Link to="/salles" className="nav-link">Vue liste</Link>
+            <Link to="/" className="nav-link">Salles</Link>
             <Link to="/tour" className="nav-link">Visite guidée</Link>
+            <Link to="/" className="nav-link">Frise</Link>
+            <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
+            <Link to="/salles" className="nav-link">Vue liste</Link>
           </nav>
+        </div>
+        <div className="container">
+          <MemoryBar />
         </div>
       </header>
 
@@ -55,8 +62,8 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>VNStack — Nuit de l’Info 2026</span>
-          <Link to="/how-it-works" className="footer-link">Concernant le guide (comment ça marche)</Link>
+          <span>Nuit de l’Info 2026 — VNStack</span>
+          <Link to="/how-it-works" className="footer-link">Comment ça marche</Link>
         </div>
       </footer>
 

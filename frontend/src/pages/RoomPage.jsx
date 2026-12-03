@@ -8,6 +8,7 @@ import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import Reveal from '../Reveal.jsx'
+import * as revealStore from '../revealStore.js'
 
 function catalogNo(index) {
   return `N° ${String(index + 1).padStart(2, '0')}`
@@ -95,6 +96,9 @@ export default function RoomPage() {
                   id={`fog-${ex.id}`}
                   className="fog-toggle"
                   aria-label={`Découvrir : ${ex.name}`}
+                  onChange={(e) => {
+                    if (e.target.checked) revealStore.revealExhibit(ex.id)
+                  }}
                 />
                 <Link to={`/exhibit/${ex.id}`} className="card card-exhibit">
                   <div className="card-inner">
