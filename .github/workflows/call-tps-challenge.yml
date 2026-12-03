@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "VNStack"
+      identity-hash: "8c1343aa5ba2f768fbd24bceb28558005dfc071cf792bb76d98b05e7dd031097"
+      sonar-org: "hkhanh28"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
