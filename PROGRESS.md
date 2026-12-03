@@ -4,7 +4,7 @@ Started 2026-12-03 at 21:53 Paris. Resume at the first TODO; preserve all DONE w
 Scope: public JSON content, the root validator, and the documentation requested in gpt-autonomous-run.md.
 
 - DONE U01 — Added validate_data.py, manifest.json, and ten licensed, visually inspected image records in frontend/public/data; partial check: zero errors.
-- TODO U02 — Historical objects 2006–2010, ten bilingual records and four reading registers.
+- DONE U02 — Ten bilingual historical records (2006–2010) in milestones.json; sources, all registers, image captions and rights; zero partial validation errors.
 - TODO U03 — Historical objects 2011–2014, ten bilingual records and four reading registers.
 - TODO U04 — Historical objects 2015–2017, ten bilingual records and four reading registers.
 - TODO U05 — Historical objects 2018–2020, ten bilingual records and four reading registers.
@@ -38,3 +38,5 @@ Scope: public JSON content, the root validator, and the documentation requested 
 
 - Initial inventory: local main has unrelated edits to frontend/src/App.jsx and styles.css, plus untracked backend curl files. Leave them untouched and unstaged.
 - U01: python validate_data.py --partial, python -m py_compile validate_data.py, git diff --check all passed. Full release check deliberately requires all packages.
+- U02: 21 image records individually viewed; NIH credit expanded to National Eye Institute. Validator negative probes reject malformed JSON, duplicate keys, missing fields, missing image credits, banned words and incomplete totals. No frontend/src or backend edits.
+- U01 pushed successfully as 3f89816 to origin/content/autonomous-museum.

@@ -91,7 +91,7 @@ def validate(data_dir=DATA, partial=False):
         url(obj.get("licence_url"), f"{path}.licence_url")
         if obj.get("rights_verified") is not True:
             fail(path, "image rights must be explicitly verified")
-        if not re.fullmatch(r"(?:CC BY(?:-SA)? [1-4]\.0|CC0 1\.0|Public domain \(NASA\)|Public domain \(author dedication\))", obj.get("licence", "")):
+        if not re.fullmatch(r"(?:CC BY(?:-SA)? [1-4]\.0(?: IGO)?|CC0 1\.0|Public domain \(NASA\)|Public domain \(US government\)|Public domain \(author dedication\))", obj.get("licence", "")):
             fail(path, "unsupported or unnamed image licence")
 
     def editorial(value, path, field=""):
