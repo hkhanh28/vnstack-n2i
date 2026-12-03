@@ -23,6 +23,7 @@ const HOST_SELECTOR = '.card, .exhibit-page, .carnet-card, .sib-item, .gallery-t
 
 export default function ExhibitVisual({ exhibit, room, className = '', eager = false }) {
   const [failed, setFailed] = useState(false)
+  const [loaded, setLoaded] = useState(false)
   const [altText, setAltText] = useState(exhibit.name)
   const rootRef = useRef(null)
   const accent = roomAccent(room)
@@ -50,7 +51,7 @@ export default function ExhibitVisual({ exhibit, room, className = '', eager = f
     }
   }, [exhibit.id])
 
-  const cls = `exhibit-visual ${className}`.trim()
+  const cls = `exhibit-visual ${className}${loaded ? ' vis-loaded' : ''}`.trim()
 
   return (
     <div ref={rootRef} className={cls} style={{ '--vis-accent': accent, '--ex-c': color }}>
@@ -71,7 +72,8 @@ export default function ExhibitVisual({ exhibit, room, className = '', eager = f
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           className="vis-img"
-          onError={() => setFailed(true)}
+          onLoad={() => setLoaded(true)}
+          onError={() => { setFailed(true); setLoaded(true) }}
         />
       )}
     </div>

@@ -74,6 +74,7 @@ export default function RoomPage() {
           alt=""
           decoding="async"
           className="room-cover-img"
+          onLoad={(e) => e.currentTarget.classList.add('loaded')}
         />
         <div className="room-cover-shade" aria-hidden="true" />
         <div className="room-cover-inner">

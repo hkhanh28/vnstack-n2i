@@ -1,4 +1,4 @@
-import { HashRouter, Link, Route, Routes } from 'react-router-dom'
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import ChatWidget from './ChatWidget.jsx'
 import MemoryBar from './components/MemoryBar.jsx'
 import { usePageTitle } from './usePageTitle.js'
@@ -12,6 +12,26 @@ import CarnetPage from './pages/CarnetPage.jsx'
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
 // --------------------------------------------------------------------------- //
+
+// 250 ms crossfade between routes: keyed by location so each navigation
+// remounts the page with a fade-in.
+function AnimatedRoutes() {
+  const location = useLocation()
+  return (
+    <div key={location.pathname + location.search} className="route-fade">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/room/:id" element={<RoomPage />} />
+        <Route path="/exhibit/:id" element={<ExhibitPage />} />
+        <Route path="/salles" element={<ListPage />} />
+        <Route path="/tour" element={<TourPage />} />
+        <Route path="/carnet" element={<CarnetPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </div>
+  )
+}
 
 export default function App() {
   return (
@@ -51,16 +71,7 @@ export default function App() {
       </header>
 
       <main id="main" className="container">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/room/:id" element={<RoomPage />} />
-          <Route path="/exhibit/:id" element={<ExhibitPage />} />
-          <Route path="/salles" element={<ListPage />} />
-          <Route path="/tour" element={<TourPage />} />
-          <Route path="/carnet" element={<CarnetPage />} />
-          <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <AnimatedRoutes />
       </main>
 
       <footer className="site-footer">

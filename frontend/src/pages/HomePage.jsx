@@ -1,7 +1,7 @@
 // Home = the museum: full-viewport hero cross-fading the six room covers,
 // a horizontal gallery of all 36 exhibits, the six room cards, the SVG floor
 // plan, the 2006-2046 frieze and the guided-tour entry.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
@@ -63,6 +63,33 @@ export default function HomePage() {
     const img = new Image()
     img.src = `${import.meta.env.BASE_URL}rooms/${ROOM_ORDER[0]}.webp`
   }, [])
+
+  // Hero zoom driven by scroll position (parallax on the slides).
+  const heroSlidesRef = useRef(null)
+  useEffect(() => {
+    const el = heroSlidesRef.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY
+        el.style.transform = `translateY(${y * 0.3}px) scale(${1 + Math.min(0.12, y * 0.0005)})`
+        ticking = false
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // a soft light follows the cursor on the floor plan
+  function onPlanMove(e) {
+    const rect = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--plan-x', `${e.clientX - rect.left}px`)
+    e.currentTarget.style.setProperty('--plan-y', `${e.clientY - rect.top}px`)
+  }
 
   function enterMuseum() {
     try {
@@ -130,7 +157,7 @@ export default function HomePage() {
   return (
     <>
       <header className="hero">
-        <div className="hero-slides" aria-hidden="true">
+        <div className="hero-slides" ref={heroSlidesRef} aria-hidden="true">
           {ROOM_ORDER.map((room, i) => (
             <div key={room} className={`hero-slide${i === heroIndex ? ' on' : ''}`}>
               <img
@@ -213,6 +240,7 @@ export default function HomePage() {
                       loading="lazy"
                       decoding="async"
                       className="room-card-img"
+                      onLoad={(e) => e.currentTarget.classList.add('loaded')}
                     />
                     <span className="room-card-shade" aria-hidden="true" />
                     <span className="room-card-name">{room.name}</span>
@@ -229,6 +257,7 @@ export default function HomePage() {
             <div
               className={`plan-wrap${zoom ? ' plan-zooming' : ''}`}
               style={zoom ? { transformOrigin: `${zoom.cx}% ${zoom.cy}%` } : undefined}
+              onMouseMove={onPlanMove}
             >
               <svg
                 className="plan"
