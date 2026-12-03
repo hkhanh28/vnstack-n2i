@@ -1,0 +1,62 @@
+[
+  {
+    "order": 1,
+    "exhibit_id": "lampe-a-manivelle",
+    "narration_fr": "Nous commençons en 2006, quand une panne a rapproché les voisins des Docks. Regardez la poignée à hauteur d’enfant, là où le tour de manivelle changeait de main.",
+    "narration_en": "We start in 2006, when a power cut brought the dockside neighbours together. Look at the child-height handle, where the crank passed from one pair of hands to another."
+  },
+  {
+    "order": 2,
+    "exhibit_id": "carnet-des-bourgeons",
+    "narration_fr": "De la manivelle au ruban noué sur une branche, nous retrouvons un geste répété à plusieurs. En 2009, une institutrice a choisi le bourgeon auquel les classes reviendraient.",
+    "narration_en": "From a crank to a ribbon tied to a branch, we find another gesture shared across many hands. In 2009, a teacher chose the bud her pupils would return to year after year."
+  },
+  {
+    "order": 3,
+    "exhibit_id": "atlas-du-ciel",
+    "narration_fr": "Deux ans plus tard, trois voisins lèvent les yeux au-delà des branches. Nous gardons la page où les dessins de leurs balcons se rejoignent enfin.",
+    "narration_en": "Two years later, three neighbours looked past the branches. We keep the page where the sketches from their balconies finally agree."
+  },
+  {
+    "order": 4,
+    "exhibit_id": "cinema-a-pedales",
+    "narration_fr": "Après ces fenêtres ouvertes sur la nuit, voici un autre rendez-vous sous le ciel. En 2012, un ciné-club a roulé jusqu’à la place avec un écran raccommodé.",
+    "narration_en": "From windows open to the night, we go to another gathering under the sky. In 2012, a film club cycled into the square with a mended screen."
+  },
+  {
+    "order": 5,
+    "exhibit_id": "ticket-lisible",
+    "narration_fr": "Le cinéma apportait l’écran aux gens. Sur ce ticket de 2014, nous retrouvons l’autre moitié du trajet, le chemin qu’une agente dessinait jusqu’à la bonne porte.",
+    "narration_en": "The cinema brought the screen to the people. On this 2014 ticket we find the other half of the journey, the route a clerk drew to the right door."
+  },
+  {
+    "order": 6,
+    "exhibit_id": "valise-de-soins",
+    "narration_fr": "Cette fois, c’est la soignante qui prend la route. Dans le couvercle de sa valise de 2016, nous retrouvons les lieux où elle pouvait passer un appel.",
+    "narration_en": "This time, the nurse takes to the road. Inside the lid of her 2016 case, we find the spots where she could make a call."
+  },
+  {
+    "order": 7,
+    "exhibit_id": "table-du-reemploi",
+    "narration_fr": "Comme les casiers de la valise, ces tiroirs évitent de repartir chercher une pièce. En 2022, un enfant a montré qu’il suffisait parfois de reconnaître une forme.",
+    "narration_en": "Like the slots in the case, these drawers save a trip to find a missing item. In 2022, a child showed that recognising a shape was sometimes enough."
+  },
+  {
+    "order": 8,
+    "exhibit_id": "pave-eponge",
+    "narration_fr": "Après les contours dessinés autour des vis, regardez le trait de craie dans la cour. En 2028, il suivait l’eau de pluie jusqu’à l’arbre qui en manquait.",
+    "narration_en": "After the outlines traced around screws, look for the chalk line in the playground. In 2028 it followed the rain to the tree that needed it."
+  },
+  {
+    "order": 9,
+    "exhibit_id": "tidal-lattice",
+    "narration_fr": "Nous suivons encore l’eau, cette fois jusque dans un estuaire. En 2029, le courant faisait tourner une turbine et les pêcheurs gardaient leur passage.",
+    "narration_en": "We follow water again, this time into an estuary. In 2029, the current turned a turbine while the fishers kept their route open."
+  },
+  {
+    "order": 10,
+    "exhibit_id": "nappe-des-recettes",
+    "narration_fr": "Avant de partir, nous vous ramenons à une table de 2046. Comme les pêcheurs sur leur carte, Minh a choisi un point précis, la marmite brodée où il peut encore retrouver la voix de sa grand-mère.",
+    "narration_en": "Before we leave, we bring you back to a table in 2046. Like the fishers marking their map, Minh chose one exact spot, the embroidered pot where he can still find his grandmother’s voice."
+  }
+]

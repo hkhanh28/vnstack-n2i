@@ -1,0 +1,128 @@
+{
+  "fr": {
+    "greeting": "Bonsoir. Nous pouvons chercher ensemble une pièce que la brume a presque reprise.",
+    "no_match": "Nous ne retrouvons aucune fiche qui confirme cela. Essayez le nom d’une salle ou d’un objet du musée.",
+    "degraded_notice": "Ma mémoire me fait défaut ce soir. Je ne retrouve que mes vieilles fiches, alors cherchons ensemble.",
+    "rooms": {
+      "energy": "Nous gardons de la chaleur dans le four du soir et de la lumière dans la lampe du retour. Regardez les bandes cousues au rideau Solar Skin. Nous avons failli perdre le nom de la personne qui a repris l’ourlet.",
+      "health": "Le carnet qui parle garde les mots de la personne soignée. La manche à thé accompagne le trajet d’une tasse. Nous gardons aussi la trace des petites décisions prises par les personnes qui se sont servies de ces objets.",
+      "space": "Nous conservons les pages d’un cahier tenu depuis des balcons. Plus loin, le pot d’une serre lunaire rappelle les soirs de fête. Entre les deux, une boîte garde les voix jusqu’à la prochaine liaison.",
+      "society": "Au guichet, une agente traçait le même chemin sur chaque ticket. Dans le delta, des parents ont dessiné le trajet vers l’école. Nous conservons les objets qui sont nés de ces deux cartes.",
+      "nature": "La cour d’école a gardé un peu de pluie grâce à ses pavés. À la mare, le micro récupérait les sons que les visites du dimanche laissaient échapper. Nous avons gardé l’enregistrement avec ses premiers pas dans la boue.",
+      "culture": "La nappe des recettes conserve la voix d’une grand-mère vietnamienne. Les molettes de la boîte des voix donnent à entendre la façon de compter avant de se cacher. Nous avons gardé ces voix avec l’accord de ceux qui les ont confiées."
+    },
+    "faq": [
+      {
+        "q": "Qu’est-ce que ce musée ?",
+        "a": "Nous conservons des inventions et des découvertes imaginaires datées de 2006 à 2046. Leurs fiches racontent les personnes et les lieux qui leur donnent une histoire."
+      },
+      {
+        "q": "Comment visiter ?",
+        "a": "Choisissez une salle et découvrez une fiche. Vous pouvez aussi suivre la visite guidée pour avancer d’une époque à l’autre."
+      },
+      {
+        "q": "Quel est l’objet le plus ancien ?",
+        "a": "La lampe du retour date de 2006. Une ancienne dynamo de vélo l’alimentait quand le courant se coupait."
+      },
+      {
+        "q": "Est-ce que les objets existent vraiment ?",
+        "a": "Nous avons inventé les pièces et leurs histoires pour la Nuit de l’Info. Certaines reprennent des techniques ou des gestes que vous pouvez reconnaître."
+      },
+      {
+        "q": "Qui a fait le musée ?",
+        "a": "L’équipe étudiante VNStack a créé ce musée pour la Nuit de l’Info 2026. Les collectifs et inventeurs cités sur les fiches font partie du récit."
+      },
+      {
+        "q": "Comment fonctionne l’IA ?",
+        "a": "Quand elle est disponible, un modèle peut reformuler une réponse à partir du catalogue. Quand la liaison manque, nous cherchons dans nos fiches et signalons que la réponse vient des réserves."
+      },
+      {
+        "q": "Est-ce que mes données sont gardées ?",
+        "a": "Nous ne pouvons pas vérifier ici les durées de conservation des services utilisés. Évitez les informations personnelles dans vos questions au conservateur."
+      },
+      {
+        "q": "Comment est-ce que je peux aider ?",
+        "a": "Choisissez un objet que la brume cache encore et lisez sa fiche. Regardez le détail dont nous avons failli perdre la trace."
+      },
+      {
+        "q": "Qu’est-ce qu’un Gardien de mémoire ?",
+        "a": "C’est le nom que nous donnons à la personne qui prend le temps de faire revenir les détails d’une pièce. Ce soir, ce rôle est le vôtre."
+      },
+      {
+        "q": "Où trouver les objets qui parlent du Vietnam ?",
+        "a": "Dans la salle Culture, cherchez la nappe des recettes et la boîte des voix. Dans la salle Santé, le carnet qui parle relie une consultation à Rouen à des mots en vietnamien."
+      },
+      {
+        "q": "Pourquoi certaines années sont-elles vides ?",
+        "a": "Notre collection ne conserve pas de pièce pour chacune des années. Les espaces vides dans la frise marquent ce qui manque encore à notre mémoire."
+      },
+      {
+        "q": "Puis-je continuer sans le conservateur ?",
+        "a": "Oui, les salles et les fiches restent le cœur de la visite. Vous pouvez les parcourir sans poser de question."
+      }
+    ]
+  },
+  "en": {
+    "greeting": "Good evening. We can look together for an exhibit the mist has almost taken back.",
+    "no_match": "We can find no record that confirms that. Try the name of a room or an exhibit in the museum.",
+    "degraded_notice": "My memory is failing me tonight. I have only my old records to go on, so let’s look together.",
+    "rooms": {
+      "energy": "We keep heat in the Evening Oven and light in the Way Home Lamp. Look at the strips sewn onto the Solar Skin curtain. We nearly lost the name of the person who repaired the hem.",
+      "health": "The Talking Notebook keeps the patient’s own words. The Tea Sleeve follows the path of a cup. We also keep traces of the small choices made by the people who used these objects.",
+      "space": "We keep pages from a notebook filled in on balconies. Farther away, a lunar greenhouse pot recalls nights of celebration. Between them sits a box that keeps voices until the next connection.",
+      "society": "At a reception desk, a clerk drew the same route on every ticket. In the delta, parents drew the way to school. We keep the objects that grew out of those two maps.",
+      "nature": "The schoolyard kept some of its rain in the paving. At the pond, a microphone picked up sounds missed by Sunday visits. We saved that recording with the first footsteps in the mud.",
+      "culture": "The Recipe Tablecloth holds the voice of a Vietnamese grandmother. The Voice Box lets us hear how children counted before a game of hide-and-seek. We kept these voices with the permission of the people who shared them."
+    },
+    "faq": [
+      {
+        "q": "What is this museum?",
+        "a": "We keep fictional inventions and discoveries dated from 2006 to 2046. The records tell the stories of the people and places behind them."
+      },
+      {
+        "q": "How do I visit?",
+        "a": "Choose a room and open an exhibit record. You can also follow the guided tour from one period to the next."
+      },
+      {
+        "q": "What is the oldest exhibit?",
+        "a": "The Way Home Lamp dates to 2006. An old bicycle dynamo powered it when the electricity went out."
+      },
+      {
+        "q": "Are the exhibits real?",
+        "a": "We made up the exhibits and their stories for Nuit de l’Info. Some draw on techniques or everyday habits you may recognise."
+      },
+      {
+        "q": "Who made the museum?",
+        "a": "The VNStack student team made the museum for Nuit de l’Info 2026. The inventors and groups named on the exhibit records are part of the story."
+      },
+      {
+        "q": "How does the AI work?",
+        "a": "When available, a model can put the catalogue information into words. If the connection is unavailable, we consult our records and tell you that we are using them."
+      },
+      {
+        "q": "Is my data kept?",
+        "a": "We can’t verify here how long the services in use retain data. Leave personal information out of questions to the curator."
+      },
+      {
+        "q": "How can I help?",
+        "a": "Choose an exhibit still hidden in the mist and read its record. Look for the detail we nearly lost."
+      },
+      {
+        "q": "What is a Keeper of Memory?",
+        "a": "It is our name for someone who takes the time to bring back the details of an exhibit. Tonight that is your role."
+      },
+      {
+        "q": "Where are the exhibits about Vietnam?",
+        "a": "In Culture, look for the Recipe Tablecloth and the Voice Box. In Health, the Talking Notebook brings Vietnamese words into a consultation in Rouen."
+      },
+      {
+        "q": "Why are some years empty?",
+        "a": "We do not have an exhibit for every year. Gaps in the timeline show what is still missing from our memory."
+      },
+      {
+        "q": "Can I carry on without the curator?",
+        "a": "Yes. The rooms and their records are at the heart of the visit. You can explore them without asking a question."
+      }
+    ]
+  }
+}
