@@ -54,8 +54,10 @@ def test_mcp_search_with_room():
 def test_mcp_get_exhibit_full_detail():
     ex = store.get_exhibit("solar-skin")
     assert ex is not None
-    assert set(ex) == {"id", "name", "year", "room", "summary",
-                       "image", "story", "inventor", "impact"}
+    # contract fields plus the new catalogue fields (fragment + *_en)
+    assert {"id", "name", "year", "room", "summary",
+            "image", "story", "inventor", "impact"} <= set(ex)
+    assert "fragment" in ex and "name_en" in ex and "story_en" in ex
     assert store.get_exhibit("missing") is None
 
 
@@ -161,7 +163,8 @@ def test_ask_curator_tool_degrades_on_provider_failure(monkeypatch):
     out = asyncio.run(mcp_server.ask_curator("quelque chose"))
     assert out["degraded"] is True
     assert out["confidence"] in ("low", "medium")
-    assert "indisponible" in out["answer"]
+    # degraded replies come from backend/data/fallback_answers.json
+    assert "cherchons ensemble" in out["answer"]
 
 
 def test_ask_curator_validates_question():

@@ -42,21 +42,34 @@ EXHIBITS: list[dict[str, Any]] = _DATA["exhibits"]
 # --------------------------------------------------------------------------- #
 
 def list_rooms() -> list[dict[str, Any]]:
-    """GET /rooms -> [{"id", "name", "description", "exhibit_count"}]. """
+    """GET /rooms -> [{"id", "name", "description", "exhibit_count"}] (plus
+    the new name_en/description_en fields exposed additively)."""
     out = []
     for rid, meta in ROOMS.items():
         out.append({
             "id": rid,
             "name": meta["name"],
             "description": meta["description"],
+            "name_en": meta.get("name_en"),
+            "description_en": meta.get("description_en"),
             "exhibit_count": sum(1 for e in EXHIBITS if e["room"] == rid),
         })
     return out
 
 
+_CARD_FIELDS = ("id", "name", "year", "room", "summary", "image",
+                "fragment", "name_en", "summary_en", "story_en",
+                "impact_en", "fragment_en")
+
+
+def exhibit_card(exhibit: dict[str, Any]) -> dict[str, Any]:
+    """Project an exhibit onto the card shape (contract fields + the new
+    catalogue fields, exposed additively)."""
+    return {k: exhibit[k] for k in _CARD_FIELDS if k in exhibit}
+
+
 def get_exhibit(exhibit_id: str) -> dict[str, Any] | None:
-    """GET /exhibits/{id} -> full exhibit {"id", "name", "year", "room",
-    "summary", "image", "story", "inventor", "impact"} or None."""
+    """GET /exhibits/{id} -> full exhibit (all catalogue fields) or None."""
     for e in EXHIBITS:
         if e["id"] == exhibit_id:
             return dict(e)
@@ -74,8 +87,7 @@ def search_exhibits(query: str | None = None, room: str | None = None) -> list[d
                    or q in e["summary"].lower()
                    or q in e["story"].lower()
                    or q in e["inventor"].lower()]
-    return [{k: e[k] for k in ("id", "name", "year", "room", "summary", "image")}
-            for e in results]
+    return [exhibit_card(e) for e in results]
 
 
 # --------------------------------------------------------------------------- #
@@ -119,27 +131,54 @@ def keyword_score(question: str) -> list[tuple[int, dict[str, Any]]]:
     return scored
 
 
-def keyword_answer(question: str) -> dict[str, Any]:
+_FALLBACK_FILE = Path(__file__).resolve().parent / "data" / "fallback_answers.json"
+
+
+def _fallback(lang: str = "fr") -> dict[str, Any]:
+    """Degraded-mode texts from backend/data/fallback_answers.json."""
+    try:
+        data = json.loads(_FALLBACK_FILE.read_text(encoding="utf-8"))
+        return data.get(lang, data.get("fr", {}))
+    except (OSError, ValueError):
+        return {}
+
+
+def keyword_answer(question: str, lang: str = "fr") -> dict[str, Any]:
     """Degraded-mode answer: simple keyword search over name + summary.
 
-    Never claims high confidence, and says so honestly when nothing matches.
+    The reply is voiced with the museum's fallback texts
+    (degraded_notice, no_match, per-room narration) from
+    backend/data/fallback_answers.json. Never claims high confidence,
+    and says so honestly when nothing matches.
     """
-    note = ("L'assistant IA est momentanément indisponible : voici une réponse "
-            "par recherche simple dans le catalogue.")
+    fb = _fallback(lang)
+    notice = fb.get(
+        "degraded_notice",
+        "L'assistant IA est momentanément indisponible : voici une réponse "
+        "par recherche simple dans le catalogue.",
+    )
+    no_match = fb.get(
+        "no_match",
+        "Le musée ne possède pas d'exposition qui corresponde à votre question.",
+    )
     scored = keyword_score(question)
     if not scored:
         return {
-            "answer": f"{note} Le musée ne possède pas d'exposition qui "
-                      f"corresponde à votre question.",
+            "answer": f"{notice} {no_match}",
             "confidence": "low",
             "exhibit_ids": [],
         }
     best, exhibit = scored[0]
-    ids = [e["id"] for n, e in scored if n == best][:3]
+    top = [(n, e) for n, e in scored if n == best][:3]
+    ids = [e["id"] for _, e in top]
+    room_text = (fb.get("rooms") or {}).get(exhibit["room"])
+    if room_text:
+        answer = f"{notice} {room_text}"
+    else:
+        names = ", ".join(f"« {e['name']} » ({e['year']})" for _, e in top)
+        answer = f"{notice} Je retrouve {names} dans le catalogue."
     return {
-        "answer": (f"{note} D'après le catalogue, l'exposition la plus proche "
-                   f"est « {exhibit['name']} » ({exhibit['year']}) : "
-                   f"{exhibit['summary']}"),
+        "answer": answer,
         "confidence": "medium" if best >= 2 else "low",
         "exhibit_ids": ids,
     }

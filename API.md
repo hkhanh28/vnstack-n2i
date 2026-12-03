@@ -5,44 +5,87 @@ Both AI agents must follow this file exactly. Only the team leader edits it.
 - Dev base URL: http://localhost:8000. Production: VITE_API_URL in the frontend.
 - JSON in, JSON out, snake_case. CORS: http://localhost:5173 and the deployed frontend URL.
 - Error format (4xx/5xx): { "error": "short human readable message" }
+- Images: the API "image" field is contract-only ("/img/<id>.svg"); the real files
+  are served by the frontend by convention at /exhibits/<id>.webp (plus
+  /rooms/<room>.webp and /hero.webp). The frontend falls back to a gradient
+  + glyph when a file is missing. Never rely on the "image" URL.
+- Language: every content route accepts `?lang=en` (or `fr`) and the
+  Accept-Language header. Localized fields (name_en, summary_en, story_en,
+  impact_en, fragment_en, description_en) are always present; when lang=en the
+  public fields (name, summary, story, impact, fragment, description) are
+  swapped to their English values.
 
 ## GET /health  ->  { "status": "ok" }
 
 ## GET /rooms
-Response 200: [ { "id": "energy", "name": "Energy", "description": "...", "exhibit_count": 6 } ]
+Response 200: [ { "id": "energy", "name": "Energy", "description": "...", "name_en": "Energy", "description_en": "...", "exhibit_count": 6 } ]
 
-## GET /exhibits?query=&room=
-Optional filters: query (text search in name and description), room (room id).
-Response 200: [ { "id": "solar-skin", "name": "...", "year": 2031, "room": "energy", "summary": "...", "image": "/img/solar-skin.svg" } ]
+## GET /exhibits?query=&room=&lang=
+Optional filters: query (ranked search over name, summary, story, impact,
+inventor — supports years "2006-2010", typos, English terms), room (room id).
+Response 200: [ { "id": "solar-skin", "name": "...", "year": 2031, "room": "energy", "summary": "...", "image": "/img/solar-skin.svg", "fragment": "...", "name_en": "...", "summary_en": "...", "story_en": "...", "impact_en": "...", "fragment_en": "..." } ]
+Response 404: { "error": "room not found" } (unknown room)
 
-## GET /exhibits/{id}
-Response 200: the exhibit above plus "story" (long text), "inventor" (string), "impact" (string).
+## GET /exhibits/{id}?lang=
+Response 200: the exhibit above plus "story", "inventor", "impact" and
+"annotations": [ { "text": "string", "term": "glossary-id|null" } ] (the story
+split into segments; segments whose "term" is a glossary id should render with
+a tooltip).
 Response 404: { "error": "exhibit not found" }
+
+## GET /exhibits/{id}/related
+Response 200: [ { "exhibit_id": "fusion-pebble", "reason": "même salle" } ] (up to 3)
+Response 404: { "error": "exhibit not found" }
+
+## GET /timeline?lang=
+Response 200: { "years": [ { "year": 2006, "exhibits": [ card, ... ] } ], "gaps": [[2012, 2013]], "span": [2006, 2046] }
+
+## Exports
+- GET /exhibits.csv  ->  text/csv, attachment (header + 36 rows)
+- GET /feed.xml      ->  application/rss+xml
+- GET /sitemap.xml   ->  application/xml (root URL; hash-routed site)
+- GET /exhibits/{id}.json-ld  ->  application/ld+json (schema.org CreativeWork)
 
 ## POST /curator/ask   (AI guide, server-side key only)
 Request: { "question": "string" }
 Response 200: { "answer": "string", "confidence": "high|medium|low", "exhibit_ids": ["solar-skin"], "degraded": false }
-If the AI is down or too slow: still 200 with "degraded": true and an answer built from simple keyword search over exhibits (no AI).
+If the AI is down or too slow: still 200 with "degraded": true and an answer
+voiced by backend/data/fallback_answers.json (degraded_notice, no_match,
+per-room narration) over the keyword search results.
 The answer must admit uncertainty when the museum has no matching exhibit.
 
-## POST /collection
+## POST /collection  (still 501 — later step)
 Request: { "session_id": "string", "exhibit_id": "string" }
 Response 200: { "saved": true, "count": 4 }
-## GET /collection/{session_id}  ->  { "exhibit_ids": ["..."], "tokens": 12 }
+## GET /collection/{session_id}  (still 501)  ->  { "exhibit_ids": ["..."], "tokens": 12 }
 
 ## GET /wheel/spin?session_id=...   (casino mechanic: "Wheel of Time")
 Response 200: { "year": 2031, "exhibit_id": "solar-skin", "tokens_won": 3, "tokens_total": 15 }
+Per-session limit: 20 spins/hour -> 429 { "error": "spin limit reached" }.
+Missing session_id -> 422 { "error": "invalid request" }.
 
-## GET /quiz/next  ->  { "id": "q1", "statement": "string", "exhibit_id": "..." }
-## POST /quiz/answer  { "id": "q1", "answer": true }  ->  { "correct": false, "explanation": "string", "tokens_won": 0 }
+## GET /quiz/next?lang=
+Response 200: { "id": "q1", "statement": "string", "exhibit_id": "..." }
+Response 404: { "error": "no questions left" } (all 20 asked)
+## POST /quiz/answer  { "id": "q1", "answer": true }?lang=
+Response 200: { "correct": false, "explanation": "string", "tokens_won": 0 }
+Response 404: { "error": "question not found" }
 
 ## Special route (curl-moi ca)
 - GET / returns HTML for browsers.
-- If User-Agent contains "curl" or Accept lacks text/html: return text/plain; charset=utf-8, wrapped at 80 columns: museum map.
+- If User-Agent matches (curl|wget|httpie) or Accept lacks text/html: return
+  text/plain; charset=utf-8, 80 visible columns (ANSI = zero width), museum
+  screens. Colours on by default, off with ?nocolor=1.
+- Terminal screens (always text/plain, every client): GET /salles, /salle/{id},
+  /expo/{id}, /memoire; POST /souvenir (form expo=<id>, 30/min/IP, 429 when
+  over); GET /memory -> JSON { "count": N, "total": 36 }.
 
 ## MCP server (defi "IA qu'a demander")
-Separate module /backend/mcp_server.py. Tools: search_exhibits(query, room?), get_exhibit(id), list_rooms(), add_to_collection(session_id, exhibit_id), ask_curator(question).
+Separate module /backend/mcp_server.py. Tools: search_exhibits(query, room?), get_exhibit(id), list_rooms(), add_to_collection(session_id, exhibit_id), get_collection(session_id), ask_curator(question).
 
 ## Change log
 - v0: initial skeleton (health + examples).
 - v1: museum routes.
+- v2: search (ranked), related, timeline, exports (csv/rss/sitemap/json-ld),
+  wheel, quiz, i18n (?lang= / Accept-Language), story annotations, degraded
+  replies from fallback_answers.json, images by convention (frontend).

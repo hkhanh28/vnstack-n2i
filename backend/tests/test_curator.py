@@ -93,7 +93,8 @@ def test_invalid_json_degrades(mock_provider):
     body = r.json()
     assert body["degraded"] is True
     assert body["confidence"] in ("low", "medium")
-    assert "indisponible" in body["answer"]
+    # degraded replies are voiced by backend/data/fallback_answers.json
+    assert "cherchons ensemble" in body["answer"]
 
 
 def test_malformed_envelope_treated_as_failure(mock_provider):
@@ -291,4 +292,5 @@ def test_no_match_says_so(mock_provider):
     body = r.json()
     assert body["degraded"] is True
     assert body["exhibit_ids"] == []
-    assert "ne possède pas" in body["answer"] or "corresponde" in body["answer"]
+    # the fallback no_match text admits the museum has nothing on this
+    assert "aucune fiche" in body["answer"]

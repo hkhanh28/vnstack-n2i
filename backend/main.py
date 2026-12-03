@@ -1,27 +1,39 @@
 """VNStack backend — Museum of the Future (FastAPI).
 
 Read-only museum API (GET /health, /rooms, /exhibits, /exhibits/{id}),
-the AI curator POST /curator/ask, and the "curl-moi ça" terminal screens
-(GET /, /salles, /salle/{id}, /expo/{id}, /memoire, /memory,
-POST /souvenir). See API.md for the contract.
+search + related + timeline + exports, the AI curator POST /curator/ask,
+the wheel and quiz, and the "curl-moi ça" terminal screens (GET /,
+/salles, /salle/{id}, /expo/{id}, /memoire, /memory, POST /souvenir).
+See API.md for the contract.
 
 Run:  cd backend && pip install -r requirements.txt && uvicorn main:app --reload --port 8000
 """
 from __future__ import annotations
 
+import json
 import os
+import random
+from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import FastAPI, Form, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
 import ai_client
 import curl_text
+import exports
+import glossary
+import i18n
 import memoire
+import quiz_logic
+import recommend
+import search
 import store
+import timeline
+import wheel_logic
 
 # --------------------------------------------------------------------------- #
 # App + CORS (AGENTS.md: allow http://localhost:5173 and the deployed URL)
@@ -55,8 +67,32 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 
 # --------------------------------------------------------------------------- #
-# Step 1: read-only museum routes
+# Step 1: read-only museum routes (localized: ?lang= / Accept-Language)
 # --------------------------------------------------------------------------- #
+
+_GLOSSARY_FILE = Path(__file__).resolve().parent / "data" / "glossary.json"
+
+
+def _load_glossary() -> list[dict[str, Any]]:
+    try:
+        data = json.loads(_GLOSSARY_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+GLOSSARY = _load_glossary()
+
+
+def _lang(request: Request) -> str:
+    return i18n.pick_language(
+        request.headers.get("accept-language"), request.query_params.get("lang")
+    )
+
+
+def _site_url(request: Request) -> str:
+    return str(request.base_url).rstrip("/")
+
 
 @app.get("/health")
 def health() -> dict[str, str]:
@@ -64,26 +100,94 @@ def health() -> dict[str, str]:
 
 
 @app.get("/rooms")
-def rooms() -> list[dict[str, Any]]:
-    return store.list_rooms()
+def rooms(request: Request) -> list[dict[str, Any]]:
+    lang = _lang(request)
+    return [i18n.localize(r, lang) for r in store.list_rooms()]
 
 
 @app.get("/exhibits")
 def exhibits(
+    request: Request,
     query: Optional[str] = Query(default=None),
     room: Optional[str] = Query(default=None),
 ) -> list[dict[str, Any]]:
     if room is not None and room not in store.ROOMS:
         raise HTTPException(status_code=404, detail="room not found")
-    return store.search_exhibits(query=query, room=room)
+    lang = _lang(request)
+    if query:
+        hits = search.search(query, store.EXHIBITS, lang=lang, room=room, limit=20)
+        return [i18n.localize(store.exhibit_card(h["exhibit"]), lang) for h in hits]
+    return [i18n.localize(store.exhibit_card(e), lang)
+            for e in store.search_exhibits(room=room)]
 
 
-@app.get("/exhibits/{exhibit_id}")
-def exhibit_detail(exhibit_id: str) -> dict[str, Any]:
+@app.get("/exhibits/{exhibit_id}.json-ld")
+def exhibit_json_ld(exhibit_id: str, request: Request) -> Response:
     ex = store.get_exhibit(exhibit_id)
     if ex is None:
         raise HTTPException(status_code=404, detail="exhibit not found")
-    return ex
+    return Response(
+        content=exports.to_json_ld(ex, _site_url(request)),
+        media_type="application/ld+json; charset=utf-8",
+    )
+
+
+@app.get("/exhibits/{exhibit_id}")
+def exhibit_detail(exhibit_id: str, request: Request) -> dict[str, Any]:
+    ex = store.get_exhibit(exhibit_id)
+    if ex is None:
+        raise HTTPException(status_code=404, detail="exhibit not found")
+    lang = _lang(request)
+    localized = i18n.localize(ex, lang)
+    localized["annotations"] = glossary.annotate(localized.get("story", ""), GLOSSARY)
+    return localized
+
+
+@app.get("/exhibits/{exhibit_id}/related")
+def exhibit_related(exhibit_id: str) -> list[dict[str, Any]]:
+    if store.get_exhibit(exhibit_id) is None:
+        raise HTTPException(status_code=404, detail="exhibit not found")
+    return recommend.related(exhibit_id, store.EXHIBITS)
+
+
+@app.get("/timeline")
+def timeline_route(request: Request) -> dict[str, Any]:
+    lang = _lang(request)
+    data = timeline.build_timeline(store.EXHIBITS)
+    for group in data["years"]:
+        group["exhibits"] = [i18n.localize(e, lang) for e in group["exhibits"]]
+    return data
+
+
+# --------------------------------------------------------------------------- #
+# Exports: CSV, RSS, sitemap, JSON-LD
+# --------------------------------------------------------------------------- #
+
+@app.get("/exhibits.csv")
+def exhibits_csv() -> Response:
+    return Response(
+        content=exports.to_csv(store.EXHIBITS),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=exhibits.csv"},
+    )
+
+
+@app.get("/feed.xml")
+def feed_xml(request: Request) -> Response:
+    return Response(
+        content=exports.to_rss(store.EXHIBITS, _site_url(request)),
+        media_type="application/rss+xml; charset=utf-8",
+    )
+
+
+@app.get("/sitemap.xml")
+def sitemap_xml(request: Request) -> Response:
+    return Response(
+        content=exports.to_sitemap(
+            store.EXHIBITS, list(store.ROOMS.values()), _site_url(request)
+        ),
+        media_type="application/xml; charset=utf-8",
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -101,7 +205,7 @@ async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- #
-# Not implemented yet — return 501 per step-1 scope (built in later steps)
+# Not implemented yet — return 501 (built in later steps)
 # --------------------------------------------------------------------------- #
 
 @app.post("/collection")
@@ -114,19 +218,44 @@ def collection_get(session_id: str) -> None:
     raise HTTPException(status_code=501, detail="not implemented")
 
 
-@app.get("/wheel/spin")
-def wheel_spin() -> None:
-    raise HTTPException(status_code=501, detail="not implemented")
+# --------------------------------------------------------------------------- #
+# Wheel of Time: GET /wheel/spin?session_id=... (casino mechanic)
+# --------------------------------------------------------------------------- #
 
+@app.get("/wheel/spin")
+def wheel_spin(request: Request, session_id: str = Query(..., min_length=1)) -> dict[str, Any]:
+    try:
+        return wheel_logic.spin(session_id, store.EXHIBITS)
+    except ValueError as exc:
+        message = str(exc)
+        if "spin limit" in message:
+            raise HTTPException(status_code=429, detail=message)
+        raise HTTPException(status_code=400, detail=message)
+
+
+# --------------------------------------------------------------------------- #
+# Quiz: GET /quiz/next, POST /quiz/answer
+# --------------------------------------------------------------------------- #
 
 @app.get("/quiz/next")
-def quiz_next() -> None:
-    raise HTTPException(status_code=501, detail="not implemented")
+def quiz_next(request: Request) -> dict[str, Any]:
+    question = quiz_logic.next_question(random, asked_ids=(), lang=_lang(request))
+    if question is None:
+        raise HTTPException(status_code=404, detail="no questions left")
+    return question
+
+
+class QuizAnswer(BaseModel):
+    id: str = Field(..., min_length=1)
+    answer: bool
 
 
 @app.post("/quiz/answer")
-def quiz_answer() -> None:
-    raise HTTPException(status_code=501, detail="not implemented")
+def quiz_answer(req: QuizAnswer, request: Request) -> dict[str, Any]:
+    try:
+        return quiz_logic.check_answer(req.id, req.answer, lang=_lang(request))
+    except KeyError:
+        raise HTTPException(status_code=404, detail="question not found")
 
 
 # --------------------------------------------------------------------------- #
