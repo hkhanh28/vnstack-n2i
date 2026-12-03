@@ -7,6 +7,7 @@ import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { ROOM_ORDER, roomAccent } from '../museum.js'
 import Reveal from '../Reveal.jsx'
+import Prologue from '../components/Prologue.jsx'
 
 const PLAN_W = 1000
 const PLAN_H = 680
@@ -35,6 +36,23 @@ export default function HomePage() {
   const exState = useFetch('/exhibits')
   const [query, setQuery] = useState('')
   const [zoom, setZoom] = useState(null)
+  const [introSeen, setIntroSeen] = useState(() => {
+    try {
+      return window.localStorage.getItem('vnstack.introSeen') === '1'
+    } catch {
+      return false
+    }
+  })
+
+  function enterMuseum() {
+    try {
+      window.localStorage.setItem('vnstack.introSeen', '1')
+    } catch {
+      // storage unavailable: the introduction shows again later
+    }
+    setIntroSeen(true)
+    window.scrollTo(0, 0)
+  }
 
   const roomsById = useMemo(
     () => Object.fromEntries(
@@ -54,6 +72,8 @@ export default function HomePage() {
   const errorState = roomsState.status === 'error'
     ? roomsState
     : exState.status === 'error' ? exState : null
+
+  if (!introSeen) return <Prologue onDone={enterMuseum} />
 
   function enterRoom(roomId, center) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

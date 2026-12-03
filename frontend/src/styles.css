@@ -302,7 +302,81 @@ main.container {
 .reveal-in { opacity: 1; transform: none; }
 
 /* ------------------------------------------------------------------ */
-/* Home: hero band + search                                            */
+/* Prologue — four full-height scenes, text surfacing through fog     */
+/* ------------------------------------------------------------------ */
+
+.pro-scene {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pro-scene-inner {
+  max-width: var(--measure);
+  text-align: center;
+}
+
+.pro-big {
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  margin: 0;
+}
+
+.pro-text {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  line-height: 1.45;
+  margin: 0;
+  color: var(--text);
+}
+
+.pro-question {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  margin: 0 0 1rem;
+}
+
+.pro-invite {
+  color: var(--muted);
+  margin: 0 auto 1.8rem;
+}
+
+.pro-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pro-skip {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0.25rem 0.4rem;
+}
+
+.pro-skip:hover { color: var(--text); }
+
+/* text fades in through fog when the scene enters the viewport */
+.pro-scene .pro-scene-inner > * {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(10px);
+  transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease;
+}
+
+.pro-scene.in .pro-scene-inner > * {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero band + search                                                  */
 /* ------------------------------------------------------------------ */
 
 .hero { padding: 1.25rem 0 0.5rem; }
@@ -1334,4 +1408,11 @@ main.container {
   .tour-screen { animation: none; }
   .tour-bar-fill { transition: none; }
   .tour-arrow { transition: none; }
+  .pro-scene { min-height: auto; padding: 3rem 1.25rem; }
+  .pro-scene .pro-scene-inner > * {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
 }
