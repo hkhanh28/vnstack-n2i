@@ -1,0 +1,57 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(?i).*(curl|wget|httpie).*" }
+      ],
+      "destination": "https://vnstack-api.onrender.com/"
+    },
+    {
+      "source": "/salles",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(?i).*(curl|wget|httpie).*" }
+      ],
+      "destination": "https://vnstack-api.onrender.com/salles"
+    },
+    {
+      "source": "/salle/:id",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(?i).*(curl|wget|httpie).*" }
+      ],
+      "destination": "https://vnstack-api.onrender.com/salle/:id"
+    },
+    {
+      "source": "/expo/:id",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(?i).*(curl|wget|httpie).*" }
+      ],
+      "destination": "https://vnstack-api.onrender.com/expo/:id"
+    },
+    {
+      "source": "/souvenir",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(?i).*(curl|wget|httpie).*" }
+      ],
+      "destination": "https://vnstack-api.onrender.com/souvenir"
+    },
+    {
+      "source": "/memoire",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(?i).*(curl|wget|httpie).*" }
+      ],
+      "destination": "https://vnstack-api.onrender.com/memoire"
+    },
+    {
+      "source": "/memory",
+      "has": [
+        { "type": "header", "key": "user-agent", "value": "(?i).*(curl|wget|httpie).*" }
+      ],
+      "destination": "https://vnstack-api.onrender.com/memory"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

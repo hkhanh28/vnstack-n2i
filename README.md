@@ -36,25 +36,51 @@ Ouvrez [le musée](http://localhost:5173), choisissez une salle, puis une fiche.
 
 Par défaut, le frontend appelle `http://localhost:8000`. Pour utiliser une autre API, définissez `VITE_API_URL` dans `frontend/.env.local` avant de lancer Vite ou de compiler. Si l’interface utilise une autre origine, définissez `CORS_ORIGINS` dans l’environnement du backend avant de le lancer. Cette variable accepte plusieurs origines séparées par des virgules.
 
-## Visiter avec curl
+## Visiter avec curl (défi « curl-moi ça »)
 
-Avec le backend en cours d’exécution, ces trois commandes affichent le plan du musée, la liste des objets de la salle Énergie, puis la fiche détaillée de Solar Skin. Sous Windows PowerShell, utilisez `curl.exe` si `curl` est un alias.
+Le musée répond en texte brut, 80 colonnes, UTF-8, sans balise HTML, à tout client
+de type `curl`, `wget` ou `httpie`. Le parcours se fait en trois commandes :
 
 ```sh
-curl -sS http://localhost:8000/
-curl -sS "http://localhost:8000/exhibits?room=energy"
-curl -sS http://localhost:8000/exhibits/solar-skin
+curl -sS https://vnstack-api.onrender.com/
+curl -sS https://vnstack-api.onrender.com/salles
+curl -sS https://vnstack-api.onrender.com/salle/energy
 ```
 
-Le plan est en texte UTF-8, avec des lignes de 80 caractères maximum. Les fiches sont en JSON. Pour consulter les autres salles et leurs identifiants, ouvrez [la liste des salles](http://localhost:8000/rooms).
+Chaque écran se termine par une ligne `Suivant :` qui propose la commande suivante.
+Écrans disponibles : `/` (accueil), `/salles`, `/salle/{id}`, `/expo/{id}`,
+`/memoire` (mémoire collective), et l'action `POST /souvenir` avec `expo=<id>`
+(raviver une exposition, limité à 30 envois/min/IP). La mémoire collective est
+exposée en JSON sur `GET /memory` → `{"count": N, "total": 36}` pour l'afficher
+sur le site (le header peut afficher « Mémoire collective : N/36 » à côté du
+compteur personnel).
 
-Le backend choisit le texte si le `User-Agent` contient `curl` ou si `Accept` ne contient pas `text/html`. Pour vérifier la variante HTML sur la même adresse :
+Les couleurs ANSI sont activées par défaut et désactivées par `?nocolor=1` (ou
+quand `NO_COLOR`/`TERM=dumb` est défini). Les séquences ANSI comptent pour une
+largeur nulle : chaque ligne fait au plus 80 caractères visibles.
+
+Sur le site Vercel, les réponses terminales sont servies depuis la racine du site
+(rewrite par `User-Agent` dans `frontend/vercel.json`) : un navigateur voit le
+site, `curl` voit le musée. Les autres chemins gardent le comportement SPA.
+Sujet : https://www.nuitdelinfo.com/
+
+### Garder le backend éveillé
+
+Render (gratuit) endort l'API après 15 minutes d'inactivité et le réveil froid
+prend ~50 s, ce qui casserait la règle des 10 secondes. Le workflow
+`.github/workflows/keepalive.yml` ping `/health` toutes les 10 minutes.
+**Il doit rester activé jusqu'au 11 décembre** (fin du défi).
+
+En local, le backend choisit le texte si le `User-Agent` contient `curl`, `wget`
+ou `httpie`, ou si `Accept` ne contient pas `text/html`. Pour vérifier la
+variante HTML sur la même adresse :
 
 ```sh
 curl -sS -A "Mozilla/5.0" -H "Accept: text/html" http://localhost:8000/
 ```
 
-La version française du plan est disponible dans [curl_text.py](backend/curl_text.py). La route `GET /` utilise encore le premier rendu défini dans [main.py](backend/main.py).
+Les écrans sont rendus dans [curl_text.py](backend/curl_text.py), la mémoire
+collective dans [memoire.py](backend/memoire.py).
 
 ## Vérifier le projet
 
