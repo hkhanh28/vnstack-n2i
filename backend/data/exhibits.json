@@ -2,28 +2,33 @@
   "rooms": [
     {
       "id": "energy",
-      "name": "Energy",
-      "description": "How we will power the world past the fossil era."
-    },
-    {
-      "id": "robotics",
-      "name": "Robotics & AI",
-      "description": "Machines that see, decide, and act alongside humans."
-    },
-    {
-      "id": "transport",
-      "name": "Transport",
-      "description": "Moving people and goods faster, cleaner, everywhere."
+      "name": "Énergie",
+      "description": "D’un rideau de chambre aux courants de marée, suivez le trajet d’une énergie que l’on peut partager."
     },
     {
       "id": "health",
-      "name": "Health",
-      "description": "Medicine that repairs rather than merely treats."
+      "name": "Santé",
+      "description": "Ces objets sont nés de gestes précis, comme décrire une douleur, soulever une tasse ou retrouver sa voix."
     },
     {
-      "id": "computing",
-      "name": "Computing",
-      "description": "The next leaps in information, memory, and intelligence."
+      "id": "space",
+      "name": "Espace",
+      "description": "À travers un hublot, sous une lampe ou au fond du ciel, ces instruments aident à observer et à vivre loin de chez soi."
+    },
+    {
+      "id": "society",
+      "name": "Société",
+      "description": "Un trajet, un guichet et une table de quartier racontent comment les habitants ont conçu des services communs."
+    },
+    {
+      "id": "nature",
+      "name": "Nature",
+      "description": "Les objets de cette salle portent des indices laissés par l’eau, les arbres et les habitants qui les observent."
+    },
+    {
+      "id": "culture",
+      "name": "Culture",
+      "description": "Une nappe brodée, un instrument vibrant et des archives à écouter transmettent les voix et les gestes de leurs auteurs."
     }
   ],
   "exhibits": [
@@ -32,121 +37,396 @@
       "name": "Solar Skin",
       "year": 2031,
       "room": "energy",
-      "summary": "A spray-on photovoltaic film that turns any building facade into a power plant.",
-      "image": "/img/solar-skin.svg",
-      "story": "Solar Skin is a self-healing perovskite film printed in rolls. One coat over a skyscraper yields enough energy to run the building's grid during daylight, and the film repairs micro-cracks overnight using embedded polymer beads.",
-      "inventor": "Dr. Aïcha Benali, Grenoble Photovoltaic Institute",
-      "impact": "Flattened the world's solar LCOE below grid parity in urban settings; the first technology to make energy-positive city blocks economically routine."
+      "summary": "Ce rideau transforme une partie de la lumière du jour en électricité.",
+      "story": "À Rouen, un atelier étudiant a cousu des bandes photovoltaïques sur un store qui chauffait chaque après-midi. Sur le premier ourlet, on distingue encore les trous laissés par une bande trop large qui assombrissait le bureau. En 2046, un matin, Minh entrouvre le rideau de sa chambre et retrouve sur son cahier la lumière dont il a besoin.",
+      "inventor": "Atelier des fenêtres de Rouen",
+      "impact": "Les locataires peuvent emporter leur petite installation solaire en déménageant.",
+      "image": "/img/solar-skin.svg"
     },
     {
       "id": "fusion-pebble",
-      "name": "Fusion Pebble",
+      "name": "Le galet de fusion",
       "year": 2038,
       "room": "energy",
-      "summary": "A tabletop compact fusion reactor the size of a shipping container.",
-      "image": "/img/fusion-pebble.svg",
-      "story": "The Fusion Pebble stabilises a plasma with a compact stellarator winding printed in a single piece. One reactor outputs 120 MW for a decade on a few grams of deuterium harvested from seawater.",
-      "inventor": "Prof. Klaus Odegaarde, Ørsted Fusion Lab",
-      "impact": "Made carbon-free baseload power portable; island nations and remote mines gained energy independence without transmission lines."
+      "summary": "Ce capteur de poche enregistre la chaleur à la paroi d’un réacteur de recherche.",
+      "story": "Au laboratoire, le premier essai avait noirci un carreau sans laisser de mesure exploitable. Des techniciennes ont dessiné un capteur amovible de la taille du carreau. Le galet exposé porte sur sa tranche l’heure du premier relevé complet.",
+      "inventor": "Atelier du plasma côtier",
+      "impact": "L’équipe dispose enfin d’une carte des zones à réparer entre deux essais.",
+      "image": "/img/fusion-pebble.svg"
     },
     {
       "id": "tidal-lattice",
-      "name": "Tidal Lattice",
+      "name": "La maille des marées",
       "year": 2029,
       "room": "energy",
-      "summary": "Modular underwater turbines that snap together into a custom tidal farm.",
-      "image": "/img/tidal-lattice.svg",
-      "story": "Each lattice cell is a ducted turbine that drop-in deploys from a barge. Cells interlock magnetically, so a farm can be grown, shrunk, or moved with tides.",
-      "inventor": "Dr. Mei Lin, Øresund Current Consortium",
-      "impact": "Opened tidal power to medium estuaries and archipelagos, doubling global tidal capacity without disrupting shipping lanes."
+      "summary": "Une petite turbine démontable récupère l’énergie du courant dans un estuaire.",
+      "story": "Des pêcheurs ont tracé sur la carte les passages à laisser libres. Les mécaniciens ont ensuite assemblé des cadres adaptés aux espaces restants. La poignée rouge servait à sortir une turbine pour l’entretien à marée basse.",
+      "inventor": "Coopérative du chenal",
+      "impact": "Le quai peut éclairer sa criée avec une partie de l’électricité produite sur place.",
+      "image": "/img/tidal-lattice.svg"
     },
     {
-      "id": "atlas-garden",
-      "name": "Atlas Garden",
-      "year": 2032,
-      "room": "robotics",
-      "summary": "A swarm of farm robots that tend crops individually, plant by plant.",
-      "image": "/img/atlas-garden.svg",
-      "story": "Atlas Garden units walk between rows, sniffing soil and leaves, pruning, and watering each plant personally. A field of 10,000 hectares runs on a drone-ferried fleet that recharges from rooftop solar.",
-      "inventor": "Ing. Rosa Duarte, AgroBotics Coop",
-      "impact": "Cut irrigation and pesticide use by roughly 40% while raising yields, and reversed rural labour shortages in Eastern Europe."
+      "id": "four-du-soir",
+      "name": "Le four du soir",
+      "year": 2034,
+      "room": "energy",
+      "summary": "Un cœur en céramique garde assez de chaleur solaire pour cuire le repas du soir.",
+      "story": "Les potières rentraient quand le soleil quittait déjà la cour. Elles ont essayé plusieurs épaisseurs de terre pour garder la chaleur sous un couvercle isolant. La première marmite réussie a laissé un cercle de bouillon sur la pierre exposée.",
+      "inventor": "Potières du couchant",
+      "impact": "Les familles peuvent avancer la collecte de chaleur de plusieurs heures sur l’heure du repas.",
+      "image": "/img/four-du-soir.svg"
     },
     {
-      "id": "swarm-bees",
-      "name": "Swarm Bees",
-      "year": 2035,
-      "room": "robotics",
-      "summary": "Hundreds of palm-sized drones that 3D-print structures in mid-air.",
-      "image": "/img/swarm-bees.svg",
-      "story": "Each bee extrudes composite fibre and carries a fragment of the plan. They coordinate like an insect colony, lap by lap, to raise bridge arches and emergency shelters faster than any crane crew.",
-      "inventor": "Prof. Aadil Rahman, ETH Aerial Construction",
-      "impact": "Cut scaffold time for disaster relief and allowed repair of structures too dangerous for human crews to approach."
+      "id": "lampe-a-manivelle",
+      "name": "La lampe du retour",
+      "year": 2006,
+      "room": "energy",
+      "summary": "Une ancienne dynamo de vélo alimente une lampe de lecture.",
+      "story": "Après une panne de quartier, un mécanicien a retrouvé une dynamo dans sa caisse. Les enfants lui ont fabriqué un socle et une poignée à leur hauteur. Une étiquette manuscrite indique encore à qui passait le tour de manivelle.",
+      "inventor": "Club cycliste des Docks",
+      "impact": "La bibliothèque a pu garder une table éclairée pendant les coupures.",
+      "image": "/img/lampe-a-manivelle.svg"
     },
     {
-      "id": "maglev-loop",
-      "name": "Maglev Loop",
-      "year": 2033,
-      "room": "transport",
-      "summary": "A vacuum maglev loop carrying pods between cities at 1000 km/h.",
-      "image": "/img/maglev-loop.svg",
-      "story": "Pods ride superconducting tracks inside an evacuated tube. Short hop in a loop, so a town of 50,000 can reach two metropolises within 20 minutes.",
-      "inventor": "Dr. Yuki Harada, Loop Transit Authority",
-      "impact": "Retired half the short-haul domestic flights in its corridor and displaced commuter air traffic with grid electricity."
+      "id": "batterie-du-quartier",
+      "name": "La batterie du quartier",
+      "year": 2042,
+      "room": "energy",
+      "summary": "Une armoire de batteries de seconde vie alimente les services partagés du quartier.",
+      "story": "Un soir de panne, le repas de quartier s’est terminé à la lampe de poche. Des habitants ont fait équiper la salle d’une réserve commune et choisi ensemble les appareils prioritaires. La liste aimantée sur la porte commence par le réfrigérateur partagé.",
+      "inventor": "Maison commune des Tilleuls",
+      "impact": "La salle garde les aliments au frais et accueille les voisins pendant les coupures.",
+      "image": "/img/batterie-du-quartier.svg"
     },
     {
-      "id": "solar-glider",
-      "name": "Solar Glider",
-      "year": 2030,
-      "room": "transport",
-      "summary": "An ultralight solar aircraft that stays aloft for months without fuel.",
-      "image": "/img/solar-glider.svg",
-      "story": "A graphene-skinned airframe covered in thin-film cells climbs on daylight and glides on stored hydrogen at night. It carries sensors for months-long atmospheric surveys over oceans.",
-      "inventor": "Prof. Lucia Ferreira, Transatlantic Glider Institute",
-      "impact": "Enabled persistent low-cost weather and climate monitoring over oceans where no crewed platform or satellite could linger."
+      "id": "carnet-qui-parle",
+      "name": "Le carnet qui parle",
+      "year": 2034,
+      "room": "health",
+      "summary": "Un carnet illustré aide à décrire une sensation dans deux langues.",
+      "story": "Un groupe d’étudiants internationaux a dessiné trois pages pour indiquer le lieu, le moment et le rythme d’une douleur. Un après-midi de 2046, à Rouen, Minh touche le poignet sur la silhouette puis choisit « depuis hier soir » et « par moments ». Il vérifie la phrase en vietnamien avant de la faire entendre en français à la soignante.",
+      "inventor": "Collectif Paroles de consultation",
+      "impact": "Le patient garde la main sur les mots employés pour raconter ce qu’il ressent.",
+      "image": "/img/carnet-qui-parle.svg"
     },
     {
       "id": "nano-repair",
-      "name": "Nano Repair",
+      "name": "La loupe Nano Repair",
       "year": 2037,
       "room": "health",
-      "summary": "Injectable nanobots that mend tissue and unclog arteries from inside.",
-      "image": "/img/nano-repair.svg",
-      "story": "A dose of nano-repair bots patrols the bloodstream, binding plaque, stitching micro-tears, and delivering drugs exactly where inflammation flares. They biodegrade safely once their work is done.",
-      "inventor": "Dr. Irena Kovac, NanoMed Basel",
-      "impact": "Reversed early arterial disease in trials and shortened recovery from minor internal surgery from weeks to days."
+      "summary": "Cette visionneuse agrandit la déformation d’un minuscule implant souple.",
+      "story": "Une réparatrice essayait de montrer un pli à un groupe en formation. Elle a fait monter un échantillon sur un support transparent devant une caméra. La molette bleue permet à chaque élève de retrouver le pli à son rythme.",
+      "inventor": "Atelier des gestes fins",
+      "impact": "Un même détail devient visible à toute la classe pendant les exercices.",
+      "image": "/img/nano-repair.svg"
     },
     {
       "id": "organ-farm",
-      "name": "Organ Farm",
+      "name": "Le rein transparent",
       "year": 2040,
       "room": "health",
-      "summary": "Bioreactors that grow patient-matched organs in weeks.",
-      "image": "/img/organ-farm.svg",
-      "story": "Stem cells are seeded into a scaffold of the patient's own collagen and perfused with oxygen until a working kidney or patch of heart tissue forms. No donor wait-list, no rejection.",
-      "inventor": "Prof. Amara Okafor, TissueWorks Rotterdam",
-      "impact": "Eliminated transplant waiting lists in cooperating health systems and ended the donor shortage for kidneys, livers, and cardiac patches."
+      "summary": "Une maquette transparente permet de suivre le circuit d’un liquide dans un modèle de rein.",
+      "story": "Des familles avaient posé la même question devant un schéma trop plat. Une équipe pédagogique a imaginé deux coques transparentes qu’un visiteur peut ouvrir. Une goutte colorée indique le sens de circulation dans le modèle.",
+      "inventor": "Atelier Organ Farm",
+      "impact": "Les visiteurs disposent d’un objet à manipuler avant de poser leurs questions.",
+      "image": "/img/organ-farm.svg"
     },
     {
       "id": "neural-loom",
-      "name": "Neural Loom",
+      "name": "Le métier à paroles",
       "year": 2036,
-      "room": "computing",
-      "summary": "A non-invasive brain-computer interface that translates thought to text.",
-      "image": "/img/neural-loom.svg",
-      "story": "A light wearable maps cortical speech centres in real time and types or speaks what the wearer intends to say. It adapts to each user's neural signature in a few sessions.",
-      "inventor": "Dr. Jonas Weisz, Neural Loom Labs",
-      "impact": "Gave people locked-in by ALS and stroke a fluent voice again, and created a hands-free input path for pilots and surgeons."
+      "room": "health",
+      "summary": "Un bandeau de communication propose des mots qu’une personne peut sélectionner puis valider.",
+      "story": "Le premier modèle prononçait les mots trop vite pour sa première utilisatrice. Elle a demandé une étape silencieuse où relire sa phrase. Un carré jaune sur l’écran marque depuis le moment où elle décide de prendre la parole.",
+      "inventor": "Collectif Neural Loom",
+      "impact": "L’utilisatrice peut corriger un mot avant que sa phrase soit entendue.",
+      "image": "/img/neural-loom.svg"
+    },
+    {
+      "id": "manche-a-the",
+      "name": "La manche à thé",
+      "year": 2032,
+      "room": "health",
+      "summary": "Une manche souple accompagne le mouvement du bras pour lever une tasse.",
+      "story": "Une participante a apporté de chez elle une tasse dont l’anse avait été recollée. En séance, elle voulait répéter exactement le trajet de la table à ses lèvres. Les couturières ont déplacé une couture pour que sa main reste libre de tourner l’anse.",
+      "inventor": "Cercle du geste quotidien",
+      "impact": "Les séances de rééducation peuvent intégrer un geste que la personne choisit elle-même.",
+      "image": "/img/manche-a-the.svg"
+    },
+    {
+      "id": "valise-de-soins",
+      "name": "La valise des villages",
+      "year": 2016,
+      "room": "health",
+      "summary": "Une valise à compartiments accompagne une permanence de soins itinérante.",
+      "story": "Une infirmière notait à chaque tournée le matériel qu’elle avait dû retourner chercher. Elle a découpé un casier en carton à partir de cette liste. À l’intérieur du couvercle, sa carte indique les points où le téléphone capte.",
+      "inventor": "Équipe des chemins hauts",
+      "impact": "Une équipe peut préparer la tournée suivante en un coup d’œil.",
+      "image": "/img/valise-de-soins.svg"
+    },
+    {
+      "id": "jardin-lunaire",
+      "name": "Le pot de la serre lunaire",
+      "year": 2044,
+      "room": "space",
+      "summary": "Un pot à réserve d’eau abrite les herbes fraîches d’un équipage lunaire.",
+      "story": "Une équipe avait demandé des feuilles de menthe pour son repas de fête. La première réserve laissait l’eau se loger hors de portée des racines. Un feutre ajouté sous le pot a permis de récolter assez de feuilles pour six tasses.",
+      "inventor": "Jardiniers de la base Aube",
+      "impact": "Les repas de la base accueillent des saveurs choisies par les équipages.",
+      "image": "/img/jardin-lunaire.svg"
+    },
+    {
+      "id": "filet-orbital",
+      "name": "Le sac de retour",
+      "year": 2041,
+      "room": "space",
+      "summary": "Une enveloppe souple retient un fragment de satellite pendant son retrait de l’orbite.",
+      "story": "Une équipe a choisi un fragment dont la trajectoire était bien connue. Une enveloppe s’est refermée autour de lui avant le trajet de désorbitation. Le musée conserve le double au sol, marqué aux endroits où les plis se coinçaient pendant les essais.",
+      "inventor": "Consortium du retour orbital",
+      "impact": "Les équipes disposent d’une méthode supplémentaire pour retirer certains débris identifiés.",
+      "image": "/img/filet-orbital.svg"
+    },
+    {
+      "id": "atlas-du-ciel",
+      "name": "Le cahier des nuits claires",
+      "year": 2011,
+      "room": "space",
+      "summary": "Un cahier quadrillé rassemble les observations du ciel faites depuis des balcons.",
+      "story": "Trois voisins dessinaient la même constellation depuis des rues différentes. En rapprochant les feuilles, ils ont remarqué combien une enseigne lumineuse effaçait d’étoiles. Le cahier s’ouvre à la première nuit où les trois dessins coïncident.",
+      "inventor": "Club des fenêtres ouvertes",
+      "impact": "Le club a obtenu un créneau d’extinction pour ses observations communes.",
+      "image": "/img/atlas-du-ciel.svg"
+    },
+    {
+      "id": "lettres-en-orbite",
+      "name": "La boîte aux lettres différées",
+      "year": 2035,
+      "room": "space",
+      "summary": "Une boîte conserve les messages familiaux en attendant une fenêtre de transmission.",
+      "story": "Des proches interrompaient leur sommeil pour attendre une liaison incertaine. Une équipe leur a fabriqué une boîte qui enregistre les voix quand chacun est disponible. La petite roue sur le côté indique si un message est enregistré, envoyé ou reçu.",
+      "inventor": "Atelier des liaisons lointaines",
+      "impact": "Les familles peuvent raconter leur journée malgré des horaires de liaison décalés.",
+      "image": "/img/lettres-en-orbite.svg"
+    },
+    {
+      "id": "miroir-pliant",
+      "name": "Le miroir en accordéon",
+      "year": 2039,
+      "room": "space",
+      "summary": "Un miroir segmenté se déploie après le lancement d’un petit télescope.",
+      "story": "Une maquette en papier a servi à chercher comment loger six panneaux dans une caisse étroite. Une fois ouverte, elle projetait six reflets légèrement séparés. Les opticiens ont affiné les réglages jusqu’à superposer les six points sur leur écran.",
+      "inventor": "Opticiens de la traverse",
+      "impact": "Un instrument compact au départ peut recueillir davantage de lumière une fois déployé.",
+      "image": "/img/miroir-pliant.svg"
+    },
+    {
+      "id": "horloge-des-ombres",
+      "name": "Le cadran des cratères",
+      "year": 2046,
+      "room": "space",
+      "summary": "Un cadran en relief montre comment les ombres se déplacent sur un site lunaire.",
+      "story": "Avant une sortie, deux équipages interprétaient différemment la même carte d’éclairage. Ils ont imprimé le terrain en relief puis déplacé une petite lampe autour du modèle. La première encoche correspond au passage où une ombre dissimulait le bord du chemin.",
+      "inventor": "Cartographes du terminator",
+      "impact": "Les équipes préparent ensemble leurs trajets avec une représentation tactile du terrain.",
+      "image": "/img/horloge-des-ombres.svg"
+    },
+    {
+      "id": "maglev-loop",
+      "name": "La poignée du train suspendu",
+      "year": 2033,
+      "room": "society",
+      "summary": "Une poignée d’essai garde la trace des premiers voyages sur une ligne à sustentation magnétique.",
+      "story": "Pour les premiers trajets, les voyageurs devaient signaler chaque à-coup. Une passagère a remarqué que les enfants ne pouvaient pas atteindre la poignée pour se stabiliser. La pièce exposée porte deux points de fixation qui matérialisent la hauteur avant et après cet essai.",
+      "inventor": "Atelier de la boucle ferroviaire",
+      "impact": "Le retour des voyageurs a fait évoluer l’aménagement des rames.",
+      "image": "/img/maglev-loop.svg"
+    },
+    {
+      "id": "swarm-bees",
+      "name": "Les abeilles du chantier",
+      "year": 2035,
+      "room": "society",
+      "summary": "De petits robots volants déposent des fibres pour réparer des structures difficiles d’accès.",
+      "story": "Une passerelle fermée coupait le chemin vers l’école. Des ouvriers ont essayé une méthode de dépôt de fibres sur une maquette grandeur nature avant de l’utiliser au-dessus de l’eau. La section exposée porte leurs annotations à la craie.",
+      "inventor": "Coopérative des ouvrages légers",
+      "impact": "Les équipes disposent d’un moyen de travailler sur certaines zones difficiles à atteindre depuis la rive.",
+      "image": "/img/swarm-bees.svg"
+    },
+    {
+      "id": "rue-flottante",
+      "name": "La rue qui flotte",
+      "year": 2043,
+      "room": "society",
+      "summary": "Une passerelle modulaire maintient un passage piéton au-dessus d’une rue inondée.",
+      "story": "Après une crue, des parents ont dessiné le trajet des enfants entre les maisons et l’école. Leur premier module flottait, mais un fauteuil ne franchissait pas la jonction suivante. L’atelier a ajouté la petite rampe articulée que l’on voit au bout de la planche.",
+      "inventor": "Atelier des chemins du delta",
+      "impact": "Le quartier peut rétablir un chemin continu entre plusieurs bâtiments pendant les crues prévues.",
+      "image": "/img/rue-flottante.svg"
+    },
+    {
+      "id": "ticket-lisible",
+      "name": "Le ticket qui se déplie",
+      "year": 2014,
+      "room": "society",
+      "summary": "Un ticket de rendez-vous se déplie en plan illustré du bâtiment.",
+      "story": "Des usagers arrivaient à l’heure mais attendaient devant la mauvaise porte. À l’accueil, une agente traçait à la main le trajet sur chaque ticket. Un imprimeur en a fait un plan pliant, validé par les personnes qui découvraient les lieux.",
+      "inventor": "Atelier du guichet ouvert",
+      "impact": "Les visiteurs peuvent retrouver le guichet à partir de repères visibles dans le hall.",
+      "image": "/img/ticket-lisible.svg"
+    },
+    {
+      "id": "table-du-reemploi",
+      "name": "La table des pièces perdues",
+      "year": 2022,
+      "room": "society",
+      "summary": "Une table à tiroirs permet de retrouver une petite pièce de rechange par sa forme.",
+      "story": "Les bénévoles d’un atelier conservaient leurs vis dans des pots sans étiquette. Un enfant a retrouvé la bonne en posant une vis cassée sur son contour dessiné. Les bénévoles ont repris l’idée pour classer les charnières, poignées et boutons.",
+      "inventor": "Maison de réparation des Rives",
+      "impact": "Les habitants peuvent rapporter une pièce cassée et repartir avec son équivalent.",
+      "image": "/img/table-du-reemploi.svg"
     },
     {
       "id": "quantum-desk",
-      "name": "Quantum Desk",
+      "name": "Le pupitre quantique partagé",
       "year": 2039,
-      "room": "computing",
-      "summary": "The first room-temperature, plug-in quantum computer for the lab bench.",
-      "image": "/img/quantum-desk.svg",
-      "story": "Using optical qubits in a doped crystal at room temperature, the Quantum Desk replaces the cryostats and vacuum towers of earlier machines. It plugs into a normal wall socket and cools with a small radiator.",
-      "inventor": "Prof. Sana Belkacem, Quantum Desk Collective",
-      "impact": "Put practical quantum simulation on hundreds of chemistry and drug laboratories that could never afford a cryogenic install."
+      "room": "society",
+      "summary": "Un pupitre de bibliothèque donne accès à un instrument de calcul quantique partagé entre plusieurs écoles.",
+      "story": "Des élèves perdaient leur créneau de calcul à comprendre les commandes. Une bibliothécaire a proposé un mode de répétition sur un ordinateur ordinaire. Le pupitre conserve le cahier où les premières classes consignaient leur question avant de réserver une séance.",
+      "inventor": "Collectif du calcul partagé",
+      "impact": "Davantage de classes peuvent consacrer leur temps d’accès à une expérience préparée.",
+      "image": "/img/quantum-desk.svg"
+    },
+    {
+      "id": "atlas-garden",
+      "name": "Le jardin au goutte-à-goutte",
+      "year": 2032,
+      "room": "nature",
+      "summary": "Un petit robot parcourt les rangs pour ajuster l’arrosage au pied des plants.",
+      "story": "Une jardinière avait signalé que les rangs près du mur restaient humides plus longtemps. L’atelier a équipé un chariot d’une sonde et d’un réservoir étroit. Sa roue porte encore la marque du premier sillon où le chariot s’était enlisé.",
+      "inventor": "Coopérative Atlas Garden",
+      "impact": "Les jardiniers repèrent les zones qui demandent de l’eau avant de lancer un arrosage général.",
+      "image": "/img/atlas-garden.svg"
+    },
+    {
+      "id": "solar-glider",
+      "name": "Solar Glider, le planeur des côtes",
+      "year": 2030,
+      "room": "nature",
+      "summary": "Un planeur solaire emporte des capteurs au large pour observer l’atmosphère.",
+      "story": "Sur les cartes du club météo, les relevés s’arrêtaient souvent à la dernière bouée. Une aile solaire a emporté un petit enregistreur plus loin au-dessus de la mer. La housse exposée porte la signature de la première équipe à avoir récupéré les mesures.",
+      "inventor": "Observatoire des vents marins",
+      "impact": "Les observateurs peuvent comparer les conditions au large et sur le rivage.",
+      "image": "/img/solar-glider.svg"
+    },
+    {
+      "id": "pave-eponge",
+      "name": "Le pavé qui garde la pluie",
+      "year": 2028,
+      "room": "nature",
+      "summary": "Un pavé poreux retient une partie de la pluie tombée dans une cour d’école.",
+      "story": "Après chaque averse, la grille du préau débordait tandis que l’arbre au fond de la cour restait au sec. Les élèves ont tracé à la craie le chemin suivi par l’eau. Les nouveaux pavés dirigent une partie de cette eau vers le parterre.",
+      "inventor": "Cour commune des Érables",
+      "impact": "La cour arrose son arbre avec une partie de l’eau recueillie sur place.",
+      "image": "/img/pave-eponge.svg"
+    },
+    {
+      "id": "recif-des-retours",
+      "name": "Le récif des retours",
+      "year": 2036,
+      "room": "nature",
+      "summary": "Un module creux offre des abris de tailles différentes à la faune côtière.",
+      "story": "Des plongeurs ont façonné plusieurs modules et photographié les cavités à intervalles réguliers. Un carnet rapporte plusieurs sorties où aucun poisson ne s’est montré. Sur la page suivante apparaît enfin la queue tachetée d’un petit occupant.",
+      "inventor": "Plongeurs de la baie Claire",
+      "impact": "Les observations permettent de comparer les formes qui accueillent effectivement des animaux.",
+      "image": "/img/recif-des-retours.svg"
+    },
+    {
+      "id": "carnet-des-bourgeons",
+      "name": "Le calendrier des bourgeons",
+      "year": 2009,
+      "room": "nature",
+      "summary": "Des feuilles calquées consignent la date d’ouverture des bourgeons d’un même pommier.",
+      "story": "Chaque classe choisissait autrefois son arbre et les relevés étaient difficiles à rapprocher. Une institutrice a noué un ruban sur une branche précise. Sur les feuilles exposées, des générations d’élèves ont dessiné le même bourgeon à quelques jours près.",
+      "inventor": "École du verger communal",
+      "impact": "Le village dispose d’une série de repères saisonniers qu’il peut poursuivre chaque printemps.",
+      "image": "/img/carnet-des-bourgeons.svg"
+    },
+    {
+      "id": "micro-des-mares",
+      "name": "Le micro de la mare",
+      "year": 2045,
+      "room": "nature",
+      "summary": "Un enregistreur permet de suivre le retour des chants autour d’une mare restaurée.",
+      "story": "Les bénévoles passaient surtout le dimanche matin, quand certaines espèces étaient déjà silencieuses. Ils ont suspendu un micro sous le petit pont et noté la pluie sur un carnet. L’enregistrement choisi pour le musée commence par dix secondes de bottes dans la boue.",
+      "inventor": "Veilleurs des mares",
+      "impact": "Le suivi inclut désormais les sons nocturnes que les visites de jour laissaient échapper.",
+      "image": "/img/micro-des-mares.svg"
+    },
+    {
+      "id": "nappe-des-recettes",
+      "name": "La nappe des recettes",
+      "year": 2046,
+      "room": "culture",
+      "summary": "Une nappe brodée conserve la voix d’une grand-mère vietnamienne qui transmet sa recette des œufs au caramel.",
+      "story": "Le soir, à Rouen, Minh prépare des œufs au caramel, le trứng kho que sa grand-mère cuisine au Vietnam. Sur sa fiche, il avait écrit « attendre la bonne couleur », puis oublié laquelle. Avec son accord, il a enregistré son explication et l’a associée à la marmite brodée sur la nappe. Quand il la touche, il entend sa voix en vietnamien et peut partager ses mots grâce aux sous-titres français et vietnamiens.",
+      "inventor": "Atelier des cuisines entre deux rives",
+      "impact": "La famille transmet le geste et la façon de le raconter, même à plusieurs milliers de kilomètres.",
+      "image": "/img/nappe-des-recettes.svg"
+    },
+    {
+      "id": "boite-des-voix",
+      "name": "La boîte des voix",
+      "year": 2031,
+      "room": "culture",
+      "summary": "Trois molettes donnent à entendre des souvenirs de cache-cache racontés au Vietnam.",
+      "story": "Des habitants de Hà Nội, Huế et Cần Thơ ont chacun enregistré leur façon de compter avant de chercher les autres. Ils ont choisi le passage qu’ils souhaitaient partager. Sur les boutons en bois, chacun a écrit le nom de sa ville à la main.",
+      "inventor": "Collectif des récréations",
+      "impact": "Les visiteurs entendent des souvenirs singuliers et peuvent les suivre avec une transcription.",
+      "image": "/img/boite-des-voix.svg"
+    },
+    {
+      "id": "table-vibrante",
+      "name": "La musique au bout des doigts",
+      "year": 2038,
+      "room": "culture",
+      "summary": "Une table en bois traduit les parties instrumentales d’un morceau en vibrations localisées.",
+      "story": "Pendant les répétitions, une spectatrice posait souvent la paume sur le caisson de basse. Elle a proposé de séparer les vibrations pour distinguer basse et percussion. Les cercles tracés au crayon indiquent les endroits choisis après les premiers essais.",
+      "inventor": "Ensemble des planches sonores",
+      "impact": "Des spectateurs peuvent explorer ensemble la composition par le toucher.",
+      "image": "/img/table-vibrante.svg"
+    },
+    {
+      "id": "cinema-a-pedales",
+      "name": "Le cinéma à pédales",
+      "year": 2012,
+      "room": "culture",
+      "summary": "Une remorque transporte le matériel de projection jusque dans les villages.",
+      "story": "Un ciné-club cherchait à traverser des ruelles où son véhicule ne passait pas. Les membres ont fixé un coffre étanche et un petit écran roulé sur une remorque de vélo. Le drap raccommodé accompagnait leur première projection sur une place.",
+      "inventor": "Cinéma roulant des places",
+      "impact": "Les habitants ont pu organiser des séances dans des lieux éloignés des salles de cinéma.",
+      "image": "/img/cinema-a-pedales.svg"
+    },
+    {
+      "id": "alphabet-de-terre",
+      "name": "L’alphabet de terre",
+      "year": 2021,
+      "room": "culture",
+      "summary": "Des lettres en relief permettent de composer et d’imprimer une affiche par le toucher.",
+      "story": "Deux affichistes avaient des difficultés à distinguer certaines lettres retournées sur la table de composition. Une potière a gravé un repère tactile au dos de chaque caractère. Le premier tirage porte encore une lettre à l’envers, entourée et datée par les élèves.",
+      "inventor": "Atelier des caractères mobiles",
+      "impact": "L’atelier accueille des participants qui composent une page avec les doigts.",
+      "image": "/img/alphabet-de-terre.svg"
+    },
+    {
+      "id": "atlas-des-scenes",
+      "name": "Le plan sonore du théâtre",
+      "year": 2042,
+      "room": "culture",
+      "summary": "Une maquette de scène associe chaque élément du décor à un récit enregistré.",
+      "story": "Après les représentations, les machinistes démontaient des semaines de travail en une nuit. Une troupe a gardé un morceau de toile et bâti autour de lui une scène miniature. En soulevant le rideau de la maquette, on entend la couturière raconter comment elle avait imité le bruit du vent.",
+      "inventor": "Troupe des coulisses ouvertes",
+      "impact": "Les métiers des coulisses restent accessibles au public après la dernière représentation.",
+      "image": "/img/atlas-des-scenes.svg"
     }
   ]
 }
