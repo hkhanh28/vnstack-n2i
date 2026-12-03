@@ -1,11 +1,10 @@
-import { HashRouter, Link, Route, Routes, useParams } from 'react-router-dom'
-import { useFetch } from './hooks.js'
-import { ErrorState, Loading } from './ui.jsx'
+import { HashRouter, Link, Route, Routes } from 'react-router-dom'
 import ChatWidget from './ChatWidget.jsx'
 import { usePageTitle } from './usePageTitle.js'
 import ListPage from './pages/ListPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import RoomPage from './pages/RoomPage.jsx'
+import ExhibitPage from './pages/ExhibitPage.jsx'
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
@@ -45,56 +44,6 @@ export default function App() {
 
       <ChatWidget />
     </HashRouter>
-  )
-}
-
-// --------------------------------------------------------------------------- //
-// Exhibit: full detail (GET /exhibits/:id)
-// --------------------------------------------------------------------------- //
-
-function ExhibitPage() {
-  const { id } = useParams()
-  const { status, data, error, retry } = useFetch(`/exhibits/${encodeURIComponent(id)}`)
-  usePageTitle(status === 'ok' ? data.name : 'Exposition')
-
-  return (
-    <>
-      {status === 'loading' && <Loading />}
-      {status === 'error' && (
-        <>
-          <Link to="/" className="back-link">Retour à l’accueil</Link>
-          <ErrorState message={error} onRetry={retry} />
-        </>
-      )}
-      {status === 'ok' && (
-        <article className="exhibit">
-          <Link to={`/room/${data.room}`} className="back-link">Retour à la salle</Link>
-
-          <header className="exhibit-head">
-            <div className="title-row">
-              <h1>{data.name}</h1>
-              <span className="badge">Année {data.year}</span>
-            </div>
-            <p className="lead">{data.summary}</p>
-          </header>
-
-          <section>
-            <h2>L’histoire</h2>
-            <p>{data.story}</p>
-          </section>
-
-          <section>
-            <h2>L’inventeur</h2>
-            <p>{data.inventor}</p>
-          </section>
-
-          <section>
-            <h2>Impact</h2>
-            <p>{data.impact}</p>
-          </section>
-        </article>
-      )}
-    </>
   )
 }
 

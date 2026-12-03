@@ -787,6 +787,170 @@ a { color: var(--link); }
 }
 
 /* ------------------------------------------------------------------ */
+/* Exhibit page: hero, columns, metadata, lightbox, prev/next          */
+/* ------------------------------------------------------------------ */
+
+.exhibit-page { max-width: 74rem; margin: 0 auto; }
+
+.exhibit-hero-wrap { margin-bottom: 2rem; }
+
+.exhibit-hero-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--surface);
+  text-align: left;
+}
+
+.exhibit-hero-btn:hover .exhibit-overlay { opacity: 0.85; }
+
+.exhibit-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1.6rem;
+  background: linear-gradient(180deg, rgba(14, 17, 22, 0) 40%, rgba(14, 17, 22, 0.72) 100%);
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.exhibit-overlay-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.exhibit-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.exhibit-main section { margin-top: 1.8rem; }
+
+.exhibit-main h2, .meta-card h2 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.exhibit-main p { margin: 0; font-size: 1.06rem; line-height: 1.7; }
+
+.meta-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--room-c);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  position: sticky;
+  top: 5rem;
+}
+
+.meta-card dl { margin: 0; }
+.meta-card dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 0.85rem;
+}
+.meta-card dd { margin: 0.1rem 0 0; font-size: 1rem; }
+
+/* prev / next with thumbnails */
+.siblings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.6rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.6rem;
+}
+
+.sib-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  color: var(--text);
+  padding: 0.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.sib-item:hover { border-color: var(--room-c); transform: translateY(-1px); }
+.sib-item .exhibit-visual { flex: none; width: 7.5rem; }
+
+.sib-label {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.sib-next { text-align: right; }
+.sib-placeholder { border: 1px dashed var(--hairline); border-radius: var(--radius); min-height: 3.4rem; }
+
+/* lightbox (click-to-zoom) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 13, 0.92);
+  padding: 1.5rem;
+  animation: lb-in 0.25s ease;
+}
+
+@keyframes lb-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox .exhibit-visual { width: min(92vw, 1200px); }
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lightbox-close:hover { border-color: var(--focus); }
+
+@media (max-width: 760px) {
+  .exhibit-body { grid-template-columns: 1fr; gap: 1.6rem; }
+  .meta-card { position: static; }
+  .siblings { grid-template-columns: 1fr; }
+  .sib-next { text-align: left; }
+}
+
+/* ------------------------------------------------------------------ */
 /* /salles — plain list fallback                                      */
 /* ------------------------------------------------------------------ */
 
@@ -1136,4 +1300,7 @@ a { color: var(--link); }
   .frame { width: auto; }
   .corridor-arrows { display: none; }
   .corridor-arrow { transition: none; }
+  .lightbox { animation: none; }
+  .exhibit-overlay { transition: none; }
+  .sib-item { transition: none; }
 }

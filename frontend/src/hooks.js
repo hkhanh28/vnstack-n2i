@@ -3,12 +3,17 @@ import { fetchJson } from './api.js'
 
 // Load one endpoint with loading / ok / error states and a retry() trigger.
 // Never leaves the page blank: there is always a state to render.
+// Pass null to keep the hook idle (e.g. waiting for another fetch's result).
 export function useFetch(path) {
   const [state, setState] = useState({ status: 'loading', data: null, error: '' })
   const [tick, setTick] = useState(0)
   const retry = useCallback(() => setTick((t) => t + 1), [])
 
   useEffect(() => {
+    if (path == null) {
+      setState({ status: 'idle', data: null, error: '' })
+      return
+    }
     const controller = new AbortController()
     let alive = true
     setState({ status: 'loading', data: null, error: '' })
