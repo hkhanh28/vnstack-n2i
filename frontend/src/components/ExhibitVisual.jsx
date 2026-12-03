@@ -1,7 +1,8 @@
 // Shared exhibit image with a never-broken fallback.
-// Alt text: frontend/public/exhibits/alts.json when present, else the name.
+// Images are resolved by convention: /exhibits/<id>.webp (the API "image"
+// field is contract-only and points at files that do not exist). Alt text:
+// frontend/public/exhibits/alts.json when present, else the name.
 import { useEffect, useState } from 'react'
-import { API_URL } from '../api.js'
 import { roomAccent, roomGradient } from '../museum.js'
 
 let altsCache = null
@@ -46,7 +47,7 @@ export default function ExhibitVisual({ exhibit, room, className = '', eager = f
         </div>
       ) : (
         <img
-          src={`${API_URL}${exhibit.image}`}
+          src={`${import.meta.env.BASE_URL}exhibits/${exhibit.id}.webp`}
           alt={altText}
           loading={eager ? 'eager' : 'lazy'}
           className="vis-img"
