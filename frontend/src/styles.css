@@ -1,35 +1,49 @@
-/* VNStack — Le Musée des Réussites de l’Humanité
-   Design: minimalist museum catalog (save-the-sounds whitespace,
-   britishmuseum catalog cards), tactile CSS-only interactions (neal.fun). */
+/* =============================================================
+   VNStack — Le Musée des Réussites de l'Humanité
+   Identity: dark "night gallery". Ink #0E1116, warm off-white text,
+   one accent per room, serif display titles, hairline borders,
+   soft glow, slow fade+rise motion. WCAG AA, reduced-motion safe.
+   ============================================================= */
 
 :root {
-  --bg: #fffdfa;            /* warm white, no heavy backgrounds */
-  --surface: #ffffff;
-  --text: #1c1f24;          /* ~15:1 on white */
-  --muted: #5a5f66;         /* ~7:1 on white */
-  --accent: #143a5c;        /* deep navy, used sparingly */
-  --accent-text: #ffffff;
-  --link: #0b4f8a;          /* ~7.5:1 on white */
-  --border: #e5e0d6;
-  --badge-bg: #edf3f8;
-  --badge-text: #0b4f8a;
-  --focus: #d97706;         /* amber outline, visible on every surface */
-  --error-bg: #fdecea;
-  --error-text: #8f1d1d;
+  /* palette */
+  --bg: #0E1116;                 /* deep ink */
+  --surface: #171C23;            /* card / panel */
+  --surface-2: #1D242E;          /* raised */
+  --text: #F2EDE4;               /* warm off-white (~15:1 on ink) */
+  --muted: #ABA398;              /* (~8:1 on ink) */
+  --hairline: rgba(242, 237, 228, 0.14);
+  --border: var(--hairline);     /* legacy alias */
+  --accent: #F2EDE4;             /* light buttons on dark */
+  --accent-text: #0E1116;
+  --link: #D9C08A;               /* warm gold (~9:1 on ink) */
+  --focus: #F2C14E;              /* visible focus ring */
+  --badge-bg: rgba(242, 237, 228, 0.1);
+  --badge-text: #F2EDE4;
+  --error-bg: #3A1D1D;
+  --error-text: #F2B8A0;
   --radius: 10px;
+
+  /* room accents */
+  --room-energy: #E8A33D;
+  --room-health: #4DB6A0;
+  --room-space: #9A8CF0;
+  --room-society: #E07A5F;
+  --room-nature: #7CB87C;
+  --room-culture: #C96F4A;
+
+  /* type */
+  --serif: Georgia, "Times New Roman", "Noto Serif", "Songti SC", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  font-size: 16px;
-}
+html { font-size: 16px; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
   line-height: 1.55;
   color: var(--text);
   background: var(--bg);
@@ -48,7 +62,10 @@ body {
   padding: 0 1.5rem;
 }
 
-/* Skip link: hidden until keyboard focus */
+/* ------------------------------------------------------------------ */
+/* Skip link                                                          */
+/* ------------------------------------------------------------------ */
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -60,64 +77,207 @@ body {
   z-index: 100;
 }
 
-.skip-link:focus {
-  left: 0;
-}
+.skip-link:focus { left: 0; }
 
-/* Minimal white header, no heavy block */
+/* ------------------------------------------------------------------ */
+/* Header / footer — dark night gallery shell                         */
+/* ------------------------------------------------------------------ */
+
 .site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(14, 17, 22, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
-  min-height: 3.6rem;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.8rem;
 }
 
 .site-brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
   color: var(--text);
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.02rem;
-  letter-spacing: 0.01em;
 }
 
-.site-brand:hover {
-  color: var(--link);
+.site-brand:hover { color: var(--link); }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.3rem 0.15rem;
+}
+
+.nav-link:hover { color: var(--text); }
+
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 1.25rem 0 1.75rem;
+  margin-top: 3rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  align-items: baseline;
+}
+
+.footer-link {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-link:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------ */
+/* Typography                                                         */
+/* ------------------------------------------------------------------ */
 
 main.container {
-  padding-top: 2.5rem;
+  padding-top: 2.25rem;
   padding-bottom: 3rem;
   min-height: 62vh;
 }
 
-h1 {
-  font-size: 1.9rem;
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
   line-height: 1.2;
-  margin: 0 0 0.4rem;
 }
 
-h2 {
-  font-size: 1.12rem;
-  margin: 0 0 0.35rem;
-}
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 0.5rem; }
+h2 { font-size: 1.3rem; margin: 0 0 0.35rem; }
 
 .lead {
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   margin: 0 0 1.75rem;
   max-width: 56ch;
 }
 
-a {
-  color: var(--link);
-}
+a { color: var(--link); }
 
 /* ------------------------------------------------------------------ */
-/* Cards: museum catalog grid                                          */
+/* Shared UI: badges, buttons, back links, states                     */
+/* ------------------------------------------------------------------ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.14rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.3rem;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:active { transform: scale(0.97); transition-duration: 0.05s; }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  color: var(--link);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.back-link::before {
+  content: "←";
+  margin-right: 0.35rem;
+  display: inline-block;
+  transition: transform 0.12s ease;
+}
+
+.back-link:hover { text-decoration: underline; }
+.back-link:hover::before { transform: translateX(-3px); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.2rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin: 1rem 0;
+}
+
+.state p { margin: 0.2rem 0; }
+.state-title { font-weight: 700; margin: 0 0 0.2rem; }
+.state-detail { color: var(--muted); }
+
+.state-error {
+  border-color: rgba(242, 184, 160, 0.4);
+  background: var(--error-bg);
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.state-error .state-detail { color: var(--error-text); }
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--hairline);
+  border-top-color: var(--focus);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex: none;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------ */
+/* Legacy catalog cards (replaced step by step; kept until then)       */
 /* ------------------------------------------------------------------ */
 
 .card-grid {
@@ -131,57 +291,25 @@ a {
   flex-direction: column;
   gap: 0.5rem;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   padding: 1.4rem 1.4rem 1.15rem;
   text-decoration: none;
   color: var(--text);
-  transition: border-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  transition: border-color 0.12s ease, transform 0.12s ease;
 }
 
-.card:hover {
-  border-color: var(--link);
-  box-shadow: 0 6px 18px rgba(28, 31, 36, 0.07);
-  transform: translateY(-2px);
-}
+.card:hover { border-color: var(--link); transform: translateY(-2px); }
+.card:active { transform: scale(0.98); transition-duration: 0.05s; }
+.card h2 { color: var(--text); margin: 0; }
+.card-summary { color: var(--muted); font-size: 0.95rem; margin: 0; }
 
-/* tactile: instant press feedback */
-.card:active {
-  transform: scale(0.98);
-  transition-duration: 0.05s;
-}
-
-.card h2 {
-  color: var(--text);
-  margin: 0;
-}
-
-.card-summary {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin: 0;
-}
-
-/* catalog index number, e.g. "N° 01" */
 .catalog-no {
   color: var(--muted);
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-/* year / count pill */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  background: var(--badge-bg);
-  color: var(--badge-text);
-  border-radius: 999px;
-  padding: 0.14rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 650;
-  white-space: nowrap;
 }
 
 .card-top {
@@ -191,7 +319,6 @@ a {
   gap: 0.75rem;
 }
 
-/* the one clear action on each card */
 .read-more {
   margin-top: auto;
   padding-top: 0.8rem;
@@ -209,19 +336,10 @@ a {
 }
 
 .card:hover .read-more::after,
-.card:focus-visible .read-more::after {
-  transform: translateX(3px);
-}
+.card:focus-visible .read-more::after { transform: translateX(3px); }
 
-/* ------------------------------------------------------------------ */
-/* Exhibit detail: museum catalog page                                 */
-/* ------------------------------------------------------------------ */
-
-.exhibit {
-  max-width: 46rem;   /* reading measure for long text */
-  margin: 0 auto;
-}
-
+/* Exhibit detail (legacy, replaced in step 5) */
+.exhibit { max-width: 46rem; margin: 0 auto; }
 .title-row {
   display: flex;
   flex-wrap: wrap;
@@ -229,151 +347,43 @@ a {
   gap: 0.9rem;
   margin-bottom: 1.1rem;
 }
-
-.title-row h1 {
-  margin: 0;
-  font-size: 2.1rem;
-}
-
-.exhibit .lead {
-  margin-bottom: 0;
-  font-size: 1.08rem;
-}
-
-.exhibit section {
-  margin-top: 2.1rem;
-}
-
+.title-row h1 { margin: 0; }
+.exhibit section { margin-top: 2rem; }
 .exhibit h2 {
   font-size: 0.92rem;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--muted);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
   padding-bottom: 0.45rem;
   margin-bottom: 0.7rem;
 }
-
-.exhibit section p {
-  margin: 0;
-}
+.exhibit section p { margin: 0; }
 
 /* ------------------------------------------------------------------ */
-/* States, buttons, back links                                         */
+/* How-it-works (unchanged content, dark-adapted)                      */
 /* ------------------------------------------------------------------ */
 
-.state {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 1.2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  margin: 1rem 0;
-}
-
-.state p {
-  margin: 0.2rem 0;
-}
-
-.state-title {
-  font-weight: 700;
-  margin: 0 0 0.2rem;
-}
-
-.state-detail {
+.how-it-works { max-width: 46rem; margin: 0 auto; }
+.how-it-works section { margin-top: 1.6rem; }
+.how-it-works h2 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
   color: var(--muted);
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.7rem;
 }
-
-.state-error {
-  border-color: #e8b4ae;
-  background: var(--error-bg);
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.state-error .state-detail {
-  color: var(--error-text);
-}
-
-.spinner {
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 3px solid var(--border);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  flex: none;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.btn {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--accent-text);
-  border: 0;
-  border-radius: 8px;
-  padding: 0.55rem 1.2rem;
-  font-size: 1rem;
-  font-weight: 650;
-  cursor: pointer;
-  text-decoration: none;
-  transition: filter 0.12s ease, transform 0.12s ease;
-}
-
-.btn:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
-.btn:active {
-  transform: scale(0.97);
-  transition-duration: 0.05s;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 1.1rem;
-  color: var(--link);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.back-link::before {
-  content: "←";
-  margin-right: 0.35rem;
-  display: inline-block;
-  transition: transform 0.12s ease;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
-.back-link:hover::before {
-  transform: translateX(-3px);
-}
+.how-it-works section p { margin: 0; }
 
 /* ------------------------------------------------------------------ */
-/* Fog-reveal on exhibit cards (room pages): blur + "click to discover"
-   veil, cleared by a label+checkbox pair. Pure CSS, no JS, no API.
-   ------------------------------------------------------------------ */
+/* Fog-reveal (behavior unchanged, dark-adapted)                       */
+/* ------------------------------------------------------------------ */
 
-.fog-card {
-  position: relative;
-  display: flex;
-}
+.fog-card { position: relative; display: flex; }
+.fog-card .card { flex: 1; }
 
-.fog-card .card {
-  flex: 1;
-}
-
-/* wrapper so the blur applies to content only, not the overlay */
 .card-inner {
   display: flex;
   flex-direction: column;
@@ -382,7 +392,6 @@ a {
   transition: filter 0.45s ease;
 }
 
-/* visually hidden but still focusable (keyboard: Tab + Space) */
 .fog-toggle {
   position: absolute;
   top: 0;
@@ -393,15 +402,9 @@ a {
   opacity: 0;
 }
 
-.fog-toggle:not(:checked) ~ .card .card-inner {
-  filter: blur(7px);
-}
+.fog-toggle:not(:checked) ~ .card .card-inner { filter: blur(7px); }
+.fog-toggle:checked ~ .card .card-inner { filter: none; }
 
-.fog-toggle:checked ~ .card .card-inner {
-  filter: none;
-}
-
-/* the veil itself: a label that toggles the checkbox on click/tap */
 .fog-screen {
   position: absolute;
   inset: 0;
@@ -410,19 +413,19 @@ a {
   place-items: center;
   cursor: pointer;
   border-radius: var(--radius);
-  background: rgba(255, 253, 250, 0.5);
+  background: rgba(14, 17, 22, 0.62);
   transition: opacity 0.45s ease;
 }
 
 .fog-toggle:checked ~ .fog-screen {
   opacity: 0;
-  pointer-events: none;   /* after reveal, clicks pass through to the card */
+  pointer-events: none;
 }
 
 .fog-hint {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--link);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  color: var(--text);
   border-radius: 999px;
   padding: 0.45rem 1rem;
   font-weight: 650;
@@ -435,7 +438,6 @@ a {
   transform: translateY(-1px);
 }
 
-/* keyboard focus: ring shows on the veil while fogged, on the card after */
 .fog-toggle:focus-visible ~ .fog-screen {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
@@ -447,17 +449,8 @@ a {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chat widget (Copilote) + footer links + how-it-works page           */
+/* Chat widget (Copilote, behavior unchanged, dark-adapted)            */
 /* ------------------------------------------------------------------ */
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 
 .chat-widget {
   position: fixed;
@@ -473,24 +466,17 @@ a {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  border: 0;
-  background: var(--accent);
-  color: var(--accent-text);
+  border: 1px solid var(--hairline);
+  background: var(--surface-2);
+  color: var(--text);
   font-size: 1.5rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(28, 31, 36, 0.25);
-  transition: transform 0.12s ease, filter 0.12s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, border-color 0.12s ease;
 }
 
-.chat-toggle:hover {
-  filter: brightness(1.12);
-  transform: translateY(-2px);
-}
-
-.chat-toggle:active {
-  transform: scale(0.95);
-  transition-duration: 0.05s;
-}
+.chat-toggle:hover { border-color: var(--focus); transform: translateY(-2px); }
+.chat-toggle:active { transform: scale(0.95); transition-duration: 0.05s; }
 
 .chat-panel {
   position: absolute;
@@ -502,9 +488,9 @@ a {
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  box-shadow: 0 10px 30px rgba(28, 31, 36, 0.18);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
 
@@ -513,31 +499,23 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--hairline);
   padding: 0.65rem 0.9rem;
 }
 
-.chat-header h2 {
-  margin: 0;
-  font-size: 1rem;
-  color: var(--accent-text);
-}
-
+.chat-header h2 { margin: 0; font-size: 1rem; }
 .chat-close {
   background: transparent;
   border: 0;
-  color: var(--accent-text);
+  color: var(--muted);
   font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
   padding: 0.1rem 0.4rem;
   border-radius: 6px;
 }
-
-.chat-close:hover {
-  background: rgba(255, 255, 255, 0.15);
-}
+.chat-close:hover { background: var(--badge-bg); color: var(--text); }
 
 .chat-messages {
   flex: 1;
@@ -554,10 +532,7 @@ a {
   border-radius: 12px;
   font-size: 0.95rem;
 }
-
-.chat-msg p {
-  margin: 0;
-}
+.chat-msg p { margin: 0; }
 
 .chat-msg-user {
   align-self: flex-end;
@@ -568,13 +543,13 @@ a {
 
 .chat-msg-guide {
   align-self: flex-start;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
   border-bottom-left-radius: 3px;
 }
 
 .chat-msg-error {
-  border-color: #e8b4ae;
+  border-color: rgba(242, 184, 160, 0.4);
   background: var(--error-bg);
   color: var(--error-text);
 }
@@ -582,33 +557,25 @@ a {
 .degraded-badge {
   display: inline-block;
   margin-bottom: 0.4rem;
-  background: #fdf1dc;
-  color: #7a4a00;
+  background: rgba(232, 163, 61, 0.16);
+  color: #E8C98A;
+  border-color: rgba(232, 163, 61, 0.35);
 }
 
-.chat-id-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.45rem;
-}
+.chat-id-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
 
 .chat-id-link {
   font-size: 0.85rem;
   font-weight: 650;
   color: var(--link);
   padding: 0.15rem 0.5rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--hairline);
   border-radius: 999px;
   text-decoration: none;
   background: var(--surface);
 }
+.chat-id-link:hover { border-color: var(--link); }
 
-.chat-id-link:hover {
-  border-color: var(--link);
-}
-
-/* animated dots while the AI thinks (disabled under reduced motion) */
 .busy-dots::after {
   content: "…";
   animation: dots 1.2s steps(4, end) infinite;
@@ -625,23 +592,19 @@ a {
   display: flex;
   gap: 0.5rem;
   padding: 0.7rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--hairline);
 }
 
 .chat-input {
   flex: 1;
-  border: 1px solid var(--border);
+  border: 1px solid var(--hairline);
   border-radius: 8px;
   padding: 0.5rem 0.7rem;
   font-size: 0.95rem;
   color: var(--text);
-  background: var(--surface);
+  background: var(--surface-2);
 }
-
-.chat-input:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 1px;
-}
+.chat-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 
 .chat-send {
   border: 0;
@@ -654,80 +617,18 @@ a {
   cursor: pointer;
   transition: filter 0.12s ease, transform 0.12s ease;
 }
+.chat-send:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.chat-send:disabled { opacity: 0.5; cursor: default; }
 
-.chat-send:hover:not(:disabled) {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
-.chat-send:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
-  align-items: baseline;
-}
-
-.footer-link {
-  color: var(--link);
-  font-weight: 600;
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-
-.footer-link:hover {
-  text-decoration: underline;
-}
-
-.how-it-works {
-  max-width: 46rem;
-  margin: 0 auto;
-}
-
-.how-it-works section {
-  margin-top: 1.6rem;
-}
-
-.how-it-works h2 {
-  font-size: 0.92rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.45rem;
-  margin-bottom: 0.7rem;
-}
-
-.how-it-works section p {
-  margin: 0;
-}
+/* ------------------------------------------------------------------ */
+/* Responsive + reduced motion                                         */
+/* ------------------------------------------------------------------ */
 
 @media (max-width: 520px) {
+  .container { padding: 0 0.9rem; }
+  .header-inner { flex-wrap: wrap; padding: 0.5rem 0; }
   .chat-widget { right: 0.75rem; bottom: 0.75rem; }
   .chat-panel { width: calc(100vw - 1.5rem); }
-}
-
-/* ------------------------------------------------------------------ */
-/* Footer + responsive + reduced motion                                */
-/* ------------------------------------------------------------------ */
-
-.site-footer {
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.88rem;
-  padding: 1.25rem 0 1.75rem;
-}
-
-@media (max-width: 520px) {
-  h1 { font-size: 1.55rem; }
-  .title-row h1 { font-size: 1.7rem; }
-  .container { padding: 0 0.9rem; }
-  .card-grid { grid-template-columns: 1fr; }
-  main.container { padding-top: 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

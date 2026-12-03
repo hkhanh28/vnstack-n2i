@@ -1,11 +1,11 @@
-import { useEffect } from 'react'
 import { HashRouter, Link, Route, Routes, useParams } from 'react-router-dom'
 import { useFetch } from './hooks.js'
 import { ErrorState, Loading, pluralExhibits } from './ui.jsx'
 import ChatWidget from './ChatWidget.jsx'
+import { usePageTitle } from './usePageTitle.js'
 
 // --------------------------------------------------------------------------- //
-// Router + shell
+// Router + shell (night gallery)
 // --------------------------------------------------------------------------- //
 
 export default function App() {
@@ -15,6 +15,10 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="site-brand">Le Musée des Réussites de l’Humanité</Link>
+          <nav className="site-nav" aria-label="Navigation principale">
+            <Link to="/salles" className="nav-link">Vue liste</Link>
+            <Link to="/tour" className="nav-link">Visite guidée</Link>
+          </nav>
         </div>
       </header>
 
@@ -40,18 +44,12 @@ export default function App() {
   )
 }
 
-function usePageTitle(title) {
-  useEffect(() => {
-    document.title = title
-  }, [title])
-}
-
 function catalogNo(index) {
   return `N° ${String(index + 1).padStart(2, '0')}`
 }
 
 // --------------------------------------------------------------------------- //
-// Home: title + intro + room grid (GET /rooms)
+// Home (replaced in step 3 by the floor plan)
 // --------------------------------------------------------------------------- //
 
 function HomePage() {
