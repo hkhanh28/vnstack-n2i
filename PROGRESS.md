@@ -20,7 +20,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U15 — parcours.json has three tours of eight distinct objects with ordering reasons; quiz.json has twenty explained sourced answers; full release validation: zero errors and warnings.
 - DONE U16 — Full validator passes; 39 images inspected, 11 illustrations improved, production build passed, nine resources served with HTTP 200; link report: 180/193 resolved, 13 publisher/network failures, zero image failures.
 - DONE U17 — Added root judging-notes.md and a11y-report.md; documented the observed skip-link routing defect, static-only integration status and untested accessibility areas.
-- TODO U18 — Final close reading, corrections, validated commits and push.
+- DONE U18 — Final close reading and release checks completed; all deliverables committed and pushed on content/autonomous-museum. No changes to protected application code.
 
 ## Decisions
 
@@ -49,3 +49,5 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - U16: Frontend dependency installation used the bundled pnpm runtime and a temporary import of the existing npm lock. Removed the generated pnpm lock; package.json and package-lock.json remain unchanged.
 - U16: Vite production build succeeded. An isolated headless Edge check served all nine principal resources as JSON with expected counts. The first sandboxed browser attempt could not reach the preview; aligned network contexts and reran successfully.
 - U17: Keyboard probe confirmed first Tab reaches the skip link, then Enter changes the hash to #main, displays Page introuvable and leaves focus on BODY. No frontend/src fix is permitted by the work order, so the report gives the reproduction and required correction.
+- U18: Final release validation returned zero errors and zero warnings. Rebuilt production successfully after the last content commit; git diff --check passed. Branch content/autonomous-museum contains only the requested public data, validator and documentation. Preview and isolated browser helper stopped.
+- Handoff, 2026-12-04 at 00:53 Paris: content is ready for integration. The current React catalogue still uses its existing API; source-audit.json preserves the thirteen unresolved publisher/network checks. No accessibility certification is claimed.
