@@ -1,0 +1,126 @@
+/* =============================================================
+   Base — typography, layout, global decorative layers
+   Body: system sans 17px / 1.65, 68ch measure.
+   Titles: display serif, tight leading.
+   ============================================================= */
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* display serif, tight leading */
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 0.5rem; }
+h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
+
+p { max-width: var(--measure); }
+
+.lead {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0 0 1.75rem;
+  max-width: var(--measure);
+}
+
+a { color: var(--link); }
+
+.container {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* visible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 0.6rem 1rem;
+  z-index: 340;
+}
+
+.skip-link:focus { left: 0; }
+
+/* ------------------------------------------------------------------ */
+/* Global decorative layers — paper grain + drifting fog.              */
+/* Both pointer-events: none and aria-hidden (set in the markup).      */
+/* Disabled entirely under prefers-reduced-motion.                     */
+/* ------------------------------------------------------------------ */
+
+.deco-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+.deco-grain svg { width: 100%; height: 100%; display: block; }
+
+.deco-fog {
+  position: fixed;
+  inset: -30%;
+  z-index: 250;
+  pointer-events: none;
+  opacity: 0.06;
+  filter: blur(70px);
+  overflow: hidden;
+}
+
+.deco-fog-blob { position: absolute; border-radius: 50%; }
+
+.deco-fog-blob-a {
+  width: 46vw;
+  height: 34vw;
+  top: 12%;
+  left: 8%;
+  background: radial-gradient(circle, rgba(242, 237, 228, 0.55), transparent 70%);
+  animation: fog-a 40s ease-in-out infinite alternate;
+}
+
+.deco-fog-blob-b {
+  width: 38vw;
+  height: 30vw;
+  bottom: 10%;
+  right: 6%;
+  background: radial-gradient(circle, rgba(242, 237, 228, 0.42), transparent 70%);
+  animation: fog-b 60s ease-in-out infinite alternate;
+}
+
+@keyframes fog-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(6vw, 3vh, 0) scale(1.15); }
+}
+
+@keyframes fog-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-5vw, -4vh, 0) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deco-grain,
+  .deco-fog { display: none; }
+}

@@ -15,6 +15,22 @@ export default function App() {
   return (
     <HashRouter>
       <a className="skip-link" href="#main">Aller au contenu principal</a>
+
+      {/* decorative layers: grain and fog */}
+      <div className="deco-grain" aria-hidden="true">
+        <svg aria-hidden="true" focusable="false">
+          <filter id="grain-f">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grain-f)" />
+        </svg>
+      </div>
+      <div className="deco-fog" aria-hidden="true">
+        <span className="deco-fog-blob deco-fog-blob-a" />
+        <span className="deco-fog-blob deco-fog-blob-b" />
+      </div>
+
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="site-brand">Le Musée des Réussites de l’Humanité</Link>

@@ -1,0 +1,48 @@
+/* =============================================================
+   "Tout semble s'effacer" — design tokens
+   Ink #0E1116 · paper #F2EDE4 · dust #9A9387
+   ============================================================= */
+
+:root {
+  /* neutrals */
+  --ink: #0E1116;
+  --paper: #F2EDE4;
+  --dust: #9A9387;
+  --ink-raise: #151A21;    /* raised surfaces */
+  --ink-raise-2: #1B222B;
+
+  /* room accents */
+  --room-energy: #C8872F;
+  --room-health: #2E7D72;
+  --room-space: #6B5BA6;
+  --room-society: #C05B4D;
+  --room-nature: #5F7A3F;
+  --room-culture: #9C5B3C;
+
+  /* semantic aliases used across components */
+  --bg: var(--ink);
+  --surface: var(--ink-raise);
+  --surface-2: var(--ink-raise-2);
+  --text: var(--paper);
+  --muted: var(--dust);
+  --hairline: color-mix(in srgb, var(--dust) 34%, transparent);
+  --border: var(--hairline);
+  --accent: var(--paper);
+  --accent-text: var(--ink);
+  --link: var(--paper);
+  --focus: #E4C465;
+  --badge-bg: color-mix(in srgb, var(--dust) 20%, transparent);
+  --badge-text: var(--paper);
+  --error-bg: #2E1A1A;
+  --error-text: #E8B4A0;
+
+  /* layout: square corners, no box-shadows */
+  --radius: 0px;
+
+  /* type */
+  --serif: Georgia, "Times New Roman", "Noto Serif", "Songti SC", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body-size: 17px;
+  --body-lh: 1.65;
+  --measure: 68ch;
+}

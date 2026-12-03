@@ -1,86 +1,10 @@
 /* =============================================================
-   VNStack — Le Musée des Réussites de l'Humanité
-   Identity: dark "night gallery". Ink #0E1116, warm off-white text,
-   one accent per room, serif display titles, hairline borders,
-   soft glow, slow fade+rise motion. WCAG AA, reduced-motion safe.
+   "Tout semble s'effacer" — component styles.
+   Tokens live in styles/tokens.css, base in styles/base.css.
    ============================================================= */
 
-:root {
-  /* palette */
-  --bg: #0E1116;                 /* deep ink */
-  --surface: #171C23;            /* card / panel */
-  --surface-2: #1D242E;          /* raised */
-  --text: #F2EDE4;               /* warm off-white (~15:1 on ink) */
-  --muted: #ABA398;              /* (~8:1 on ink) */
-  --hairline: rgba(242, 237, 228, 0.14);
-  --border: var(--hairline);     /* legacy alias */
-  --accent: #F2EDE4;             /* light buttons on dark */
-  --accent-text: #0E1116;
-  --link: #D9C08A;               /* warm gold (~9:1 on ink) */
-  --focus: #F2C14E;              /* visible focus ring */
-  --badge-bg: rgba(242, 237, 228, 0.1);
-  --badge-text: #F2EDE4;
-  --error-bg: #3A1D1D;
-  --error-text: #F2B8A0;
-  --radius: 10px;
-
-  /* room accents */
-  --room-energy: #E8A33D;
-  --room-health: #4DB6A0;
-  --room-space: #9A8CF0;
-  --room-society: #E07A5F;
-  --room-nature: #7CB87C;
-  --room-culture: #C96F4A;
-
-  /* type */
-  --serif: Georgia, "Times New Roman", "Noto Serif", "Songti SC", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-* { box-sizing: border-box; }
-
-html { font-size: 16px; }
-
-body {
-  margin: 0;
-  font-family: var(--sans);
-  line-height: 1.55;
-  color: var(--text);
-  background: var(--bg);
-}
-
-/* Visible keyboard focus everywhere */
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.container {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
 /* ------------------------------------------------------------------ */
-/* Skip link                                                          */
-/* ------------------------------------------------------------------ */
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--accent);
-  color: var(--accent-text);
-  padding: 0.6rem 1rem;
-  border-radius: 0 0 var(--radius) 0;
-  z-index: 100;
-}
-
-.skip-link:focus { left: 0; }
-
-/* ------------------------------------------------------------------ */
-/* Header / footer — dark night gallery shell                         */
+/* Header / footer shell                                               */
 /* ------------------------------------------------------------------ */
 
 .site-header {
@@ -150,33 +74,11 @@ body {
 
 .footer-link:hover { text-decoration: underline; }
 
-/* ------------------------------------------------------------------ */
-/* Typography                                                         */
-/* ------------------------------------------------------------------ */
-
 main.container {
   padding-top: 2.25rem;
   padding-bottom: 3rem;
   min-height: 62vh;
 }
-
-h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 0.5rem; }
-h2 { font-size: 1.3rem; margin: 0 0 0.35rem; }
-
-.lead {
-  color: var(--muted);
-  font-size: 1.08rem;
-  margin: 0 0 1.75rem;
-  max-width: 56ch;
-}
-
-a { color: var(--link); }
 
 /* ------------------------------------------------------------------ */
 /* Shared UI: badges, buttons, back links, states                     */
@@ -200,7 +102,7 @@ a { color: var(--link); }
   background: var(--accent);
   color: var(--accent-text);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.6rem 1.3rem;
   font-size: 1rem;
   font-weight: 650;
@@ -277,7 +179,7 @@ a { color: var(--link); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ------------------------------------------------------------------ */
-/* Legacy catalog cards (replaced step by step; kept until then)       */
+/* Catalog cards                                                       */
 /* ------------------------------------------------------------------ */
 
 .card-grid {
@@ -338,7 +240,7 @@ a { color: var(--link); }
 .card:hover .read-more::after,
 .card:focus-visible .read-more::after { transform: translateX(3px); }
 
-/* Exhibit detail (legacy, replaced in step 5) */
+/* Exhibit detail (legacy) */
 .exhibit { max-width: 46rem; margin: 0 auto; }
 .title-row {
   display: flex;
@@ -361,7 +263,7 @@ a { color: var(--link); }
 .exhibit section p { margin: 0; }
 
 /* ------------------------------------------------------------------ */
-/* Reveal on scroll (fade + rise, 200-300ms, reduced-motion off)      */
+/* Reveal on scroll (fade + rise, reduced-motion off)                  */
 /* ------------------------------------------------------------------ */
 
 .reveal {
@@ -390,7 +292,7 @@ a { color: var(--link); }
   flex: 1;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--radius);
   color: var(--text);
   padding: 0.6rem 0.85rem;
   font-size: 1rem;
@@ -489,7 +391,6 @@ a { color: var(--link); }
 .plan-room a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 5px;
-  border-radius: 8px;
 }
 
 .plan-tip-holder { overflow: visible; pointer-events: none; }
@@ -500,11 +401,10 @@ a { color: var(--link); }
   transition: opacity 0.18s ease, transform 0.18s ease;
   background: var(--surface-2);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.6rem 0.75rem;
   font-size: 0.85rem;
   color: var(--text);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -537,7 +437,7 @@ a { color: var(--link); }
     background: var(--surface);
     border: 1px solid var(--hairline);
     border-left: 4px solid var(--room-c);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 1rem 1.1rem;
     text-decoration: none;
     color: var(--text);
@@ -589,12 +489,12 @@ a { color: var(--link); }
   background: var(--dot-c);
   transform: translate(-50%, -50%);
   border: 1px solid rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
 .tl-dot:hover, .tl-dot:focus-visible {
   transform: translate(-50%, -50%) scale(1.55);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--dot-c) 70%, transparent);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--dot-c) 70%, transparent));
   outline: none;
 }
 
@@ -611,7 +511,7 @@ a { color: var(--link); }
   transform: translateX(-50%) translateY(4px);
   background: var(--surface-2);
   border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.25rem 0.55rem;
   font-size: 0.8rem;
   color: var(--text);
@@ -653,7 +553,7 @@ a { color: var(--link); }
 
 .exhibit-visual.vis-hero { aspect-ratio: 16 / 9; border-radius: 0; }
 .exhibit-visual.vis-full { aspect-ratio: 16 / 9; border-radius: var(--radius); }
-.exhibit-visual.vis-thumb { aspect-ratio: 16 / 9; border-radius: 6px; }
+.exhibit-visual.vis-thumb { aspect-ratio: 16 / 9; border-radius: var(--radius); }
 
 .vis-img {
   width: 100%;
@@ -935,7 +835,7 @@ a { color: var(--link); }
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.55rem 1rem;
   font-size: 0.95rem;
   font-weight: 650;
@@ -1105,7 +1005,7 @@ a { color: var(--link); }
 }
 
 /* ------------------------------------------------------------------ */
-/* How-it-works (unchanged content, dark-adapted)                      */
+/* How-it-works (unchanged content)                                    */
 /* ------------------------------------------------------------------ */
 
 .how-it-works { max-width: 46rem; margin: 0 auto; }
@@ -1122,7 +1022,7 @@ a { color: var(--link); }
 .how-it-works section p { margin: 0; }
 
 /* ------------------------------------------------------------------ */
-/* Fog-reveal (behavior unchanged, dark-adapted)                       */
+/* Fog-reveal (behavior unchanged)                                     */
 /* ------------------------------------------------------------------ */
 
 .fog-card { position: relative; display: flex; }
@@ -1193,7 +1093,7 @@ a { color: var(--link); }
 }
 
 /* ------------------------------------------------------------------ */
-/* Chat widget (Copilote, behavior unchanged, dark-adapted)            */
+/* Chat widget (Copilote, behavior unchanged)                          */
 /* ------------------------------------------------------------------ */
 
 .chat-widget {
@@ -1215,7 +1115,6 @@ a { color: var(--link); }
   color: var(--text);
   font-size: 1.5rem;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
   transition: transform 0.12s ease, border-color 0.12s ease;
 }
 
@@ -1234,7 +1133,6 @@ a { color: var(--link); }
   background: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
 
@@ -1257,7 +1155,7 @@ a { color: var(--link); }
   line-height: 1;
   cursor: pointer;
   padding: 0.1rem 0.4rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .chat-close:hover { background: var(--badge-bg); color: var(--text); }
 
@@ -1301,9 +1199,9 @@ a { color: var(--link); }
 .degraded-badge {
   display: inline-block;
   margin-bottom: 0.4rem;
-  background: rgba(232, 163, 61, 0.16);
+  background: rgba(200, 135, 47, 0.16);
   color: #E8C98A;
-  border-color: rgba(232, 163, 61, 0.35);
+  border-color: rgba(200, 135, 47, 0.35);
 }
 
 .chat-id-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
@@ -1342,7 +1240,7 @@ a { color: var(--link); }
 .chat-input {
   flex: 1;
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.5rem 0.7rem;
   font-size: 0.95rem;
   color: var(--text);
@@ -1354,7 +1252,7 @@ a { color: var(--link); }
   border: 0;
   background: var(--accent);
   color: var(--accent-text);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.5rem 0.9rem;
   font-weight: 650;
   font-size: 0.92rem;
