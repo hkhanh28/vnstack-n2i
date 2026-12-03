@@ -32,7 +32,7 @@ export default function App() {
       {status === 'ok' && (
         <p style={{ color: '#1e7e34', fontSize: '1.1rem' }}>
           ✅ Backend is alive — <strong>/health</strong> returned{' '}
-          <code>{'{'}"status": "{detail}"{'}'}</code>
+          <code>{`{${'"'}status${'"'}: ${'"'}${detail}${'"'}}`}</code>
         </p>
       )}
 
