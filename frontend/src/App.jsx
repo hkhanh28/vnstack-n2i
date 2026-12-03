@@ -3,6 +3,7 @@ import { useFetch } from './hooks.js'
 import { ErrorState, Loading, pluralExhibits } from './ui.jsx'
 import ChatWidget from './ChatWidget.jsx'
 import { usePageTitle } from './usePageTitle.js'
+import ListPage from './pages/ListPage.jsx'
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/room/:id" element={<RoomPage />} />
           <Route path="/exhibit/:id" element={<ExhibitPage />} />
+          <Route path="/salles" element={<ListPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
