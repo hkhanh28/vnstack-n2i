@@ -1,19 +1,17 @@
-// Prologue — four full-height scenes; text surfaces through fog.
+// Prologue — three full-height scenes, each with an exhibit image behind it
+// at low brightness with a slow parallax drift, so no screen is ever empty.
 // "Passer l'introduction" and "Entrer dans le musée" set vnstack.introSeen.
-// Under prefers-reduced-motion the four scenes form one static page.
+// Under prefers-reduced-motion the three scenes form one static page.
 import { useEffect, useRef, useState } from 'react'
 
 const SCENES = [
-  { id: 1, big: true, text: 'Tout semble s’effacer.' },
+  { id: 1, img: 'solar-skin', big: true, text: 'Tout semble s’effacer.' },
   {
     id: 2,
-    text: 'Ce musée garde ce que l’humanité a inventé et découvert entre 2006 et 2046 — chaque objet, chaque progrès, chaque élan.',
+    img: 'carnet-des-bourgeons',
+    text: 'Ce musée garde les inventions et les découvertes de 2006 à 2046. Mais les noms s’estompent, les dates se brouillent, les visages derrière les objets s’éloignent, un à un.',
   },
-  {
-    id: 3,
-    text: 'Mais les noms s’estompent. Les dates se brouillent. Les visages derrière les objets s’éloignent, un à un.',
-  },
-  { id: 4, final: true, text: 'Voulez-vous nous aider à nous souvenir ?' },
+  { id: 3, img: 'atlas-du-ciel', final: true, text: 'Voulez-vous nous aider à nous souvenir ?' },
 ]
 
 export default function Prologue({ onDone }) {
@@ -25,7 +23,7 @@ export default function Prologue({ onDone }) {
 
   useEffect(() => {
     if (reduced || typeof IntersectionObserver === 'undefined') {
-      setSeen({ 1: true, 2: true, 3: true, 4: true })
+      setSeen({ 1: true, 2: true, 3: true })
       return
     }
     const obs = new IntersectionObserver(
@@ -64,6 +62,14 @@ export default function Prologue({ onDone }) {
           data-scene={scene.id}
           className={`pro-scene${seen[scene.id] ? ' in' : ''}`}
         >
+          <div className="pro-bg" aria-hidden="true">
+            <img
+              src={`${import.meta.env.BASE_URL}exhibits/${scene.img}.webp`}
+              alt=""
+              loading={scene.id === 1 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </div>
           <div className="pro-scene-inner">
             {scene.big ? (
               <h1 className="pro-big">{scene.text}</h1>

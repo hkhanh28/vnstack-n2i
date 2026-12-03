@@ -1,8 +1,6 @@
-// Home = the museum floor plan: hero band, interactive SVG plan,
-// timeline 2006-2046 and a "Visite guidée" entry.
-// Rooms dim under fog until the visitor reveals their exhibits
-// (localStorage vnstack.revealed): the more revealed, the clearer
-// and more saturated the room becomes.
+// Home = the museum: full-viewport hero cross-fading the six room covers,
+// a horizontal gallery of all 36 exhibits, the six room cards, the SVG floor
+// plan, the 2006-2046 frieze and the guided-tour entry.
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
@@ -11,6 +9,8 @@ import { usePageTitle } from '../usePageTitle.js'
 import { ROOM_ORDER, roomAccent } from '../museum.js'
 import Reveal from '../Reveal.jsx'
 import Prologue from '../components/Prologue.jsx'
+import GalleryRow from '../components/GalleryRow.jsx'
+import Frieze from '../components/Frieze.jsx'
 import * as revealStore from '../revealStore.js'
 
 const PLAN_W = 1000
@@ -30,9 +30,6 @@ const CORRIDORS = [
   ...ROOM_ORDER.map((id) => `M${PLAN_ROOMS[id].center[0]},${PLAN_ROOMS[id].center[1]} L${JUNCTION[0]},${JUNCTION[1]}`),
   `M${HALL.center[0]},${HALL.center[1]} L${JUNCTION[0]},${JUNCTION[1]}`,
 ]
-const YEAR_LABELS = [2006, 2016, 2026, 2036, 2046]
-const YEAR_MIN = 2006
-const YEAR_SPAN = 40
 
 export default function HomePage() {
   usePageTitle('Le Musée des Réussites de l’Humanité')
@@ -41,6 +38,7 @@ export default function HomePage() {
   const exState = useFetch('/exhibits')
   const [query, setQuery] = useState('')
   const [zoom, setZoom] = useState(null)
+  const [heroIndex, setHeroIndex] = useState(0)
   const [memTick, setMemTick] = useState(0)
   const [introSeen, setIntroSeen] = useState(() => {
     try {
@@ -52,6 +50,19 @@ export default function HomePage() {
 
   // Re-render when a fog card is revealed (memory bar + plan fog).
   useEffect(() => revealStore.subscribe(() => setMemTick((t) => t + 1)), [])
+
+  // Hero: cross-fade through the six room covers every 7s (Ken Burns zoom).
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const t = window.setInterval(() => setHeroIndex((i) => (i + 1) % ROOM_ORDER.length), 7000)
+    return () => window.clearInterval(t)
+  }, [])
+
+  // Preload only the first cover; the others lazy-load as they fade in.
+  useEffect(() => {
+    const img = new Image()
+    img.src = `${import.meta.env.BASE_URL}rooms/${ROOM_ORDER[0]}.webp`
+  }, [])
 
   function enterMuseum() {
     try {
@@ -118,45 +129,102 @@ export default function HomePage() {
 
   return (
     <>
-      <Reveal className="hero">
-        <h1 className="hero-title">Le Musée des Réussites de l’Humanité</h1>
-        <p className="lead hero-tagline">
-          Trente-six inventions imaginées entre 2006 et 2046, dans six salles.
-          Entre par le hall, choisis une salle, découvre chaque exposition.
-        </p>
-        <form
-          className="hero-search"
-          role="search"
-          onSubmit={(e) => { e.preventDefault(); navigate('/salles') }}
-        >
-          <label htmlFor="hero-search-input" className="visually-hidden">
-            Rechercher une exposition
-          </label>
-          <input
-            id="hero-search-input"
-            type="search"
-            className="search-input"
-            placeholder="Rechercher une exposition…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <button type="submit" className="btn">Chercher</button>
-        </form>
-        {q && (
-          <p className="search-count" aria-live="polite">
-            {filtered.length === 0
-              ? 'Aucune exposition ne correspond.'
-              : `${pluralExhibits(filtered.length)} correspondent sur la frise ci-dessous.`}
+      <header className="hero">
+        <div className="hero-slides" aria-hidden="true">
+          {ROOM_ORDER.map((room, i) => (
+            <div key={room} className={`hero-slide${i === heroIndex ? ' on' : ''}`}>
+              <img
+                src={`${import.meta.env.BASE_URL}rooms/${room}.webp`}
+                alt=""
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </div>
+          ))}
+          <div className="hero-shade" />
+        </div>
+        <div className="hero-copy">
+          <h1 className="hero-title">Le Musée des Réussites de l’Humanité</h1>
+          <p className="lead hero-tagline">
+            Trente-six inventions imaginées entre 2006 et 2046.
+            La mémoire du musée s’efface : regardez chaque objet pour le retenir.
           </p>
-        )}
-      </Reveal>
+          <form
+            className="hero-search"
+            role="search"
+            onSubmit={(e) => { e.preventDefault(); navigate('/salles') }}
+          >
+            <label htmlFor="hero-search-input" className="visually-hidden">
+              Rechercher une exposition
+            </label>
+            <input
+              id="hero-search-input"
+              type="search"
+              className="search-input"
+              placeholder="Rechercher une exposition…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <button type="submit" className="btn">Chercher</button>
+          </form>
+          {q && (
+            <p className="search-count" aria-live="polite">
+              {filtered.length === 0
+                ? 'Aucune exposition ne correspond.'
+                : `${pluralExhibits(filtered.length)} correspondent sur la frise ci-dessous.`}
+            </p>
+          )}
+          <a className="hero-scroll-cue" href="#galerie" aria-label="Défiler vers la galerie">
+            ↓
+          </a>
+        </div>
+      </header>
 
       {anyLoading && <Loading />}
       {errorState && <ErrorState message={errorState.error} onRetry={() => { roomsState.retry(); exState.retry() }} />}
 
       {!anyLoading && !errorState && (
         <>
-          <Reveal className="plan-block">
+          <Reveal as="section" id="galerie" className="gallery-block">
+            <h2 className="section-title">La galerie du musée</h2>
+            <p className="lead">
+              Les trente-six expositions, côte à côte. Faites défiler, dévoilez
+              celles que la brume a reprises, entrez dans leur histoire.
+            </p>
+            <GalleryRow exhibits={filtered} />
+          </Reveal>
+
+          <Reveal as="section" className="rooms-block">
+            <h2 className="section-title">Les salles</h2>
+            <div className="rooms-grid">
+              {ROOM_ORDER.map((id) => {
+                const room = roomsById[id]
+                if (!room) return null
+                return (
+                  <Link
+                    key={id}
+                    to={`/room/${id}`}
+                    className="room-card"
+                    style={{ '--room-c': roomAccent(id) }}
+                  >
+                    <img
+                      src={`${import.meta.env.BASE_URL}rooms/${id}.webp`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="room-card-img"
+                    />
+                    <span className="room-card-shade" aria-hidden="true" />
+                    <span className="room-card-name">{room.name}</span>
+                    <span className="room-card-count">{pluralExhibits(room.exhibit_count)}</span>
+                    <span className="room-card-underline" aria-hidden="true" />
+                  </Link>
+                )
+              })}
+            </div>
+          </Reveal>
+
+          <Reveal as="section" className="plan-block">
             <h2 className="section-title">Le plan du musée</h2>
             <div
               className={`plan-wrap${zoom ? ' plan-zooming' : ''}`}
@@ -181,12 +249,10 @@ export default function HomePage() {
                   </pattern>
                 </defs>
 
-                {/* corridors */}
                 {CORRIDORS.map((d, i) => (
                   <path key={i} d={d} className="plan-corridor" />
                 ))}
 
-                {/* entrance hall */}
                 <g className="plan-hall">
                   <polygon points={HALL.points} />
                   <text x={HALL.center[0]} y={HALL.center[1] + 5} textAnchor="middle" className="plan-hall-label">
@@ -194,7 +260,6 @@ export default function HomePage() {
                   </text>
                 </g>
 
-                {/* rooms */}
                 {ROOM_ORDER.map((id) => {
                   const meta = PLAN_ROOMS[id]
                   const room = roomsById[id]
@@ -243,7 +308,6 @@ export default function HomePage() {
               </svg>
             </div>
 
-            {/* narrow screens: rooms as large tappable zones */}
             <nav className="plan-mobile" aria-label="Salles du musée">
               {ROOM_ORDER.map((id) => {
                 const room = roomsById[id]
@@ -263,39 +327,16 @@ export default function HomePage() {
             </nav>
           </Reveal>
 
-          <Reveal className="timeline-block">
+          <Reveal as="section" className="timeline-block">
             <h2 className="section-title">2006 — 2046 : la frise du musée</h2>
             <p className="lead">
-              Chaque point est une exposition. Survole-le ou utilise le clavier pour
-              voir son nom, clique pour ouvrir sa fiche.
+              Chaque point est une exposition. Les années sans objet sont des
+              années perdues, que personne ne peut plus dater.
             </p>
-            <div className="timeline" aria-label="Frise chronologique des expositions, de 2006 à 2046">
-              <div className="timeline-axis" aria-hidden="true" />
-              {filtered.map((ex) => (
-                <a
-                  key={ex.id}
-                  href={`#/exhibit/${ex.id}`}
-                  className="tl-dot"
-                  style={{ left: `${((ex.year - YEAR_MIN) / YEAR_SPAN) * 100}%`, '--dot-c': roomAccent(ex.room) }}
-                  aria-label={`${ex.name}, ${ex.year}`}
-                >
-                  <span className="tl-tip" aria-hidden="true">{ex.name} · {ex.year}</span>
-                </a>
-              ))}
-              {YEAR_LABELS.map((y) => (
-                <span
-                  key={y}
-                  className="tl-label"
-                  style={{ left: `${((y - YEAR_MIN) / YEAR_SPAN) * 100}%` }}
-                  aria-hidden="true"
-                >
-                  {y}
-                </span>
-              ))}
-            </div>
+            <Frieze exhibits={filtered} />
           </Reveal>
 
-          <Reveal className="visit-block">
+          <Reveal as="section" className="visit-block">
             <Link to="/tour" className="btn btn-lg">Visite guidée</Link>
             <p className="visit-hint">
               Une exposition par écran, dans l’ordre chronologique.
