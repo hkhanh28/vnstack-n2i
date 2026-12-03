@@ -1,0 +1,338 @@
+[
+  {
+    "id": "pandemic-night",
+    "title": "La nuit où le monde s'est arrêté",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "Le titre de ce chapitre désigne une rupture vécue de façons différentes. Il ne prétend pas que tous les pays se sont arrêtés ensemble. Suivons plutôt des objets précis : une image, une date, une instruction et un flacon. Chacun ne raconte qu'une partie de la pandémie.",
+    "pull_quote": "Le flacon ne raconte pas à lui seul le trajet qui permet de le recevoir.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "pandemic-night-step-1",
+        "order": 1,
+        "title": "Regarder une image colorisée",
+        "text": "Dans la première image, des formes jaunes recouvrent une surface violette. Les couleurs ont été ajoutées à une micrographie électronique. Elles aident à distinguer des structures ; elles ne reproduisent pas ce que verrait un œil. Ce détail change notre manière d'entrer dans le récit. Nous regardons déjà une représentation préparée par des personnes, avec un instrument et des choix de traitement. La photographie ne peut montrer ni la fatigue d'un soignant, ni une personne qui attend des nouvelles. Elle montre autre chose : un travail pour rendre un agent infectieux observable.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "coronavirus-micrograph",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/SARS-CoV-2_scanning_electron_microscope_image.jpg/960px-SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "credit": "National Institute of Allergy and Infectious Diseases (NIAID)",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "alt_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "description_longue": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "description_longue_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "les petites formes jaunes sur la surface violette",
+          "detail_en": "the small yellow shapes on the purple surface"
+        },
+        "image_caption": "Micrographie électronique colorisée du SARS-CoV-2, NIAID.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : chronologie de l'Organisation mondiale de la santé ; image NIAID."
+      },
+      {
+        "id": "pandemic-night-step-2",
+        "order": 2,
+        "title": "Garder deux dates",
+        "text": "Sur le cartel, deux dates se suivent. Le 30 janvier 2020 correspond à la déclaration d'une urgence de santé publique internationale. Le 11 mars correspond à la qualification de pandémie. Les réunir sous une date unique effacerait une partie de la réponse. Le second mot décrit l'extension de la maladie ; il n'annule pas la possibilité d'agir. Dans une frise, cet intervalle semble court. Pour lire l'histoire, il faut pourtant conserver les deux décisions, leurs contextes et ce que chacune permettait alors de dire. La chronologie contient des changements d'évaluation, pas seulement des cases.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Terre photographiée en 1972 ; illustration d'échelle, sans données épidémiologiques.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : liste chronologique des réponses de l'Organisation mondiale de la santé."
+      },
+      {
+        "id": "pandemic-night-step-3",
+        "order": 3,
+        "title": "Ne pas inventer une journée commune",
+        "text": "Le titre parle d'une nuit. La frise ne fournit pourtant aucune preuve d'une journée identique vécue partout. Le mot pandémie ne fixe pas une heure mondiale de fermeture. Les expériences dépendent des lieux, des métiers et des situations. Cette limite empêche le musée de fabriquer un souvenir collectif trop lisse. Une date institutionnelle peut être documentée ; une scène intime exige une autre source. Les témoignages littéraires proposés ailleurs sont donc signalés comme des fictions. Ici, nous restons devant des documents dont nous pouvons préciser la portée, sans leur faire raconter la vie d'une personne absente.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "coronavirus-micrograph",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/SARS-CoV-2_scanning_electron_microscope_image.jpg/960px-SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "credit": "National Institute of Allergy and Infectious Diseases (NIAID)",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "alt_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "description_longue": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "description_longue_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "les petites formes jaunes sur la surface violette",
+          "detail_en": "the small yellow shapes on the purple surface"
+        },
+        "image_caption": "Une image de laboratoire ne documente pas une expérience individuelle du confinement.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : déclaration de pandémie et chronologie de l'Organisation mondiale de la santé."
+      },
+      {
+        "id": "pandemic-night-step-4",
+        "order": 4,
+        "title": "Lire l'instruction",
+        "text": "L'étape suivante tient dans une instruction temporaire. Les vaccins à acide ribonucléique messager donnent aux cellules une information pour produire une protéine virale. Le système immunitaire peut ensuite la reconnaître. Pour un enfant, le musée propose la comparaison d'une recette. La comparaison s'arrête là : une cellule ne cuisine pas et un vaccin n'est pas un livre. Expliquer le principe demande de garder ce qui est transporté, ce qui est produit et ce que le système immunitaire apprend. Un même verbe, protéger, cache plusieurs opérations qu'il faut remettre dans l'ordre.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Flacon de 2024 ; version ultérieure illustrant un principe utilisé en 2020.",
+        "sources": [
+          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
+          "https://www.fda.gov/media/151733/download"
+        ],
+        "source_line": "Document : présentation des vaccins à acide ribonucléique messager par la FDA."
+      },
+      {
+        "id": "pandemic-night-step-5",
+        "order": 5,
+        "title": "Distinguer deux décisions réglementaires",
+        "text": "En décembre 2020, les décisions américaines concernent un usage d'urgence. Le terme ne doit pas être remplacé par celui d'une approbation complète ultérieure. Les autorités examinent des données dans un cadre défini. La date et le type de décision appartiennent donc au même cartel. Effacer l'un des deux donnerait une histoire plus courte, mais moins exacte. Le musée ne demande pas au visiteur de déduire une décision médicale personnelle d'une vitrine. Il montre comment un produit entre dans un cadre d'utilisation, puis continue d'être étudié et surveillé après cette étape.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Le conditionnement photographié ne remplace pas le document d'autorisation de 2020.",
+        "sources": [
+          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
+          "https://www.fda.gov/media/151733/download"
+        ],
+        "source_line": "Document : FDA, autorisations d'urgence et historique réglementaire des vaccins."
+      },
+      {
+        "id": "pandemic-night-step-6",
+        "order": 6,
+        "title": "L'étiquette donne une autre année",
+        "text": "Le flacon photographié porte une étiquette précise. Il s'agit d'une version de vaccin de 2024, pas d'un objet sorti des premiers essais de 2020. Cette différence est visible dans la légende. Un musée peut employer une illustration ultérieure pour expliquer une technique, à condition de conserver sa date. Sinon, le visiteur croirait regarder une preuve matérielle de la première campagne. Le bouchon gris, le verre et les caractères imprimés restent des détails observables. Ils ne permettent pas, à eux seuls, de connaître le contenu d'un essai ou le résultat d'une surveillance.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Spikevax JN.1 photographié en 2024 ; ne pas dater ce flacon de 2020.",
+        "sources": [
+          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
+          "https://www.fda.gov/media/151733/download"
+        ],
+        "source_line": "Documents : autorisations FDA ; page descriptive et licence de la photographie."
+      },
+      {
+        "id": "pandemic-night-step-7",
+        "order": 7,
+        "title": "Le laboratoire dépend aussi d'un budget",
+        "text": "Pour comprendre un résultat médical, revenons un instant à une autre crise. Après le choc financier de 2008, les dépenses de recherche des entreprises baissent dans les données de l'OCDE. En 2009, le plan de relance américain attribue une aide exceptionnelle aux instituts nationaux de santé. Ce détour ne prétend pas expliquer chaque découverte de 2020. Il montre une condition matérielle du travail : disposer de personnes, de lieux et d'équipements. Une chronologie médicale qui ne garderait que les annonces de produits laisserait hors champ les décisions qui permettent de poursuivre des expériences.",
+        "exhibit_ids": [
+          "crash-research-2008",
+          "research-recovery-2009"
+        ],
+        "image": {
+          "id": "petri-context",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Petri_dishes.jpg/960px-Petri_dishes.jpg",
+          "credit": "Suneksiriaaron",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Petri_dishes.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "alt_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "description_longue": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "description_longue_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les deux cercles transparents sur le fond noir",
+          "detail_en": "the two transparent circles against the black surface"
+        },
+        "image_caption": "Récipients de laboratoire ; aucune attribution à un projet financé particulier.",
+        "sources": [
+          "https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/09/oecd-science-technology-and-industry-outlook-2012_g1g1b331/sti_outlook-2012-en.pdf",
+          "https://www.gao.gov/products/gao-10-848",
+          "https://www.nih.gov/about-nih/nih-almanac/chronology-events"
+        ],
+        "source_line": "Documents : OCDE, dépenses de recherche ; GAO, financement exceptionnel des instituts de santé."
+      },
+      {
+        "id": "pandemic-night-step-8",
+        "order": 8,
+        "title": "La recommandation n'est pas la distribution",
+        "text": "Un autre vaccin aide à regarder le trajet après une décision. En 2021, l'Organisation mondiale de la santé recommande un usage élargi du vaccin contre le paludisme. En 2024, le Cameroun l'intègre dans ses services de vaccination habituels. Ce parallèle ne mélange pas les maladies ni les produits. Il sépare deux étapes souvent réunies dans un seul titre : recommander et faire parvenir. Les doses doivent être stockées, les équipes formées et les rendez-vous organisés. Le trajet d'un vaccin contient ainsi des objets moins souvent exposés que son flacon, mais tout aussi concrets.",
+        "exhibit_ids": [
+          "malaria-recommendation-2021",
+          "malaria-rollout-2024"
+        ],
+        "image": {
+          "id": "petri-context",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Petri_dishes.jpg/960px-Petri_dishes.jpg",
+          "credit": "Suneksiriaaron",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Petri_dishes.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "alt_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "description_longue": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "description_longue_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les deux cercles transparents sur le fond noir",
+          "detail_en": "the two transparent circles against the black surface"
+        },
+        "image_caption": "Illustration de recherche ; les deux maladies et leurs vaccins restent distincts.",
+        "sources": [
+          "https://www.who.int/news/item/06-10-2021-who-recommends-groundbreaking-malaria-vaccine-for-children-at-risk",
+          "https://afro.who.int/countries/cameroon/news/cameroon-kicks-malaria-vaccine-rollout"
+        ],
+        "source_line": "Documents : recommandation OMS de 2021 ; rapport OMS du déploiement camerounais de 2024."
+      },
+      {
+        "id": "pandemic-night-step-9",
+        "order": 9,
+        "title": "Le mot fin demande un périmètre",
+        "text": "Une urgence internationale et une maladie ne sont pas la même chose. La documentation de l'Organisation mondiale de la santé distingue la fin du statut d'urgence de la disparition du problème. Cette distinction compte aussi dans le musée. Une dernière date sur une frise peut donner l'impression que toutes les conséquences s'arrêtent avec elle. Le document ne permet pas cette conclusion. Nous pouvons dater une décision sans dater la fin de chaque parcours individuel. Le visiteur quitte donc l'étape avec une question de méthode : préciser ce qui se termine avant d'écrire que tout est terminé.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "coronavirus-micrograph",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/SARS-CoV-2_scanning_electron_microscope_image.jpg/960px-SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "credit": "National Institute of Allergy and Infectious Diseases (NIAID)",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "alt_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "description_longue": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "description_longue_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "les petites formes jaunes sur la surface violette",
+          "detail_en": "the small yellow shapes on the purple surface"
+        },
+        "image_caption": "Micrographie de recherche ; aucune image ne résume tous les effets d'une pandémie.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : OMS, distinction entre statut d'urgence internationale et situation de la maladie."
+      },
+      {
+        "id": "pandemic-night-step-10",
+        "order": 10,
+        "title": "Sortir avec un objet et ses limites",
+        "text": "À la fin du chapitre, le même flacon semble plus chargé qu'au début. Il renvoie à une instruction, à des essais, à une décision et à une organisation des soins. Aucun de ces éléments ne remplace les autres. Le conserver avec ses limites permet de raconter une réussite sans lui attribuer tous les effets espérés. La légende n'est donc pas un petit texte ajouté après l'histoire. Elle décide de ce que l'objet peut soutenir. Le bouchon reste un bouchon ; la preuve vient aussi des documents que le musée garde à portée de lecture.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Flacon de 2024 conservé comme illustration datée du principe vaccinal.",
+        "sources": [
+          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
+          "https://www.fda.gov/media/151733/download"
+        ],
+        "source_line": "Documents : FDA et sources originales liées à la fiche des vaccins à acide ribonucléique messager."
+      }
+    ]
+  }
+]
