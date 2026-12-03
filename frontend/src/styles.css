@@ -787,7 +787,7 @@ main.container {
 .corridor-arrow:active { transform: scale(0.95); transition-duration: 0.05s; }
 
 /* vertical grid fallback: small screens and reduced motion */
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .corridor {
     display: grid;
     grid-template-columns: 1fr;
