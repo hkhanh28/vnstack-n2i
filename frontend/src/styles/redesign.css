@@ -121,6 +121,44 @@ a, button { text-underline-offset: .3em; }
 .intro-copy h1, .intro-copy h2 { font-weight: 400; font-size: clamp(3rem,7vw,6rem); }
 .intro-copy p { font-family: var(--serif); font-size: clamp(1.1rem,2vw,1.5rem); }
 .intro-skip { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 100; color: var(--paper); background: #101318ed; border: 1px solid #bda986; padding: .8rem 1rem; }
+.exhibit-hero-wrap { width: 100vw; margin-left: calc(50% - 50vw); }
+.exhibit-hero-btn .vis-hero { aspect-ratio: auto; height: min(80svh,55rem); }
+.exhibit-overlay-title { font-weight: 400; font-size: clamp(2.4rem,6.5vw,6rem); }
+.exhibit-body { display: grid; grid-template-columns: minmax(9rem, .7fr) minmax(0, 2.4fr) minmax(12rem, 1fr); gap: 2rem; margin-top: 3rem; }
+.exhibit-main { max-width: 68ch; min-width: 0; }
+.exhibit-fragment { padding-top: 1.8rem; }
+.exhibit-fragment > span { font-size: .875rem; letter-spacing: .08em; color: var(--exhibit-c); }
+.exhibit-fragment blockquote { margin: 1rem 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.5; color: #d7cebe; }
+.exhibit-room-badge { color: var(--exhibit-c); border-bottom: 1px solid var(--exhibit-c); text-decoration: none; }
+.exhibit-aside .meta-card { border-top: 2px solid var(--exhibit-c); padding: 1.3rem; }
+.meta-card dt { font-size: .875rem; }
+.meta-card dd { margin-left: 0; }
+.btn-carnet { font-size: .95rem; line-height: 1.5; }
+.sib-label small { display: block; color: var(--muted); font: .875rem var(--sans); margin-bottom: .4rem; }
+dialog.lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 2rem; border: 0; background: #070a0eee; color: var(--paper); z-index: 500; }
+dialog.lightbox::backdrop { background: #070a0eee; }
+dialog.lightbox .vis-full { width: min(88vw,90rem); height: 85dvh; aspect-ratio: auto; background: transparent; }
+dialog.lightbox .vis-img { object-fit: contain; }
+.lightbox-close { min-height: 44px; z-index: 1; background: #0e1116; border: 1px solid #eee0c8; }
+.carnet { background: repeating-linear-gradient(2deg,#b79d7405 0 1px,transparent 1px 5px); padding: 2rem 1rem; gap: 2rem; }
+.carnet-card { background: #ece2ce; color: #272722; border: 0; padding: .8rem .8rem 1.4rem; box-shadow: 0 6px 20px #0004; }
+.carnet-card:nth-child(3n+2) { margin-top: 1.7rem; }
+.carnet-card:nth-child(3n) { margin-bottom: 1rem; }
+.carnet-card-meta { color: #47473d; font-size: .875rem; }
+.carnet-card-name { font-variant: small-caps; letter-spacing: .08em; font-size: 1.1rem; line-height: 1.5; }
+.carnet-card-date { color: #554f43; font-size: .875rem; }
+.carnet-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.notebook-share { padding: 1rem 0; }
+.notebook-share label { display: block; font-size: .875rem; }
+.notebook-share input { width: 100%; padding: .75rem; background: #1b2025; color: var(--paper); border: 1px solid #a7987a; }
+@media (max-width: 1000px) { .exhibit-body { grid-template-columns: minmax(0,2fr) minmax(12rem,1fr); } .exhibit-fragment { grid-column: 1/-1; max-width: 45ch; padding-top: 0; } }
+@media (max-width: 760px) { .exhibit-body { grid-template-columns: 1fr; } .exhibit-aside { grid-row: 3; } .carnet-card:nth-child(n) { margin: 0; } .exhibit-hero-btn .vis-hero { height: 65svh; } }
+@media print {
+  .carnet-page { color: #171714; max-width: none; } .carnet-head .eyebrow, .notebook-share { display: none; }
+  .carnet { display: grid; grid-template-columns: repeat(2,1fr); background: white; }
+  .carnet-card, .carnet-card:nth-child(n) { transform: none; margin: 0; break-inside: avoid; box-shadow: none; background: white; border: 1px solid #777; }
+  .carnet-card .vis-img { opacity: 1; transform: none; } .carnet-card-meta, .carnet-card-date { color: #333; }
+}
 @media (max-width: 900px) { .site-nav { margin-left: 0; } .header-inner { gap: .7rem; } .room-cover-card { min-height: 18rem; } }
 @media (max-width: 699px) {
   .site-brand { font-size: 1rem; max-width: 18rem; } .site-nav { order: 3; width: 100%; gap: .2rem .75rem; } .language-control { margin-left: auto; }

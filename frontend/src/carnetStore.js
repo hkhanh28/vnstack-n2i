@@ -10,7 +10,8 @@ function read() {
   try {
     const raw = window.localStorage.getItem(KEY)
     const parsed = JSON.parse(raw || '{}')
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? Object.fromEntries(Object.entries(parsed).filter(([id, date]) => /^[a-z0-9-]+$/.test(id) && typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date))) : {}
   } catch {
     return {}
   }

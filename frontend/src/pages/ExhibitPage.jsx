@@ -5,34 +5,49 @@ import { Link, useParams } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
-import { roomAccent } from '../museum.js'
+import { useExhibitAccent } from '../visuals.js'
+import { useLanguage } from '../language.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import Reveal from '../Reveal.jsx'
 import * as carnetStore from '../carnetStore.js'
+import * as revealStore from '../revealStore.js'
 
 export default function ExhibitPage() {
   const { id } = useParams()
   const detail = useFetch(`/exhibits/${encodeURIComponent(id)}`)
   const siblings = useFetch(detail.data ? `/exhibits?room=${detail.data.room}` : null)
+  const rooms = useFetch('/rooms')
+  const accent = useExhibitAccent(detail.data)
+  const language = useLanguage()
+  useSyncExternalStore(revealStore.subscribe, revealStore.getSnapshot)
   const [lightbox, setLightbox] = useState(false)
   const lightboxCloseRef = useRef(null)
   const heroRef = useRef(null)
+  const dialogRef = useRef(null)
   const carnet = useSyncExternalStore(carnetStore.subscribe, carnetStore.getCarnet)
 
   usePageTitle(detail.status === 'ok' ? detail.data.name : 'Exposition')
 
   useEffect(() => {
     if (!lightbox) return
+    const trigger = heroRef.current
+    dialogRef.current?.showModal()
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setLightbox(false)
         heroRef.current?.focus()
       }
-      if (e.key === 'Tab') e.preventDefault() // the close button is the only focusable node
+      if (e.key === 'Tab') { e.preventDefault(); lightboxCloseRef.current?.focus() }
     }
     window.addEventListener('keydown', onKey)
     lightboxCloseRef.current?.focus()
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+      trigger?.focus()
+    }
   }, [lightbox])
 
   function closeLightbox() {
@@ -51,14 +66,15 @@ export default function ExhibitPage() {
   }
 
   const data = detail.data
-  const accent = roomAccent(data.room)
+  const roomName = rooms.data?.find((r) => r.id === data.room)?.name || data.room
+  const revealed = revealStore.getRevealedIds().includes(data.id)
   const roomList = siblings.status === 'ok' ? siblings.data : []
   const index = roomList.findIndex((e) => e.id === data.id)
   const prev = index > 0 ? roomList[index - 1] : null
   const next = index >= 0 && index < roomList.length - 1 ? roomList[index + 1] : null
 
   return (
-    <article className="exhibit-page" style={{ '--room-c': accent }}>
+    <article className="exhibit-page" style={{ '--room-c': accent, '--exhibit-c': accent }}>
       <Link to={`/room/${data.room}`} className="back-link">Retour à la salle</Link>
 
       {/* full-bleed hero, click to zoom */}
@@ -68,29 +84,33 @@ export default function ExhibitPage() {
           ref={heroRef}
           className="exhibit-hero-btn"
           aria-label={`Agrandir l’image de ${data.name}`}
-          onClick={() => setLightbox(true)}
+          onClick={() => { revealStore.revealExhibit(data.id); setLightbox(true) }}
         >
           <ExhibitVisual exhibit={data} room={data.room} className="vis-hero" eager />
           <span className="exhibit-overlay" aria-hidden="true" />
           <span className="exhibit-overlay-content">
             <span className="badge">Année {data.year}</span>
-            <span className="exhibit-overlay-title">{data.name}</span>
+            <span className="exhibit-overlay-title" lang={language}>{data.name}</span>
           </span>
         </button>
       </Reveal>
+      <h1 className="visually-hidden" lang={language}>{data.name}</h1>
+      <p className="memory-status" role="status">{revealed ? 'Souvenir restitué' : 'En train de s’effacer'} · Cliquez sur l’image pour regarder de plus près.</p>
 
       <div className="exhibit-body">
+        <aside className="exhibit-fragment" lang={language}><span>Fragment retrouvé</span><blockquote>{data.fragment || data.summary}</blockquote></aside>
         <div className="exhibit-main">
+          <p className="lead" lang={language}>{data.summary}</p>
           <Reveal>
             <section>
               <h2>L’histoire</h2>
-              <p>{data.story}</p>
+              <p lang={language}>{data.story}</p>
             </section>
           </Reveal>
           <Reveal>
             <section>
               <h2>Impact</h2>
-              <p>{data.impact}</p>
+              <p lang={language}>{data.impact}</p>
             </section>
           </Reveal>
         </div>
@@ -102,7 +122,7 @@ export default function ExhibitPage() {
               <dt>Année</dt>
               <dd>{data.year}</dd>
               <dt>Salle</dt>
-              <dd><Link to={`/room/${data.room}`}>{data.room}</Link></dd>
+              <dd><Link className="exhibit-room-badge" lang={language} to={`/room/${data.room}`}>{roomName}</Link></dd>
               <dt>Inventeur</dt>
               <dd>{data.inventor}</dd>
             </dl>
@@ -125,21 +145,21 @@ export default function ExhibitPage() {
         {prev ? (
           <Link to={`/exhibit/${prev.id}`} className="sib-item">
             <ExhibitVisual exhibit={prev} room={data.room} className="vis-thumb" />
-            <span className="sib-label">← {prev.name}</span>
+            <span className="sib-label" lang={language}><small>Précédent</small>{prev.name}</span>
             <span className="badge">{prev.year}</span>
           </Link>
         ) : <span className="sib-placeholder" />}
         {next ? (
           <Link to={`/exhibit/${next.id}`} className="sib-item sib-next">
             <ExhibitVisual exhibit={next} room={data.room} className="vis-thumb" />
-            <span className="sib-label">{next.name} →</span>
+            <span className="sib-label" lang={language}><small>Suivant</small>{next.name}</span>
             <span className="badge">{next.year}</span>
           </Link>
         ) : <span className="sib-placeholder" />}
       </nav>
 
       {lightbox && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={`Image agrandie : ${data.name}`}>
+        <dialog ref={dialogRef} className="lightbox" aria-label={`Image agrandie : ${data.name}`} onCancel={(event) => { event.preventDefault(); closeLightbox() }}>
           <ExhibitVisual exhibit={data} room={data.room} className="vis-full" eager />
           <button
             type="button"
@@ -149,7 +169,7 @@ export default function ExhibitPage() {
           >
             Fermer <span aria-hidden="true">×</span>
           </button>
-        </div>
+        </dialog>
       )}
     </article>
   )

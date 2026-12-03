@@ -5,7 +5,7 @@ Branch: `khoa/redesign`, isolated worktree from `origin/main` (61292f6).
 ## Units
 - DONE — 0. Research, explicit FR/EN selection and regression test (lint, 10 tests, build passed).
 - DONE — 1. Image-derived accents, sharp peephole reveals, home gallery and rooms (lint, 11 tests, build passed).
-- TODO — 2. Exhibit reading layout, lightbox, shareable printable carnet.
+- DONE — 2. Exhibit reading layout, lightbox, shareable printable carnet (lint, 13 tests, build passed).
 - TODO — 3. Additive accessible floor plan, motion, final interaction checks.
 
 ## Research
@@ -30,3 +30,5 @@ Branch: `khoa/redesign`, isolated worktree from `origin/main` (61292f6).
 Unit 0: ESLint passed; Vitest 10/10 passed; Vite build passed (216.97 kB JS with the in-progress visual unit). Node v24.22.3 runs checks; a portable npm was used only for locked dependency installation. No dependency manifest changes.
 
 Unit 1: ESLint passed; Vitest 11/11 passed including persistent reveal and readable links; Vite build passed, 216.98 kB raw JS / 70.68 kB gzip. Live browser verification follows with the final map unit.
+
+Unit 2: fixed the single lint warning found during development; ESLint then passed, Vitest 13/13 passed (shared links cannot overwrite personal saves; clipboard fallback; modal Tab/Escape/focus return), Vite build passed, 220.05 kB JS. Native dialog provides background inertness; shared notebooks do not invent save dates.
