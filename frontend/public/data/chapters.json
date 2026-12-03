@@ -334,5 +334,349 @@
         "source_line": "Documents : FDA et sources originales liées à la fiche des vaccins à acide ribonucléique messager."
       }
     ]
+  },
+  {
+    "id": "seeing-invisible",
+    "title": "Voir l'invisible",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "Une passerelle jaune, une ligne blanche dans un désert et un anneau orange. Ces trois images ne donnent pas accès au ciel de la même façon. Entre le détecteur, le signal et sa représentation, des équipes doivent établir ce que leurs instruments permettent de conclure.",
+    "pull_quote": "Une trace ne devient une découverte qu'après avoir résisté aux autres explications.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "seeing-invisible-step-1",
+        "order": 1,
+        "title": "Commencer par l'échafaudage",
+        "text": "La passerelle jaune coupe un enchevêtrement de tubes. La photographie montre ATLAS pendant son assemblage, en 2006. Rien n'y ressemble au portrait d'une particule. Pourtant, cette construction prépare une manière de chercher ce qui ne restera pas visible longtemps. Les dimensions de l'installation et celles de l'objet étudié ne se déduisent pas l'une de l'autre. Le visiteur peut commencer par suivre les escaliers, les garde-corps et les pièces encore accessibles. Avant de produire des résultats, le détecteur est un lieu où des personnes doivent pouvoir monter, installer et contrôler du matériel.",
+        "exhibit_ids": [
+          "lhc-first-beam-2008",
+          "higgs-2012"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "ATLAS pendant son assemblage, 2006.",
+        "sources": [
+          "https://home.cern/science/accelerators/large-hadron-collider/",
+          "https://videos.cern.ch/record/1125916",
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+        ],
+        "source_line": "Documents : CERN, fonctionnement du LHC et résultats ATLAS de juillet 2012."
+      },
+      {
+        "id": "seeing-invisible-step-2",
+        "order": 2,
+        "title": "Faire un tour avant de chercher",
+        "text": "Le premier tour complet du faisceau intervient le 10 septembre 2008. Les protons parcourent un anneau de vingt-sept kilomètres. Faire circuler le faisceau est une étape instrumentale ; ce n'est pas encore observer une nouvelle particule. La distinction semble petite lorsque les dates tiennent sur deux lignes. Elle correspond pourtant à deux questions différentes. L'accélérateur peut-il conduire les particules comme prévu. Les collisions produisent-elles ensuite des résultats que les modèles n'expliquent pas déjà. La première question doit recevoir une réponse pratique avant que la seconde puisse être étudiée avec les données attendues.",
+        "exhibit_ids": [
+          "lhc-first-beam-2008"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "La photographie d'assemblage précède le premier faisceau de 2008.",
+        "sources": [
+          "https://home.cern/science/accelerators/large-hadron-collider/",
+          "https://videos.cern.ch/record/1125916"
+        ],
+        "source_line": "Documents : CERN, premier faisceau et description de l'anneau."
+      },
+      {
+        "id": "seeing-invisible-step-3",
+        "order": 3,
+        "title": "Chercher ce qui reste après",
+        "text": "L'annonce de juillet 2012 ne présente pas un boson posé devant une caméra. Les expériences étudient les produits de désintégration et leur répartition dans les données. Autour d'une masse d'environ cent vingt-cinq gigaélectronvolts, un excès attire l'attention. Le détail doit être lu avec le comportement attendu des autres processus. Une bosse n'est pas automatiquement une particule nouvelle. Il faut savoir quelle distribution on attend sans elle. Le détecteur fournit ainsi des traces à interpréter, plutôt qu'une petite image dont la forme suffirait à reconnaître immédiatement l'objet recherché.",
+        "exhibit_ids": [
+          "higgs-2012"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "Instrument ATLAS ; aucune particule individuelle n'est visible sur cette photographie.",
+        "sources": [
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+        ],
+        "source_line": "Documents : communications scientifiques ATLAS et CMS du 4 juillet 2012."
+      },
+      {
+        "id": "seeing-invisible-step-4",
+        "order": 4,
+        "title": "Garder la prudence de l'annonce",
+        "text": "ATLAS et CMS annoncent une particule compatible avec le boson de Higgs. Le mot compatible garde une tâche ouverte : vérifier ses propriétés. Deux expériences distinctes apportent des résultats, mais leur accord ne dispense pas de poursuivre les mesures. Le cartel conserve donc la formulation de cette étape plutôt que de prêter aux équipes toutes les connaissances acquises ensuite. Le récit avance lorsque des données supplémentaires arrivent. Il peut aussi préciser ce qu'une première annonce ne déterminait pas encore. Une découverte possède une histoire après le jour où son nom entre dans les journaux.",
+        "exhibit_ids": [
+          "higgs-2012"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "Photographie de l'instrument ; résultats et interprétation sont liés dans les sources.",
+        "sources": [
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+        ],
+        "source_line": "Documents : annonces ATLAS et CMS ; explications du CERN sur l'identification du boson."
+      },
+      {
+        "id": "seeing-invisible-step-5",
+        "order": 5,
+        "title": "Suivre la ligne blanche",
+        "text": "À Hanford, une structure blanche rejoint l'horizon dans un terrain couvert de buissons. L'image ne montre ni trou noir ni étoile. Elle montre l'un des instruments LIGO. Ici, la mesure porte sur des variations de distance détectées avec des lasers. Le paysage ajoute une difficulté au récit : le laboratoire se trouve sur Terre, au milieu de perturbations possibles. Une variation doit être séparée du bruit et des causes locales. Le trajet visuel le long de la structure permet de regarder l'installation avant de lire l'événement qu'elle a contribué à enregistrer.",
+        "exhibit_ids": [
+          "ligo-signal-2015"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Un bras de l'installation LIGO Hanford ; vue ultérieure.",
+        "sources": [
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf",
+          "https://www.ligo.caltech.edu/page/timeline"
+        ],
+        "source_line": "Documents : article GW150914 et description de la première détection LIGO."
+      },
+      {
+        "id": "seeing-invisible-step-6",
+        "order": 6,
+        "title": "Deux instruments, un événement",
+        "text": "Le 14 septembre 2015, les deux détecteurs enregistrent un signal associé ensuite à une fusion de trous noirs. La comparaison entre sites compte dans l'interprétation. Une perturbation proche d'un instrument ne suffit pas à expliquer n'importe quel accord avec l'autre. Les équipes examinent aussi la forme du signal et les prévisions des modèles. La mesure ne devient pas un son venu directement d'un microphone spatial. Les représentations sonores rendent une variation accessible à l'oreille. Il faut garder la différence entre le phénomène étudié, la grandeur mesurée et la manière choisie pour la présenter.",
+        "exhibit_ids": [
+          "ligo-signal-2015",
+          "ligo-announcement-2016"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Le site terrestre documente l'instrument, pas la source céleste.",
+        "sources": [
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf",
+          "https://www.ligo.caltech.edu/page/timeline",
+          "https://www.ligo.caltech.edu/page/press-release-gw150914"
+        ],
+        "source_line": "Documents : LIGO-Virgo, article scientifique et dossier GW150914."
+      },
+      {
+        "id": "seeing-invisible-step-7",
+        "order": 7,
+        "title": "Laisser cinq mois dans la frise",
+        "text": "La publication arrive en février 2016, après l'enregistrement de septembre. Le musée laisse cet intervalle visible. Ce temps n'est pas un blanc qu'il faudrait remplir avec une scène inventée. Il correspond aux analyses et aux vérifications qui soutiennent l'annonce. Dans un récit trop rapide, la date de mesure et celle de publication se confondraient. Les distinguer permet de suivre le passage d'un signal enregistré à un résultat communiqué. L'expérience comprend donc aussi le travail sur les données, dont l'image du bâtiment ne révèle ni les écrans ni les discussions.",
+        "exhibit_ids": [
+          "ligo-announcement-2016"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Photographie de l'installation ; le travail d'analyse est documenté par la publication.",
+        "sources": [
+          "https://www.ligo.caltech.edu/page/press-release-gw150914",
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf"
+        ],
+        "source_line": "Documents : publication du 11 février 2016 et communiqué LIGO."
+      },
+      {
+        "id": "seeing-invisible-step-8",
+        "order": 8,
+        "title": "Ajouter de la lumière",
+        "text": "En août 2017, un événement différent permet de rapprocher ondes gravitationnelles et observations lumineuses. La source est associée à deux étoiles à neutrons. L'alerte mobilise de nombreux observatoires, au sol et dans l'espace. Une seule installation ne peut donc pas porter tout le récit. Les équipes mettent en relation des horaires, des directions et des types de signaux. Le même événement devient accessible par plusieurs mesures. Cette étape ne remplace pas les précédentes ; elle ajoute une manière de vérifier des liens entre ce que différents instruments reçoivent du ciel.",
+        "exhibit_ids": [
+          "neutron-stars-2017"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Hanford représente un seul élément du réseau d'observatoires mobilisé.",
+        "sources": [
+          "https://www.ligo.caltech.edu/page/press-release-gw170817",
+          "https://www.ligo.caltech.edu/MIT/news/ligo20171016"
+        ],
+        "source_line": "Documents : LIGO-Virgo, annonce GW170817 et suivi mondial."
+      },
+      {
+        "id": "seeing-invisible-step-9",
+        "order": 9,
+        "title": "Assembler l'anneau orange",
+        "text": "L'image dévoilée en avril 2019 repose sur des observations radio de 2017. Plusieurs télescopes ont enregistré leurs données pendant la même campagne. Les équipes les combinent pour reconstruire les abords du trou noir au centre de Messier quatre-vingt-sept. L'anneau orange n'est donc pas le résultat d'une visite rapprochée. Les couleurs servent à présenter des mesures radio. Au centre, la région sombre n'est pas une surface solide. Regarder la différence de luminosité entre le haut et le bas aide à lire l'image sans la transformer en photographie ordinaire d'une planète.",
+        "exhibit_ids": [
+          "black-hole-image-2019"
+        ],
+        "image": {
+          "id": "m87-ring",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/960px-Black_hole_-_Messier_87.jpg",
+          "credit": "Event Horizon Telescope Collaboration",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "alt_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "description_longue": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "description_longue_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "la partie basse de l'anneau, plus lumineuse",
+          "detail_en": "the brighter lower part of the ring"
+        },
+        "image_caption": "Image EHT publiée en 2019 à partir de mesures de 2017.",
+        "sources": [
+          "https://www.eso.org/public/images/eso1907a/",
+          "https://www.hq.eso.org/public/news/eso1907/"
+        ],
+        "source_line": "Documents : collaboration EHT, présentation de l'image et communiqué ESO."
+      },
+      {
+        "id": "seeing-invisible-step-10",
+        "order": 10,
+        "title": "Trois chemins vers une preuve",
+        "text": "Nous terminons avec trois objets qui ont des fonctions différentes. L'échafaudage montre la construction d'un détecteur. La ligne blanche montre une partie d'un instrument de mesure. L'anneau montre une reconstruction issue d'observations radio. Les appeler simplement trois photos de découvertes effacerait ce qui les rend utiles. Chaque image doit garder sa date, son crédit et sa légende. Le visiteur peut alors revenir aux données et aux publications sans demander à une couleur de prouver davantage qu'elle ne peut montrer. Voir l'invisible demande aussi d'apprendre à décrire exactement ce qui est visible.",
+        "exhibit_ids": [
+          "higgs-2012",
+          "ligo-announcement-2016",
+          "black-hole-image-2019"
+        ],
+        "image": {
+          "id": "m87-ring",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/960px-Black_hole_-_Messier_87.jpg",
+          "credit": "Event Horizon Telescope Collaboration",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "alt_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "description_longue": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "description_longue_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "la partie basse de l'anneau, plus lumineuse",
+          "detail_en": "the brighter lower part of the ring"
+        },
+        "image_caption": "L'anneau est une représentation scientifique ; sa légende fait partie de la lecture.",
+        "sources": [
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search",
+          "https://www.ligo.caltech.edu/page/press-release-gw150914",
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf",
+          "https://www.eso.org/public/images/eso1907a/",
+          "https://www.hq.eso.org/public/news/eso1907/"
+        ],
+        "source_line": "Documents : sources primaires CERN, LIGO-Virgo et EHT liées aux trois objets."
+      }
+    ]
   }
 ]
