@@ -360,6 +360,93 @@ a {
 }
 
 /* ------------------------------------------------------------------ */
+/* Fog-reveal on exhibit cards (room pages): blur + "click to discover"
+   veil, cleared by a label+checkbox pair. Pure CSS, no JS, no API.
+   ------------------------------------------------------------------ */
+
+.fog-card {
+  position: relative;
+  display: flex;
+}
+
+.fog-card .card {
+  flex: 1;
+}
+
+/* wrapper so the blur applies to content only, not the overlay */
+.card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  transition: filter 0.45s ease;
+}
+
+/* visually hidden but still focusable (keyboard: Tab + Space) */
+.fog-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.fog-toggle:not(:checked) ~ .card .card-inner {
+  filter: blur(7px);
+}
+
+.fog-toggle:checked ~ .card .card-inner {
+  filter: none;
+}
+
+/* the veil itself: a label that toggles the checkbox on click/tap */
+.fog-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: var(--radius);
+  background: rgba(255, 253, 250, 0.5);
+  transition: opacity 0.45s ease;
+}
+
+.fog-toggle:checked ~ .fog-screen {
+  opacity: 0;
+  pointer-events: none;   /* after reveal, clicks pass through to the card */
+}
+
+.fog-hint {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--link);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 650;
+  font-size: 0.92rem;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.fog-screen:hover .fog-hint {
+  background: var(--badge-bg);
+  transform: translateY(-1px);
+}
+
+/* keyboard focus: ring shows on the veil while fogged, on the card after */
+.fog-toggle:focus-visible ~ .fog-screen {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.fog-toggle:focus-visible:checked ~ .card {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
 /* Footer + responsive + reduced motion                                */
 /* ------------------------------------------------------------------ */
 
@@ -380,7 +467,8 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }
-  .card, .btn, .read-more::after, .back-link::before { transition: none; }
+  .card, .btn, .read-more::after, .back-link::before,
+  .card-inner, .fog-screen, .fog-hint { transition: none; }
   .card:hover { transform: none; }
   .card:active { transform: none; }
   .btn:hover { transform: none; }

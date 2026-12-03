@@ -118,15 +118,30 @@ function RoomPage() {
 
       <div className="card-grid">
         {exhibitsState.data.map((ex, index) => (
-          <Link key={ex.id} to={`/exhibit/${ex.id}`} className="card card-exhibit">
-            <div className="card-top">
-              <span className="catalog-no">{catalogNo(index)}</span>
-              <span className="badge">{ex.year}</span>
-            </div>
-            <h2>{ex.name}</h2>
-            <p className="card-summary">{ex.summary}</p>
-            <span className="read-more">Lire la suite</span>
-          </Link>
+          <div key={ex.id} className="fog-card">
+            {/* Fog-reveal: pure CSS label+checkbox, no backend state.
+                Tab to the checkbox (focus ring on the veil), Space to reveal. */}
+            <input
+              type="checkbox"
+              id={`fog-${ex.id}`}
+              className="fog-toggle"
+              aria-label={`Découvrir : ${ex.name}`}
+            />
+            <Link to={`/exhibit/${ex.id}`} className="card card-exhibit">
+              <div className="card-inner">
+                <div className="card-top">
+                  <span className="catalog-no">{catalogNo(index)}</span>
+                  <span className="badge">{ex.year}</span>
+                </div>
+                <h2>{ex.name}</h2>
+                <p className="card-summary">{ex.summary}</p>
+                <span className="read-more">Lire la suite</span>
+              </div>
+            </Link>
+            <label htmlFor={`fog-${ex.id}`} className="fog-screen">
+              <span className="fog-hint">Cliquez pour découvrir</span>
+            </label>
+          </div>
         ))}
       </div>
     </>
