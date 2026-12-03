@@ -880,7 +880,7 @@ main.container {
 .meta-card {
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-top: 3px solid var(--room-c);
+  border-top: 3px solid var(--ex-c, var(--room-c));
   border-radius: var(--radius);
   padding: 1.1rem 1.2rem;
   position: sticky;
@@ -901,9 +901,9 @@ main.container {
   padding: 0.65rem 0.9rem;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
-.btn-carnet:hover { border-color: var(--room-c); color: var(--room-c); transform: translateY(-1px); }
+.btn-carnet:hover { border-color: var(--ex-c, var(--room-c)); color: var(--ex-c, var(--room-c)); transform: translateY(-1px); }
 .btn-carnet:active { transform: scale(0.98); transition-duration: 0.05s; }
-.btn-carnet-saved { border-color: var(--room-c); color: var(--room-c); }
+.btn-carnet-saved { border-color: var(--ex-c, var(--room-c)); color: var(--ex-c, var(--room-c)); }
 .btn-carnet-saved::before { content: "✓ "; }
 
 .meta-card dt {
@@ -914,6 +914,7 @@ main.container {
   margin-top: 0.85rem;
 }
 .meta-card dd { margin: 0.1rem 0 0; font-size: 1rem; }
+.meta-card dd a { color: var(--ex-c, var(--room-c)); }
 
 /* prev / next with thumbnails */
 .siblings {
@@ -938,7 +939,7 @@ main.container {
   transition: border-color 0.12s ease, transform 0.12s ease;
 }
 
-.sib-item:hover { border-color: var(--room-c); transform: translateY(-1px); }
+.sib-item:hover { border-color: var(--ex-c, var(--room-c)); transform: translateY(-1px); }
 .sib-item .exhibit-visual { flex: none; width: 7.5rem; }
 
 .sib-label {
@@ -1199,7 +1200,7 @@ main.container {
   transform: rotate(var(--tilt));
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
-.carnet-card:hover { border-color: var(--room-c); transform: rotate(var(--tilt)) translateY(-3px); }
+.carnet-card:hover { border-color: var(--ex-c, var(--room-c)); transform: rotate(var(--tilt)) translateY(-3px); }
 .carnet-card:active { transform: rotate(var(--tilt)) scale(0.98); transition-duration: 0.05s; }
 .carnet-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
@@ -1213,7 +1214,7 @@ main.container {
 }
 .carnet-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .carnet-card-room {
-  color: var(--room-c);
+  color: var(--ex-c, var(--room-c));
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1233,6 +1234,8 @@ main.container {
 }
 .carnet-empty-title { font-family: var(--serif); font-size: 1.4rem; margin: 0; }
 .carnet-empty p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+.fog-card:hover .card { border-color: var(--ex-c, var(--room-c)); }
 
 /* ------------------------------------------------------------------ */
 /* Fog-reveal (behavior unchanged)                                     */
