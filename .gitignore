@@ -11,6 +11,7 @@ backend/.env
 
 # Coverage
 coverage.xml
+.coverage
 frontend/coverage/
 
 # Logs

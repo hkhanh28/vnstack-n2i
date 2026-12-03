@@ -103,9 +103,6 @@ async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
 # Not implemented yet — return 501 per step-1 scope (built in later steps)
 # --------------------------------------------------------------------------- #
 
-_NOT_IMPLEMENTED = ["/collection", "/wheel", "/quiz"]
-
-
 @app.post("/collection")
 def collection_add() -> None:
     raise HTTPException(status_code=501, detail="not implemented")

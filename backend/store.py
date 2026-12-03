@@ -15,6 +15,7 @@ directory), so imports are plain `import store`, not package-relative.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -103,7 +104,6 @@ def valid_exhibit_ids() -> frozenset[str]:
 
 def keyword_score(question: str) -> list[tuple[int, dict[str, Any]]]:
     """Score exhibits by how many question keywords appear in name+summary."""
-    import re
     stopwords = {"et", "ou", "le", "la", "les", "un", "une", "des", "de", "du",
                  "en", "au", "aux", "pour", "sur", "dans", "avec", "que", "qui",
                  "est", "quoi", "comment", "parle", "moi", "ton", "ta", "tes"}
@@ -149,9 +149,7 @@ def keyword_answer(question: str) -> dict[str, Any]:
 # Visitor collections (shared by MCP tools; REST /collection still 501)
 # --------------------------------------------------------------------------- #
 
-import re as _re
-
-_SESSION_RE = _re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 _SESSIONS: dict[str, set[str]] = {}
 
 
