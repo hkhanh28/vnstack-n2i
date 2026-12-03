@@ -19,10 +19,14 @@ client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
-def _clean_state():
+def _clean_state(monkeypatch):
+    """Deterministic caps and a well-known env for every test."""
     store._SESSIONS.clear()
     ai_client._calls_today = 0
+    ai_client._day_key = None
     ai_client._minute_buckets.clear()
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("OPENROUTER_MODEL", "deepseek/deepseek-v4-flash-0731")
     yield
     store._SESSIONS.clear()
     ai_client._minute_buckets.clear()
