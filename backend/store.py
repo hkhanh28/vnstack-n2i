@@ -143,3 +143,40 @@ def keyword_answer(question: str) -> dict[str, Any]:
         "confidence": "medium" if best >= 2 else "low",
         "exhibit_ids": ids,
     }
+
+
+# --------------------------------------------------------------------------- #
+# Visitor collections (shared by MCP tools; REST /collection still 501)
+# --------------------------------------------------------------------------- #
+
+import re as _re
+
+_SESSION_RE = _re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_SESSIONS: dict[str, set[str]] = {}
+
+
+def validate_session_id(session_id: str) -> str:
+    """Session ids: 1-64 chars of letters, digits, underscore or hyphen."""
+    if not isinstance(session_id, str) or not _SESSION_RE.fullmatch(session_id):
+        raise ValueError(
+            "session_id must be 1-64 characters using only letters, digits, '_' or '-'"
+        )
+    return session_id
+
+
+def add_to_collection(session_id: str, exhibit_id: str) -> int:
+    """Add an exhibit to a session's collection (idempotent per exhibit).
+
+    Returns the collection size. Raises ValueError on invalid input.
+    """
+    validate_session_id(session_id)
+    if not isinstance(exhibit_id, str) or exhibit_id not in valid_exhibit_ids():
+        raise ValueError(f"unknown exhibit_id: {exhibit_id}")
+    _SESSIONS.setdefault(session_id, set()).add(exhibit_id)
+    return len(_SESSIONS[session_id])
+
+
+def get_collection(session_id: str) -> dict[str, Any]:
+    """Read a session's collection (contract shape {exhibit_ids, tokens})."""
+    validate_session_id(session_id)
+    return {"exhibit_ids": sorted(_SESSIONS.get(session_id, set())), "tokens": 0}
