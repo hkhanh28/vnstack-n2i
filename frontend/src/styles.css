@@ -1156,6 +1156,76 @@ main.container {
 .how-it-works section p { margin: 0; }
 
 /* ------------------------------------------------------------------ */
+/* Carnet: the visitor's memory notebook (scrapbook)                   */
+/* ------------------------------------------------------------------ */
+
+.carnet-page { max-width: 64rem; margin: 0 auto; }
+.carnet-head { margin-bottom: 1.6rem; }
+.carnet-note { color: var(--muted); margin: 0.6rem 0 0; }
+.carnet-actions { margin-top: 1rem; }
+
+.carnet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  padding: 1.4rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.carnet-card {
+  flex: 0 0 15.5rem;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(14, 17, 22, 0.035) 0 1px, transparent 1px 26px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 0.8rem;
+  text-decoration: none;
+  color: var(--text);
+  transform: rotate(var(--tilt));
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.carnet-card:hover { border-color: var(--room-c); transform: rotate(var(--tilt)) translateY(-3px); }
+.carnet-card:active { transform: rotate(var(--tilt)) scale(0.98); transition-duration: 0.05s; }
+.carnet-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.vis-carnet { aspect-ratio: 4 / 3; border-radius: calc(var(--radius) - 2px); }
+
+.carnet-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.15rem 0.2rem;
+}
+.carnet-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.carnet-card-room {
+  color: var(--room-c);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.carnet-card-name { font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
+.carnet-card-date { color: var(--muted); font-size: 0.85rem; }
+
+.carnet-empty {
+  max-width: 34rem;
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.carnet-empty-title { font-family: var(--serif); font-size: 1.4rem; margin: 0; }
+.carnet-empty p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+/* ------------------------------------------------------------------ */
 /* Fog-reveal (behavior unchanged)                                     */
 /* ------------------------------------------------------------------ */
 
@@ -1449,4 +1519,25 @@ main.container {
     transform: none;
     transition: none;
   }
+  .carnet-card { transition: none; }
+  .carnet-card:hover, .carnet-card:active { transform: rotate(var(--tilt)); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Print: the carnet becomes a clean paper notebook                    */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  .site-header, .site-footer, .chat-widget, .deco-grain, .deco-fog,
+  .skip-link, .carnet-actions, .back-link { display: none !important; }
+  body { background: #fff; color: #000; }
+  .carnet { border: 0; padding: 0; gap: 1rem; }
+  .carnet-card {
+    break-inside: avoid;
+    transform: none;
+    border-color: #999;
+    background: #fff;
+  }
+  .carnet-card:hover { transform: none; }
+  .carnet-note { color: #000; }
 }

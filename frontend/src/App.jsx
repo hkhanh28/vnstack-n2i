@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage.jsx'
 import RoomPage from './pages/RoomPage.jsx'
 import ExhibitPage from './pages/ExhibitPage.jsx'
 import TourPage from './pages/TourPage.jsx'
+import CarnetPage from './pages/CarnetPage.jsx'
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
@@ -41,6 +42,7 @@ export default function App() {
             <Link to="/" className="nav-link">Frise</Link>
             <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
             <Link to="/salles" className="nav-link">Vue liste</Link>
+            <Link to="/carnet" className="nav-link">Mon carnet</Link>
           </nav>
         </div>
         <div className="container">
@@ -55,6 +57,7 @@ export default function App() {
           <Route path="/exhibit/:id" element={<ExhibitPage />} />
           <Route path="/salles" element={<ListPage />} />
           <Route path="/tour" element={<TourPage />} />
+          <Route path="/carnet" element={<CarnetPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
