@@ -879,6 +879,24 @@ main.container {
 }
 
 .meta-card dl { margin: 0; }
+
+.btn-carnet {
+  margin-top: 1rem;
+  width: 100%;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--text);
+  font-weight: 650;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.65rem 0.9rem;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.btn-carnet:hover { border-color: var(--room-c); color: var(--room-c); transform: translateY(-1px); }
+.btn-carnet:active { transform: scale(0.98); transition-duration: 0.05s; }
+.btn-carnet-saved { border-color: var(--room-c); color: var(--room-c); }
+.btn-carnet-saved::before { content: "✓ "; }
+
 .meta-card dt {
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -1393,6 +1411,7 @@ main.container {
   .spinner { animation: none; }
   .card, .btn, .read-more::after, .back-link::before,
   .card-inner, .fog-screen, .fog-hint,
+  .btn-carnet,
   .chat-toggle, .chat-send { transition: none; }
   .card:hover { transform: none; }
   .card:active { transform: none; }

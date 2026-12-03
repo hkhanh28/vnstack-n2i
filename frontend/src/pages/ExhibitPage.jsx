@@ -1,6 +1,6 @@
 // Exhibit page: full-bleed hero with title overlay, story + impact in a
 // readable column, metadata card, click-to-zoom lightbox, prev/next thumbs.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading } from '../ui.jsx'
@@ -8,6 +8,7 @@ import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import Reveal from '../Reveal.jsx'
+import * as carnetStore from '../carnetStore.js'
 
 export default function ExhibitPage() {
   const { id } = useParams()
@@ -15,18 +16,29 @@ export default function ExhibitPage() {
   const siblings = useFetch(detail.data ? `/exhibits?room=${detail.data.room}` : null)
   const [lightbox, setLightbox] = useState(false)
   const lightboxCloseRef = useRef(null)
+  const heroRef = useRef(null)
+  const carnet = useSyncExternalStore(carnetStore.subscribe, carnetStore.getCarnet)
 
   usePageTitle(detail.status === 'ok' ? detail.data.name : 'Exposition')
 
   useEffect(() => {
     if (!lightbox) return
     const onKey = (e) => {
-      if (e.key === 'Escape') setLightbox(false)
+      if (e.key === 'Escape') {
+        setLightbox(false)
+        heroRef.current?.focus()
+      }
+      if (e.key === 'Tab') e.preventDefault() // the close button is the only focusable node
     }
     window.addEventListener('keydown', onKey)
     lightboxCloseRef.current?.focus()
     return () => window.removeEventListener('keydown', onKey)
   }, [lightbox])
+
+  function closeLightbox() {
+    setLightbox(false)
+    heroRef.current?.focus()
+  }
 
   if (detail.status === 'loading' || detail.status === 'idle') return <Loading />
   if (detail.status === 'error') {
@@ -53,6 +65,7 @@ export default function ExhibitPage() {
       <Reveal className="exhibit-hero-wrap">
         <button
           type="button"
+          ref={heroRef}
           className="exhibit-hero-btn"
           aria-label={`Agrandir l’image de ${data.name}`}
           onClick={() => setLightbox(true)}
@@ -93,6 +106,16 @@ export default function ExhibitPage() {
               <dt>Inventeur</dt>
               <dd>{data.inventor}</dd>
             </dl>
+            <button
+              type="button"
+              className={`btn btn-carnet${carnet[data.id] ? ' btn-carnet-saved' : ''}`}
+              aria-pressed={Boolean(carnet[data.id])}
+              onClick={() => carnetStore.rememberExhibit(data.id)}
+            >
+              {carnet[data.id]
+                ? `Sauvé dans mon carnet · ${carnet[data.id]}`
+                : 'Je me souviens de cet objet'}
+            </button>
           </Reveal>
         </aside>
       </div>
@@ -122,7 +145,7 @@ export default function ExhibitPage() {
             type="button"
             ref={lightboxCloseRef}
             className="lightbox-close"
-            onClick={() => setLightbox(false)}
+            onClick={closeLightbox}
           >
             Fermer <span aria-hidden="true">×</span>
           </button>
