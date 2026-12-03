@@ -4,6 +4,7 @@
 // frontend/public/exhibits/alts.json when present, else the name.
 import { useEffect, useState } from 'react'
 import { roomAccent, roomGradient } from '../museum.js'
+import { sampleAccent } from '../visuals.js'
 
 let altsCache = null
 
@@ -18,20 +19,24 @@ function loadAlts() {
 
 export default function ExhibitVisual({ exhibit, room, className = '', eager = false }) {
   const [failed, setFailed] = useState(false)
+  const [loaded, setLoaded] = useState(false)
   const [altText, setAltText] = useState(exhibit.name)
 
   useEffect(() => {
     let alive = true
+    setFailed(false)
+    setLoaded(false)
+    setAltText(exhibit.name)
     loadAlts().then((map) => {
       if (alive && map[exhibit.id]) setAltText(map[exhibit.id])
     })
     return () => {
       alive = false
     }
-  }, [exhibit.id])
+  }, [exhibit.id, exhibit.name])
 
   const accent = roomAccent(room)
-  const cls = `exhibit-visual ${className}`.trim()
+  const cls = `exhibit-visual ${loaded ? 'image-loaded' : ''} ${className}`.trim()
 
   return (
     <div className={cls} style={{ '--vis-accent': accent }}>
@@ -50,6 +55,11 @@ export default function ExhibitVisual({ exhibit, room, className = '', eager = f
           src={`${import.meta.env.BASE_URL}exhibits/${exhibit.id}.webp`}
           alt={altText}
           loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          width="800"
+          height="600"
+          onLoad={(event) => { setLoaded(true); sampleAccent(event.currentTarget, exhibit.id) }}
+          onDragStart={(event) => event.preventDefault()}
           className="vis-img"
           onError={() => setFailed(true)}
         />

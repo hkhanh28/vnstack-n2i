@@ -1,136 +1,23 @@
-// Room = a corridor: horizontal scroll-snap gallery of framed exhibits.
-// Fog-reveal kept exactly as before, covering the whole frame.
-import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
-import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
+import { useLanguage } from '../language.js'
+import { ErrorState, Loading } from '../ui.jsx'
 import { roomAccent } from '../museum.js'
-import ExhibitVisual from '../components/ExhibitVisual.jsx'
-import Reveal from '../Reveal.jsx'
-import * as revealStore from '../revealStore.js'
-
-function catalogNo(index) {
-  return `N° ${String(index + 1).padStart(2, '0')}`
-}
-
+import GalleryRow from '../components/GalleryRow.jsx'
 export default function RoomPage() {
-  const { id } = useParams()
-  const roomsState = useFetch('/rooms')
-  const exhibitsState = useFetch(`/exhibits?room=${encodeURIComponent(id)}`)
-  const corridorRef = useRef(null)
-  const wallRef = useRef(null)
-  const [reduced] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-
-  const room = roomsState.status === 'ok'
-    ? roomsState.data.find((r) => r.id === id) || null
-    : null
-
-  usePageTitle(room ? room.name : `Salle ${id}`)
-
-  const anyLoading = roomsState.status === 'loading' || exhibitsState.status === 'loading'
-  const errorState = exhibitsState.status === 'error'
-    ? exhibitsState
-    : roomsState.status === 'error' ? roomsState : null
-
-  if (anyLoading) return <Loading />
-  if (errorState) {
-    return <ErrorState message={errorState.error} onRetry={() => { roomsState.retry(); exhibitsState.retry() }} />
-  }
-
-  const accent = roomAccent(id)
-  const list = exhibitsState.data
-
-  function onScroll() {
-    if (reduced || !wallRef.current || !corridorRef.current) return
-    wallRef.current.style.transform =
-      `translateX(${-corridorRef.current.scrollLeft * 0.3}px)`
-  }
-
-  function step(dir) {
-    const el = corridorRef.current
-    if (!el) return
-    const frames = el.querySelectorAll('.frame')
-    if (!frames.length) return
-    const current = Math.round(el.scrollLeft / Math.max(1, frames[0].offsetWidth))
-    const target = frames[Math.min(frames.length - 1, Math.max(0, current + dir))]
-    target?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' })
-  }
-
-  function onCorridorKeyDown(e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
-  }
-
-  return (
-    <>
-      <Link to="/" className="back-link">Retour à l’accueil</Link>
-      <h1>{room ? room.name : id}</h1>
-      {room && <p className="lead">{room.description}</p>}
-
-      {list.length === 0 && (
-        <p>Aucune exposition dans cette salle pour le moment.</p>
-      )}
-
-      {list.length > 0 && (
-        <Reveal className="corridor-block">
-          <div
-            className="corridor"
-            ref={corridorRef}
-            tabIndex={0}
-            aria-label={`Couloir de la salle ${room ? room.name : id} : ${pluralExhibits(list.length)}. Utilisez les flèches pour parcourir.`}
-            onScroll={onScroll}
-            onKeyDown={onCorridorKeyDown}
-            style={{ '--room-c': accent }}
-          >
-            <div className="corridor-wall" ref={wallRef} aria-hidden="true" />
-
-            {list.map((ex, index) => (
-              <div key={ex.id} className="frame fog-card">
-                {/* Fog-reveal: pure CSS label+checkbox, no backend state.
-                    Tab to the checkbox (focus ring on the veil), Space to reveal. */}
-                <input
-                  type="checkbox"
-                  id={`fog-${ex.id}`}
-                  className="fog-toggle"
-                  aria-label={`Découvrir : ${ex.name}`}
-                  onChange={(e) => {
-                    if (e.target.checked) revealStore.revealExhibit(ex.id)
-                  }}
-                />
-                <Link to={`/exhibit/${ex.id}`} className="card card-exhibit">
-                  <div className="card-inner">
-                    <ExhibitVisual exhibit={ex} room={id} className="vis-frame" />
-                    <div className="card-top frame-meta">
-                      <span className="catalog-no">{catalogNo(index)}</span>
-                      <span className="badge">{ex.year}</span>
-                    </div>
-                    <h2>{ex.name}</h2>
-                    <p className="card-summary">{ex.summary}</p>
-                    <span className="read-more">Lire la suite</span>
-                  </div>
-                </Link>
-                <label htmlFor={`fog-${ex.id}`} className="fog-screen">
-                  <span className="fog-hint">Cliquez pour découvrir</span>
-                </label>
-              </div>
-            ))}
-          </div>
-
-          <div className="corridor-arrows">
-            <button type="button" className="corridor-arrow" onClick={() => step(-1)}>
-              <span aria-hidden="true">←</span>
-              <span className="visually-hidden">Exposition précédente</span>
-            </button>
-            <button type="button" className="corridor-arrow" onClick={() => step(1)}>
-              <span aria-hidden="true">→</span>
-              <span className="visually-hidden">Exposition suivante</span>
-            </button>
-          </div>
-        </Reveal>
-      )}
-    </>
-  )
+  const { id } = useParams(), rooms = useFetch('/rooms'), exhibits = useFetch(`/exhibits?room=${encodeURIComponent(id)}`)
+  const language = useLanguage(), room = rooms.data?.find((r) => r.id === id)
+  usePageTitle(room?.name || 'Salle du musée')
+  if (rooms.status === 'loading' || exhibits.status === 'loading') return <Loading />
+  const error = rooms.status === 'error' ? rooms : exhibits.status === 'error' ? exhibits : null
+  if (error) return <ErrorState message={error.error} onRetry={() => { rooms.retry(); exhibits.retry() }} />
+  if (!room) return <><h1>Cette salle s’est égarée.</h1><Link to="/salles">Retrouver les salles</Link></>
+  return <article className="room-page" style={{ '--room-c': roomAccent(id) }}>
+    <header className="room-hero"><img src={`${import.meta.env.BASE_URL}rooms/${id}.webp`} alt="" width="1600" height="900" decoding="async" />
+      <div><Link to="/">Le musée</Link><span className="eyebrow">{exhibits.data.length} souvenirs à restituer</span><h1 lang={language}>{room.name}</h1></div></header>
+    <p className="room-intro" lang={language}>{room.description}</p>
+    <h2>Le corridor des souvenirs</h2><p>Un regard suffit parfois à retrouver ce que l’on croyait perdu.</p>
+    {exhibits.data.length ? <GalleryRow exhibits={exhibits.data} rooms={rooms.data} corridor /> : <p>Les objets de cette salle attendent leur retour. <Link to="/salles">Retrouver les autres souvenirs</Link>.</p>}
+  </article>
 }

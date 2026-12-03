@@ -4,6 +4,7 @@
 // the memory simply renders as 0 without breaking the page.
 const KEY = 'vnstack.revealed'
 const listeners = new Set()
+let sessionIds = []
 
 export function getRevealedIds() {
   try {
@@ -13,7 +14,7 @@ export function getRevealedIds() {
       ? parsed.filter((x) => typeof x === 'string')
       : []
   } catch {
-    return []
+    return sessionIds
   }
 }
 
@@ -21,6 +22,7 @@ export function revealExhibit(id) {
   const ids = getRevealedIds()
   if (!ids.includes(id)) {
     ids.push(id)
+    sessionIds = ids
     try {
       window.localStorage.setItem(KEY, JSON.stringify(ids))
     } catch {

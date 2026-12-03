@@ -1259,7 +1259,7 @@ main.container {
   opacity: 0;
 }
 
-.fog-toggle:not(:checked) ~ .card .card-inner { filter: blur(7px); }
+.fog-toggle:not(:checked) ~ .card .card-inner { filter: none; }
 .fog-toggle:checked ~ .card .card-inner { filter: none; }
 
 .fog-screen {
