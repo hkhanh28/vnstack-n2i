@@ -6,7 +6,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U01 — Added validate_data.py, manifest.json, and ten licensed, visually inspected image records in frontend/public/data; partial check: zero errors.
 - DONE U02 — Ten bilingual historical records (2006–2010) in milestones.json; sources, all registers, image captions and rights; zero partial validation errors.
 - DONE U03 — Ten further records (2011–2014), bringing milestones.json to 20; 26 inspected images; zero partial validation errors.
-- TODO U04 — Historical objects 2015–2017, ten bilingual records and four reading registers.
+- DONE U04 — Ten records (2015–2017), bringing milestones.json to 30; dates of detection/publication and landing/reflight distinguished; zero partial validation errors.
 - TODO U05 — Historical objects 2018–2020, ten bilingual records and four reading registers.
 - TODO U06 — Historical objects 2020–2022, ten bilingual records and four reading registers.
 - TODO U07 — Historical objects 2023–2026, ten bilingual records and four reading registers.
@@ -41,3 +41,4 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - U02: 21 image records individually viewed; NIH credit expanded to National Eye Institute. Validator negative probes reject malformed JSON, duplicate keys, missing fields, missing image credits, banned words and incomplete totals. No frontend/src or backend edits.
 - U01 pushed successfully as 3f89816 to origin/content/autonomous-museum.
 - U02 pushed as a7e1668. U03 distinguishes US survey populations, 2012 laboratory CRISPR from treatment, and Rosetta arrival from Philae landing; captions date later diagrams explicitly.
+- U03 pushed as 4fbbf5b. An automatic publication review initially rejected a combined commit/push command. Verified the existing remote and the explicit push instruction at work-order lines 40 and 190; reviewed retry succeeded.
