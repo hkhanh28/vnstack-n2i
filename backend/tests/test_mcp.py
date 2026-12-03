@@ -19,7 +19,10 @@ def test_mcp_search_exhibits_matches_rest():
 def test_mcp_search_with_room():
     mcp = store.search_exhibits(room="energy")
     assert all(e["room"] == "energy" for e in mcp)
-    assert {e["id"] for e in mcp} == {"solar-skin", "fusion-pebble", "tidal-lattice"}
+    assert {e["id"] for e in mcp} == {
+        "solar-skin", "fusion-pebble", "tidal-lattice",
+        "four-du-soir", "lampe-a-manivelle", "batterie-du-quartier",
+    }
 
 
 def test_mcp_get_exhibit_full_detail():
@@ -33,7 +36,7 @@ def test_mcp_get_exhibit_full_detail():
 def test_mcp_list_rooms():
     rooms = store.list_rooms()
     ids = {r["id"] for r in rooms}
-    assert {"energy", "robotics", "transport", "health", "computing"} <= ids
+    assert ids == {"energy", "health", "space", "society", "nature", "culture"}
     assert all("exhibit_count" in r for r in rooms)
 
 
