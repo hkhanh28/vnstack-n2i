@@ -477,18 +477,19 @@ a { color: var(--link); }
 .plan-room-link { outline: none; }
 
 .plan-room:hover .plan-room-shape,
-.plan-room:focus-visible .plan-room-shape {
+.plan-room a:focus-visible .plan-room-shape {
   opacity: 1;
   stroke-width: 3.5;
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--room-c) 55%, transparent));
 }
 
 .plan-room:hover .plan-room-name,
-.plan-room:focus-visible .plan-room-name { fill: var(--room-c); }
+.plan-room a:focus-visible .plan-room-name { fill: var(--room-c); }
 
-.plan-room:focus-visible .plan-room-shape {
-  stroke: var(--focus);
-  stroke-width: 4;
+.plan-room a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+  border-radius: 8px;
 }
 
 .plan-tip-holder { overflow: visible; pointer-events: none; }
@@ -513,7 +514,7 @@ a { color: var(--link); }
 .plan-tip span { color: var(--muted); line-height: 1.4; }
 
 .plan-room:hover .plan-tip,
-.plan-room:focus-visible .plan-tip {
+.plan-room a:focus-visible .plan-tip {
   opacity: 1;
   transform: none;
 }
