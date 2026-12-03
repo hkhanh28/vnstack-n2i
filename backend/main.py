@@ -11,18 +11,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="VNStack Backend", version="0.1.0")
 
-# Origins allowed to call this backend in development.
-# Production origin comes from the VITE_API_URL-style env var if set.
-ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    os.environ.get("FRONTEND_URL", ""),
-    # strip trailing slash if present
-]
+# Origins allowed to call this backend.
+# Read from CORS_ORIGINS (comma-separated). If unset, default to the dev server.
+def _load_origins() -> list[str]:
+    raw = os.environ.get("CORS_ORIGINS", "http://localhost:5173")
+    return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+
+ALLOWED_ORIGINS = _load_origins()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o for o in ALLOWED_ORIGINS if o],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
