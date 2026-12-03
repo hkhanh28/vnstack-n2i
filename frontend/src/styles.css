@@ -1,0 +1,387 @@
+/* VNStack — Le Musée des Réussites de l’Humanité
+   Design: minimalist museum catalog (save-the-sounds whitespace,
+   britishmuseum catalog cards), tactile CSS-only interactions (neal.fun). */
+
+:root {
+  --bg: #fffdfa;            /* warm white, no heavy backgrounds */
+  --surface: #ffffff;
+  --text: #1c1f24;          /* ~15:1 on white */
+  --muted: #5a5f66;         /* ~7:1 on white */
+  --accent: #143a5c;        /* deep navy, used sparingly */
+  --accent-text: #ffffff;
+  --link: #0b4f8a;          /* ~7.5:1 on white */
+  --border: #e5e0d6;
+  --badge-bg: #edf3f8;
+  --badge-text: #0b4f8a;
+  --focus: #d97706;         /* amber outline, visible on every surface */
+  --error-bg: #fdecea;
+  --error-text: #8f1d1d;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Skip link: hidden until keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 var(--radius) 0;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Minimal white header, no heavy block */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  min-height: 3.6rem;
+}
+
+.site-brand {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+.site-brand:hover {
+  color: var(--link);
+}
+
+main.container {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+  min-height: 62vh;
+}
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+}
+
+h2 {
+  font-size: 1.12rem;
+  margin: 0 0 0.35rem;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 1.75rem;
+  max-width: 56ch;
+}
+
+a {
+  color: var(--link);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards: museum catalog grid                                          */
+/* ------------------------------------------------------------------ */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.4rem 1.15rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.card:hover {
+  border-color: var(--link);
+  box-shadow: 0 6px 18px rgba(28, 31, 36, 0.07);
+  transform: translateY(-2px);
+}
+
+/* tactile: instant press feedback */
+.card:active {
+  transform: scale(0.98);
+  transition-duration: 0.05s;
+}
+
+.card h2 {
+  color: var(--text);
+  margin: 0;
+}
+
+.card-summary {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* catalog index number, e.g. "N° 01" */
+.catalog-no {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* year / count pill */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 999px;
+  padding: 0.14rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* the one clear action on each card */
+.read-more {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  color: var(--link);
+  font-weight: 650;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.read-more::after {
+  content: "→";
+  transition: transform 0.12s ease;
+}
+
+.card:hover .read-more::after,
+.card:focus-visible .read-more::after {
+  transform: translateX(3px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Exhibit detail: museum catalog page                                 */
+/* ------------------------------------------------------------------ */
+
+.exhibit {
+  max-width: 46rem;   /* reading measure for long text */
+  margin: 0 auto;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+
+.title-row h1 {
+  margin: 0;
+  font-size: 2.1rem;
+}
+
+.exhibit .lead {
+  margin-bottom: 0;
+  font-size: 1.08rem;
+}
+
+.exhibit section {
+  margin-top: 2.1rem;
+}
+
+.exhibit h2 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.exhibit section p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* States, buttons, back links                                         */
+/* ------------------------------------------------------------------ */
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin: 1rem 0;
+}
+
+.state p {
+  margin: 0.2rem 0;
+}
+
+.state-title {
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.state-detail {
+  color: var(--muted);
+}
+
+.state-error {
+  border-color: #e8b4ae;
+  background: var(--error-bg);
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.state-error .state-detail {
+  color: var(--error-text);
+}
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.55rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.12s ease, transform 0.12s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: 0.05s;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  color: var(--link);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.back-link::before {
+  content: "←";
+  margin-right: 0.35rem;
+  display: inline-block;
+  transition: transform 0.12s ease;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.back-link:hover::before {
+  transform: translateX(-3px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer + responsive + reduced motion                                */
+/* ------------------------------------------------------------------ */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 1.25rem 0 1.75rem;
+}
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.55rem; }
+  .title-row h1 { font-size: 1.7rem; }
+  .container { padding: 0 0.9rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  main.container { padding-top: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+  .card, .btn, .read-more::after, .back-link::before { transition: none; }
+  .card:hover { transform: none; }
+  .card:active { transform: none; }
+  .btn:hover { transform: none; }
+}

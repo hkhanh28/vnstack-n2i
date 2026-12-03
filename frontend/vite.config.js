@@ -7,5 +7,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    // WSL + /mnt/c: the native file watcher misses edits on the Windows
+    // mount (stale dev server). Polling keeps HMR reliable tonight.
+    watch: {
+      usePolling: true,
+      interval: 300,
+    },
   },
 })

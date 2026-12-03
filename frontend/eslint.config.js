@@ -21,6 +21,7 @@ export default [
       ...react.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
       "react/react-in-jsx-scope": "off", // Vite uses the automatic JSX runtime
+      "react/prop-types": "off", // project uses no prop-types dependency (deliberate: few deps)
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },

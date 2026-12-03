@@ -1,0 +1,31 @@
+import { useCallback, useEffect, useState } from 'react'
+import { fetchJson } from './api.js'
+
+// Load one endpoint with loading / ok / error states and a retry() trigger.
+// Never leaves the page blank: there is always a state to render.
+export function useFetch(path) {
+  const [state, setState] = useState({ status: 'loading', data: null, error: '' })
+  const [tick, setTick] = useState(0)
+  const retry = useCallback(() => setTick((t) => t + 1), [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    let alive = true
+    setState({ status: 'loading', data: null, error: '' })
+    fetchJson(path, { signal: controller.signal })
+      .then((data) => {
+        if (alive) setState({ status: 'ok', data, error: '' })
+      })
+      .catch((err) => {
+        if (alive && err.name !== 'AbortError') {
+          setState({ status: 'error', data: null, error: err.message })
+        }
+      })
+    return () => {
+      alive = false
+      controller.abort()
+    }
+  }, [path, tick])
+
+  return { ...state, retry }
+}
