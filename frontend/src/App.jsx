@@ -4,6 +4,7 @@ import { ErrorState, Loading, pluralExhibits } from './ui.jsx'
 import ChatWidget from './ChatWidget.jsx'
 import { usePageTitle } from './usePageTitle.js'
 import ListPage from './pages/ListPage.jsx'
+import HomePage from './pages/HomePage.jsx'
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
@@ -48,42 +49,6 @@ export default function App() {
 
 function catalogNo(index) {
   return `N° ${String(index + 1).padStart(2, '0')}`
-}
-
-// --------------------------------------------------------------------------- //
-// Home (replaced in step 3 by the floor plan)
-// --------------------------------------------------------------------------- //
-
-function HomePage() {
-  usePageTitle('Le Musée des Réussites de l’Humanité')
-  const { status, data, error, retry } = useFetch('/rooms')
-
-  return (
-    <>
-      <h1>Le Musée des Réussites de l’Humanité</h1>
-      <p className="lead">
-        Un parcours à travers les grandes réussites de l’humanité, d’hier et de demain.
-        Choisissez une salle pour explorer ses expositions.
-      </p>
-
-      {status === 'loading' && <Loading />}
-      {status === 'error' && <ErrorState message={error} onRetry={retry} />}
-      {status === 'ok' && data.length === 0 && (
-        <p>Aucune salle pour le moment.</p>
-      )}
-      {status === 'ok' && data.length > 0 && (
-        <div className="card-grid">
-          {data.map((room) => (
-            <Link key={room.id} to={`/room/${room.id}`} className="card card-room">
-              <h2>{room.name}</h2>
-              <span className="badge">{pluralExhibits(room.exhibit_count)}</span>
-              <p className="card-summary">{room.description}</p>
-            </Link>
-          ))}
-        </div>
-      )}
-    </>
-  )
 }
 
 // --------------------------------------------------------------------------- //

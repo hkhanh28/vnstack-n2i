@@ -1,0 +1,58 @@
+// Shared exhibit image with a never-broken fallback.
+// Alt text: frontend/public/exhibits/alts.json when present, else the name.
+import { useEffect, useState } from 'react'
+import { API_URL } from '../api.js'
+import { roomAccent, roomGradient } from '../museum.js'
+
+let altsCache = null
+
+function loadAlts() {
+  if (!altsCache) {
+    altsCache = fetch(`${import.meta.env.BASE_URL}exhibits/alts.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}))
+  }
+  return altsCache
+}
+
+export default function ExhibitVisual({ exhibit, room, className = '', eager = false }) {
+  const [failed, setFailed] = useState(false)
+  const [altText, setAltText] = useState(exhibit.name)
+
+  useEffect(() => {
+    let alive = true
+    loadAlts().then((map) => {
+      if (alive && map[exhibit.id]) setAltText(map[exhibit.id])
+    })
+    return () => {
+      alive = false
+    }
+  }, [exhibit.id])
+
+  const accent = roomAccent(room)
+  const cls = `exhibit-visual ${className}`.trim()
+
+  return (
+    <div className={cls} style={{ '--vis-accent': accent }}>
+      {failed ? (
+        <div className="vis-fallback" role="img" aria-label={altText}
+             style={{ background: roomGradient(room), color: accent }}>
+          <svg viewBox="0 0 48 48" aria-hidden="true" className="vis-glyph">
+            <path d="M8 40v-14c0-8.8 7.2-16 16-16s16 7.2 16 16v14"
+                  fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M4 40h40" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+          <span className="vis-fallback-name">{exhibit.name}</span>
+        </div>
+      ) : (
+        <img
+          src={`${API_URL}${exhibit.image}`}
+          alt={altText}
+          loading={eager ? 'eager' : 'lazy'}
+          className="vis-img"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  )
+}
