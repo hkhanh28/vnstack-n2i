@@ -62,7 +62,6 @@ largeur nulle : chaque ligne fait au plus 80 caractères visibles.
 Sur le site Vercel, les réponses terminales sont servies depuis la racine du site
 (rewrite par `User-Agent` dans `frontend/vercel.json`) : un navigateur voit le
 site, `curl` voit le musée. Les autres chemins gardent le comportement SPA.
-Sujet : https://www.nuitdelinfo.com/
 
 ### Garder le backend éveillé
 

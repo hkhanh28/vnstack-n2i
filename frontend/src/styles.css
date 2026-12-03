@@ -61,6 +61,15 @@
   transition: width 0.4s ease;
 }
 
+.memory-collective {
+  flex: none;
+  white-space: nowrap;
+  color: var(--dust);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.12rem 0.6rem;
+}
+
 .site-nav {
   display: flex;
   align-items: center;

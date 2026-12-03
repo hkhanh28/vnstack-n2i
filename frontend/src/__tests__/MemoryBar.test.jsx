@@ -1,16 +1,31 @@
-// Component test for the memory progress bar (header).
+// Component tests for the memory bars (personal + collective in the header).
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import MemoryBar from '../components/MemoryBar.jsx'
 
-afterEach(cleanup)
+// Mock the data hooks: /exhibits returns 36 cards, /memory returns the
+// collective counter; memoryMode.error simulates an unreachable API.
+const { mockUseFetch, memoryMode } = vi.hoisted(() => {
+  const memoryMode = { error: false }
+  const mockUseFetch = (url) => {
+    if (url === '/memory') {
+      return memoryMode.error
+        ? { status: 'error', error: 'api down' }
+        : { status: 'ok', data: { count: 3, total: 36 } }
+    }
+    return {
+      status: 'ok',
+      data: Array.from({ length: 36 }, (_, i) => ({ id: `exhibit-${i}` })),
+    }
+  }
+  return { mockUseFetch, memoryMode }
+})
 
 vi.mock('../hooks.js', () => ({
-  useFetch: () => ({
-    status: 'ok',
-    data: Array.from({ length: 36 }, (_, i) => ({ id: `exhibit-${i}` })),
-  }),
+  useFetch: (url) => mockUseFetch(url),
 }))
+
+afterEach(cleanup)
 
 describe('MemoryBar', () => {
   it('renders 0 % when the memory is empty', () => {
@@ -39,6 +54,24 @@ describe('MemoryBar', () => {
       expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('0')
     } finally {
       Storage.prototype.getItem = originalGet
+    }
+  })
+
+  it('shows the collective memory next to the personal meter', () => {
+    localStorage.removeItem('vnstack.revealed')
+    render(<MemoryBar />)
+    expect(screen.getByText('Mémoire collective : 3/36')).toBeTruthy()
+  })
+
+  it('hides the collective counter when the API is unreachable', () => {
+    memoryMode.error = true
+    try {
+      render(<MemoryBar />)
+      expect(screen.queryByText(/Mémoire collective/)).toBeNull()
+      // the personal meter still renders
+      expect(screen.getByRole('progressbar')).toBeTruthy()
+    } finally {
+      memoryMode.error = false
     }
   })
 })
