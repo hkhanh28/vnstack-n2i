@@ -1,6 +1,7 @@
 import { HashRouter, Link, Route, Routes } from 'react-router-dom'
 import ChatWidget from './ChatWidget.jsx'
 import MemoryBar from './components/MemoryBar.jsx'
+import LanguageControl from './components/LanguageControl.jsx'
 import { usePageTitle } from './usePageTitle.js'
 import ListPage from './pages/ListPage.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -44,6 +45,7 @@ export default function App() {
             <Link to="/salles" className="nav-link">Vue liste</Link>
             <Link to="/carnet" className="nav-link">Mon carnet</Link>
           </nav>
+          <LanguageControl />
         </div>
         <div className="container">
           <MemoryBar />

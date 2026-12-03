@@ -1,11 +1,12 @@
 // Backend base URL: set VITE_API_URL at build time (Vercel env var),
 // fall back to the local dev server.
+import { localizedPath } from './language.js'
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 // Fetch a JSON endpoint; throws a human-readable Error on 4xx/5xx using the
 // contract's { "error": "message" } body when present.
 export async function fetchJson(path, { signal } = {}) {
-  const res = await fetch(`${API_URL}${path}`, { signal })
+  const res = await fetch(`${API_URL}${localizedPath(path)}`, { signal })
   let body = null
   try {
     body = await res.json()

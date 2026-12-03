@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { fetchJson } from './api.js'
+import { useLanguage } from './language.js'
 
 // Load one endpoint with loading / ok / error states and a retry() trigger.
 // Never leaves the page blank: there is always a state to render.
 // Pass null to keep the hook idle (e.g. waiting for another fetch's result).
 export function useFetch(path) {
+  const language = useLanguage()
   const [state, setState] = useState({ status: 'loading', data: null, error: '' })
   const [tick, setTick] = useState(0)
   const retry = useCallback(() => setTick((t) => t + 1), [])
@@ -30,7 +32,7 @@ export function useFetch(path) {
       alive = false
       controller.abort()
     }
-  }, [path, tick])
+  }, [path, tick, language])
 
   return { ...state, retry }
 }
