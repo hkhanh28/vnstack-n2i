@@ -20,7 +20,9 @@ SCREENS = ["/", "/salles", "/salle/energy", "/expo/solar-skin", "/memoire"]
 
 
 @pytest.fixture(autouse=True)
-def _clean_memory():
+def _clean_memory(monkeypatch):
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    monkeypatch.setenv("TERM", "xterm-256color")
     memoire.reset()
     yield
     memoire.reset()
@@ -183,7 +185,7 @@ def test_souvenir_unknown_id_returns_400_text():
 def test_souvenir_missing_field_returns_400():
     r = client.post("/souvenir", data={})
     assert r.status_code == 400
-    assert "Exposition inconnue" in r.text
+    assert "Écrivez" in r.text
 
 
 def test_souvenir_rate_limit_per_ip(monkeypatch):
