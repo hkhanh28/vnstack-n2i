@@ -14,7 +14,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U09 — seeing-invisible: ten illustrated, sourced steps and editorial pull quote; 800–1200-word and sentence checks passed.
 - DONE U10 — leaving-earth: ten sourced illustrated steps, 800–1200 narrative words; all editorial checks passed.
 - DONE U11 — repairing-life: ten illustrated, sourced steps and editorial pull quote; length and editorial checks passed after shortening one sentence.
-- TODO U12 — Chapter: Le climat, année après année, 8–12 sourced illustrated steps, 800–1200 words.
+- DONE U12 — climate-years completes five chapters, each with ten illustrated sourced steps and 800–1200 narrative words; zero partial validation errors.
 - TODO U13 — Twenty-five conditional future objects, explicit fiction and missing-image status.
 - TODO U14 — Forty glossary terms and twelve explicitly fictional first-person museum texts.
 - TODO U15 — Three ordered eight-stop tours and twenty explained quiz answers.

@@ -1367,5 +1367,350 @@
         "source_line": "Documents : sources primaires liées aux expériences, au traitement et à la prédiction de structures."
       }
     ]
+  },
+  {
+    "id": "climate-years",
+    "title": "Le climat, année après année",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "Des mains jointes au-dessus d'une table, des cellules bleues sur un panneau, une chambre de métal éclairée. Ces images permettent de raconter des décisions et des expériences. Elles ne donnent pas, à elles seules, le bilan du climat. Ce chapitre garde les réussites techniques à côté des mesures qui continuent de les mettre à l'épreuve.",
+    "pull_quote": "Un coût qui baisse et une température qui monte peuvent appartenir à la même année.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "climate-years-step-1",
+        "order": 1,
+        "title": "En 2007, rapprocher les observations",
+        "text": "Le quatrième rapport du groupe d'experts sur le climat rapproche plusieurs séries d'observations. Température de l'air, température de l'océan, glaces et niveau marin contribuent au constat. Une seule photographie de la Terre ne permettrait pas de produire cette conclusion. Le globe bleu exposé provient d'une mission de 1972. Il donne une échelle visuelle, pas une courbe de réchauffement. Le premier geste du chapitre consiste donc à séparer ce qui se regarde de ce qui se mesure dans la durée. Plusieurs indices doivent être conservés ensemble pour comprendre pourquoi le constat ne dépend pas d'une seule journée.",
+        "exhibit_ids": [
+          "climate-evidence-2007"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Terre photographiée en 1972 ; aucune mesure de température dans l'image.",
+        "sources": [
+          "https://archive.ipcc.ch/publications_and_data/ar4/syr/en/spms1.html",
+          "https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/spmsspm-direct-observations.html"
+        ],
+        "source_line": "Documents : rapport de synthèse du GIEC de 2007 et observations physiques associées."
+      },
+      {
+        "id": "climate-years-step-2",
+        "order": 2,
+        "title": "La durée change la lecture",
+        "text": "Une année chaude, une journée chaude et un climat plus chaud ne sont pas trois expressions interchangeables. Le rapport de 2007 examine des observations réunies sur des périodes longues. Le visiteur doit garder cette durée lorsqu'il parcourt une frise qui avance d'une case par année. Le dessin du calendrier est une commodité de lecture ; il ne décide pas du temps nécessaire pour interpréter une série. Cette précaution reviendra à la fin du chapitre. Elle permet déjà de comprendre pourquoi plusieurs mesures cohérentes comptent davantage qu'une image frappante accompagnée d'une température isolée.",
+        "exhibit_ids": [
+          "climate-evidence-2007"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Une photographie instantanée illustre la planète, pas une série climatique.",
+        "sources": [
+          "https://archive.ipcc.ch/publications_and_data/ar4/syr/en/spms1.html",
+          "https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/spmsspm-direct-observations.html"
+        ],
+        "source_line": "Document : GIEC, synthèse des observations et tendances de long terme."
+      },
+      {
+        "id": "climate-years-step-3",
+        "order": 3,
+        "title": "La recherche traverse aussi les crises",
+        "text": "La crise financière de 2008 entre dans cette histoire par les moyens de recherche. Les données de l'OCDE enregistrent ensuite une baisse des dépenses des entreprises. Cette baisse ne dit pas quels projets climatiques auraient abouti avec un autre financement. Le musée n'invente pas ce scénario. Il garde une contrainte vérifiable : les équipes travaillent avec des budgets et des équipements. Le développement d'une technique ne se déroule donc pas dans une ligne protégée des autres événements. Un laboratoire peut devoir poursuivre ses mesures au moment même où les décisions financières deviennent plus difficiles.",
+        "exhibit_ids": [
+          "crash-research-2008",
+          "research-recovery-2009"
+        ],
+        "image": {
+          "id": "stock-exchange",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Stock_Exchange_NYC.jpg/960px-Stock_Exchange_NYC.jpg",
+          "credit": "Cody escadron delta",
+          "licence": "Public domain (author dedication)",
+          "licence_url": "https://commons.wikimedia.org/wiki/File:Stock_Exchange_NYC.jpg#Licensing",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Stock_Exchange_NYC.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un grand drapeau américain pend devant des colonnes de pierre claire. Un lampadaire sombre et des immeubles hauts occupent la partie gauche.",
+          "alt_en": "A large American flag hangs in front of pale stone columns. A dark street lamp and tall buildings fill the left side.",
+          "description_longue": "Un grand drapeau américain pend devant des colonnes de pierre claire. Un lampadaire sombre et des immeubles hauts occupent la partie gauche.",
+          "description_longue_en": "A large American flag hangs in front of pale stone columns. A dark street lamp and tall buildings fill the left side.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le grand drapeau devant les colonnes claires",
+          "detail_en": "the large flag in front of the pale columns"
+        },
+        "image_caption": "Façade de la Bourse de New York photographiée en 2012 ; contexte financier.",
+        "sources": [
+          "https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/09/oecd-science-technology-and-industry-outlook-2012_g1g1b331/sti_outlook-2012-en.pdf",
+          "https://www.gao.gov/products/gao-10-848",
+          "https://www.nih.gov/about-nih/nih-almanac/chronology-events"
+        ],
+        "source_line": "Documents : OCDE, dépenses de recherche après la crise ; financement exceptionnel américain."
+      },
+      {
+        "id": "climate-years-step-4",
+        "order": 4,
+        "title": "En 2015, lever les mains",
+        "text": "À Paris, les personnes photographiées lèvent leurs mains jointes après l'adoption de l'accord. L'instant est documenté. Le texte vise un réchauffement bien inférieur à deux degrés et poursuit les efforts vers un degré et demi. Ces objectifs n'existent pas dans les gestes visibles sur la scène. Ils se lisent dans les articles de l'accord. La photographie et le document se complètent donc sans se remplacer. Un accord définit une direction et des obligations de communication. Il faut ensuite regarder les actions et leurs effets pour savoir comment cette direction se traduit dans les émissions.",
+        "exhibit_ids": [
+          "paris-agreement-2015"
+        ],
+        "image": {
+          "id": "paris-adoption",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg/960px-S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "credit": "Arnaud BOUISSOU / MEDDE / SG COP21",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "alt_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "description_longue": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "description_longue_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les mains jointes levées au-dessus de la table",
+          "detail_en": "the joined hands raised above the table"
+        },
+        "image_caption": "Séance d'adoption de l'accord de Paris, décembre 2015.",
+        "sources": [
+          "https://unfccc.int/news/finale-cop21",
+          "https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf"
+        ],
+        "source_line": "Documents : texte de l'accord et compte rendu de son adoption par la convention des Nations Unies."
+      },
+      {
+        "id": "climate-years-step-5",
+        "order": 5,
+        "title": "Le panneau se répète, son coût change",
+        "text": "Les petits carrés bleus se répètent sur les panneaux de la photographie. La baisse de coût mesurée entre 2010 et 2019 ne se voit pas dans leur couleur. Elle vient d'une comparaison internationale publiée l'année suivante. Le coût actualisé de l'électricité solaire de grandes installations diminue de quatre-vingt-deux pour cent dans cette série. La photographie rend la technologie concrète ; le rapport donne le périmètre du chiffre. Conserver les deux évite de transformer une surface bleue en preuve financière. Le coût réunit des dépenses et une production attendue sur la durée de vie de l'installation.",
+        "exhibit_ids": [
+          "solar-cost-2019"
+        ],
+        "image": {
+          "id": "solar-armenia",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Solar_panels.jpg/960px-Solar_panels.jpg",
+          "credit": "Arthur Grigoryan",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Solar_panels.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "alt_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "description_longue": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "description_longue_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les petits carrés bleus alignés au premier plan",
+          "detail_en": "the small blue squares aligned in the foreground"
+        },
+        "image_caption": "Panneaux en Arménie en 2013 ; illustration de la technologie étudiée.",
+        "sources": [
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
+        ],
+        "source_line": "Document : Agence internationale pour les énergies renouvelables, coûts de production en 2019."
+      },
+      {
+        "id": "climate-years-step-6",
+        "order": 6,
+        "title": "Une facture demande un autre calcul",
+        "text": "Le chiffre précédent ne signifie pas que chaque facture domestique baisse du même pourcentage. Il concerne de grandes installations et une méthode de comparaison. Le prix payé par un ménage ne se déduit pas de cette seule valeur. Cette limite n'annule pas la baisse observée ; elle empêche de lui faire promettre autre chose. Le musée conserve donc les mots coût de production à côté du pourcentage. Le visiteur peut ensuite demander quelles dépenses entrent dans le calcul et quelle production est retenue. La précision du dénominateur compte ici autant que dans une enquête sur les usages.",
+        "exhibit_ids": [
+          "solar-cost-2019"
+        ],
+        "image": {
+          "id": "solar-armenia",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Solar_panels.jpg/960px-Solar_panels.jpg",
+          "credit": "Arthur Grigoryan",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Solar_panels.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "alt_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "description_longue": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "description_longue_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les petits carrés bleus alignés au premier plan",
+          "detail_en": "the small blue squares aligned in the foreground"
+        },
+        "image_caption": "Photographie d'installation ; aucun tarif domestique n'est représenté.",
+        "sources": [
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
+        ],
+        "source_line": "Document : rapport IRENA, définition du coût actualisé de l'électricité."
+      },
+      {
+        "id": "climate-years-step-7",
+        "order": 7,
+        "title": "En 2022, compter à la cible",
+        "text": "Le résultat de fusion de décembre 2022 demande une autre frontière de calcul. L'énergie produite par la fusion dépasse l'énergie laser reçue par la cible. Le bilan ne comprend pas toute l'électricité nécessaire au fonctionnement de l'installation. La chambre photographiée, avec ses ouvertures et ses panneaux métalliques, aide à saisir cette différence d'échelle. Un petit objet au centre et une installation entière ne possèdent pas le même bilan. La réussite expérimentale est documentée. Elle ne constitue pas encore une centrale fournissant du courant au réseau, et le chapitre ne la présente pas ainsi.",
+        "exhibit_ids": [
+          "fusion-ignition-2022"
+        ],
+        "image": {
+          "id": "fusion-chamber",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/National_Ignition_Facility%27s_target_chamber.jpg/960px-National_Ignition_Facility%27s_target_chamber.jpg",
+          "credit": "Lawrence Livermore National Security / photographie : Philip Saltonstall",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:National_Ignition_Facility%27s_target_chamber.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des panneaux métalliques bleus couvrent une paroi circulaire percée d'ouvertures. Un tube incliné s'avance depuis le bas gauche vers le centre éclairé.",
+          "alt_en": "Blue metal panels cover a circular wall pierced by openings. A sloping tube extends from the lower left towards the lit centre.",
+          "description_longue": "Des panneaux métalliques bleus couvrent une paroi circulaire percée d'ouvertures. Un tube incliné s'avance depuis le bas gauche vers le centre éclairé.",
+          "description_longue_en": "Blue metal panels cover a circular wall pierced by openings. A sloping tube extends from the lower left towards the lit centre.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "le tube incliné vers le centre bleu",
+          "detail_en": "the tube angled towards the blue centre"
+        },
+        "image_caption": "Chambre du laboratoire photographiée en 2008 ; illustration de l'installation.",
+        "sources": [
+          "https://annual.llnl.gov/fy-2022/national-ignition-facility-2022",
+          "https://lmf.llnl.gov/news/look-back-first-inertial-confinement-fusion-experiment-1974"
+        ],
+        "source_line": "Documents : laboratoire de Livermore, bilan du tir du 5 décembre 2022."
+      },
+      {
+        "id": "climate-years-step-8",
+        "order": 8,
+        "title": "Revenir aux températures mesurées",
+        "text": "Le rapport climatique mondial sur 2024 donne une moyenne annuelle supérieure d'environ 1,55 degré à celle de la période 1850–1900. L'estimation comporte une incertitude publiée avec elle. Le chiffre ne peut pas être remplacé par une photographie de panneau solaire ou par un résultat de fusion. Ces objets racontent des moyens d'action et des expériences. La série climatique mesure un autre résultat. Les réunir dans une même salle oblige à garder leurs unités, leurs périodes et leurs périmètres. Une amélioration technique peut être réelle pendant que les indicateurs climatiques continuent de signaler un réchauffement.",
+        "exhibit_ids": [
+          "climate-evidence-2007",
+          "solar-cost-2019"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Globe photographié en 1972 ; les données de 2024 sont dans le rapport lié.",
+        "sources": [
+          "https://archive.ipcc.ch/publications_and_data/ar4/syr/en/spms1.html",
+          "https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/spmsspm-direct-observations.html",
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf",
+          "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024",
+          "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024_en.pdf"
+        ],
+        "source_line": "Document : Organisation météorologique mondiale, État du climat mondial en 2024."
+      },
+      {
+        "id": "climate-years-step-9",
+        "order": 9,
+        "title": "Une année n'est pas le seuil de long terme",
+        "text": "L'organisation météorologique précise qu'une seule année au-dessus d'un degré et demi ne signifie pas le franchissement du niveau de long terme visé à Paris. Les deux valeurs portent sur des durées différentes. Cette distinction ne donne pas une raison d'écarter le signal annuel. Elle permet de le lire correctement. Le visiteur retrouve ici la précaution placée au début du parcours : garder la période avec la mesure. La difficulté ne se résout pas en choisissant le chiffre le plus rassurant ou le plus inquiétant. Il faut conserver ce que chaque indicateur permet effectivement de conclure.",
+        "exhibit_ids": [
+          "paris-agreement-2015"
+        ],
+        "image": {
+          "id": "paris-adoption",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg/960px-S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "credit": "Arnaud BOUISSOU / MEDDE / SG COP21",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "alt_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "description_longue": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "description_longue_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les mains jointes levées au-dessus de la table",
+          "detail_en": "the joined hands raised above the table"
+        },
+        "image_caption": "L'accord de 2015 et les mesures annuelles sont des documents de nature différente.",
+        "sources": [
+          "https://unfccc.int/news/finale-cop21",
+          "https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf",
+          "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024",
+          "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024_en.pdf"
+        ],
+        "source_line": "Documents : OMM, mesure annuelle et objectif de long terme ; article 2 de l'accord de Paris."
+      },
+      {
+        "id": "climate-years-step-10",
+        "order": 10,
+        "title": "La dernière vitrine reste ouverte",
+        "text": "Le chapitre ne ferme pas la porte sur une victoire climatique. Il conserve un accord, une baisse de coût et une expérience de fusion, puis revient aux observations. Le rapport mondial décrit encore des records et des effets qui durent. Aucun objet isolé ne permet de soustraire ces mesures du récit. Les prochaines années devront être ajoutées avec leurs données, leurs incertitudes et leurs décisions. La vitrine ouverte ne promet pas ce qu'elles contiendront. Elle laisse une place au travail de mesure et aux actions dont les effets restent à établir. Elle ne choisit pas à l'avance une fin heureuse.",
+        "exhibit_ids": [
+          "paris-agreement-2015",
+          "solar-cost-2019",
+          "fusion-ignition-2022"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "La photographie de la Terre clôt le parcours sans annoncer une résolution du réchauffement.",
+        "sources": [
+          "https://unfccc.int/news/finale-cop21",
+          "https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf",
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf",
+          "https://annual.llnl.gov/fy-2022/national-ignition-facility-2022",
+          "https://lmf.llnl.gov/news/look-back-first-inertial-confinement-fusion-experiment-1974",
+          "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024"
+        ],
+        "source_line": "Documents : rapport OMM de 2024 et dossiers des objets de ce chapitre."
+      }
+    ]
   }
 ]
