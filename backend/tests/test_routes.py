@@ -23,7 +23,7 @@ def test_rooms_shape():
     assert isinstance(rooms, list) and len(rooms) >= 1
     energy = next(x for x in rooms if x["id"] == "energy")
     assert set(energy) == {"id", "name", "description", "exhibit_count"}
-    assert energy["exhibit_count"] == 3  # solar-skin, fusion-pebble, tidal-lattice
+    assert energy["exhibit_count"] == 6
 
 
 # --------------------------------------------------------------------------- #
@@ -34,7 +34,7 @@ def test_exhibits_all():
     r = client.get("/exhibits")
     assert r.status_code == 200
     cards = r.json()
-    assert len(cards) == 11
+    assert len(cards) == 36
     solar = next(x for x in cards if x["id"] == "solar-skin")
     assert set(solar) == {"id", "name", "year", "room", "summary", "image"}
     assert solar["room"] == "energy"
