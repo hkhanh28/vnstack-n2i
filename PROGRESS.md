@@ -8,7 +8,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U03 — Ten further records (2011–2014), bringing milestones.json to 20; 26 inspected images; zero partial validation errors.
 - DONE U04 — Ten records (2015–2017), bringing milestones.json to 30; dates of detection/publication and landing/reflight distinguished; zero partial validation errors.
 - DONE U05 — Ten records (2018–2020), bringing milestones.json to 40; distinct cost definitions and regulatory decisions; zero partial validation errors.
-- TODO U06 — Historical objects 2020–2022, ten bilingual records and four reading registers.
+- DONE U06 — Ten records (2020–2022), bringing milestones.json to 50; zero partial validation errors after shortening three English sentences.
 - TODO U07 — Historical objects 2023–2026, ten bilingual records and four reading registers.
 - TODO U08 — Chapter: La nuit où le monde s'est arrêté, 8–12 sourced illustrated steps, 800–1200 words.
 - TODO U09 — Chapter: Voir l'invisible, 8–12 sourced illustrated steps, 800–1200 words.
