@@ -59,7 +59,11 @@ def get_exhibit(exhibit_id: str) -> dict[str, Any] | None:
     "summary", "image", "story", "inventor", "impact"} or None."""
     for e in EXHIBITS:
         if e["id"] == exhibit_id:
-            return dict(e)
+            return {
+                key: e[key]
+                for key in ("id", "name", "year", "room", "summary", "image",
+                            "story", "inventor", "impact")
+            }
     return None
 
 
