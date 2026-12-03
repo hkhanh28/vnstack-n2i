@@ -1,0 +1,58 @@
+{
+  "fr": {
+    "prologue": [
+      "En 2046, les vitres de notre musée se couvrent de buée. Ce matin, un nom a disparu de son cartel.",
+      "Nous gardons quarante années d’objets que des gens ont fabriqués pour se déplacer, se soigner ou se retrouver. Leurs mains ont laissé des traces.",
+      "Il nous reste la tasse, mais déjà nous hésitons sur la personne qui la tenait. Demain, la tasse elle-même pourrait s’effacer.",
+      "Approchez-vous d’un objet et prenez le temps de le regarder. Nous vous confions la garde de ce qui vous revient en mémoire."
+    ],
+    "epilogue": "Toutes les pièces du musée sont de nouveau visibles. Nous retrouvons les noms, les gestes et le bruit des endroits où ils ont vécu. Merci d’avoir pris le temps de les regarder avec nous.",
+    "milestones": {
+      "25": "Nous distinguons de nouveau les contours des premières pièces.",
+      "50": "La moitié du musée est revenue et plusieurs cartels portent enfin un nom.",
+      "75": "Il reste quelques vitrines dans la brume. Nous entendons déjà des voix au-delà.",
+      "100": "Nous pouvons de nouveau ouvrir toutes les salles."
+    },
+    "room_intros": {
+      "energy": "Nous avons conservé des objets qui déplacent la chaleur et gardent un peu de lumière pour plus tard. Certains ont été fabriqués après une panne.",
+      "health": "Nous gardons ici les objets qui aidaient quelqu’un à parler, à se faire comprendre ou à tenir une tasse. Regardez où les mains ont laissé leurs marques.",
+      "space": "Nous avons gardé un peu de ciel et quelques objets qui ont quitté la Terre. Même là-haut, on attendait des nouvelles de la maison.",
+      "society": "Nous conservons des passages, des plans et d’autres façons de se rendre service. Les premières versions portent souvent une marque là où quelqu’un s’est arrêté.",
+      "nature": "Nous avons suivi les bourgeons, la pluie et les voix d’une mare. Il fallait revenir plusieurs fois avant de remarquer ce qui changeait.",
+      "culture": "Nous avons gardé des voix, des recettes et le bruit du vent sur une scène. Parfois, il suffit d’une couture pour retrouver une soirée entière."
+    },
+    "empty_states": {
+      "no_results": "Nous n’avons retrouvé aucune fiche avec ces mots. Essayez le nom d’une salle ou un terme plus court.",
+      "offline": "La liaison est coupée. Nous pouvons encore consulter les fiches déjà ouvertes.",
+      "error": "Cette fiche ne s’ouvre pas pour le moment. Réessayez ou revenez vers les salles."
+    }
+  },
+  "en": {
+    "prologue": [
+      "In 2046, mist is gathering on our museum cases. This morning a name vanished from one of the labels.",
+      "We keep forty years of things people made to get around, care for one another and stay in touch. Their hands left marks behind.",
+      "We still have the cup, but already we are unsure who held it. Tomorrow the cup itself may fade.",
+      "Come closer to an object and take your time with it. We ask you to look after whatever comes back to you."
+    ],
+    "epilogue": "Every object in the museum is visible again. We have found the names, the gestures and the sounds of the places where they belonged. Thank you for taking the time to look with us.",
+    "milestones": {
+      "25": "We can make out the outlines of the first objects again.",
+      "50": "Half the museum has come back, and several labels finally have names.",
+      "75": "A few cases are still in the mist. We can already hear voices beyond them.",
+      "100": "We can open every room again."
+    },
+    "room_intros": {
+      "energy": "We kept things that move heat and save a little light for later. Some were made after a power cut.",
+      "health": "Here we keep the things that helped someone speak, be understood or lift a cup. Look for the marks their hands left behind.",
+      "space": "We kept a little of the sky and a few things that left Earth. Even up there, people waited for news from home.",
+      "society": "We keep crossings, maps and other ways people helped one another. Early versions often bear a mark where someone had to stop.",
+      "nature": "We followed buds, rainfall and the voices of a pond. It took more than one visit to notice what was changing.",
+      "culture": "We kept voices, recipes and the sound of wind on a stage. Sometimes a single stitch brings a whole evening back."
+    },
+    "empty_states": {
+      "no_results": "We found no records for those words. Try a room name or a shorter term.",
+      "offline": "The connection is down. We can still look at records we have already opened.",
+      "error": "This record will not open right now. Try again or go back to the rooms."
+    }
+  }
+}

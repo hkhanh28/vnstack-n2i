@@ -4,6 +4,10 @@ Musée virtuel créé par VNStack pour la Nuit de l’Info 2026. Ses 36 objets r
 
 Pour une première visite, suivez une journée de Minh à Rouen en 2046. Le matin, son rideau *Solar Skin* alimente une lampe. L’après-midi, *Le carnet qui parle* l’aide à décrire une douleur en français. Le soir, *La nappe des recettes* lui fait entendre la voix de sa grand-mère pendant qu’il cuisine.
 
+En 2046, les pièces du musée commencent à s’effacer. En découvrant un objet et le détail que nous avons failli oublier, vous prenez le rôle de Gardien de mémoire.
+
+[Musée en ligne](https://vnstack-n2i.vercel.app/) · [Visite guidée](https://vnstack-n2i.vercel.app/#/tour) · [Le conservateur](https://vnstack-n2i.vercel.app/#/how-it-works)
+
 ## Lancer le musée en local
 
 Utilisez Python 3.11 et Node.js 20 avec npm, les versions utilisées en intégration continue. Ouvrez deux terminaux à la racine du dépôt.
@@ -56,12 +60,19 @@ curl -sS -A "Mozilla/5.0" -H "Accept: text/html" http://localhost:8000/
 
 La version française du plan est disponible dans [curl_text.py](backend/curl_text.py). La route `GET /` utilise encore le premier rendu défini dans [main.py](backend/main.py).
 
+## Langues et accessibilité
+
+Le catalogue, le prologue, la visite de dix pièces et le glossaire sont disponibles en français et en anglais dans [les données](backend/data). Les chaînes de l’interface sont dans [les dictionnaires](frontend/public/i18n), prêts à être raccordés au sélecteur de langue.
+
+Le site propose un plan et une vue liste. Le clavier permet de révéler un objet avec Espace et d’ouvrir sa fiche. Les illustrations du catalogue disposent d’un texte de remplacement. Le [rapport d’accessibilité](docs/a11y-report.md) recense les vérifications faites sur la version publique et les problèmes encore ouverts.
+
 ## Vérifier le projet
 
 Depuis la racine du dépôt, avec l’environnement Python du backend activé :
 
 ```sh
 python -m pytest -q backend/tests
+python backend/validate_data.py
 ```
 
 Pour vérifier le frontend après `npm ci`, depuis le dossier `frontend` :

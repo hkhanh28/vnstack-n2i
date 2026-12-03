@@ -1,0 +1,247 @@
+[
+  {
+    "id": "photovoltaique",
+    "term_fr": "photovoltaïque",
+    "term_en": "photovoltaic",
+    "definition_fr": "Un matériau photovoltaïque produit de l’électricité quand la lumière l’atteint. Il peut être rigide, comme un panneau, ou intégré dans une bande souple.",
+    "definition_en": "A photovoltaic material produces electricity when light reaches it. It can be rigid like a panel or built into a flexible strip."
+  },
+  {
+    "id": "galet",
+    "term_fr": "galet",
+    "term_en": "pebble",
+    "definition_fr": "Un galet est une petite pierre arrondie par les mouvements de l’eau. Le capteur du musée reprend cette forme pour tenir dans la main.",
+    "definition_en": "A pebble is a small stone rounded by the movement of water. The museum sensor borrows that shape to fit into a hand."
+  },
+  {
+    "id": "capteur",
+    "term_fr": "capteur",
+    "term_en": "sensor",
+    "definition_fr": "Un capteur repère une grandeur comme la chaleur, le son ou la lumière. Il envoie un signal qu’un appareil peut enregistrer.",
+    "definition_en": "A sensor detects something measurable, such as heat, sound or light. It sends a signal that a device can record."
+  },
+  {
+    "id": "turbine",
+    "term_fr": "turbine",
+    "term_en": "turbine",
+    "definition_fr": "Le courant ou la vapeur fait tourner les pales d’une turbine. Cette rotation peut ensuite servir à produire de l’électricité.",
+    "definition_en": "A current or a flow of steam spins a turbine’s blades. That rotation can then be used to generate electricity."
+  },
+  {
+    "id": "estuaire",
+    "term_fr": "estuaire",
+    "term_en": "estuary",
+    "definition_fr": "Un estuaire est l’endroit où un fleuve rencontre la mer. Le niveau et le sens des courants peuvent y changer avec la marée.",
+    "definition_en": "An estuary is where a river meets the sea. Water levels and currents can change there with the tide."
+  },
+  {
+    "id": "isolant",
+    "term_fr": "isolant",
+    "term_en": "insulated",
+    "definition_fr": "Un isolant ralentit un échange, par exemple la perte de chaleur à travers un couvercle. Cela laisse davantage de temps pour utiliser la chaleur stockée.",
+    "definition_en": "An insulated part slows transfer, such as heat escaping through a lid. That leaves more time to use the heat stored inside."
+  },
+  {
+    "id": "dynamo",
+    "term_fr": "dynamo",
+    "term_en": "dynamo",
+    "definition_fr": "Une dynamo transforme un mouvement de rotation en courant électrique. Sur un vélo, elle peut alimenter l’éclairage quand la roue tourne.",
+    "definition_en": "A dynamo turns rotation into electric current. On a bicycle it can power a light as the wheel turns."
+  },
+  {
+    "id": "implant",
+    "term_fr": "implant",
+    "term_en": "implant",
+    "definition_fr": "Un implant est un dispositif destiné à être placé dans le corps. La loupe du musée en montre un petit modèle d’exercice souple.",
+    "definition_en": "An implant is a device intended to be placed inside the body. The museum viewer shows a small flexible training sample."
+  },
+  {
+    "id": "molette",
+    "term_fr": "molette",
+    "term_en": "dial",
+    "definition_fr": "Une molette est un petit bouton que l’on tourne. Elle peut régler un niveau ou choisir un élément, selon l’appareil.",
+    "definition_en": "A dial is a small control you turn. Depending on the device, it can adjust a level or select an item."
+  },
+  {
+    "id": "circuit",
+    "term_fr": "circuit",
+    "term_en": "path",
+    "definition_fr": "Un circuit est le chemin suivi par un liquide, un courant ou un autre flux. Dans la maquette de rein, on peut en suivre une partie grâce à un liquide coloré.",
+    "definition_en": "A path is the route followed by a liquid, a current or another flow. In the kidney model, coloured liquid makes part of that route visible."
+  },
+  {
+    "id": "rehabilitation",
+    "term_fr": "rééducation",
+    "term_en": "rehabilitation",
+    "definition_fr": "La rééducation est un accompagnement pour retrouver ou adapter un mouvement ou une capacité. Les répétitions s’appuient parfois sur un geste de la vie quotidienne.",
+    "definition_en": "Rehabilitation helps someone regain or adapt a movement or ability. Practice can involve repeating an action from everyday life."
+  },
+  {
+    "id": "feutre",
+    "term_fr": "feutre",
+    "term_en": "felt",
+    "definition_fr": "Le feutre est une matière textile obtenue en pressant et en mêlant des fibres. Dans le pot lunaire, il aide l’eau à remonter vers les racines.",
+    "definition_en": "Felt is a textile made by pressing fibres together. In the lunar pot, it helps water travel up towards the roots."
+  },
+  {
+    "id": "trajectoire",
+    "term_fr": "trajectoire",
+    "term_en": "trajectory",
+    "definition_fr": "Une trajectoire est le chemin suivi par un objet qui se déplace. Les équipes peuvent l’estimer pour suivre un débris dans l’espace.",
+    "definition_en": "A trajectory is the route an object follows as it moves. Teams can estimate it to track debris in space."
+  },
+  {
+    "id": "desorbitation",
+    "term_fr": "désorbitation",
+    "term_en": "descent from orbit",
+    "definition_fr": "La désorbitation fait quitter à un objet son orbite. Autour de la Terre, la suite du trajet peut passer par l’atmosphère.",
+    "definition_en": "Leaving orbit takes an object off its previous path around a planet. Around Earth, the next part of the journey may pass through the atmosphere."
+  },
+  {
+    "id": "constellation",
+    "term_fr": "constellation",
+    "term_en": "constellation",
+    "definition_fr": "Une constellation est un groupe apparent d’étoiles auquel on associe une forme ou une région du ciel. Ses étoiles peuvent être très éloignées les unes des autres.",
+    "definition_en": "A constellation is a pattern or region of the sky traced using stars. Those stars may be very far apart in space."
+  },
+  {
+    "id": "reflet",
+    "term_fr": "reflet",
+    "term_en": "reflection",
+    "definition_fr": "Un reflet apparaît quand la lumière rebondit sur une surface. Des miroirs bien alignés peuvent réunir cette lumière vers un même point.",
+    "definition_en": "A reflection appears when light bounces off a surface. Well-aligned mirrors can bring that light together at one point."
+  },
+  {
+    "id": "relief",
+    "term_fr": "relief",
+    "term_en": "relief",
+    "definition_fr": "Un relief représente les différences de hauteur d’un terrain. Une maquette permet de les voir et de les sentir sous les doigts.",
+    "definition_en": "A relief model represents differences in ground height. You can see those differences and feel them with your fingers."
+  },
+  {
+    "id": "encoche",
+    "term_fr": "encoche",
+    "term_en": "notch",
+    "definition_fr": "Une encoche est une petite entaille au bord d’une pièce. Sur le cadran lunaire, elle sert à marquer une position.",
+    "definition_en": "A notch is a small cut at the edge of an object. On the crater dial, it marks a position."
+  },
+  {
+    "id": "sustentation",
+    "term_fr": "sustentation magnétique",
+    "term_en": "magnetic levitation",
+    "definition_fr": "La sustentation magnétique utilise des forces magnétiques pour maintenir un objet au-dessus d’un support. Certains trains se déplacent ainsi sans que leurs roues touchent la voie en marche normale.",
+    "definition_en": "Magnetic levitation uses magnetic forces to hold something above a surface. Some trains use it to travel without wheels touching the track in normal operation."
+  },
+  {
+    "id": "fibre",
+    "term_fr": "fibres",
+    "term_en": "fibres",
+    "definition_fr": "Les fibres sont de petits fils naturels ou fabriqués. Assemblées, elles peuvent renforcer une pièce dans certaines directions.",
+    "definition_en": "Fibres are small strands, either natural or manufactured. Bound together, they can reinforce a part in particular directions."
+  },
+  {
+    "id": "passerelle",
+    "term_fr": "passerelle",
+    "term_en": "footbridge",
+    "definition_fr": "Une passerelle est un passage qui permet de franchir un obstacle à pied. Elle peut relier deux rives ou passer au-dessus d’une rue inondée.",
+    "definition_en": "A footbridge lets people cross an obstacle on foot. It may connect two banks or pass above a flooded street."
+  },
+  {
+    "id": "charniere",
+    "term_fr": "charnières",
+    "term_en": "hinges",
+    "definition_fr": "Une charnière relie deux pièces qui doivent tourner l’une par rapport à l’autre. On en trouve sur un coffre, une porte ou une rampe pliante.",
+    "definition_en": "A hinge joins two parts and lets one turn relative to the other. It can be found on a chest, a door or a folding ramp."
+  },
+  {
+    "id": "quantique",
+    "term_fr": "calcul quantique",
+    "term_en": "quantum computing",
+    "definition_fr": "Le calcul quantique utilise des systèmes qui obéissent aux règles de la physique quantique. Il sert à étudier certains problèmes avec des méthodes différentes de celles des ordinateurs usuels.",
+    "definition_en": "Quantum computing uses systems governed by quantum physics. It is a different way to investigate some problems from the methods used by everyday computers."
+  },
+  {
+    "id": "sonde",
+    "term_fr": "sonde",
+    "term_en": "probe",
+    "definition_fr": "Une sonde est un dispositif que l’on approche d’un milieu pour en mesurer une propriété. Au jardin, elle peut indiquer si le sol est encore humide.",
+    "definition_en": "A probe is a device placed close to or inside something to measure a property. In the garden it can show whether the ground is still wet."
+  },
+  {
+    "id": "sillon",
+    "term_fr": "sillon",
+    "term_en": "furrow",
+    "definition_fr": "Un sillon est un petit creux allongé dans le sol. Il peut guider un semis ou retenir un peu d’eau après la pluie.",
+    "definition_en": "A furrow is a narrow groove in the ground. It can guide planting or hold some water after rain."
+  },
+  {
+    "id": "bouee",
+    "term_fr": "bouée",
+    "term_en": "buoy",
+    "definition_fr": "Une bouée est un objet flottant qui peut signaler un endroit ou porter un appareil. Au large, certaines bouées servent à recueillir des mesures.",
+    "definition_en": "A buoy is a floating object that can mark a spot or carry equipment. Some buoys collect measurements offshore."
+  },
+  {
+    "id": "pave",
+    "term_fr": "pavés",
+    "term_en": "pavers",
+    "definition_fr": "Les pavés sont des éléments séparés posés au sol pour former une surface. Certains laissent l’eau passer ou en retiennent une petite quantité.",
+    "definition_en": "Pavers are individual pieces laid to form a surface. Some let water through or hold a small amount of it."
+  },
+  {
+    "id": "bourgeon",
+    "term_fr": "bourgeon",
+    "term_en": "bud",
+    "definition_fr": "Un bourgeon contient les premières parties d’une feuille, d’une fleur ou d’une nouvelle tige. Sa date d’ouverture donne un repère pour suivre les saisons.",
+    "definition_en": "A bud contains the beginnings of a leaf, flower or new shoot. The date on which it opens can help track seasonal change."
+  },
+  {
+    "id": "caisson",
+    "term_fr": "caisson de basse",
+    "term_en": "subwoofer",
+    "definition_fr": "Un caisson de basse diffuse les sons graves. Les vibrations peuvent être ressenties à travers une surface ou directement en posant la main dessus.",
+    "definition_en": "A subwoofer plays low-frequency sounds. Its vibrations can be felt through a surface or by resting a hand on its case."
+  },
+  {
+    "id": "coulisse",
+    "term_fr": "coulisses",
+    "term_en": "backstage",
+    "definition_fr": "Les coulisses sont les espaces d’un théâtre qui se trouvent hors de la vue du public. On y prépare les entrées, les décors et les changements de scène.",
+    "definition_en": "Backstage is the part of a theatre hidden from the audience. Entrances, scenery and scene changes are prepared there."
+  },
+  {
+    "id": "machiniste",
+    "term_fr": "machinistes",
+    "term_en": "stagehands",
+    "definition_fr": "Les machinistes installent et déplacent les éléments du décor. Leur travail transforme la scène pendant ou après un spectacle.",
+    "definition_en": "Stagehands put scenery in place and move it. Their work changes the stage during or after a performance."
+  },
+  {
+    "id": "ourlet",
+    "term_fr": "ourlet",
+    "term_en": "hem",
+    "definition_fr": "Un ourlet est un bord de tissu replié puis fixé par une couture. Il évite que le tissu ne s’effiloche et peut maintenir une bande en place.",
+    "definition_en": "A hem is an edge of fabric folded over and sewn down. It keeps the fabric from fraying and can hold a strip in place."
+  },
+  {
+    "id": "maree-basse",
+    "term_fr": "marée basse",
+    "term_en": "low tide",
+    "definition_fr": "La marée basse est le moment où le niveau de la mer est au plus bas dans son cycle. Des parties du rivage deviennent accessibles pendant cet intervalle.",
+    "definition_en": "Low tide is when the sea reaches the lowest point of its tidal cycle. Some parts of the shore become accessible for a while."
+  },
+  {
+    "id": "fibre-photovoltaique",
+    "term_fr": "bandes photovoltaïques",
+    "term_en": "photovoltaic strips",
+    "definition_fr": "Des bandes photovoltaïques transforment une partie de la lumière en électricité sur une surface étroite. Dans le rideau du musée, des étudiants les ont cousues directement sur le tissu.",
+    "definition_en": "Photovoltaic strips turn part of the light they catch into electricity along a narrow surface. Students sewed them directly onto the fabric in the museum curtain."
+  },
+  {
+    "id": "vibrations",
+    "term_fr": "vibrations",
+    "term_en": "vibrations",
+    "definition_fr": "Une vibration est un mouvement qui se répète autour d’une position. On peut en sentir certaines en posant la main sur le bois d’une table.",
+    "definition_en": "A vibration is movement that repeats around a resting position. You can feel some vibrations by placing a hand on a wooden table."
+  }
+]

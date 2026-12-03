@@ -1,0 +1,182 @@
+[
+  {
+    "id": "q1",
+    "statement_fr": "La lampe du retour utilisait une dynamo de vélo.",
+    "statement_en": "The Way Home Lamp used a bicycle dynamo.",
+    "answer": true,
+    "exhibit_id": "lampe-a-manivelle",
+    "explanation_fr": "Le mécanicien a retrouvé la dynamo dans sa caisse après une panne.",
+    "explanation_en": "A mechanic found the dynamo in his toolbox after a power cut."
+  },
+  {
+    "id": "q2",
+    "statement_fr": "Solar Skin date de 2041.",
+    "statement_en": "Solar Skin dates to 2041.",
+    "answer": false,
+    "exhibit_id": "solar-skin",
+    "explanation_fr": "La date inscrite sur la fiche est 2031.",
+    "explanation_en": "The date on the record is 2031."
+  },
+  {
+    "id": "q3",
+    "statement_fr": "La poignée rouge servait à sortir la turbine à marée basse.",
+    "statement_en": "The red handle let people remove the turbine at low tide.",
+    "answer": true,
+    "exhibit_id": "tidal-lattice",
+    "explanation_fr": "Les mécaniciens pouvaient l’extraire pour l’entretien.",
+    "explanation_en": "The mechanics could pull it out for maintenance."
+  },
+  {
+    "id": "q4",
+    "statement_fr": "Le four du soir conserve la chaleur dans une pièce en acier.",
+    "statement_en": "The Evening Oven stores heat in a piece of steel.",
+    "answer": false,
+    "exhibit_id": "four-du-soir",
+    "explanation_fr": "Sa réserve de chaleur est en céramique.",
+    "explanation_en": "Its heat store is made of ceramic."
+  },
+  {
+    "id": "q5",
+    "statement_fr": "Le réfrigérateur partagé arrivait en tête de la liste des appareils prioritaires.",
+    "statement_en": "The shared refrigerator was at the top of the list of priority equipment.",
+    "answer": true,
+    "exhibit_id": "batterie-du-quartier",
+    "explanation_fr": "La liste aimantée sur la porte commence par le réfrigérateur.",
+    "explanation_en": "The magnetic list on the door starts with the refrigerator."
+  },
+  {
+    "id": "q6",
+    "statement_fr": "Minh a vérifié la phrase en italien avant de la faire entendre en français.",
+    "statement_en": "Minh checked his sentence in Italian before playing it in French.",
+    "answer": false,
+    "exhibit_id": "carnet-qui-parle",
+    "explanation_fr": "Minh vérifie sa phrase en vietnamien.",
+    "explanation_en": "Minh checks the sentence in Vietnamese."
+  },
+  {
+    "id": "q7",
+    "statement_fr": "La molette de la loupe Nano Repair est bleue.",
+    "statement_en": "The Nano Repair viewer has a blue dial.",
+    "answer": true,
+    "exhibit_id": "nano-repair",
+    "explanation_fr": "Les élèves la tournent pour retrouver le pli à leur rythme.",
+    "explanation_en": "Students turn it to find the crease at their own pace."
+  },
+  {
+    "id": "q8",
+    "statement_fr": "La maquette de rein comporte trois coques ouvrantes.",
+    "statement_en": "The model kidney has three shells that open.",
+    "answer": false,
+    "exhibit_id": "organ-farm",
+    "explanation_fr": "L’équipe pédagogique a imaginé deux coques transparentes.",
+    "explanation_en": "The teaching team designed two transparent shells."
+  },
+  {
+    "id": "q9",
+    "statement_fr": "La première utilisatrice a demandé à relire sa phrase en silence.",
+    "statement_en": "The first user asked to read back her sentence in silence.",
+    "answer": true,
+    "exhibit_id": "neural-loom",
+    "explanation_fr": "Ce temps de relecture lui permet de corriger un mot.",
+    "explanation_en": "The pause lets her change a word."
+  },
+  {
+    "id": "q10",
+    "statement_fr": "La valise des villages date de 2026.",
+    "statement_en": "The Village Clinic Case dates to 2026.",
+    "answer": false,
+    "exhibit_id": "valise-de-soins",
+    "explanation_fr": "La fiche de la valise indique 2016.",
+    "explanation_en": "The case record gives 2016."
+  },
+  {
+    "id": "q11",
+    "statement_fr": "Le pot lunaire a permis de récolter assez de menthe pour six tasses.",
+    "statement_en": "The lunar pot produced enough mint for six cups.",
+    "answer": true,
+    "exhibit_id": "jardin-lunaire",
+    "explanation_fr": "Une couche de feutre aide l’eau à atteindre les racines.",
+    "explanation_en": "A layer of felt helps water reach the roots."
+  },
+  {
+    "id": "q12",
+    "statement_fr": "Les trois voisins dessinaient le ciel depuis le même balcon.",
+    "statement_en": "The three neighbours drew the sky from the same balcony.",
+    "answer": false,
+    "exhibit_id": "atlas-du-ciel",
+    "explanation_fr": "Ils dessinaient depuis trois rues différentes.",
+    "explanation_en": "They made their drawings from three different streets."
+  },
+  {
+    "id": "q13",
+    "statement_fr": "La maquette du miroir projetait six reflets légèrement séparés.",
+    "statement_en": "The mirror model cast six slightly separate reflections.",
+    "answer": true,
+    "exhibit_id": "miroir-pliant",
+    "explanation_fr": "Les opticiens ont affiné les réglages pour que les reflets se superposent.",
+    "explanation_en": "The opticians fine-tuned the settings until the reflections lined up."
+  },
+  {
+    "id": "q14",
+    "statement_fr": "La poignée du train suspendu ne possède qu’un seul point de fixation.",
+    "statement_en": "The maglev handhold has only one mounting point.",
+    "answer": false,
+    "exhibit_id": "maglev-loop",
+    "explanation_fr": "La pièce exposée porte deux points pour montrer les hauteurs avant et après l’essai.",
+    "explanation_en": "The display piece has two fittings that show the heights before and after the trial."
+  },
+  {
+    "id": "q15",
+    "statement_fr": "L’atelier a ajouté une petite rampe articulée après les premiers essais.",
+    "statement_en": "The workshop added a small hinged ramp after the first trials.",
+    "answer": true,
+    "exhibit_id": "rue-flottante",
+    "explanation_fr": "Un fauteuil ne pouvait pas franchir la jonction du premier modèle.",
+    "explanation_en": "A wheelchair could not cross the joint on the first model."
+  },
+  {
+    "id": "q16",
+    "statement_fr": "Le tout premier objet retrouvé grâce à son contour était un bouton.",
+    "statement_en": "The first part found using its outline was a button.",
+    "answer": false,
+    "exhibit_id": "table-du-reemploi",
+    "explanation_fr": "L’enfant a retrouvé une vis.",
+    "explanation_en": "The child found a matching screw."
+  },
+  {
+    "id": "q17",
+    "statement_fr": "Les élèves ont tracé à la craie le chemin suivi par l’eau.",
+    "statement_en": "Pupils traced the path of the water in chalk.",
+    "answer": true,
+    "exhibit_id": "pave-eponge",
+    "explanation_fr": "Ce trait montrait le trajet de la pluie dans la cour.",
+    "explanation_en": "The chalk line showed where rain travelled across the playground."
+  },
+  {
+    "id": "q18",
+    "statement_fr": "Le premier son de l’enregistrement choisi pour le musée est un chant d’oiseau.",
+    "statement_en": "The museum recording begins with birdsong.",
+    "answer": false,
+    "exhibit_id": "micro-des-mares",
+    "explanation_fr": "L’enregistrement commence par dix secondes de bottes dans la boue.",
+    "explanation_en": "It begins with ten seconds of boots in mud."
+  },
+  {
+    "id": "q19",
+    "statement_fr": "La nappe est liée à une recette d’œufs au caramel.",
+    "statement_en": "The tablecloth is linked to a recipe for caramel-braised eggs.",
+    "answer": true,
+    "exhibit_id": "nappe-des-recettes",
+    "explanation_fr": "Minh retrouve la voix de sa grand-mère en touchant la marmite brodée.",
+    "explanation_en": "Minh hears his grandmother’s voice by touching the embroidered pot."
+  },
+  {
+    "id": "q20",
+    "statement_fr": "La boîte des voix comporte cinq molettes.",
+    "statement_en": "The Voice Box has five dials.",
+    "answer": false,
+    "exhibit_id": "boite-des-voix",
+    "explanation_fr": "La boîte possède trois molettes.",
+    "explanation_en": "The box has three dials."
+  }
+]
