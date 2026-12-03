@@ -15,7 +15,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U10 — leaving-earth: ten sourced illustrated steps, 800–1200 narrative words; all editorial checks passed.
 - DONE U11 — repairing-life: ten illustrated, sourced steps and editorial pull quote; length and editorial checks passed after shortening one sentence.
 - DONE U12 — climate-years completes five chapters, each with ten illustrated sourced steps and 800–1200 narrative words; zero partial validation errors.
-- TODO U13 — Twenty-five conditional future objects, explicit fiction and missing-image status.
+- DONE U13 — future.json: 25 bilingual conditional projections (2027–2046), all registers, explicit fiction labels, verified=false and image_lost=true; zero partial validation errors.
 - TODO U14 — Forty glossary terms and twelve explicitly fictional first-person museum texts.
 - TODO U15 — Three ordered eight-stop tours and twenty explained quiz answers.
 - TODO U16 — Full editorial, schema, links and image-rights verification; frontend build.
@@ -33,6 +33,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - 2026-12-03: Wikimedia metadata and downloaded thumbnails were inspected individually. Reused contextual images must carry a caption; never suggest they document a different experiment.
 - 2026-12-03: Audio timing uses 120 French / 135 English words per minute; these are text estimates, not measured recordings.
 - 2026-12-03: Simplified French is an editorial draft, not certified FALC; review by the intended readers remains necessary.
+- 2026-12-04: Projection FALC uses short conditional sentences, prioritising the explicit future-fiction rule over the general present-tense instruction. Projection audio invites inspection of the empty image position, not an invented photograph.
 
 ## Verification log
 
