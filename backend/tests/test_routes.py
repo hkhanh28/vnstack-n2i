@@ -1,9 +1,13 @@
 """Step-1 contract tests for the VNStack museum backend (see API.md)."""
+import re
+
 from fastapi.testclient import TestClient
 
 from main import app
 
 client = TestClient(app)
+
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
 def test_health():
@@ -125,7 +129,7 @@ def test_root_plaintext_for_curl():
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/plain")
     for line in r.text.splitlines():
-        assert len(line) <= 80
+        assert len(ANSI.sub("", line)) <= 80  # ANSI escapes count as zero width
     assert "MUSEUM" in r.text
     assert "/exhibits" in r.text
 

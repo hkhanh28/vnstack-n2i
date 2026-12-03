@@ -21,16 +21,20 @@ class CurlTextTests(unittest.TestCase):
         rooms, exhibits = list_rooms(), search_exhibits()
         output = render_museum_text(rooms, exhibits)
         self.assertLessEqual(max(map(len, output.splitlines())), 80)
-        sections = output.split("\n\n")
-        self.assertIn("Bienvenue", sections[0])
-        self.assertIn("/exhibits/{id}", sections[-1])
-        self.assertEqual(len(sections), len(rooms) + 2)
-        for room, section in zip(rooms, sections[1:-1]):
+        self.assertIn("MUSEUM", output)
+        self.assertIn("Bienvenue", output)
+        # one section per room, each starting with the room name
+        room_names = {room["name"] for room in rooms}
+        room_sections = [s for s in output.split("\n\n")
+                         if s.splitlines() and s.splitlines()[0] in room_names]
+        self.assertEqual(len(room_sections), len(rooms))
+        for room, section in zip(rooms, room_sections):
             self.assertEqual(section.splitlines()[0], room["name"])
             normalized = " ".join(section.split())
             for item in exhibits:
                 entry = f"{item['year']} {item['name']} ({item['id']})"
                 self.assertEqual(entry in normalized, item["room"] == room["id"])
+        self.assertIn("/exhibits/{id}", output)
 
     def test_wrap_long_words_and_empty_rooms(self):
         rooms = [{"id": "art", "name": "Art", "description": "A" * 100}]

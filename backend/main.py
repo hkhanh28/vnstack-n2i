@@ -1,25 +1,26 @@
 """VNStack backend — Museum of the Future (FastAPI).
 
-Step 1 (implemented): GET /health, GET /rooms, GET /exhibits, GET /exhibits/{id},
-plus the special root route (HTML for browsers, 80-column plain text for curl).
-Not implemented yet (return 501): /curator/ask, /collection, /wheel/spin,
-/quiz/next, /quiz/answer. See API.md for the full contract.
+Read-only museum API (GET /health, /rooms, /exhibits, /exhibits/{id}),
+the AI curator POST /curator/ask, and the "curl-moi ça" terminal screens
+(GET /, /salles, /salle/{id}, /expo/{id}, /memoire, /memory,
+POST /souvenir). See API.md for the contract.
 
 Run:  cd backend && pip install -r requirements.txt && uvicorn main:app --reload --port 8000
 """
 from __future__ import annotations
 
 import os
-import textwrap
 from typing import Any, Optional
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, Form, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 import ai_client
+import curl_text
+import memoire
 import store
 
 # --------------------------------------------------------------------------- #
@@ -129,40 +130,37 @@ def quiz_answer() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Special route (side challenge "curl-moi ça"): HTML for browsers, plain map
-# for curl / anything that does not accept HTML. Wrapped at 80 columns.
+# "curl-moi ça": terminal screens (always text/plain for every client)
 # --------------------------------------------------------------------------- #
 
-def _museum_map() -> str:
-    lines = [
-        "+-----------------------------------------------------------------------------+",
-        "|                VNSTACK — MUSEUM OF THE FUTURE (WHEEL OF TIME)               |",
-        "+-----------------------------------------------------------------------------+",
-    ]
-    for r in store.list_rooms():
-        lines.append(f"| {('Room: ' + r['name'] + '  (' + str(r['exhibit_count']) + ' exhibits)'):<77}|")
-        lines.append(f"| {r['description']:<77}|")
-        for e in store.search_exhibits(room=r["id"]):
-            lines.append(f"|   * {e['name']}  [{e['year']}]  ({e['id']}){'':<20}|")
-        lines.append("+-----------------------------------------------------------------------------+")
-    lines += [
-        "",
-        "Coming later: /curator/ask (AI guide), /collection, /wheel/spin, /quiz.",
-        "Menu: /health /rooms /exhibits /exhibits/{id}  —  API doc: /docs",
-    ]
-    return "\n".join(lines)
+def _terminal_color(request: Request) -> bool:
+    """Colours on, unless ?nocolor=1 or the environment has no TTY support."""
+    if "nocolor" in request.query_params:
+        return False
+    if os.environ.get("NO_COLOR") or os.environ.get("TERM") == "dumb":
+        return False
+    return True
+
+
+def _base_url(request: Request) -> str:
+    return str(request.base_url).rstrip("/")
 
 
 @app.get("/", include_in_schema=False)
 def root(request: Request):
-    ua = request.headers.get("user-agent", "").lower()
+    ua = request.headers.get("user-agent", "")
     accept = request.headers.get("accept", "")
-    if "curl" in ua or "text/html" not in accept:
-        map_text = "\n".join(
-            line if len(line) <= 80 else "\n".join(textwrap.wrap(line, width=80))
-            for line in _museum_map().splitlines()
+    if curl_text.is_curl_request(ua, accept):
+        body = curl_text.render_museum_text(
+            store.list_rooms(),
+            store.search_exhibits(),
+            width=80,
+            color=_terminal_color(request),
+            memory_saved=memoire.total(),
+            memory_total=len(store.EXHIBITS),
+            base_url=_base_url(request),
         )
-        return PlainTextResponse(map_text, media_type="text/plain; charset=utf-8")
+        return PlainTextResponse(body, media_type="text/plain; charset=utf-8")
     return HTMLResponse(
         """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Museum of the Future — VNStack</title>
@@ -174,6 +172,102 @@ h1{color:#0b5}a{color:#07c}</style></head>
 <a href="/exhibits/solar-skin">/exhibits/solar-skin</a> · <a href="/docs">/docs</a></p>
 </body></html>"""
     )
+
+
+@app.get("/salles", include_in_schema=False)
+def salles_screen(request: Request) -> PlainTextResponse:
+    body = curl_text.render_salles(
+        store.list_rooms(),
+        width=80,
+        color=_terminal_color(request),
+        base_url=_base_url(request),
+    )
+    return PlainTextResponse(body, media_type="text/plain; charset=utf-8")
+
+
+@app.get("/salle/{room_id}", include_in_schema=False)
+def salle_screen(room_id: str, request: Request) -> PlainTextResponse:
+    room = store.ROOMS.get(room_id)
+    if room is None:
+        return PlainTextResponse(
+            f"Salle inconnue : {room_id}. Consultez /salles pour la liste des salles.",
+            status_code=404, media_type="text/plain; charset=utf-8",
+        )
+    body = curl_text.render_salle(
+        room,
+        store.search_exhibits(room=room_id),
+        width=80,
+        color=_terminal_color(request),
+        base_url=_base_url(request),
+    )
+    return PlainTextResponse(body, media_type="text/plain; charset=utf-8")
+
+
+@app.get("/expo/{exhibit_id}", include_in_schema=False)
+def expo_screen(exhibit_id: str, request: Request) -> PlainTextResponse:
+    ex = store.get_exhibit(exhibit_id)
+    if ex is None:
+        return PlainTextResponse(
+            f"Exposition inconnue : {exhibit_id}. Consultez /salles pour la liste.",
+            status_code=404, media_type="text/plain; charset=utf-8",
+        )
+    room = store.ROOMS.get(ex["room"], {"name": ex["room"]})
+    siblings = store.search_exhibits(room=ex["room"])
+    index = next((i for i, e in enumerate(siblings) if e["id"] == exhibit_id), -1)
+    next_id = siblings[index + 1]["id"] if index >= 0 and index + 1 < len(siblings) else ""
+    body = curl_text.render_expo(
+        ex, room,
+        width=80,
+        color=_terminal_color(request),
+        base_url=_base_url(request),
+        next_id=next_id,
+    )
+    return PlainTextResponse(body, media_type="text/plain; charset=utf-8")
+
+
+@app.get("/memoire", include_in_schema=False)
+def memoire_screen(request: Request) -> PlainTextResponse:
+    revived, counts, total = memoire.snapshot()
+    body = curl_text.render_memoire(
+        revived, counts, total,
+        exhibit_total=len(store.EXHIBITS),
+        width=80,
+        color=_terminal_color(request),
+        base_url=_base_url(request),
+    )
+    return PlainTextResponse(body, media_type="text/plain; charset=utf-8")
+
+
+# --------------------------------------------------------------------------- #
+# Collective memory: POST /souvenir (state-changing, rate-limited)
+# --------------------------------------------------------------------------- #
+
+@app.post("/souvenir", include_in_schema=False)
+def souvenir(request: Request, expo: str = Form(default="")) -> PlainTextResponse:
+    client_ip = request.client.host if request.client else "unknown"
+    if memoire.rate_limited(client_ip):
+        return PlainTextResponse(
+            "Le musée est submergé de souvenirs : ralentissez un instant, puis réessayez.",
+            status_code=429, media_type="text/plain; charset=utf-8",
+        )
+    ex = store.get_exhibit(expo)
+    if ex is None:
+        return PlainTextResponse(
+            f"Exposition inconnue : {expo!r}. Consultez /salles pour la liste des salles.",
+            status_code=400, media_type="text/plain; charset=utf-8",
+        )
+    total = memoire.revive(expo)
+    return PlainTextResponse(
+        f"« {ex['name']} » est ravivé dans la mémoire du musée.\n"
+        f"Mémoire collective du musée : {total}/{len(store.EXHIBITS)}",
+        media_type="text/plain; charset=utf-8",
+    )
+
+
+@app.get("/memory", include_in_schema=False)
+def memory_json() -> dict[str, int]:
+    """Collective memory as JSON for the web site header."""
+    return {"count": memoire.total(), "total": len(store.EXHIBITS)}
 
 
 if __name__ == "__main__":

@@ -1,39 +1,357 @@
-"""Plain-text visitor map for the museum home page."""
+"""Plain-text visitor screens for the "curl-moi ça" challenge.
 
+Every screen stays within `width` visible columns: ANSI escape sequences
+count as zero width (never exceed 80 characters per line once the escapes
+are stripped). No screen ever emits HTML. Colours are 24-bit ANSI and are
+disabled when `color=False` (no TTY support or ?nocolor=1).
+"""
+from __future__ import annotations
+
+import re
+import textwrap
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
-from textwrap import fill
 from typing import Any
 
+# --------------------------------------------------------------------------- #
+# ANSI helpers
+# --------------------------------------------------------------------------- #
 
-def is_curl_request(user_agent: str | None, accept: str | None) -> bool:
-    """Select the text map for curl and clients that do not request HTML."""
-    return "curl" in (user_agent or "").lower() or "text/html" not in (accept or "").lower()
+_ESC = "\x1b["
+RESET = f"{_ESC}0m"
+BOLD = f"{_ESC}1m"
+DIM = f"{_ESC}2m"
 
+# Web palette, one accent per room (ink #0E1116 / paper #F2EDE4 / dust #9A9387)
+ROOM_COLORS: dict[str, tuple[int, int, int]] = {
+    "energy": (200, 135, 47),    # #C8872F
+    "health": (46, 125, 114),    # #2E7D72
+    "space": (107, 91, 166),     # #6B5BA6
+    "society": (192, 91, 77),    # #C05B4D
+    "nature": (95, 122, 63),     # #5F7A3F
+    "culture": (156, 91, 60),    # #9C5B3C
+}
+CHROME = (154, 147, 135)         # dust
+
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def _rgb(r: int, g: int, b: int) -> str:
+    return f"{_ESC}38;2;{r};{g};{b}m"
+
+
+def _paint(text: str, code: str, color: bool) -> str:
+    return f"{code}{text}{RESET}" if color else text
+
+
+def strip_ansi(text: str) -> str:
+    """Remove ANSI SGR sequences (used by tests to measure visible width)."""
+    return _ANSI_RE.sub("", text)
+
+
+def vlen(text: str) -> int:
+    """Visible length: ANSI escapes count as zero width."""
+    return len(strip_ansi(text))
+
+
+def pad(text: str, width: int) -> str:
+    """Right-pad to a *visible* width (ANSI-safe)."""
+    return text + " " * max(0, width - vlen(text))
+
+
+def wrap(text: str, width: int) -> list[str]:
+    return textwrap.wrap(text, width=width) or [""]
+
+
+# --------------------------------------------------------------------------- #
+# Shared pieces
+# --------------------------------------------------------------------------- #
+
+COMMANDS: list[tuple[str, str]] = [
+    ("/salles", "les six salles du musée"),
+    ("/salle/{id}", "une salle et ses expositions"),
+    ("/expo/{id}", "la fiche d'une exposition"),
+    ("/souvenir", "raviver une exposition (POST, expo={id})"),
+    ("/memoire", "ce que les visiteurs ont ravivé"),
+    ("/memory", "la mémoire collective en JSON"),
+    ("/exhibits/{id}", "fiche JSON d'une exposition"),
+    ("/rooms", "les salles en JSON"),
+]
+
+
+def _progress_bar(saved: int, total: int, bar_len: int) -> str:
+    if total <= 0:
+        return "░" * bar_len
+    filled = round(bar_len * saved / total)
+    return "█" * filled + "░" * (bar_len - filled)
+
+
+def _header(width: int, color: bool) -> list[str]:
+    """ASCII museum header: box-drawing frame, fog-like shading, bold title."""
+    if width < 30:
+        return (
+            wrap("MUSEUM OF HUMAN ACHIEVEMENTS", width)
+            + wrap("musée des réussites de l'humanité · 2006-2046", width)
+        )
+    inner = width - 2
+    bar = "─" * inner
+    fog = ("░▒▓█▓▒░" * ((inner // 7) + 1))[:inner]  # dissolving edges
+    title = "MUSEUM OF HUMAN ACHIEVEMENTS"
+    sub = "musée des réussites de l'humanité · 2006–2046"
+    t_left = max(0, (inner - len(title)) // 2)
+    s_left = max(0, (inner - len(sub)) // 2)
+    chrome = _rgb(*CHROME)
+
+    def frame(line: str) -> str:
+        return _paint("│", chrome, color) + line + _paint("│", chrome, color)
+
+    return [
+        _paint("┌" + bar + "┐", chrome, color),
+        frame(_paint(fog, chrome, color)),
+        frame(" " * t_left + _paint(title, BOLD, color)
+              + " " * max(0, inner - t_left - len(title))),
+        frame(" " * s_left + _paint(sub, DIM, color)
+              + " " * max(0, inner - s_left - len(sub))),
+        frame(_paint(fog, chrome, color)),
+        frame(" " * inner),
+        _paint("└" + bar + "┘", chrome, color),
+    ]
+
+
+def _command_list(width: int, color: bool) -> list[str]:
+    lines = [_paint("Commandes disponibles :", BOLD, color)]
+    if width >= 44:
+        for cmd, desc in COMMANDS:
+            lines.append(pad(_paint(cmd, _rgb(*CHROME), color), 20) + desc)
+    else:
+        for cmd, desc in COMMANDS:
+            lines.extend(wrap(f"{cmd} — {desc}", width))
+    return lines
+
+
+def _suivant(target: str, base_url: str, width: int) -> list[str]:
+    url = f"{base_url}{target}" if base_url else target
+    return wrap(f"Suivant : curl -s {url}", width)
+
+
+def room_accent_code(room_id: str) -> str:
+    return _rgb(*ROOM_COLORS.get(room_id, CHROME))
+
+
+# --------------------------------------------------------------------------- #
+# Screens
+# --------------------------------------------------------------------------- #
 
 def render_museum_text(
     rooms: Iterable[Mapping[str, Any]],
     exhibits: Iterable[Mapping[str, Any]],
     width: int = 80,
+    color: bool = False,
+    memory_saved: int = 0,
+    memory_total: int = 36,
+    base_url: str = "",
 ) -> str:
-    """Render the catalogue in its given order with one section per room."""
+    """Root screen: name, three lines of purpose, memory bar, commands."""
     if width < 1:
         raise ValueError("width must be positive")
     width = min(width, 80)
-    groups = defaultdict(list)
+    groups: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
     for exhibit in exhibits:
         groups[exhibit["room"]].append(exhibit)
 
-    lines = [
-        "VNSTACK | MUSEUM OF THE FUTURE",
-        "Bienvenue au Musée des réussites de l’humanité.",
-        "Parcourez les salles pour découvrir les inventions de 2006 à 2046.",
-    ]
-    for room in rooms:
-        lines.extend(["", room["name"], room["description"]])
-        for item in groups[room["id"]]:
-            lines.append(f"  {item['year']}  {item['name']}  ({item['id']})")
+    lines: list[str] = _header(width, color)
+    lines += wrap("Bienvenue au musée des réussites de l'humanité.", width)
+    lines += wrap(
+        "Nous gardons les inventions et découvertes de 2006 à 2046, "
+        "avant qu'elles ne s'effacent.", width)
+    lines += wrap(
+        "Parcourez les salles, découvrez chaque exposition, "
+        "ravivez celles qui comptent.", width)
+    lines.append("")
 
-    lines.extend(["", "Explorer les salles : /rooms",
-                  "Lire une fiche : /exhibits/{id} (remplacez {id} par son identifiant)."])
-    return "\n".join(fill(line, width=width) for line in lines) + "\n"
+    # collective memory progress bar
+    if width >= 40:
+        bar_len = max(2, width - 36)
+        bar = _progress_bar(memory_saved, memory_total, bar_len)
+        lines.append(_paint("Mémoire collective du musée : ", DIM, color)
+                     + bar + _paint(f"  {memory_saved}/{memory_total}", BOLD, color))
+    elif width >= 30:
+        lines.append(f"Mémoire collective : {memory_saved}/{memory_total}")
+    else:
+        lines.append(f"Mémoire : {memory_saved}/{memory_total}")
+
+    for room in rooms:
+        lines.append("")
+        lines.append(_paint(room["name"], BOLD, color))
+        lines += wrap(room["description"], width)
+        for item in groups[room["id"]]:
+            row = f"{item['year']}  {item['name']}  ({item['id']})"
+            lines += wrap(row, width) if len(row) > width else [row]
+
+    lines.append("")
+    lines += _command_list(width, color)
+    lines += _suivant("/salles", base_url, width)
+    return "\n".join(lines) + "\n"
+
+
+def render_salles(
+    rooms: Iterable[Mapping[str, Any]],
+    width: int = 80,
+    color: bool = False,
+    base_url: str = "",
+) -> str:
+    """/salles: the six rooms as an aligned table (name, count, one-liner)."""
+    if width < 1:
+        raise ValueError("width must be positive")
+    width = min(width, 80)
+    rooms = list(rooms)
+    lines: list[str] = _header(width, color) + [""]
+    lines.append(_paint("SALLES DU MUSÉE", BOLD, color))
+    lines.append("")
+
+    name_w = min(max(12, max((vlen(r["name"]) for r in rooms), default=7) + 2), 22)
+    count_w = 4
+    desc_w = max(10, width - name_w - count_w - 3)
+    head = pad("SALLE", name_w) + pad("EXPO", count_w) + " " + pad("DESCRIPTION", desc_w)
+    lines.append(_paint(head, DIM, color))
+    for room in rooms:
+        accent = room_accent_code(room["id"])
+        name = _paint(room["name"].upper(), BOLD + accent, color)
+        desc_lines = wrap(room["description"], desc_w) or [""]
+        indent = " " * (name_w + count_w + 2)
+        lines.append(pad(name, name_w) + pad(str(room["exhibit_count"]).rjust(count_w), count_w)
+                     + " " + desc_lines[0])
+        for extra in desc_lines[1:]:
+            lines.append(indent + extra)
+
+    first = rooms[0]["id"] if rooms else ""
+    lines += _suivant(f"/salle/{first}", base_url, width)
+    return "\n".join(lines) + "\n"
+
+
+def render_salle(
+    room: Mapping[str, Any],
+    exhibits: Iterable[Mapping[str, Any]],
+    width: int = 80,
+    color: bool = False,
+    base_url: str = "",
+) -> str:
+    """/salle/{id}: one room, its exhibits as an aligned year|name|id table."""
+    if width < 1:
+        raise ValueError("width must be positive")
+    width = min(width, 80)
+    exhibits = list(exhibits)
+    accent = room_accent_code(room["id"])
+    lines: list[str] = _header(width, color) + [""]
+    lines.append(_paint(f"SALLE {room['name'].upper()}", BOLD, color))
+    lines += wrap(room["description"], width)
+    lines.append("")
+
+    year_w = 7
+    id_w = min(max(10, max((len(e["id"]) for e in exhibits), default=10) + 2), 26)
+    name_w = max(8, width - year_w - id_w - 2)
+    head = pad("ANNÉE", year_w) + pad("NOM", name_w) + pad("ID", id_w)
+    lines.append(_paint(head, DIM, color))
+    for ex in exhibits:
+        row = (pad(str(ex["year"]).rjust(year_w - 1), year_w)
+               + pad(_paint(ex["name"], BOLD, color), name_w)
+               + pad(_paint(ex["id"], accent, color), id_w))
+        lines.append(row)
+
+    first = exhibits[0]["id"] if exhibits else ""
+    lines += _suivant(f"/expo/{first}" if first else "/salles", base_url, width)
+    return "\n".join(lines) + "\n"
+
+
+def render_expo(
+    exhibit: Mapping[str, Any],
+    room: Mapping[str, Any],
+    width: int = 80,
+    color: bool = False,
+    base_url: str = "",
+    next_id: str = "",
+) -> str:
+    """/expo/{id}: metadata, fragment line, wrapped story and impact."""
+    if width < 1:
+        raise ValueError("width must be positive")
+    width = min(width, 80)
+    accent = room_accent_code(room["id"])
+    lines: list[str] = _header(width, color) + [""]
+    lines.append(_paint(exhibit["name"], BOLD, color))
+    lines.append(f"Année : {exhibit['year']}")
+    lines.append(f"Salle : {room['name']}")
+    lines += wrap(f"Inventeur : {exhibit['inventor']}", width)
+    lines.append("")
+
+    fragment = f"Fragment : « {exhibit['summary']} »"
+    lines += [_paint(line, accent, color) for line in wrap(fragment, width)]
+    lines.append("")
+
+    lines.append(_paint("HISTOIRE", BOLD + accent, color))
+    lines += wrap(exhibit["story"], width)
+    lines.append("")
+    lines.append(_paint("IMPACT", BOLD + accent, color))
+    lines += wrap(exhibit["impact"], width)
+
+    lines += _suivant(f"/expo/{next_id}" if next_id else "/salles", base_url, width)
+    return "\n".join(lines) + "\n"
+
+
+def render_memoire(
+    revived: set[str],
+    counts: dict[str, int],
+    total: int,
+    exhibit_total: int,
+    width: int = 80,
+    color: bool = False,
+    base_url: str = "",
+) -> str:
+    """/memoire: which exhibits were revived, and by how many visitors."""
+    if width < 1:
+        raise ValueError("width must be positive")
+    width = min(width, 80)
+    lines: list[str] = _header(width, color) + [""]
+    lines.append(_paint("MÉMOIRE COLLECTIVE DU MUSÉE", BOLD, color))
+    lines.append("")
+    if width >= 40:
+        bar_len = max(2, width - 36)
+        bar = _progress_bar(total, exhibit_total, bar_len)
+        lines.append(_paint("Mémoire collective du musée : ", DIM, color)
+                     + bar + _paint(f"  {total}/{exhibit_total}", BOLD, color))
+    elif width >= 30:
+        lines.append(f"Mémoire collective : {total}/{exhibit_total}")
+    else:
+        lines.append(f"Mémoire : {total}/{exhibit_total}")
+    lines.append("")
+
+    if not revived:
+        lines.append("Personne n'a encore ravivé d'exposition.")
+        lines.append("POST /souvenir avec expo={id} pour graver un objet dans la mémoire.")
+    else:
+        for exhibit_id in sorted(revived):
+            accent = room_accent_code(store_room_of(exhibit_id))
+            count = counts.get(exhibit_id, 0)
+            once = "1 fois" if count == 1 else f"{count} fois"
+            lines.append(pad(_paint(exhibit_id, accent, color), 28) + f"— ravivé {once}")
+
+    lines += _suivant("/salles", base_url, width)
+    return "\n".join(lines) + "\n"
+
+
+def store_room_of(exhibit_id: str) -> str:
+    """Room id of an exhibit, for colouring /memoire rows (lazy import)."""
+    from store import get_exhibit  # local import: avoids a circular import at load
+    ex = get_exhibit(exhibit_id)
+    return ex["room"] if ex else ""
+
+
+# --------------------------------------------------------------------------- #
+# Curl detection (shared with the root route)
+# --------------------------------------------------------------------------- #
+
+_UA_RE = re.compile(r"(curl|wget|httpie)", re.IGNORECASE)
+
+
+def is_curl_request(user_agent: str | None, accept: str | None) -> bool:
+    """True for curl/wget/httpie clients, or anything that does not want HTML."""
+    return bool(_UA_RE.search(user_agent or "")) or "text/html" not in (accept or "").lower()
