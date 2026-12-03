@@ -1,0 +1,396 @@
+[
+  {
+    "id": "genome",
+    "term": "Génome",
+    "definition": "Le génome est l'ensemble du matériel génétique d'un organisme.",
+    "exhibit_id": "gapless-genome-2022",
+    "sources": [
+      "https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome",
+      "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project"
+    ]
+  },
+  {
+    "id": "dna",
+    "term": "ADN",
+    "definition": "L'acide désoxyribonucléique, appelé ADN, porte des informations génétiques dans les cellules.",
+    "exhibit_id": "genome-cost-2015",
+    "sources": [
+      "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost",
+      "https://www.genome.gov/Pages/About/NACHGR/February2016AgendaDocuments/Director%27s_Report_February_2016.pdf"
+    ]
+  },
+  {
+    "id": "messenger-rna",
+    "term": "ARN messager",
+    "definition": "L'acide ribonucléique messager transporte une instruction que la cellule utilise pour produire une protéine.",
+    "exhibit_id": "mrna-vaccines-2020",
+    "sources": [
+      "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
+      "https://www.fda.gov/media/151733/download"
+    ]
+  },
+  {
+    "id": "protein",
+    "term": "Protéine",
+    "definition": "Une protéine est une molécule dont la structure contribue à ses fonctions dans le vivant.",
+    "exhibit_id": "alphafold-2020",
+    "sources": [
+      "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
+      "https://deepmind.google/blog/enabling-high-accuracy-protein-structure-prediction-at-the-proteome-scale/"
+    ]
+  },
+  {
+    "id": "stem-cell",
+    "term": "Cellule souche",
+    "definition": "Une cellule souche peut se renouveler et produire certains types de cellules spécialisées.",
+    "exhibit_id": "reprogramming-2006",
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+      "https://www.jst.go.jp/EN/achievements/research/shinya_yamanaka2016.html"
+    ]
+  },
+  {
+    "id": "differentiation",
+    "term": "Différenciation",
+    "definition": "La différenciation est le processus par lequel une cellule acquiert des fonctions spécialisées.",
+    "exhibit_id": "reprogramming-2006",
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+      "https://www.jst.go.jp/EN/achievements/research/shinya_yamanaka2016.html"
+    ]
+  },
+  {
+    "id": "reprogramming",
+    "term": "Reprogrammation cellulaire",
+    "definition": "La reprogrammation modifie l'état d'une cellule pour lui faire retrouver certaines propriétés de cellules souches.",
+    "exhibit_id": "reprogramming-2006",
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+      "https://www.jst.go.jp/EN/achievements/research/shinya_yamanaka2016.html"
+    ]
+  },
+  {
+    "id": "enzyme",
+    "term": "Enzyme",
+    "definition": "Une enzyme est une molécule qui facilite une réaction chimique dans le vivant.",
+    "exhibit_id": "crispr-2012",
+    "sources": [
+      "https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf"
+    ]
+  },
+  {
+    "id": "genetic-sequence",
+    "term": "Séquence génétique",
+    "definition": "Une séquence génétique décrit l'ordre des unités qui composent un fragment de matériel génétique.",
+    "exhibit_id": "genome-cost-2015",
+    "sources": [
+      "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost",
+      "https://www.genome.gov/Pages/About/NACHGR/February2016AgendaDocuments/Director%27s_Report_February_2016.pdf"
+    ]
+  },
+  {
+    "id": "genetic-guide",
+    "term": "Guide moléculaire",
+    "definition": "Un guide moléculaire aide l'enzyme Cas9 à reconnaître une séquence choisie du matériel génétique.",
+    "exhibit_id": "crispr-2012",
+    "sources": [
+      "https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf"
+    ]
+  },
+  {
+    "id": "gene-therapy",
+    "term": "Thérapie génique",
+    "definition": "Une thérapie génique utilise une intervention sur l'information génétique pour traiter une maladie définie.",
+    "exhibit_id": "retinal-gene-therapy-2018",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/orphan-designations/eu-3-12-981",
+      "https://www.ema.europa.eu/hr/medicines/human/EPAR/luxturna"
+    ]
+  },
+  {
+    "id": "t-cell",
+    "term": "Lymphocyte T",
+    "definition": "Un lymphocyte T est une cellule du système immunitaire dont certains traitements modifient les capacités de reconnaissance.",
+    "exhibit_id": "car-t-2017",
+    "sources": [
+      "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/kymriah",
+      "https://www.fda.gov/media/106989/download"
+    ]
+  },
+  {
+    "id": "retina",
+    "term": "Rétine",
+    "definition": "La rétine est un tissu de l'œil contenant des cellules sensibles à la lumière.",
+    "exhibit_id": "retinal-prosthesis-2013",
+    "sources": [
+      "https://www.nei.nih.gov/research-and-training/research-news/nei-funded-device-people-rp-gets-fda-approval",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=375562"
+    ]
+  },
+  {
+    "id": "clinical-trial",
+    "term": "Essai clinique",
+    "definition": "Un essai clinique étudie une intervention chez des personnes selon un protocole et un suivi définis.",
+    "exhibit_id": "crispr-clinical-2020",
+    "sources": [
+      "https://www.nejm.org/doi/full/10.1056/NEJMoa2031054"
+    ]
+  },
+  {
+    "id": "emergency-use",
+    "term": "Autorisation d'urgence",
+    "definition": "Une autorisation d'urgence permet un usage dans un cadre réglementaire distinct d'une approbation complète.",
+    "exhibit_id": "mrna-vaccines-2020",
+    "sources": [
+      "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
+      "https://www.fda.gov/media/151733/download"
+    ]
+  },
+  {
+    "id": "conditional-authorisation",
+    "term": "Autorisation conditionnelle",
+    "definition": "Une autorisation conditionnelle impose notamment la fourniture de données supplémentaires après la décision initiale.",
+    "exhibit_id": "ebola-vaccine-2019",
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/ervebo"
+    ]
+  },
+  {
+    "id": "vaccine",
+    "term": "Vaccin",
+    "definition": "Un vaccin prépare le système immunitaire à reconnaître un agent infectieux ou certains de ses composants.",
+    "exhibit_id": "mrna-vaccines-2020",
+    "sources": [
+      "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
+      "https://www.fda.gov/media/151733/download"
+    ]
+  },
+  {
+    "id": "virus",
+    "term": "Virus",
+    "definition": "Un virus dépend de cellules qu'il infecte pour se multiplier.",
+    "exhibit_id": "pandemic-2020",
+    "sources": [
+      "https://www.who.int/europe/emergencies/situations/COVID-19",
+      "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+    ]
+  },
+  {
+    "id": "epidemic",
+    "term": "Épidémie",
+    "definition": "Une épidémie correspond à une propagation de maladie dépassant le niveau attendu dans une population donnée.",
+    "exhibit_id": "pandemic-2020",
+    "sources": [
+      "https://www.who.int/europe/emergencies/situations/COVID-19",
+      "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+    ]
+  },
+  {
+    "id": "pandemic",
+    "term": "Pandémie",
+    "definition": "Une pandémie est une épidémie qui s'étend à de nombreux pays ou régions du monde.",
+    "exhibit_id": "pandemic-2020",
+    "sources": [
+      "https://www.who.int/europe/emergencies/situations/COVID-19",
+      "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+    ]
+  },
+  {
+    "id": "accelerator",
+    "term": "Accélérateur de particules",
+    "definition": "Un accélérateur fournit de l'énergie à des particules pour les faire circuler ou entrer en collision.",
+    "exhibit_id": "lhc-first-beam-2008",
+    "sources": [
+      "https://home.cern/science/accelerators/large-hadron-collider/",
+      "https://videos.cern.ch/record/1125916"
+    ]
+  },
+  {
+    "id": "proton",
+    "term": "Proton",
+    "definition": "Un proton est une particule chargée positivement présente dans le noyau des atomes.",
+    "exhibit_id": "lhc-first-beam-2008",
+    "sources": [
+      "https://home.cern/science/accelerators/large-hadron-collider/",
+      "https://videos.cern.ch/record/1125916"
+    ]
+  },
+  {
+    "id": "higgs-boson",
+    "term": "Boson de Higgs",
+    "definition": "Le boson de Higgs est une particule associée au champ de Higgs étudiée grâce aux résultats de collisions.",
+    "exhibit_id": "higgs-2012",
+    "sources": [
+      "https://cms.cern/news/observation-new-particle-mass-125-gev",
+      "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+    ]
+  },
+  {
+    "id": "decay",
+    "term": "Désintégration",
+    "definition": "Une désintégration transforme une particule instable en d'autres particules que les instruments peuvent chercher à mesurer.",
+    "exhibit_id": "higgs-2012",
+    "sources": [
+      "https://cms.cern/news/observation-new-particle-mass-125-gev",
+      "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+    ]
+  },
+  {
+    "id": "gravitational-wave",
+    "term": "Onde gravitationnelle",
+    "definition": "Une onde gravitationnelle est une perturbation de l'espace-temps qui se propage depuis certains événements astrophysiques.",
+    "exhibit_id": "ligo-announcement-2016",
+    "sources": [
+      "https://www.ligo.caltech.edu/page/press-release-gw150914",
+      "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf"
+    ]
+  },
+  {
+    "id": "black-hole",
+    "term": "Trou noir",
+    "definition": "Un trou noir est une région dont la gravité empêche la lumière de ressortir au-delà d'une limite appelée horizon.",
+    "exhibit_id": "black-hole-image-2019",
+    "sources": [
+      "https://www.eso.org/public/images/eso1907a/",
+      "https://www.hq.eso.org/public/news/eso1907/"
+    ]
+  },
+  {
+    "id": "neutron-star",
+    "term": "Étoile à neutrons",
+    "definition": "Une étoile à neutrons est un objet compact issu de l'effondrement du cœur de certaines étoiles.",
+    "exhibit_id": "neutron-stars-2017",
+    "sources": [
+      "https://www.ligo.caltech.edu/page/press-release-gw170817",
+      "https://www.ligo.caltech.edu/MIT/news/ligo20171016"
+    ]
+  },
+  {
+    "id": "interferometer",
+    "term": "Interféromètre",
+    "definition": "Un interféromètre compare des ondes pour mesurer des différences que leur superposition rend détectables.",
+    "exhibit_id": "ligo-announcement-2016",
+    "sources": [
+      "https://www.ligo.caltech.edu/page/press-release-gw150914",
+      "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf"
+    ]
+  },
+  {
+    "id": "radio-telescope",
+    "term": "Radiotélescope",
+    "definition": "Un radiotélescope recueille des ondes radio venant du ciel.",
+    "exhibit_id": "black-hole-image-2019",
+    "sources": [
+      "https://www.eso.org/public/images/eso1907a/",
+      "https://www.hq.eso.org/public/news/eso1907/"
+    ]
+  },
+  {
+    "id": "infrared",
+    "term": "Infrarouge",
+    "definition": "L'infrarouge est un domaine de lumière dont les longueurs d'onde dépassent celles du rouge visible.",
+    "exhibit_id": "webb-images-2022",
+    "sources": [
+      "https://www.nasa.gov/news-release/nasa-reveals-webb-telescopes-first-images-of-unseen-universe/",
+      "https://science.nasa.gov/mission/webb/webb-mission-timeline/"
+    ]
+  },
+  {
+    "id": "orbit",
+    "term": "Orbite",
+    "definition": "Une orbite est la trajectoire suivie par un objet autour d'un autre sous l'effet de la gravité.",
+    "exhibit_id": "juno-arrival-2016",
+    "sources": [
+      "https://www.jpl.nasa.gov/missions/juno/",
+      "https://www.nasa.gov/history/10-years-ago-juno-launched-to-observe-jupiter/"
+    ]
+  },
+  {
+    "id": "rocket-stage",
+    "term": "Étage de fusée",
+    "definition": "Un étage est une partie du lanceur qui assure une phase de propulsion avant d'être séparée ou arrêtée.",
+    "exhibit_id": "falcon-landing-2015",
+    "sources": [
+      "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/",
+      "https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-v1.2-data-sheet.pdf"
+    ]
+  },
+  {
+    "id": "orbiter",
+    "term": "Orbiteur",
+    "definition": "Un orbiteur est un véhicule spatial conçu pour étudier un astre en restant en orbite autour de lui.",
+    "exhibit_id": "juno-arrival-2016",
+    "sources": [
+      "https://www.jpl.nasa.gov/missions/juno/",
+      "https://www.nasa.gov/history/10-years-ago-juno-launched-to-observe-jupiter/"
+    ]
+  },
+  {
+    "id": "lander",
+    "term": "Atterrisseur",
+    "definition": "Un atterrisseur est un véhicule conçu pour rejoindre la surface d'un astre et y fonctionner.",
+    "exhibit_id": "philae-2014",
+    "sources": [
+      "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_and_Philae_one_year_since_landing_on_a_comet",
+      "https://www.esa.int/articles/about-us/directorates/science/rosetta/philae-s-extraordinary-comet-landing-relived"
+    ]
+  },
+  {
+    "id": "sample-return",
+    "term": "Retour d'échantillons",
+    "definition": "Un retour d'échantillons rapporte sur Terre de la matière prélevée ailleurs pour l'étudier avec des instruments terrestres.",
+    "exhibit_id": "stardust-2006",
+    "sources": [
+      "https://science.nasa.gov/mission/stardust/",
+      "https://www.jpl.nasa.gov/news/nasas-comet-tale-draws-to-a-successful-close-in-utah-desert/"
+    ]
+  },
+  {
+    "id": "photovoltaic",
+    "term": "Photovoltaïque",
+    "definition": "Un matériau photovoltaïque transforme une partie de la lumière reçue en électricité.",
+    "exhibit_id": "solar-cost-2019",
+    "sources": [
+      "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
+    ]
+  },
+  {
+    "id": "levelised-cost",
+    "term": "Coût actualisé de l'électricité",
+    "definition": "Le coût actualisé compare des dépenses et une production électrique sur la durée de vie d'une installation.",
+    "exhibit_id": "solar-cost-2019",
+    "sources": [
+      "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
+    ]
+  },
+  {
+    "id": "fusion",
+    "term": "Fusion nucléaire",
+    "definition": "La fusion réunit des noyaux atomiques légers et peut libérer de l'énergie selon les réactions réalisées.",
+    "exhibit_id": "fusion-ignition-2022",
+    "sources": [
+      "https://annual.llnl.gov/fy-2022/national-ignition-facility-2022",
+      "https://lmf.llnl.gov/news/look-back-first-inertial-confinement-fusion-experiment-1974"
+    ]
+  },
+  {
+    "id": "national-contribution",
+    "term": "Contribution nationale",
+    "definition": "Une contribution nationale décrit les engagements climatiques qu'un pays communique dans le cadre de l'accord de Paris.",
+    "exhibit_id": "paris-agreement-2015",
+    "sources": [
+      "https://unfccc.int/news/finale-cop21",
+      "https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf"
+    ]
+  },
+  {
+    "id": "uncertainty",
+    "term": "Incertitude",
+    "definition": "Une incertitude indique les limites d'une estimation ou d'une mesure plutôt qu'une certitude absente de ses données.",
+    "exhibit_id": "alphafold-2020",
+    "sources": [
+      "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
+      "https://deepmind.google/blog/enabling-high-accuracy-protein-structure-prediction-at-the-proteome-scale/"
+    ]
+  }
+]

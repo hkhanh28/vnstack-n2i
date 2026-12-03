@@ -16,7 +16,7 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U11 — repairing-life: ten illustrated, sourced steps and editorial pull quote; length and editorial checks passed after shortening one sentence.
 - DONE U12 — climate-years completes five chapters, each with ten illustrated sourced steps and 800–1200 narrative words; zero partial validation errors.
 - DONE U13 — future.json: 25 bilingual conditional projections (2027–2046), all registers, explicit fiction labels, verified=false and image_lost=true; zero partial validation errors.
-- TODO U14 — Forty glossary terms and twelve explicitly fictional first-person museum texts.
+- DONE U14 — glossaire.json has 40 sourced definitions; temoignages.json has 12 first-person literary voices, each explicitly fictional; zero partial validation errors.
 - TODO U15 — Three ordered eight-stop tours and twenty explained quiz answers.
 - TODO U16 — Full editorial, schema, links and image-rights verification; frontend build.
 - TODO U17 — Jury notes and honest accessibility report with integration instructions.
