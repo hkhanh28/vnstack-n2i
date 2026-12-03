@@ -458,7 +458,16 @@ main.container {
   stroke: var(--room-c);
   stroke-width: 2;
   opacity: 0.85;
-  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+  filter: saturate(calc(0.25 + var(--room-reveal, 1) * 0.75));
+  transition: opacity 0.2s ease, stroke-width 0.2s ease, filter 0.3s ease;
+}
+
+/* fog veil: thick while the room is unrevealed, gone once fully discovered */
+.plan-room-fog {
+  fill: rgba(242, 237, 228, 0.5);
+  opacity: calc(1 - var(--room-reveal, 1));
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 
 .plan-room-pattern { opacity: 0.35; transition: opacity 0.2s ease; }
@@ -483,8 +492,12 @@ main.container {
 .plan-room a:focus-visible .plan-room-shape {
   opacity: 1;
   stroke-width: 3.5;
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--room-c) 55%, transparent));
+  filter: saturate(1) drop-shadow(0 0 10px color-mix(in srgb, var(--room-c) 55%, transparent));
 }
+
+/* hovering or focusing a room lights it up through the fog */
+.plan-room:hover .plan-room-fog,
+.plan-room a:focus-visible .plan-room-fog { opacity: 0; }
 
 .plan-room:hover .plan-room-name,
 .plan-room a:focus-visible .plan-room-name { fill: var(--room-c); }
@@ -523,7 +536,7 @@ main.container {
 /* narrow screens: the plan becomes a vertical stack of big tappable zones */
 .plan-mobile { display: none; }
 
-@media (max-width: 720px) {
+@media (max-width: 700px) {
   .plan-wrap { display: none; }
   .plan-mobile {
     display: flex;
@@ -543,8 +556,10 @@ main.container {
     text-decoration: none;
     color: var(--text);
     min-height: 3.4rem;
+    filter: saturate(calc(0.35 + var(--room-reveal, 1) * 0.65));
+    transition: filter 0.3s ease, border-color 0.15s ease;
   }
-  .plan-mobile-room:hover { border-color: var(--room-c); }
+  .plan-mobile-room:hover { border-color: var(--room-c); filter: saturate(1); }
   .plan-mobile-dot {
     width: 0.7rem;
     height: 0.7rem;

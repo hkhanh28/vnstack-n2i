@@ -1,6 +1,9 @@
 // Home = the museum floor plan: hero band, interactive SVG plan,
 // timeline 2006-2046 and a "Visite guidée" entry.
-import { useMemo, useState } from 'react'
+// Rooms dim under fog until the visitor reveals their exhibits
+// (localStorage vnstack.revealed): the more revealed, the clearer
+// and more saturated the room becomes.
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
@@ -8,18 +11,20 @@ import { usePageTitle } from '../usePageTitle.js'
 import { ROOM_ORDER, roomAccent } from '../museum.js'
 import Reveal from '../Reveal.jsx'
 import Prologue from '../components/Prologue.jsx'
+import * as revealStore from '../revealStore.js'
 
 const PLAN_W = 1000
 const PLAN_H = 680
 const JUNCTION = [500, 420]
 const HALL = { label: 'Entrée', points: '430,600 570,600 600,650 400,650', center: [500, 625] }
+// Hand-drawn feel: each polygon is slightly asymmetric, no two edges parallel.
 const PLAN_ROOMS = {
-  energy: { points: '90,80 300,80 322,150 300,240 90,240 68,150', center: [195, 160] },
-  health: { points: '370,90 520,90 542,150 520,230 370,230 348,150', center: [435, 160] },
-  space: { points: '640,80 850,80 872,150 850,240 640,240 618,150', center: [745, 160] },
-  society: { points: '90,300 300,300 322,370 300,460 90,460 68,370', center: [195, 380] },
-  nature: { points: '640,300 850,300 872,370 850,460 640,460 618,370', center: [745, 380] },
-  culture: { points: '640,480 850,480 872,560 850,640 640,640 618,560', center: [745, 560] },
+  energy: { points: '86,82 296,78 324,152 304,238 94,244 66,150', center: [195, 160] },
+  health: { points: '372,94 518,88 540,152 516,226 374,230 350,150', center: [435, 160] },
+  space: { points: '644,80 846,76 870,152 848,238 642,242 620,150', center: [745, 160] },
+  society: { points: '88,304 298,300 322,368 304,456 92,460 68,372', center: [195, 380] },
+  nature: { points: '644,302 846,298 868,370 844,458 640,460 620,372', center: [745, 380] },
+  culture: { points: '648,482 842,480 868,558 846,636 646,640 622,560', center: [745, 560] },
 }
 const CORRIDORS = [
   ...ROOM_ORDER.map((id) => `M${PLAN_ROOMS[id].center[0]},${PLAN_ROOMS[id].center[1]} L${JUNCTION[0]},${JUNCTION[1]}`),
@@ -36,6 +41,7 @@ export default function HomePage() {
   const exState = useFetch('/exhibits')
   const [query, setQuery] = useState('')
   const [zoom, setZoom] = useState(null)
+  const [memTick, setMemTick] = useState(0)
   const [introSeen, setIntroSeen] = useState(() => {
     try {
       return window.localStorage.getItem('vnstack.introSeen') === '1'
@@ -43,6 +49,9 @@ export default function HomePage() {
       return false
     }
   })
+
+  // Re-render when a fog card is revealed (memory bar + plan fog).
+  useEffect(() => revealStore.subscribe(() => setMemTick((t) => t + 1)), [])
 
   function enterMuseum() {
     try {
@@ -60,7 +69,22 @@ export default function HomePage() {
     ),
     [roomsState.data, roomsState.status]
   )
-  const exhibits = exState.status === 'ok' ? exState.data : []
+  const exhibits = useMemo(
+    () => (exState.status === 'ok' ? exState.data : []),
+    [exState.data, exState.status]
+  )
+
+  // Re-read on every render (cheap: 36 ids); the subscription above makes
+  // the component re-render when a fog card is revealed.
+  const revealedSet = new Set(revealStore.getRevealedIds())
+  const revealedByRoom = useMemo(() => {
+    const m = {}
+    for (const e of exhibits) {
+      if (revealedSet.has(e.id)) m[e.room] = (m[e.room] || 0) + 1
+    }
+    return m
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exhibits, memTick])
 
   const q = query.trim().toLowerCase()
   const filtered = q
@@ -81,7 +105,15 @@ export default function HomePage() {
       return
     }
     setZoom({ cx: (center[0] / PLAN_W) * 100, cy: (center[1] / PLAN_H) * 100 })
-    window.setTimeout(() => navigate(`/room/${roomId}`), 480)
+    window.setTimeout(() => navigate(`/room/${roomId}`), 500)
+  }
+
+  function onRoomKeyDown(e, id, center) {
+    // role="button": Space activates like Enter (Enter triggers the link click).
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault()
+      enterRoom(id, center)
+    }
   }
 
   return (
@@ -138,7 +170,10 @@ export default function HomePage() {
                 <title>Plan du musée</title>
                 <desc>
                   Six salles — Énergie, Santé, Espace, Société, Nature et Culture —
-                  reliées par des couloirs à un hall d’entrée. Chaque salle est un lien.
+                  reliées par des couloirs à un hall d’entrée. Chaque salle est un
+                  bouton : activer une salle zoome le plan puis ouvre la salle.
+                  Les salles encore voilées par le brouillard s’éclaircissent à
+                  mesure que l’on découvre leurs expositions.
                 </desc>
                 <defs>
                   <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -168,18 +203,25 @@ export default function HomePage() {
                   const cy = meta.center[1]
                   const tipX = Math.max(40, Math.min(cx - 120, PLAN_W - 280))
                   const tipY = Math.max(20, cy - 104)
+                  const total = room ? room.exhibit_count : 1
+                  const revealed = revealedByRoom[id] || 0
+                  const fraction = Math.min(1, revealed / Math.max(1, total))
                   return (
-                    <g key={id} className="plan-room" style={{ '--room-c': accent }}>
+                    <g key={id} className="plan-room" style={{ '--room-c': accent, '--room-reveal': fraction }}>
                       <a
                         href={`#/room/${id}`}
+                        tabIndex={0}
+                        role="button"
                         className="plan-room-link"
                         aria-label={room
                           ? `Salle ${room.name}, ${pluralExhibits(room.exhibit_count)}`
                           : `Salle ${id}`}
                         onClick={(e) => { e.preventDefault(); enterRoom(id, meta.center) }}
+                        onKeyDown={(e) => onRoomKeyDown(e, id, meta.center)}
                       >
                         <polygon points={meta.points} className="plan-room-shape" />
                         <polygon points={meta.points} fill="url(#hatch)" className="plan-room-pattern" />
+                        <polygon points={meta.points} className="plan-room-fog" />
                         <text x={cx} y={cy - 4} textAnchor="middle" className="plan-room-name">
                           {room ? room.name : id}
                         </text>
@@ -206,9 +248,12 @@ export default function HomePage() {
               {ROOM_ORDER.map((id) => {
                 const room = roomsById[id]
                 if (!room) return null
+                const total = room.exhibit_count || 1
+                const revealed = revealedByRoom[id] || 0
+                const fraction = Math.min(1, revealed / Math.max(1, total))
                 return (
                   <Link key={id} to={`/room/${id}`} className="plan-mobile-room"
-                        style={{ '--room-c': roomAccent(id) }}>
+                        style={{ '--room-c': roomAccent(id), '--room-reveal': fraction }}>
                     <span className="plan-mobile-dot" aria-hidden="true" />
                     <span className="plan-mobile-name">{room.name}</span>
                     <span className="plan-mobile-count">{pluralExhibits(room.exhibit_count)}</span>
