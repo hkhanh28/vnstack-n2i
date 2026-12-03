@@ -388,7 +388,7 @@ def souvenir(request: Request, expo: str = Form(default="")) -> PlainTextRespons
     total = memoire.revive(expo)
     return PlainTextResponse(
         f"« {ex['name']} » est ravivé dans la mémoire du musée.\n"
-        f"Mémoire collective du musée : {total}/{len(store.EXHIBITS)}",
+        f"Mémoire du musée : {total}/{len(store.EXHIBITS)}",
         media_type="text/plain; charset=utf-8",
     )
 

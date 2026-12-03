@@ -160,23 +160,21 @@ def render_museum_text(
         groups[exhibit["room"]].append(exhibit)
 
     lines: list[str] = _header(width, color)
-    lines += wrap("Bienvenue au musée des réussites de l'humanité.", width)
+    lines.append(_paint("Tout semble s'effacer.", BOLD, color))
     lines += wrap(
-        "Nous gardons les inventions et découvertes de 2006 à 2046, "
-        "avant qu'elles ne s'effacent.", width)
+        "Ce musée garde les inventions et les découvertes de 2006 à 2046.", width)
     lines += wrap(
-        "Parcourez les salles, découvrez chaque exposition, "
-        "ravivez celles qui comptent.", width)
+        "Sa mémoire s'efface : la visite retient, le souvenir ravive.", width)
     lines.append("")
 
-    # collective memory progress bar
+    # the museum's remaining memory (collective, revived by visitors)
     if width >= 40:
-        bar_len = max(2, width - 36)
+        bar_len = max(2, width - 34)
         bar = _progress_bar(memory_saved, memory_total, bar_len)
-        lines.append(_paint("Mémoire collective du musée : ", DIM, color)
+        lines.append(_paint("Mémoire du musée : ", DIM, color)
                      + bar + _paint(f"  {memory_saved}/{memory_total}", BOLD, color))
     elif width >= 30:
-        lines.append(f"Mémoire collective : {memory_saved}/{memory_total}")
+        lines.append(f"Mémoire du musée : {memory_saved}/{memory_total}")
     else:
         lines.append(f"Mémoire : {memory_saved}/{memory_total}")
 
@@ -283,7 +281,7 @@ def render_expo(
     lines += wrap(f"Inventeur : {exhibit['inventor']}", width)
     lines.append("")
 
-    fragment = f"Fragment : « {exhibit['summary']} »"
+    fragment = f"Presque oublié : « {exhibit.get('fragment') or exhibit.get('summary', '')} »"
     lines += [_paint(line, accent, color) for line in wrap(fragment, width)]
     lines.append("")
 
@@ -311,15 +309,16 @@ def render_memoire(
         raise ValueError("width must be positive")
     width = min(width, 80)
     lines: list[str] = _header(width, color) + [""]
-    lines.append(_paint("MÉMOIRE COLLECTIVE DU MUSÉE", BOLD, color))
+    lines.append(_paint("MÉMOIRE DU MUSÉE", BOLD, color))
+    lines.append(_paint("Ce que les visiteurs ravivent ne s'efface pas.", DIM, color))
     lines.append("")
     if width >= 40:
-        bar_len = max(2, width - 36)
+        bar_len = max(2, width - 34)
         bar = _progress_bar(total, exhibit_total, bar_len)
-        lines.append(_paint("Mémoire collective du musée : ", DIM, color)
+        lines.append(_paint("Mémoire du musée : ", DIM, color)
                      + bar + _paint(f"  {total}/{exhibit_total}", BOLD, color))
     elif width >= 30:
-        lines.append(f"Mémoire collective : {total}/{exhibit_total}")
+        lines.append(f"Mémoire du musée : {total}/{exhibit_total}")
     else:
         lines.append(f"Mémoire : {total}/{exhibit_total}")
     lines.append("")

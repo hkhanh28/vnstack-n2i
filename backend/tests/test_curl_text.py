@@ -22,7 +22,7 @@ class CurlTextTests(unittest.TestCase):
         output = render_museum_text(rooms, exhibits)
         self.assertLessEqual(max(map(len, output.splitlines())), 80)
         self.assertIn("MUSEUM", output)
-        self.assertIn("Bienvenue", output)
+        self.assertIn("Tout semble s'effacer.", output)
         # one section per room, each starting with the room name
         room_names = {room["name"] for room in rooms}
         room_sections = [s for s in output.split("\n\n")

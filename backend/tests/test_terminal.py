@@ -92,7 +92,7 @@ def test_root_html_for_real_browsers():
 def test_root_screen_shows_museum_and_commands():
     r = client.get("/", headers={"User-Agent": "curl/8.5.0"})
     assert "MUSEUM" in r.text
-    assert "Bienvenue" in r.text
+    assert "Tout semble s'effacer." in r.text
     assert "Suivant :" in r.text
     assert "/salles" in r.text
 
@@ -128,7 +128,8 @@ def test_expo_screen_has_metadata_story_and_fragment():
     assert "Année : 2031" in r.text
     assert "Inventeur" in r.text
     assert "HISTOIRE" in r.text
-    assert "Fragment :" in r.text
+    # the fragment is introduced as what the museum almost forgot
+    assert "Presque oublié :" in r.text
 
 
 def test_unknown_room_and_exhibit_return_404_text():
@@ -148,12 +149,12 @@ def test_souvenir_changes_the_counter():
     r = client.post("/souvenir", data={"expo": "solar-skin"})
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/plain")
-    assert "Mémoire collective du musée : 1/36" in r.text
+    assert "Mémoire du musée : 1/36" in r.text
     assert client.get("/memory").json() == {"count": 1, "total": 36}
 
     client.post("/souvenir", data={"expo": "solar-skin"})
     r = client.post("/souvenir", data={"expo": "fusion-pebble"})
-    assert "Mémoire collective du musée : 3/36" in r.text
+    assert "Mémoire du musée : 3/36" in r.text
 
 
 def test_memoire_lists_revived_exhibits():
