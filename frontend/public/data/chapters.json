@@ -133,10 +133,10 @@
         },
         "image_caption": "Flacon de 2024 ; version ultérieure illustrant un principe utilisé en 2020.",
         "sources": [
-          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-          "https://www.fda.gov/media/151733/download"
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
         ],
-        "source_line": "Document : présentation des vaccins à acide ribonucléique messager par la FDA."
+        "source_line": "Document : CDC, description des vaccins à acide ribonucléique messager."
       },
       {
         "id": "pandemic-night-step-5",
@@ -165,10 +165,10 @@
         },
         "image_caption": "Le conditionnement photographié ne remplace pas le document d'autorisation de 2020.",
         "sources": [
-          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-          "https://www.fda.gov/media/151733/download"
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
         ],
-        "source_line": "Document : FDA, autorisations d'urgence et historique réglementaire des vaccins."
+        "source_line": "Document : CDC, comptes rendus des autorisations américaines de décembre 2020."
       },
       {
         "id": "pandemic-night-step-6",
@@ -197,8 +197,8 @@
         },
         "image_caption": "Spikevax JN.1 photographié en 2024 ; ne pas dater ce flacon de 2020.",
         "sources": [
-          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-          "https://www.fda.gov/media/151733/download"
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
         ],
         "source_line": "Documents : autorisations FDA ; page descriptive et licence de la photographie."
       },
@@ -328,8 +328,8 @@
         },
         "image_caption": "Flacon de 2024 conservé comme illustration datée du principe vaccinal.",
         "sources": [
-          "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-          "https://www.fda.gov/media/151733/download"
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
         ],
         "source_line": "Documents : FDA et sources originales liées à la fiche des vaccins à acide ribonucléique messager."
       }
@@ -385,7 +385,7 @@
         "id": "seeing-invisible-step-2",
         "order": 2,
         "title": "Faire un tour avant de chercher",
-        "text": "Le premier tour complet du faisceau intervient le 10 septembre 2008. Les protons parcourent un anneau de vingt-sept kilomètres. Faire circuler le faisceau est une étape instrumentale ; ce n'est pas encore observer une nouvelle particule. La distinction semble petite lorsque les dates tiennent sur deux lignes. Elle correspond pourtant à deux questions différentes. L'accélérateur peut-il conduire les particules comme prévu. Les collisions produisent-elles ensuite des résultats que les modèles n'expliquent pas déjà. La première question doit recevoir une réponse pratique avant que la seconde puisse être étudiée avec les données attendues.",
+        "text": "Le premier tour complet du faisceau intervient le 10 septembre 2008. Les protons parcourent un anneau de vingt-sept kilomètres. Faire circuler le faisceau est une étape instrumentale ; ce n'est pas encore observer une nouvelle particule. La distinction semble petite lorsque les dates tiennent sur deux lignes. Elle correspond pourtant à deux questions différentes. Il faut d'abord vérifier la conduite des particules. On peut ensuite chercher si les résultats des collisions demandent une nouvelle explication. La première question doit recevoir une réponse pratique avant que la seconde puisse être étudiée avec les données attendues.",
         "exhibit_ids": [
           "lhc-first-beam-2008"
         ],
@@ -781,8 +781,7 @@
         },
         "image_caption": "Premier étage récupéré en décembre 2015, près d'une grue et des équipes.",
         "sources": [
-          "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/",
-          "https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-v1.2-data-sheet.pdf"
+          "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/"
         ],
         "source_line": "Documents : NASA, présentation du retour d'un premier étage Falcon neuf."
       },
@@ -813,8 +812,7 @@
         },
         "image_caption": "Étage de 2015 ; illustration de la récupération, distincte du matériel SES-dix.",
         "sources": [
-          "https://www.nasa.gov/wp-content/uploads/2023/01/FY-2017-Pres-Report_TAGGED.pdf",
-          "https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-v1.2-data-sheet.pdf"
+          "https://www.nasa.gov/wp-content/uploads/2023/01/FY-2017-Pres-Report_TAGGED.pdf"
         ],
         "source_line": "Documents : rapport spatial américain de 2017 et dossier technique du lanceur."
       },
@@ -1222,8 +1220,8 @@
         },
         "image_caption": "Illustration d'une culture cellulaire différente ; aucun produit Kymriah n'est photographié.",
         "sources": [
-          "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/kymriah",
-          "https://www.fda.gov/media/106989/download"
+          "https://www.cancer.gov/news-events/cancer-currents-blog/2017/tisagenlecleucel-fda-childhood-leukemia",
+          "https://pubmed.ncbi.nlm.nih.gov/30309857/"
         ],
         "source_line": "Documents : FDA, autorisation initiale et dossier du produit Kymriah."
       },

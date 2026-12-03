@@ -18,8 +18,8 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - DONE U13 — future.json: 25 bilingual conditional projections (2027–2046), all registers, explicit fiction labels, verified=false and image_lost=true; zero partial validation errors.
 - DONE U14 — glossaire.json has 40 sourced definitions; temoignages.json has 12 first-person literary voices, each explicitly fictional; zero partial validation errors.
 - DONE U15 — parcours.json has three tours of eight distinct objects with ordering reasons; quiz.json has twenty explained sourced answers; full release validation: zero errors and warnings.
-- TODO U16 — Full editorial, schema, links and image-rights verification; frontend build.
-- TODO U17 — Jury notes and honest accessibility report with integration instructions.
+- DONE U16 — Full validator passes; 39 images inspected, 11 illustrations improved, production build passed, nine resources served with HTTP 200; link report: 180/193 resolved, 13 publisher/network failures, zero image failures.
+- DONE U17 — Added root judging-notes.md and a11y-report.md; documented the observed skip-link routing defect, static-only integration status and untested accessibility areas.
 - TODO U18 — Final close reading, corrections, validated commits and push.
 
 ## Decisions
@@ -44,3 +44,8 @@ Scope: public JSON content, the root validator, and the documentation requested 
 - U02 pushed as a7e1668. U03 distinguishes US survey populations, 2012 laboratory CRISPR from treatment, and Rosetta arrival from Philae landing; captions date later diagrams explicitly.
 - U03 pushed as 4fbbf5b. An automatic publication review initially rejected a combined commit/push command. Verified the existing remote and the explicit push instruction at work-order lines 40 and 190; reviewed retry succeeded.
 - U10 commit f52cb2c inadvertently included the draft U11 chapter with one sentence over 25 words because a PowerShell command continued after validation failed. Corrected immediately; subsequent validation/commit commands explicitly stop on nonzero exit codes. Current partial validation has zero errors.
+- U16: Five chapters contain 966, 950, 971, 981 and 1002 narrative words. All have ten steps, an editorial quote, and sources and credited images per step.
+- U16: Removed two unavailable supplementary URLs and replaced four directly unavailable FDA links with primary government publications. The final source-audit.json records 193 URL checks, with 180 resolved and 13 unresolved. These are publisher HTTP 403 responses or a network timeout, not unresolved image rights.
+- U16: Frontend dependency installation used the bundled pnpm runtime and a temporary import of the existing npm lock. Removed the generated pnpm lock; package.json and package-lock.json remain unchanged.
+- U16: Vite production build succeeded. An isolated headless Edge check served all nine principal resources as JSON with expected counts. The first sandboxed browser attempt could not reach the preview; aligned network contexts and reran successfully.
+- U17: Keyboard probe confirmed first Tab reaches the skip link, then Enter changes the hash to #main, displays Page introuvable and leaves focus on BODY. No frontend/src fix is permitted by the work order, so the report gives the reproduction and required correction.

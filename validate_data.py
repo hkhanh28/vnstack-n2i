@@ -29,7 +29,7 @@ PROSE = {"title", "title_en", "summary", "summary_en", "story", "story_en",
          "kids", "kids_en", "falc", "audio", "audio_en", "description_longue",
          "description_longue_en", "text", "text_en", "pull_quote", "source_line",
          "term", "definition", "reason", "question", "explanation", "label",
-         "image_caption", "introduction", "editorial_note"}
+         "image_caption", "introduction", "ordering_reason", "editorial_note"}
 EXHIBIT_FIELDS = ("id", "title", "title_en", "summary", "summary_en", "story",
                   "story_en", "kids", "kids_en", "falc", "audio", "audio_en",
                   "description_longue")
@@ -45,11 +45,11 @@ ALLOWED_IMAGE_HOSTS = {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.w
 
 
 def words(text):
-    return WORDS.findall(text)
+    return WORDS.findall(text) if isinstance(text, str) else []
 
 
 def sentences(text):
-    return [s.strip() for s in re.split(r"[.!?…]+(?:\s|$)", text) if s.strip()]
+    return [s.strip() for s in re.split(r"[.!?…]+(?:\s|$)", text) if s.strip()] if isinstance(text, str) else []
 
 
 def validate(data_dir=DATA, partial=False):
@@ -91,7 +91,7 @@ def validate(data_dir=DATA, partial=False):
         url(obj.get("licence_url"), f"{path}.licence_url")
         if obj.get("rights_verified") is not True:
             fail(path, "image rights must be explicitly verified")
-        if not re.fullmatch(r"(?:CC BY(?:-SA)? [1-4]\.0(?: IGO)?|CC0 1\.0|Public domain \(NASA\)|Public domain \(US government\)|Public domain \(author dedication\))", obj.get("licence", "")):
+        if not isinstance(obj.get("licence"), str) or not re.fullmatch(r"(?:CC BY(?:-SA)? [1-4]\.0(?: IGO)?|CC0 1\.0|Public domain \(NASA\)|Public domain \(US government\)|Public domain \(author dedication\))", obj.get("licence", "")):
             fail(path, "unsupported or unnamed image licence")
 
     def editorial(value, path, field=""):
@@ -151,6 +151,8 @@ def validate(data_dir=DATA, partial=False):
         fail(str(data_dir), "data directory missing")
     for path in sorted(data_dir.rglob("*.json")):
         try:
+            if path.name in documents:
+                fail(path.name, "duplicate filename in data directory tree")
             documents[path.name] = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicate_keys)
         except (ValueError, OSError) as exc:
             fail(path.name, str(exc))
@@ -184,8 +186,13 @@ def validate(data_dir=DATA, partial=False):
                 if obj.get("verified") is not False or obj.get("image") is not None:
                     fail(path, "fiction must not claim verification or show a documentary photograph")
                 for key in ("summary", "story", "kids", "falc", "audio"):
-                    if not re.search(r"\b\w+(?:rait|raient|rions|riez)\b", obj.get(key, "")):
+                    value = obj.get(key)
+                    if not isinstance(value, str) or not re.search(r"\b\w+(?:rait|raient|rions|riez)\b", value):
                         fail(f"{path}.{key}", "projection needs a conditional verb")
+                for key in ("summary_en", "story_en", "kids_en", "audio_en"):
+                    value = obj.get(key)
+                    if not isinstance(value, str) or not re.search(r"\b(?:would|could|might)\b", value):
+                        fail(f"{path}.{key}", "English projection needs a conditional construction")
             else:
                 source_list(obj, path)
                 image(obj.get("image"), f"{path}.image")
@@ -207,16 +214,28 @@ def validate(data_dir=DATA, partial=False):
             fail(path, "expected 8–12 steps")
             continue
         length = len(words(chapter.get("introduction", "")))
+        step_ids = set()
         for i, step in enumerate(steps):
             sub = f"{path}.steps[{i}]"
             if not isinstance(step, dict):
                 fail(sub, "expected an object")
                 continue
             strings(step, ("title", "text", "source_line"), sub)
+            identifier = step.get("id")
+            if not isinstance(identifier, str) or identifier in step_ids:
+                fail(sub, "step id missing or duplicated")
+            else:
+                step_ids.add(identifier)
+            if type(step.get("order")) is not int or step["order"] != i + 1:
+                fail(sub, "step order must match its position")
             length += len(words(step.get("text", "")))
             source_list(step, sub)
             image(step.get("image"), f"{sub}.image")
-            for identifier in step.get("exhibit_ids", []):
+            links = step.get("exhibit_ids", [])
+            if not isinstance(links, list):
+                fail(sub, "exhibit_ids must be a list")
+                links = []
+            for identifier in links:
                 if identifier not in known:
                     fail(sub, f"unknown exhibit {identifier}")
         if not 800 <= length <= 1200:
@@ -238,11 +257,13 @@ def validate(data_dir=DATA, partial=False):
             fail(path, "expected eight stops")
             continue
         ids = []
-        for stop in stops:
+        for position, stop in enumerate(stops, 1):
             if not isinstance(stop, dict):
                 fail(path, "expected a stop object")
                 continue
             strings(stop, ("exhibit_id", "reason"), path)
+            if stop.get("order") != position:
+                fail(path, "stop order must match its position")
             ids.append(stop.get("exhibit_id"))
             if stop.get("exhibit_id") not in known:
                 fail(path, "tour references an unknown exhibit")
@@ -259,6 +280,18 @@ def validate(data_dir=DATA, partial=False):
     if "images.json" in documents:
         for entry in rows("images.json"):
             image(entry, f"image:{entry.get('id')}")
+    manifest = documents.get("manifest.json")
+    if isinstance(manifest, dict):
+        for key in ("history", "projections", "chapters", "glossary", "testimonies", "tours", "quiz", "images"):
+            if manifest.get(key) not in documents and not partial:
+                fail("manifest.json", f"{key} does not name an available file")
+        if manifest.get("integration_status") != "static-resources-only":
+            fail("manifest.json", "integration status must match the delivered static resources")
+        for name, count in manifest.get("counts", {}).items():
+            if not isinstance(documents.get(name), list) or len(documents[name]) != count:
+                fail("manifest.json", f"wrong count for {name}")
+    elif manifest is not None:
+        fail("manifest.json", "expected an object")
     return errors, warnings, documents
 
 

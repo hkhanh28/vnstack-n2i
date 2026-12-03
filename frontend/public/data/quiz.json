@@ -103,8 +103,8 @@
     "explanation": "Il apporte une instruction pour produire une protéine virale. Ce principe ne consiste pas à injecter un coronavirus entier capable de se multiplier.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
-      "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-      "https://www.fda.gov/media/151733/download"
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
     ]
   },
   {
@@ -136,8 +136,7 @@
     "explanation": "L'objet récupéré est le premier étage. L'autre partie poursuit la mission ; le cartel doit nommer précisément ce qui revient.",
     "exhibit_id": "falcon-landing-2015",
     "sources": [
-      "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/",
-      "https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-v1.2-data-sheet.pdf"
+      "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/"
     ]
   },
   {
@@ -147,8 +146,7 @@
     "explanation": "Ce second vol distingue la réutilisation effective de la simple récupération d'un étage au sol.",
     "exhibit_id": "booster-reflight-2017",
     "sources": [
-      "https://www.nasa.gov/wp-content/uploads/2023/01/FY-2017-Pres-Report_TAGGED.pdf",
-      "https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-v1.2-data-sheet.pdf"
+      "https://www.nasa.gov/wp-content/uploads/2023/01/FY-2017-Pres-Report_TAGGED.pdf"
     ]
   },
   {

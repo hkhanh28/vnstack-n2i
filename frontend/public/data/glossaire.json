@@ -25,8 +25,8 @@
     "definition": "L'acide ribonucléique messager transporte une instruction que la cellule utilise pour produire une protéine.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
-      "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-      "https://www.fda.gov/media/151733/download"
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
     ]
   },
   {
@@ -113,8 +113,8 @@
     "definition": "Un lymphocyte T est une cellule du système immunitaire dont certains traitements modifient les capacités de reconnaissance.",
     "exhibit_id": "car-t-2017",
     "sources": [
-      "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/kymriah",
-      "https://www.fda.gov/media/106989/download"
+      "https://www.cancer.gov/news-events/cancer-currents-blog/2017/tisagenlecleucel-fda-childhood-leukemia",
+      "https://pubmed.ncbi.nlm.nih.gov/30309857/"
     ]
   },
   {
@@ -142,8 +142,8 @@
     "definition": "Une autorisation d'urgence permet un usage dans un cadre réglementaire distinct d'une approbation complète.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
-      "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-      "https://www.fda.gov/media/151733/download"
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
     ]
   },
   {
@@ -161,8 +161,8 @@
     "definition": "Un vaccin prépare le système immunitaire à reconnaître un agent infectieux ou certains de ses composants.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
-      "https://www.fda.gov/news-events/congressional-testimony/leading-way-forward-biden-administration-actions-increase-covid-19-vaccinations-03172021",
-      "https://www.fda.gov/media/151733/download"
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
     ]
   },
   {
@@ -311,8 +311,7 @@
     "definition": "Un étage est une partie du lanceur qui assure une phase de propulsion avant d'être séparée ou arrêtée.",
     "exhibit_id": "falcon-landing-2015",
     "sources": [
-      "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/",
-      "https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-v1.2-data-sheet.pdf"
+      "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/"
     ]
   },
   {

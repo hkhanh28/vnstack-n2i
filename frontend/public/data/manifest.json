@@ -11,7 +11,7 @@
   "tours": "parcours.json",
   "quiz": "quiz.json",
   "images": "images.json",
-  "status": "authoring",
+  "status": "ready-for-integration",
   "integration_status": "static-resources-only",
   "truth_policy": "2006–2026 : histoire documentée ; 2027–2046 : fiction au conditionnel.",
   "projection_label": "Projection — ce musée imagine",
@@ -21,5 +21,16 @@
   },
   "audio_note": "Durées estimées sur le texte. Aucun enregistrement sonore n'est livré.",
   "falc_note": "Textes simplifiés non évalués par des lecteurs concernés ; aucune certification FALC revendiquée.",
-  "image_note": "Les illustrations de contexte doivent garder leur légende et leurs crédits visibles."
+  "image_note": "Les illustrations de contexte doivent garder leur légende et leurs crédits visibles.",
+  "source_audit": "source-audit.json",
+  "counts": {
+    "milestones.json": 60,
+    "future.json": 25,
+    "glossaire.json": 40,
+    "temoignages.json": 12,
+    "parcours.json": 3,
+    "quiz.json": 20,
+    "chapters.json": 5,
+    "images.json": 39
+  }
 }
