@@ -2,7 +2,7 @@
 // "Je me souviens de cet objet", laid out like a hand-assembled
 // scrapbook (slight deterministic tilt per id), printable.
 import { useMemo, useSyncExternalStore } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
@@ -32,10 +32,20 @@ export default function CarnetPage() {
   const carnet = useSyncExternalStore(carnetStore.subscribe, carnetStore.getCarnet)
   const exState = useFetch('/exhibits')
   const roomsState = useFetch('/rooms')
+  const [searchParams] = useSearchParams()
 
+  // A shared carnet: /carnet?ids=a,b,c opens the same notebook for anyone,
+  // with no account. Without the param, the local carnet is shown.
+  const shared = searchParams.get('ids')
+  const sharedIds = useMemo(
+    () => (shared ? shared.split(',').map((s) => s.trim()).filter(Boolean) : []),
+    [shared]
+  )
   const entries = useMemo(
-    () => Object.entries(carnet).sort((a, b) => b[1].localeCompare(a[1])),
-    [carnet]
+    () => (sharedIds.length
+      ? sharedIds.map((id) => [id, carnet[id] || null])
+      : Object.entries(carnet).sort((a, b) => b[1].localeCompare(a[1]))),
+    [sharedIds, carnet]
   )
   const byId = useMemo(() => {
     const m = new Map()
@@ -57,6 +67,19 @@ export default function CarnetPage() {
     ? exState
     : roomsState.status === 'error' ? roomsState : null
 
+  function shareCarnet() {
+    const ids = Object.keys(carnet)
+    if (!ids.length) return
+    const hash = `#/carnet?ids=${ids.join(',')}`
+    try {
+      const url = `${window.location.origin}${window.location.pathname}${hash}`
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {})
+    } catch {
+      // clipboard unavailable: the URL still lands in the address bar
+    }
+    window.location.hash = hash
+  }
+
   return (
     <article className="carnet-page">
       <Link to="/" className="back-link">Retour à l’accueil</Link>
@@ -73,6 +96,9 @@ export default function CarnetPage() {
         </p>
         {n > 0 && (
           <div className="carnet-actions">
+            <button type="button" className="btn" onClick={shareCarnet}>
+              Partager mon carnet
+            </button>
             <button type="button" className="btn" onClick={() => window.print()}>
               Imprimer mon carnet
             </button>
@@ -112,7 +138,7 @@ export default function CarnetPage() {
                       <span className="carnet-card-room">{roomName.get(ex.room) || ex.room}</span>
                     </span>
                     <span className="carnet-card-name">{ex.name}</span>
-                    <span className="carnet-card-date">Sauvé le {formatDate(date)}</span>
+                    {date && <span className="carnet-card-date">Sauvé le {formatDate(date)}</span>}
                   </span>
                 </Link>
               )
