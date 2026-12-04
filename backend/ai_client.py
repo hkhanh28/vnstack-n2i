@@ -60,7 +60,11 @@ TIMEOUT_SECONDS = _env_float("AI_TIMEOUT_SECONDS", 15.0)
 # longer than TIMEOUT_SECONDS. This separate deadline only stops a provider
 # that never finishes; it is never shorter than the per-read timeout.
 TOTAL_TIMEOUT_SECONDS = max(_env_float("AI_TOTAL_TIMEOUT_SECONDS", 30.0), TIMEOUT_SECONDS)
-MAX_TOKENS = _env_int("AI_MAX_TOKENS", 400)        # per-response token budget
+# Per-response token budget. The model may spend part of it reasoning before
+# it writes the JSON envelope. At 400, the live trap question (an object the
+# museum does not have) kept falling back to degraded mode while simple
+# questions worked; a cut-off envelope is the likely cause.
+MAX_TOKENS = _env_int("AI_MAX_TOKENS", 1200)
 DAILY_CAP = _env_int("AI_DAILY_CALL_CAP", 300)     # AI calls per day (UTC), in-memory
 RATE_PER_MIN = 10                                  # requests per minute per client IP
 
