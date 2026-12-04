@@ -12,6 +12,7 @@ provider errors never reach the client.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -268,8 +269,11 @@ async def ask_curator(
 ) -> dict[str, Any] | None:
     """One AI attempt: returns the parsed, sanitized response or None."""
     try:
-        raw = await _call_provider(
-            question, build_system_prompt(register, lang), client=client
+        # httpx's timeout applies to each read, so a provider that trickles
+        # bytes could hold the visitor forever; cap the whole call instead.
+        raw = await asyncio.wait_for(
+            _call_provider(question, build_system_prompt(register, lang), client=client),
+            timeout=TIMEOUT_SECONDS,
         )
         return parse_curator_json(raw)
     except Exception:

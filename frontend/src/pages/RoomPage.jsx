@@ -12,7 +12,7 @@ export default function RoomPage() {
   usePageTitle(room?.name || t('room.title'))
   if (rooms.status === 'loading' || exhibits.status === 'loading') return <Loading />
   const error = rooms.status === 'error' ? rooms : exhibits.status === 'error' ? exhibits : null
-  if (error) return <ErrorState message={error.error} onRetry={() => { rooms.retry(); exhibits.retry() }} />
+  if (error) return <ErrorState message={error.error} onRetry={() => { rooms.retry(); exhibits.retry() }} notFound={error.notFound} />
   if (!room) return <><h1>{t('room.lost')}</h1><Link to="/salles">{t('room.find')}</Link></>
   return <article className="room-page" style={{ '--room-c': roomAccent(id) }}>
     <header className="room-hero"><img src={`${import.meta.env.BASE_URL}rooms/${id}.webp`} alt="" width="1600" height="900" decoding="async" />

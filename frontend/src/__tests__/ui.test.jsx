@@ -1,6 +1,7 @@
 // Small component tests for the shared UI pieces.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
 
 afterEach(cleanup)
@@ -20,6 +21,19 @@ describe('ErrorState', () => {
     expect(screen.getByRole('alert').textContent).toContain('service indisponible')
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
     expect(onRetry).toHaveBeenCalledTimes(1)
+  })
+
+  it('points to the rooms instead of retrying when the page does not exist', () => {
+    render(
+      <MemoryRouter>
+        <ErrorState message="exhibit not found" onRetry={vi.fn()} notFound />
+      </MemoryRouter>,
+    )
+    const alert = screen.getByRole('alert')
+    expect(alert.textContent).toContain('n’existe pas')
+    expect(alert.textContent).not.toContain('exhibit not found')
+    expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Voir toutes les salles' }).getAttribute('href')).toBe('/salles')
   })
 })
 

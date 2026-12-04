@@ -1,7 +1,7 @@
 // /tour — a chronological walk: one exhibit per screen, full-bleed,
 // prev/next, progress bar, keyboard arrows.
-import { useState, useSyncExternalStore } from 'react'
-import { Link } from 'react-router-dom'
+import { useSyncExternalStore } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
@@ -15,7 +15,10 @@ export default function TourPage() {
   const t = useT()
   usePageTitle(t('tour.docTitle'))
   const { status, data, error, retry } = useFetch('/exhibits')
-  const [index, setIndex] = useState(0)
+  // The step lives in the URL (#/tour?n=5) so coming back from an exhibit's
+  // page with the browser's Back button returns to the same step.
+  const [params, setParams] = useSearchParams()
+  const index = Math.max(0, (Number.parseInt(params.get('n'), 10) || 1) - 1)
   const language = useLanguage()
   useSyncExternalStore(revealStore.subscribe, revealStore.getSnapshot)
   const tour = status === 'ok' ? [...data].sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)) : []
@@ -36,7 +39,8 @@ export default function TourPage() {
 
 
   function go(dir) {
-    setIndex((i) => (total ? ((i + dir + total) % total) : 0))
+    const next = total ? ((safeIndex + dir + total) % total) : 0
+    setParams({ n: String(next + 1) }, { replace: true })
   }
 
   function onKeyDown(e) {

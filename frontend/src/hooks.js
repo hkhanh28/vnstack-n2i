@@ -25,7 +25,7 @@ export function useFetch(path) {
       })
       .catch((err) => {
         if (alive && err.name !== 'AbortError') {
-          setState({ status: 'error', data: null, error: err.message })
+          setState({ status: 'error', data: null, error: err.message, notFound: err.status === 404 })
         }
       })
     return () => {

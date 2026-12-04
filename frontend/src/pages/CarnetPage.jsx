@@ -23,7 +23,7 @@ function ScrapbookCard({ exhibit, date, roomName }) {
   </Link>
 }
 export default function CarnetPage() {
-  const t = useT()
+  const t = useT(), language = useLanguage()
   usePageTitle(t('carnet.docTitle'))
   const carnet = useSyncExternalStore(carnetStore.subscribe, carnetStore.getCarnet)
   const objects = useFetch('/exhibits'), rooms = useFetch('/rooms'), [params] = useSearchParams()
@@ -39,7 +39,9 @@ export default function CarnetPage() {
     try { await navigator.clipboard.writeText(url); setShareStatus(t('carnet.copied')) }
     catch { setShareStatus(t('carnet.copyHint')) }
   }
-  const noun = t(saved.length === 1 ? 'carnet.nounOne' : 'carnet.nounOther')
+  // French counts 0 as singular (« 0 souvenir »), English does not.
+  const singular = language === 'en' ? saved.length === 1 : saved.length < 2
+  const noun = t(singular ? 'carnet.nounOne' : 'carnet.nounOther')
   const total = objects.data?.length || 36
   return <article className="carnet-page">
     <Link className="back-link" to="/">{t('carnet.back')}</Link>
