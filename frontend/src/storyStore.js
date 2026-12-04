@@ -1,4 +1,8 @@
-import story from '../../backend/data/story.json'
+// The story travels inside the frontend bundle. Vercel builds this app with
+// frontend/ as its root, so a build cannot reach backend/: importing the
+// chapters from there breaks the deploy. backend/data/story.json stays the
+// backend's copy and story-copies.test.js keeps the two byte-identical.
+import story from './data/story.json'
 
 export { story }
 export const STORY_KEY = 'vnstack.story'
