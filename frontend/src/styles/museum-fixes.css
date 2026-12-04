@@ -22,12 +22,21 @@
 .history-image figcaption { position: static; background: none; color: var(--text); font-size: .9rem; }
 .history-track .history-image figcaption { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .history-track .history-image figcaption a { min-height: 44px; display: inline-flex; align-items: center; }
+.credits-entry a { display: inline-flex; align-items: center; min-height: 44px; }
+.memory-tile .wall-label { display: block; }
+.voice-voice { min-width: 0; max-width: 100%; }
+.voice-voice select { min-width: 0; max-width: 100%; min-height: 44px; }
+.history-image > button { min-width: 44px; min-height: 44px; }
+.tour-arrow, .floor-room-button, .voice-btn, .year-dot { min-width: 44px; }
 
 /* Fixed dark backgrounds need fixed light foregrounds, independent of tokens. */
 .museum-hero .hero-editorial :is(h1, p, a:not(.btn)), .room-hero h1, .intro-copy :is(h1, h2, p) { color: #fff8ed; }
 .room-hero .eyebrow { color: #f0dfc8; }
 .room-cover-card h3, .room-cover-card > div { color: #fff8ed; }
-.tour-info :is(h1, h2, p), .tour-counter { color: #fff8ed; }
+.tour-info :is(h1, h2, p) { color: #fff8ed; }
+.tour-counter, .history-year, .plan-list span, .exhibit-fragment > span { color: var(--text); }
+.meta-card .exhibit-room-badge { color: var(--link); border-color: currentColor; }
+.room-hero a { color: #fff8ed; }
 .year-preview a, .year-preview a span { color: #fff8ed; }
 .notebook-share input { background: #1b2025; color: #fff8ed; }
 .exhibit-fragment blockquote { color: var(--text); }
@@ -48,5 +57,13 @@ html.kid-mode .kid-decor { display: block; position: absolute; inset: 0; overflo
 .kid-decor > span:nth-child(6n) { color: var(--room-culture); }
 .kid-decor .story-sticker { width: 100%; height: auto; }
 html.kid-mode :is(.history-heading, .section-heading, .carnet-head, .story-heading) { border-inline-start: 4px solid var(--room-culture); padding-inline-start: 1rem; }
+.sib-placeholder { border: 0; min-height: 0; }
 @media (max-width: 700px) { .carnet-empty, .museum-empty, .credits-grid { grid-template-columns: minmax(0, 1fr); } .credits-entry { scroll-margin-top: 1rem; } .carnet-empty .museum-empty-art { max-width: 17rem; } }
+@media (max-width: 500px) {
+  .siblings { grid-template-columns: minmax(0, 1fr); }
+  .sib-placeholder { display: none; }
+  .sib-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .sib-item .exhibit-visual { grid-column: 1 / -1; width: 100%; }
+  .sib-label { min-width: 0; overflow-wrap: anywhere; }
+}
 @media (prefers-reduced-motion: reduce) { .kid-decor *, .museum-empty-art * { animation: none !important; transition: none !important; } }
