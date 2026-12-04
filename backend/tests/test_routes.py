@@ -124,18 +124,13 @@ def test_exhibit_missing_404():
 
 
 # --------------------------------------------------------------------------- #
-# Step 1: the remaining contract routes must answer 501
-# (POST /curator/ask is implemented — see test_curator.py)
+# Collections live in the browser (site) and in the MCP server (AI visitors);
+# the REST API has no /collection route.
 # --------------------------------------------------------------------------- #
 
-def test_collection_post_501():
-    r = client.post("/collection", json={"session_id": "s", "exhibit_id": "solar-skin"})
-    assert r.status_code == 501
-
-
-def test_collection_get_501():
-    r = client.get("/collection/some-session")
-    assert r.status_code == 501
+def test_no_rest_collection_route():
+    assert client.post("/collection", json={"session_id": "s", "exhibit_id": "solar-skin"}).status_code in (404, 405)
+    assert client.get("/collection/some-session").status_code == 404
 
 
 def test_wheel_spin():
