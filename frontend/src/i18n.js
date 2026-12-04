@@ -112,6 +112,13 @@ export const MESSAGES = {
     'chat.try': 'Essayez :',
     'chat.error': 'Impossible de joindre le guide pour le moment ({message}). Réessayez dans un instant.',
 
+    // Jury questions block (home + /methode under the Copilote block)
+    'jury.title': 'Testez le Copilote : 3 questions pour le jury',
+    'jury.intro':
+      'Cliquez sur une question : le guide répond dans la fenêtre de chat. La réponse attendue est rappelée en une ligne pour comparer.',
+    'jury.expectedLabel': 'Réponse attendue :',
+    'jury.askAria': 'Poser au guide : {question}',
+
     // Memory bar
     'memory.label': 'Mémoire du musée : {pct} %',
     'memory.collective': 'Mémoire collective : {value}',
@@ -580,6 +587,13 @@ export const MESSAGES = {
     'chat.examplesAria': 'Example questions',
     'chat.try': 'Try:',
     'chat.error': 'The guide is unreachable right now ({message}). Try again in a moment.',
+
+    // Jury questions block (home + /methode under the Copilote block)
+    'jury.title': 'Test the Copilot: 3 questions for the jury',
+    'jury.intro':
+      'Click a question: the guide answers in the chat window. The expected answer is recalled in one line for comparison.',
+    'jury.expectedLabel': 'Expected answer:',
+    'jury.askAria': 'Ask the guide: {question}',
 
     // Memory bar
     'memory.label': 'Museum memory: {pct}%',
