@@ -50,6 +50,7 @@ app = FastAPI(title="VNStack Museum of the Future", version="0.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_load_origins(),
+    allow_origin_regex=r"https://vnstack-n2i(-[a-z0-9-]+)*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

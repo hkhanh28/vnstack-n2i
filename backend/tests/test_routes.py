@@ -25,6 +25,30 @@ def test_health():
     assert r.json() == {"status": "ok"}
 
 
+def test_cors_accepts_vercel_previews():
+    """Any https://vnstack-n2i*.vercel.app origin is allowed (preview builds)."""
+    for origin in (
+        "https://vnstack-n2i.vercel.app",
+        "https://vnstack-n2i-preview-42.vercel.app",
+        "https://vnstack-n2i-khoa-redesign.vercel.app",
+    ):
+        r = client.options(
+            "/rooms",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+        assert r.status_code == 200
+        assert r.headers.get("access-control-allow-origin") == origin
+    # a look-alike domain stays blocked
+    r = client.options(
+        "/rooms",
+        headers={"Origin": "https://vnstack-n2i.vercel.app.evil.example"},
+    )
+    assert r.headers.get("access-control-allow-origin") is None
+
+
 # --------------------------------------------------------------------------- #
 # GET /rooms
 # --------------------------------------------------------------------------- #
