@@ -21,11 +21,16 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run tests
-        run: pytest -q
+      - name: Run tests with coverage
+        run: pytest -q --cov-report=xml:coverage.xml --cov=store --cov=search --cov=recommend --cov=timeline --cov=exports --cov=glossary --cov=i18n --cov=memoire --cov=quiz_logic --cov=wheel_logic --cov=curl_text --cov=main --cov=ai_client --cov=mcp_server --cov-report=term
+      - name: Upload coverage to SonarCloud
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/coverage.xml
 
   frontend:
-    name: Frontend lint + build
+    name: Frontend test + lint + build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -39,6 +44,13 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         run: npm ci
+      - name: Test with coverage (lcov for SonarCloud)
+        run: npm test
+      - name: Upload frontend coverage to SonarCloud
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/lcov.info
       - name: Lint
         run: npm run lint
       - name: Build
