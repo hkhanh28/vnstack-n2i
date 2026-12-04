@@ -24,12 +24,12 @@ export function useReading() {
   const [simple, setSimple] = useState(false)
   return { simple, setSimple, field: (item, usual = 'story') => simple && item?.falc ? 'falc' : register === 'kids' && item?.kids ? 'kids' : usual }
 }
-export function HistoryLayout({ title, children, reading, untranslated = false }) {
+export function HistoryLayout({ title, titleLanguage, children, reading, untranslated = false }) {
   const language = useLanguage(), t = T[language]
   usePageTitle(`${title} — Musée 2006–2046`)
   return <article className="history-ui" lang={language}>
     <Link to="/histoire" className="history-back">{t.back}</Link>
-    <header className="history-heading"><p className="history-eyebrow">2006–2046</p><h1>{title}</h1></header>
+    <header className="history-heading"><p className="history-eyebrow">2006–2046</p><h1 lang={titleLanguage}>{title}</h1></header>
     {reading && <div className="history-reading"><label><input type="checkbox" checked={reading.simple} onChange={(e) => reading.setSimple(e.target.checked)} />{t.simple}</label>{reading.simple && <p role="status">{t.notice}</p>}</div>}
     {untranslated && language === 'en' && <p className="history-notice">{t.original}</p>}
     {children}

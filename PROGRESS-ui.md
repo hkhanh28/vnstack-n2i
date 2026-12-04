@@ -4,7 +4,7 @@ Branch: `codex/history-ui`, isolated worktree `vnstack-task4`.
 Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 
 - DONE HistoryPage `/histoire` — 3 page tests pass (20 frontend total).
-- TODO MilestonePage `/jalon/:id`
+- DONE MilestonePage `/jalon/:id` — 9 page tests pass (29 frontend total).
 - TODO ChapterPage `/chapitre/:id`
 - TODO ToursPage `/parcours`
 - TODO QuizPage `/quiz`
@@ -25,3 +25,9 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 - Backend: 106 tests + 50 subtests pass. Run the existing `.venv-task2` interpreter outside the sandbox (its Windows launcher hangs in sandbox). Remove the inherited `NO_COLOR=1` and use `TERM=xterm-256color` for the terminal colour test. No source changes.
 - `python validate_data.py`: 0 errors, 0 warnings.
 - Dependency installation used the existing lockfile. Checks use bundled Node 24.22.3. No manifests modified.
+
+## Validation — MilestonePage
+
+- 29/29 frontend tests, lint, build; 106 backend tests + 50 subtests; data validator: all pass.
+- Reduced-motion test confirms first-frame bitmap is drawn to a 640×480 canvas, has an accessible image label, and can be switched to/from the animation. Failed photographs retain the textual description.
+- Both real and projected ids resolve; unknown ids have a friendly fallback.
