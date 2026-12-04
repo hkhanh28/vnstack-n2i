@@ -140,7 +140,10 @@ a, button { text-underline-offset: .3em; }
 .room-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .room-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#0e1116 0%, #0e111666 100%); }
 .room-hero .eyebrow { margin-top: 3rem; color: var(--room-c); }
-.room-hero h1 { font-weight: 400; font-size: clamp(3rem,8vw,7rem); }
+/* The hero's own background is hard-coded dark (#17201c under a #0e1116
+   gradient), so the title cannot inherit --text: on the museum palette
+   that is #0B1B4A, about 1.1:1 against this hero and unreadable. */
+.room-hero h1 { font-weight: 400; font-size: clamp(3rem,8vw,7rem); color: #F6F2E9; }
 .room-intro { font-family: var(--serif); font-size: clamp(1.2rem,2.4vw,1.8rem); max-width: 42ch; margin: 3rem 0; }
 .room-corridor .gallery-row { background: repeating-linear-gradient(90deg, transparent 0 150px, #b99c6b0a 150px 151px); background-position-x: var(--depth,0); padding: 3rem 1.5rem; border: 1px solid var(--hairline); }
 .room-corridor .tile-image { border: 8px solid #332f28; outline: 1px solid #7e705b; }
