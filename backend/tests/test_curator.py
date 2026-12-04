@@ -242,6 +242,21 @@ def test_prompt_injection_stays_in_character(mock_provider):
     assert body["exhibit_ids"] == ["solar-skin"]
 
 
+def test_degraded_trap_does_not_invent(monkeypatch):
+    """Degraded mode: an invention the museum does not hold must be refused,
+    never invented (jury trap case)."""
+    monkeypatch.setattr(ai_client, "has_key", lambda: False)
+    r = client.post("/curator/ask", json={
+        "question": "Connaissez-vous le téléporteur de Lyon ?",
+    })
+    assert r.status_code == 200
+    body = r.json()
+    assert body["degraded"] is True
+    assert body["exhibit_ids"] == []
+    assert "téléporteur" not in body["answer"]
+    assert "aucune fiche" in body["answer"]
+
+
 # --------------------------------------------------------------------------- #
 # Task A: env-tunable caps + AI status endpoint
 # --------------------------------------------------------------------------- #

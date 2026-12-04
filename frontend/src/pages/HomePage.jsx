@@ -366,6 +366,17 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal as="section" className="visit-block">
+            <div className="copilot-block">
+              <h2 className="section-title">Le guide du musée</h2>
+              <p className="lead">
+                Le Copilote répond à vos questions sur les expositions, uniquement
+                à partir de leurs fiches. Il peut se tromper : en cas de doute,
+                les textes du musée font autorité.
+              </p>
+              <p>
+                <Link to="/methode" className="btn">Découvrir notre méthode</Link>
+              </p>
+            </div>
             <Link to="/tour" className="btn btn-lg">Visite guidée</Link>
             <p className="visit-hint">
               Une exposition par écran, dans l’ordre chronologique.

@@ -26,6 +26,7 @@ function AnimatedRoutes() {
         <Route path="/salles" element={<ListPage />} />
         <Route path="/tour" element={<TourPage />} />
         <Route path="/carnet" element={<CarnetPage />} />
+        <Route path="/methode" element={<MethodPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
@@ -37,7 +38,6 @@ export default function App() {
   return (
     <HashRouter>
       <a className="skip-link" href="#main">Aller au contenu principal</a>
-
       {/* decorative layers: grain and fog */}
       <div className="deco-grain" aria-hidden="true">
         <svg aria-hidden="true" focusable="false">
@@ -77,12 +77,81 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span>Nuit de l’Info 2026 — VNStack</span>
+          <Link to="/methode" className="footer-link">Notre méthode</Link>
           <Link to="/how-it-works" className="footer-link">Comment ça marche</Link>
         </div>
       </footer>
 
       <ChatWidget />
     </HashRouter>
+  )
+}
+
+// --------------------------------------------------------------------------- //
+// Méthode : comment fonctionne le guide IA (Copilote), en français clair
+// --------------------------------------------------------------------------- //
+
+function MethodPage() {
+  usePageTitle('Notre méthode — le guide du musée')
+
+  return (
+    <article className="how-it-works">
+      <Link to="/" className="back-link">Retour à l’accueil</Link>
+      <h1>Notre méthode</h1>
+      <p className="lead">
+        Comment fonctionne le guide du musée (Copilote), ce qui quitte votre
+        navigateur, combien il coûte en appels, et ce qu’il ne sait pas faire.
+      </p>
+
+      <section>
+        <h2>Le modèle</h2>
+        <p>
+          Le guide utilise le modèle <strong>deepseek/deepseek-v4-flash-0731</strong>,
+          appelé via OpenRouter. Il reçoit votre question et le catalogue du musée,
+          et répond uniquement à partir de ces fiches.
+        </p>
+      </section>
+
+      <section>
+        <h2>Ce qui quitte votre navigateur</h2>
+        <p>
+          Seuls deux éléments quittent votre navigateur : le texte de votre
+          question et la liste des titres d’expositions du musée. Aucun cookie
+          de suivi n’est déposé, aucune adresse IP n’est stockée, aucun compte
+          n’est demandé.
+        </p>
+      </section>
+
+      <section>
+        <h2>Le coût d’une visite</h2>
+        <p>
+          Une question coûte un appel IA. L’usage est protégé : un plafond
+          quotidien de 300 appels pour tout le musée et une limite de 10
+          questions par minute et par adresse IP. Au-delà, le guide bascule en
+          mode simplifié au lieu de refuser la visite.
+        </p>
+      </section>
+
+      <section>
+        <h2>Les limites connues</h2>
+        <p>
+          Le modèle peut se tromper, notamment sur les dates. Les fiches du
+          musée restent la source de vérité : si un doute apparaît, vérifiez sur
+          la fiche de l’objet. Le guide ne cite jamais une exposition qui n’est
+          pas dans le catalogue.
+        </p>
+      </section>
+
+      <section>
+        <h2>Le mode dégradé</h2>
+        <p>
+          Quand l’IA est indisponible — clé manquante, plafond atteint, panne du
+          fournisseur, réponse trop lente — le guide bascule sur une recherche
+          par mots-clés dans les fiches et l’annonce clairement avec le badge
+          « Réponse simplifiée (IA indisponible) ». Le musée ne s’arrête jamais.
+        </p>
+      </section>
+    </article>
   )
 }
 

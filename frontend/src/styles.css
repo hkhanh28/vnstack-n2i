@@ -860,6 +860,7 @@ main.container {
 .frieze-tip-name { display: block; margin-top: 0.4rem; font-size: 0.78rem; color: var(--text); }
 
 .visit-block { margin: 2.2rem 0 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.copilot-block { flex: 1 1 100%; }
 .btn-lg { font-size: 1.1rem; padding: 0.8rem 1.8rem; }
 .visit-hint { color: var(--muted); margin: 0; font-size: 0.92rem; }
 
@@ -1818,6 +1819,34 @@ main.container {
 }
 .chat-send:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
 .chat-send:disabled { opacity: 0.5; cursor: default; }
+
+/* clickable example questions under the chat box (jury test queries) */
+.chat-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem 0.8rem;
+  border-top: 1px solid var(--hairline);
+}
+.chat-examples-label {
+  flex: 0 0 100%;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chat-example {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.chat-example:hover { border-color: var(--focus); }
+.chat-example:active { transform: scale(0.97); }
 
 /* F: 150 ms accent underline grow on links and buttons, not a colour change */
 .btn, .nav-link, .back-link, .footer-link { position: relative; }
