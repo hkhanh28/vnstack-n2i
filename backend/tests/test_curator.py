@@ -298,6 +298,27 @@ def test_kids_register_degraded_stays_in_character(monkeypatch):
     assert body["exhibit_ids"] == ["four-du-soir"]
 
 
+def test_parse_curator_json_edge_cases():
+    """Cover the strict-parser branches (malformed input never crashes)."""
+    assert ai_client.parse_curator_json("") is None
+    assert ai_client.parse_curator_json("   ") is None
+    # fenced code block with a json label is unwrapped
+    fenced = "```json\n" + VALID_JSON + "\n```"
+    parsed = ai_client.parse_curator_json(fenced)
+    assert parsed is not None and parsed["answer"]
+    # prose wrapping a JSON object is recovered
+    wrapped = "Voici : " + VALID_JSON + " — fin."
+    assert ai_client.parse_curator_json(wrapped) is not None
+    # broken JSON with braces → None
+    assert ai_client.parse_curator_json("avant { pas de json } après") is None
+    assert ai_client.parse_curator_json("pas d’objet du tout") is None
+    # a JSON list is not a valid envelope
+    assert ai_client.parse_curator_json("[1, 2, 3]") is None
+    # unknown confidence falls back to medium
+    weird = VALID_JSON.replace('"confidence": "high"', '"confidence": "absurde"')
+    assert ai_client.parse_curator_json(weird)["confidence"] == "medium"
+
+
 # --------------------------------------------------------------------------- #
 # Task A: env-tunable caps + AI status endpoint
 # --------------------------------------------------------------------------- #

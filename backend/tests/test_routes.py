@@ -1,14 +1,22 @@
 """Step-1 contract tests for the VNStack museum backend (see API.md)."""
 import re
 
+import pytest
 from fastapi.testclient import TestClient
 
+import ai_client
 import store
 from main import app
 
 client = TestClient(app)
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+@pytest.fixture(autouse=True)
+def _no_live_ai(monkeypatch):
+    """Every route test stays hermetic: the AI provider is never called."""
+    monkeypatch.setattr(ai_client, "has_key", lambda: False)
 
 
 def test_health():
@@ -110,16 +118,91 @@ def test_wheel_spin():
     r = client.get("/wheel/spin", params={"session_id": "jury"})
     assert r.status_code == 200
     body = r.json()
-    assert set(body) == {"year", "exhibit_id", "tokens_won", "tokens_total"}
+    assert {"year", "exhibit_id", "tokens_won", "tokens_total",
+            "streak", "jackpot", "mise", "mise_budget",
+            "ai_comment", "ai_comment_degraded"} <= set(body)
     assert 2006 <= body["year"] <= 2046
     assert body["exhibit_id"] in {e["id"] for e in store.EXHIBITS}
     assert 0 <= body["tokens_won"] <= 5
     assert body["tokens_total"] >= body["tokens_won"]
+    assert isinstance(body["streak"], int) and body["streak"] >= 1
+    assert body["mise"] >= 1 and body["mise_budget"] >= 0
+    # degraded (no key): the commentary stays in character
+    assert body["ai_comment_degraded"] is True
+    assert "mémoire" in body["ai_comment"]
+
+
+def test_wheel_commentary_degrades_when_cap_is_zero(monkeypatch):
+    """AI_DAILY_CALL_CAP=0: commentary still appears, in character, HTTP 200."""
+    monkeypatch.setattr(ai_client, "DAILY_CAP", 0)
+    r = client.get("/wheel/spin", params={"session_id": "capzero"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["ai_comment_degraded"] is True
+    assert "mémoire" in body["ai_comment"]
+    assert body["exhibit_id"] in {e["id"] for e in store.EXHIBITS}
+
+
+def test_wheel_commentary_degrades_with_bad_key(monkeypatch):
+    """A configured-but-ineffective key must not break the wheel (HTTP 200)."""
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-invalid-test-key")
+    monkeypatch.setattr(ai_client, "has_key", lambda: True)
+
+    async def failing_provider(question, system_prompt, *, client=None):
+        raise RuntimeError("401 from provider")
+
+    monkeypatch.setattr(ai_client, "_call_provider", failing_provider)
+    r = client.get("/wheel/spin", params={"session_id": "badkey"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["ai_comment_degraded"] is True
+    assert body["ai_comment"].strip()
+
+
+def test_wheel_commentary_uses_ai_when_available(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setattr(ai_client, "has_key", lambda: True)
+    fake_json = (
+        '{"answer": "Le Solar Skin coud la lumière du jour en électricité, '
+        'c\'est la fierté de la salle Énergie.", "confidence": "high", '
+        '"exhibit_ids": ["solar-skin"]}'
+    )
+
+    async def ok_provider(question, system_prompt, *, client=None):
+        return fake_json
+
+    monkeypatch.setattr(ai_client, "_call_provider", ok_provider)
+    r = client.get("/wheel/spin", params={"session_id": "happy"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["ai_comment_degraded"] is False
+    assert "Solar Skin" in body["ai_comment"]
 
 
 def test_wheel_spin_requires_session():
     r = client.get("/wheel/spin")
     assert r.status_code == 422
+
+
+def test_wheel_spin_limit_returns_429(monkeypatch):
+    from unittest.mock import patch as mock_patch
+
+    with mock_patch("wheel_logic.monotonic", return_value=100):
+        for _ in range(20):
+            client.get("/wheel/spin", params={"session_id": "spammer"})
+        r = client.get("/wheel/spin", params={"session_id": "spammer"})
+    assert r.status_code == 429
+    assert "spin limit" in r.json()["error"]
+
+
+def test_wheel_spin_other_errors_return_400(monkeypatch):
+    monkeypatch.setattr(
+        "main.wheel_logic.spin",
+        lambda *a, **k: (_ for _ in ()).throw(ValueError("boom")),
+    )
+    r = client.get("/wheel/spin", params={"session_id": "boom"})
+    assert r.status_code == 400
+    assert r.json()["error"] == "boom"
 
 
 def test_quiz_next():

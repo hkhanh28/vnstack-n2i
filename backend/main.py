@@ -236,14 +236,28 @@ def collection_get(session_id: str) -> None:
 # --------------------------------------------------------------------------- #
 
 @app.get("/wheel/spin")
-def wheel_spin(request: Request, session_id: str = Query(..., min_length=1)) -> dict[str, Any]:
+async def wheel_spin(request: Request, session_id: str = Query(..., min_length=1)) -> dict[str, Any]:
     try:
-        return wheel_logic.spin(session_id, store.EXHIBITS)
+        result = wheel_logic.spin(session_id, store.EXHIBITS)
     except ValueError as exc:
         message = str(exc)
         if "spin limit" in message:
             raise HTTPException(status_code=429, detail=message)
         raise HTTPException(status_code=400, detail=message)
+
+    # Useful AI commentary on the spun year; always in character — the
+    # curator degrades to the keyword fallback when the AI is unavailable.
+    exhibit = next((e for e in store.EXHIBITS if e["id"] == result["exhibit_id"]), None)
+    name = exhibit["name"] if exhibit else result["exhibit_id"]
+    question = (
+        f"La roue du musée s’arrête sur « {name} » ({result['year']}). "
+        f"Que raconter de cette exposition au visiteur qui vient de gagner des jetons ?"
+    )
+    client_ip = request.client.host if request.client else "unknown"
+    comment = await ai_client.curator_answer(question, client_ip)
+    result["ai_comment"] = comment["answer"]
+    result["ai_comment_degraded"] = comment["degraded"]
+    return result
 
 
 # --------------------------------------------------------------------------- #
