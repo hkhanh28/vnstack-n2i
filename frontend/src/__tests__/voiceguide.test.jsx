@@ -241,7 +241,8 @@ describe('VoiceGuide', () => {
     fireEvent.change(select, { target: { value: 'unknown-voice' } })
     fireEvent.click(screen.getByRole('button', { name: 'Stop' }))
     fireEvent.click(screen.getByRole('button', { name: 'Lecture' }))
-    expect(utterances[1].voice).toBeUndefined()
+    // unknown selection falls back to the best voice for the UI language (i18n)
+    expect(utterances[1].voice).toBe(FRENCH_VOICES[0])
   })
 
   it('cancels any reading on unmount', () => {
