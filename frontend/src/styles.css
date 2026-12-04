@@ -1772,7 +1772,7 @@ main.container {
   display: inline-block;
   margin-bottom: 0.4rem;
   background: rgba(200, 135, 47, 0.16);
-  color: #E8C98A;
+  color: #6b3f08;
   border-color: rgba(200, 135, 47, 0.35);
 }
 
@@ -1811,6 +1811,7 @@ main.container {
 
 .chat-input {
   flex: 1;
+  min-width: 0;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   padding: 0.5rem 0.7rem;
