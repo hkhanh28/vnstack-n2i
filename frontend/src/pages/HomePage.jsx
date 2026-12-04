@@ -56,5 +56,8 @@ export default function HomePage() {
     <Reveal as="section" className="copilot-block"><span className="eyebrow">Un guide, pas un oracle</span><h2>Le guide du musée</h2>
       <p>Le Copilote répond à vos questions sur les expositions, uniquement à partir de leurs fiches. Il peut se tromper : en cas de doute, les textes du musée font autorité.</p><Link className="btn" to="/methode">Découvrir notre méthode</Link>
     </Reveal>
+    <Reveal as="section" className="copilot-block"><span className="eyebrow">Le hasard fait bien les choses</span><h2>La Roue du Temps</h2>
+      <p>Un tour de roue ressuscite une année du musée et rapporte des jetons de mémoire.</p><Link className="btn" to="/roue">Tourner la roue</Link>
+    </Reveal>
   </div>
 }

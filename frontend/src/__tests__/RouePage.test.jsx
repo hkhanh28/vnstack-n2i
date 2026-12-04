@@ -1,0 +1,147 @@
+// Roue du Temps page tests: renders, the spin hits the API with the stored
+// session id, the degraded-mode badge shows, and a 429 yields the friendly
+// in-character message. Reduced motion is forced so no timers are involved.
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import RouePage from '../pages/RouePage.jsx'
+
+function renderPage() {
+  return render(
+    <MemoryRouter>
+      <RouePage />
+    </MemoryRouter>
+  )
+}
+
+const rooms = [
+  { id: 'energy', name: 'Énergie' },
+  { id: 'health', name: 'Santé' },
+  { id: 'space', name: 'Espace' },
+  { id: 'society', name: 'Société' },
+  { id: 'nature', name: 'Nature' },
+  { id: 'culture', name: 'Culture' },
+]
+const exhibits = [
+  { id: 'solar-skin', name: 'Solar Skin', room: 'energy', year: 2031, summary: 'Un rideau solaire.' },
+]
+
+const { mockUseFetch } = vi.hoisted(() => ({
+  mockUseFetch: (url) => {
+    if (url === '/rooms') return { status: 'ok', data: rooms }
+    if (url === '/exhibits') return { status: 'ok', data: exhibits }
+    return { status: 'error', error: `unexpected ${url}` }
+  },
+}))
+
+vi.mock('../hooks.js', () => ({
+  useFetch: (url) => mockUseFetch(url),
+}))
+
+const SPIN_RESPONSE = {
+  year: 2031,
+  exhibit_id: 'solar-skin',
+  tokens_won: 3,
+  tokens_total: 5,
+  streak: 1,
+  jackpot: false,
+  mise: 1,
+  mise_budget: 19,
+  ai_comment: 'Le rideau qui coud la lumière du jour en électricité.',
+  ai_comment_degraded: true,
+}
+
+function mockFetchFor(spinResponse) {
+  return vi.fn(async (input) => {
+    if (String(input).includes('/wheel/spin')) return spinResponse
+    return { ok: true, status: 200, json: async () => ({}) }
+  })
+}
+
+function forceReducedMotion() {
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+  }))
+}
+
+beforeEach(() => {
+  localStorage.removeItem('vnstack.wheel.session')
+  forceReducedMotion()
+})
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+describe('RouePage', () => {
+  it('renders the wheel, the buttons and the casino HUD', () => {
+    vi.stubGlobal('fetch', mockFetchFor({ ok: true, status: 200, json: async () => ({}) }))
+    renderPage()
+    expect(screen.getByRole('img', { name: /Roue du Temps/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Tourner la roue' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'All in' })).toBeTruthy()
+    expect(screen.getByText('Jetons')).toBeTruthy()
+    expect(screen.getByText('Mise')).toBeTruthy()
+    expect(screen.getByText('Série')).toBeTruthy()
+  })
+
+  it('sends the spin to /wheel/spin with the stored session id', async () => {
+    const fetchMock = mockFetchFor({ ok: true, status: 200, json: async () => SPIN_RESPONSE })
+    vi.stubGlobal('fetch', fetchMock)
+
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Tourner la roue' }))
+
+    // the result card appears with the exhibit, year, tokens and HUD
+    expect(await screen.findByText('Solar Skin')).toBeTruthy()
+    expect(screen.getByText('Année 2031')).toBeTruthy()
+    expect(screen.getByText(/\+3 jetons/)).toBeTruthy()
+
+    // the request carried the session id stored in localStorage
+    const sessionId = localStorage.getItem('vnstack.wheel.session')
+    expect(sessionId).toBeTruthy()
+    const spinCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/wheel/spin'))
+    expect(String(spinCall[0])).toContain(`session_id=${sessionId}`)
+  })
+
+  it('shows the degraded-mode badge on the commentary', async () => {
+    vi.stubGlobal('fetch', mockFetchFor({ ok: true, status: 200, json: async () => SPIN_RESPONSE }))
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Tourner la roue' }))
+    expect(await screen.findByText('Le Conservateur commente')).toBeTruthy()
+    expect(screen.getByText('Mode dégradé : réponse de secours')).toBeTruthy()
+    expect(screen.getByText(SPIN_RESPONSE.ai_comment)).toBeTruthy()
+  })
+
+  it('turns a 429 into the friendly in-character limit message', async () => {
+    vi.stubGlobal('fetch', mockFetchFor({
+      ok: false,
+      status: 429,
+      json: async () => ({ error: 'spin limit reached' }),
+    }))
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Tourner la roue' }))
+    expect(await screen.findByText(/limite horaire est atteinte/)).toBeTruthy()
+    expect(screen.getByText(/Revenez dans une heure/)).toBeTruthy()
+    // the button is usable again
+    expect(screen.getByRole('button', { name: 'Tourner la roue' }).disabled).toBe(false)
+  })
+
+  it('falls back to ErrorState with a retry button on other errors', async () => {
+    vi.stubGlobal('fetch', mockFetchFor({
+      ok: false,
+      status: 500,
+      json: async () => ({ error: 'panne' }),
+    }))
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Tourner la roue' }))
+    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+  })
+})

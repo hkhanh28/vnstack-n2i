@@ -1,0 +1,334 @@
+/* Roue du Temps — casino wheel page (dark theme, WCAG AA). */
+
+.roue-page {
+  max-width: 72rem;
+}
+
+.roue-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  gap: 2.2rem;
+  align-items: start;
+  margin-top: 1.4rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Wheel                                                             */
+/* ---------------------------------------------------------------- */
+
+.roue-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.wheel-wrap {
+  position: relative;
+  padding-top: 0.9rem;
+}
+
+.wheel {
+  display: block;
+  width: min(78vw, 22rem);
+  height: auto;
+  filter: drop-shadow(0 0.5rem 1.2rem rgba(0, 0, 0, 0.35));
+}
+
+.wheel-disc {
+  transform-origin: 150px 150px;
+}
+
+.wheel-label {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 650;
+  fill: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.wheel-marker {
+  position: absolute;
+  top: 0.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 15px solid var(--focus);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.roue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.btn-allin {
+  background: transparent;
+  border: 2px solid var(--paper);
+  color: var(--paper);
+}
+.btn-allin:hover:not(:disabled),
+.btn-allin:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.roue-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+.roue-limit {
+  max-width: 26rem;
+  border: 1px solid color-mix(in srgb, var(--error-text) 45%, transparent);
+  background: var(--error-bg);
+  color: var(--error-text);
+  padding: 0.85rem 1rem;
+}
+.roue-limit p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------- */
+/* Casino HUD                                                        */
+/* ---------------------------------------------------------------- */
+
+.roue-side {
+  min-width: 0;
+}
+
+.roue-hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.hud-item {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 0.6rem 0.85rem;
+}
+
+.hud-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hud-value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  line-height: 1.25;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Result: a light playing card on the dark table                   */
+/* ---------------------------------------------------------------- */
+
+.roue-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-top: 4px solid var(--ex-c, var(--focus));
+  padding: 1rem;
+  outline: none;
+}
+.roue-card:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.roue-card,
+.roue-card * {
+  color: var(--ink);
+}
+
+.roue-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+.roue-card .badge {
+  background: var(--ink-raise-2);
+  color: var(--text);
+  border-color: transparent;
+}
+
+.roue-card-img {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.roue-card-body {
+  padding: 0.7rem 0.1rem 0.2rem;
+}
+.roue-card-body h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.3rem;
+}
+.roue-card-meta {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.roue-allin-sum {
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- */
+/* Slot-machine year reel                                            */
+/* ---------------------------------------------------------------- */
+
+.slot-reel {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  padding: 0.2rem 0.45rem;
+}
+
+.slot-digit {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-column {
+  display: block;
+  overflow: hidden;
+  height: 1em;
+  width: 0.68em;
+}
+
+.slot-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(var(--stop, 0em));
+}
+
+.slot-cell {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-strip {
+  animation: slot-roll 1.35s cubic-bezier(0.17, 0.67, 0.12, 0.99) both;
+}
+
+@keyframes slot-roll {
+  from { transform: translateY(-9em); }
+  to { transform: translateY(var(--stop, 0em)); }
+}
+
+/* ---------------------------------------------------------------- */
+/* Jackpot banner + commentary                                       */
+/* ---------------------------------------------------------------- */
+
+.jackpot-banner {
+  margin: 0.9rem 0 0;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--focus);
+  padding: 0.65rem 0.85rem;
+  font-weight: 650;
+  line-height: 1.45;
+  animation: jackpot-pulse 1.6s ease-in-out infinite;
+}
+.jackpot-banner,
+.jackpot-banner * {
+  color: var(--paper);
+}
+
+@keyframes jackpot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--focus) 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--focus) 0%, transparent); }
+}
+
+.roue-comment {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+.roue-comment-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+
+.degraded-badge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+
+.roue-comment-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+/* ---------------------------------------------------------------- */
+/* Responsive + reduced motion                                       */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .roue-layout {
+    grid-template-columns: 1fr;
+  }
+  .roue-hud {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .hud-value {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-disc {
+    transition: none !important;
+  }
+  .slot-strip {
+    animation: none;
+  }
+  .jackpot-banner {
+    animation: none;
+  }
+}

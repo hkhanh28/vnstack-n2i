@@ -13,6 +13,7 @@ import TourPage from './pages/TourPage.jsx'
 import CarnetPage from './pages/CarnetPage.jsx'
 import PlanPage from './pages/PlanPage.jsx'
 import { useReducedMotion } from './visuals.js'
+import RouePage from './pages/RouePage.jsx'
 import * as registerStore from './registerStore.js'
 
 // The six rooms, by id (kid mode keeps only these + home + carnet).
@@ -73,12 +74,14 @@ export default function App() {
                     {room.name}
                   </Link>
                 ))}
+                <Link to="/roue" className="nav-link">La Roue</Link>
                 <Link to="/carnet" className="nav-link">Mon carnet</Link>
               </>
             ) : (
               <>
                 <Link to="/" className="nav-link">Salles</Link>
                 <Link to="/tour" className="nav-link">Visite guidée</Link>
+                <Link to="/roue" className="nav-link">La Roue</Link>
                 <Link to="/?section=frise" className="nav-link">Frise</Link>
                 <Link to="/plan" className="nav-link">Le plan</Link>
                 <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
@@ -157,6 +160,7 @@ function RouteStage() {
           <Route path="/tour" element={<TourPage />} />
           <Route path="/carnet" element={<CarnetPage />} />
           <Route path="/plan" element={<PlanPage />} />
+          <Route path="/roue" element={<RouePage />} />
           <Route path="/methode" element={<MethodPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
