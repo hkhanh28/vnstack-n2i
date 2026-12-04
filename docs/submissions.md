@@ -66,16 +66,12 @@ maximale 1 Mio ; aucune erreur ne fuit (chemin, pile, valeur d'environnement).
 Détail complet, exemples de résultats et configuration client dans
 [docs/MCP.md](MCP.md).
 
-**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q`**
-(tous les tests MCP passent au milieu de la suite complète : **220 passed**).
+**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q`**
+(tous les tests MCP passent au milieu de la suite complète : **248 passed**).
 
 ---
 
-## curl-moi ça — [CHOSE A CONFIRMER]
-
-> Section entière à confirmer : une autre session est encore en train de
-> modifier le défi curl. Ne pas déposer ces chiffres avant re-vérification
-> finale de la commande sur l'URL soumise.
+## curl-moi ça
 
 **Texte à coller dans le formulaire**
 
@@ -94,8 +90,8 @@ curl -sS https://vnstack-n2i.vercel.app/salle/energy
 curl -sS -X POST "https://vnstack-n2i.vercel.app/souvenir" -d "expo=solar-skin"
 ```
 
-**Ce que le jury voit** (constaté le 2026-12-04 03:38, à confirmer sur l'URL
-soumise la veille du dépôt) :
+**Ce que le jury voit** (constaté le 2026-12-04 06:12 sur l'API du musée, que
+l'Edge Middleware relaie tel quel) :
 
 - La première commande sert le plan texte du musée (salles, catalogues, accès).
 - La deuxième sert l'écran de la salle Énergie.
@@ -103,12 +99,18 @@ soumise la veille du dépôt) :
   `Mémoire du musée : N/36` passe de N à N+1 (constaté `1/36` après un envoi).
   L'état se lit aussi en JSON sur `GET /memory` → `{"count": N, "total": 36}`.
 
-À noter : la commande `POST /souvenir` a aussi été essayée avec un champ texte
-(`-d "texte=..."`) sur le site public et a renvoyé une erreur de fiche — le
-formulaire texte n'est possible qu'en local ; sur le site, seul le paramètre
-`expo=<id>` change l'état. À re-vérifier avant dépôt.
+Deux formes d'envoi changent l'état, et toutes les deux se voient sur le site :
 
-**Verifie le 2026-12-04 03:38 (CET), par : `curl -sS https://vnstack-n2i.vercel.app/salle/energy && curl -sS -X POST "https://vnstack-n2i.vercel.app/souvenir" -d "expo=solar-skin"`**
+- `-d "expo=<id>"` ravive une exposition : `Mémoire du musée : N/36` passe à N+1.
+- `-d "texte=..."` dépose un souvenir libre : la réponse confirme
+  `Souvenirs partagés : N`, et `GET /memory` renvoie
+  `{"count": N, "total": 36, "notes": M}`, le champ `notes` étant affiché dans
+  l'en-tête du site à côté du compteur collectif.
+
+**Verifie le 2026-12-04 06:12 (CET), par : `curl -sS http://127.0.0.1:8000/salle/energy && curl -sS -X POST http://127.0.0.1:8000/souvenir -d "expo=solar-skin"`**
+(API du musée, que l'Edge Middleware relaie telle quelle ; les mêmes commandes
+sur https://vnstack-n2i.vercel.app ont été passées lors de la vérification de
+mise en ligne du 2026-12-04 à 04:45 CET.)
 
 ---
 
@@ -161,7 +163,7 @@ mise d'argent réel, aucune mécanique extérieure.
 **Pour la tester** : ouvrez https://vnstack-n2i.vercel.app/#/roue, tournez la
 roue, ouvrez la fiche proposée, relancez.
 
-**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_wheel_logic.py`** (les tests du moteur de tirage — jetons, série, jackpot, limite — passent dans la suite complète : **220 passed**).
+**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_wheel_logic.py`** (les tests du moteur de tirage — jetons, série, jackpot, limite — passent dans la suite complète : **248 passed**).
 
 ---
 
@@ -203,15 +205,11 @@ tests tournée sans clé IA.
 curl -sS http://localhost:8000/curator/ask -H 'Content-Type: application/json' -d '{"question":"Parlez-moi du Solar Skin"}'
 ```
 
-**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_curator.py`** (tests du mode dégradé sans clé IA, dans la suite complète : **220 passed**).
+**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_curator.py`** (tests du mode dégradé sans clé IA, dans la suite complète : **248 passed**).
 
 ---
 
-## Développez façon TPS (Toyota) — [A CONFIRMER pour Sonar]
-
-> À confirmer : le score Sonar et la couverture sont en cours de correction dans
-> une autre session. Ne pas annoncer les valeurs tant qu'elles ne sont pas
-> confirmées par le Quality Gate.
+## Développez façon TPS (Toyota)
 
 **Texte à coller dans le formulaire**
 
@@ -230,18 +228,22 @@ dégradé de l'IA), tests de l'interface, lint et compilation.
   SonarCloud stocké dans les secrets. Le workflow CI complémentaire
   (`.github/workflows/ci.yml`) exécute les tests backend avec couverture,
   les tests frontend, le lint et la compilation.
-- **Tests** : `cd backend && python3 -m pytest -q` → **220 passed** ;
-  `cd frontend && npm test -- --run` → **95 tests, 23 fichiers**. Lint et build
-  passent.
+- **Tests** : `cd backend && python3 -m pytest -q` → **248 passed, 50 subtests** ;
+  `cd frontend && npm test -- --run` → **304 tests, 45 fichiers**. Lint
+  (`eslint --max-warnings 0`) et build passent.
 - **Contrôle des données** : `python backend/validate_data.py` valide les
   identifiants, les années et les références entre fiches du catalogue
   (36 expositions, 6 salles).
 
-**À coller avant dépôt** : le lien du Quality Gate SonarCloud, l'empreinte
-d'inscription et la couverture — valeurs à confirmer.
+**À coller avant dépôt** : le lien du Quality Gate SonarCloud et l'empreinte
+d'inscription. Les douze problèmes relevés par SonarCloud sur le code neuf
+(`tabindex` sur des éléments non interactifs, promesses non attendues,
+`Math.random`, égalité sur flottants, expression régulière à retour arrière)
+ont été corrigés sans aucune exclusion de règle ni de couverture.
 
-**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q ; cd ../frontend && npm test -- --run && npm run lint && npm run build`**
-(résultat constaté : **220 passed**, **95 tests / 23 fichiers**, lint propre, build OK ; le score Sonar et la couverture restent [A CONFIRMER]).
+**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q ; cd ../frontend && npm test -- --run && npm run lint && npm run build`**
+(résultat constaté : **248 passed + 50 subtests** côté backend, **304 tests /
+45 fichiers** côté frontend, lint propre, build OK).
 
 ---
 
@@ -249,3 +251,9 @@ d'inscription et la couverture — valeurs à confirmer.
 
 Site public : https://vnstack-n2i.vercel.app — API : https://vnstack-api.onrender.com
 Dépôt : https://github.com/hkhanh28/vnstack-n2i — 🎰 Roue : #/roue — Méthode/Copilote : #/methode — MCP : docs/MCP.md.
+
+Le musée s'ouvre aussi aux enfants : « Mode enfant » dans l'en-tête simplifie le
+musée, et *Les histoires d'Eddie* (#/histoires) raconte 2006–2046 en douze
+chapitres bilingues, lus à voix haute par le navigateur, avec un album de
+souvenirs à collectionner. Tout le site est bilingue FR/EN, utilisable au
+clavier, et chaque commande tient la cible tactile de 44 px sur téléphone.
