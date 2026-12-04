@@ -6,14 +6,37 @@
    ============================================================= */
 
 .footer-link, .back-link { display: inline-block; padding-block: .7rem; }
-.list-room-title a { display: inline-block; padding-block: .6rem; }
+/* inline-flex + min-height, because padding alone left these at 43px */
+.list-room-title a { display: inline-flex; align-items: center; min-height: 44px; padding-block: .6rem; }
 .voice-btn { min-height: 44px; }
 
 @media (max-width: 699px) {
   /* a sticky 240px header would hide a third of a phone screen */
   .site-header { position: relative; }
 
-  .site-brand { display: inline-block; padding-block: .6rem; }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: .6rem;
+  }
+
+  /* WCAG 2.5.5 (target size): measured on a 390px viewport, the kid-mode
+     switch was a 17px checkbox inside a 20px label and the FR/EN pair was
+     35x38. The switch is how a jury member enters the kids register, so it
+     is the first thing they tap on a phone. */
+  .register-toggle {
+    min-height: 44px;
+    margin-left: .5rem;
+  }
+  .register-toggle input {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .language-control button {
+    min-height: 44px;
+    min-width: 44px;
+  }
 
   .site-nav {
     flex-wrap: nowrap;
@@ -36,6 +59,16 @@
     white-space: nowrap;
     scroll-snap-align: start;
   }
+
+  /* The chapter rail is a horizontal scroller. On a phone the second card
+     is cut mid-word with nothing to say why, so fade the right edge the way
+     the main nav does: a child sees there is more to swipe to. */
+  .story-chapters {
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  }
+  .story-chapters::-webkit-scrollbar { display: none; }
 
   /* intro: skip button bottom-left, story text keeps clear of it */
   .intro-skip { left: 1rem; right: auto; bottom: 1rem; min-height: 44px; }
