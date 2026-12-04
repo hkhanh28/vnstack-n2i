@@ -20,6 +20,9 @@
 .history-filters label, .history-search { display: grid; gap: .4rem; }
 .history-strip { display: flex; overflow-x: auto; padding: 1rem .5rem 1.5rem; border-block: 1px solid var(--hairline); margin-block: 1.5rem; }
 .history-year { flex: 0 0 auto; min-width: 5rem; text-align: center; }
+/* The strip shares .history-year with the home timeline cards, whose 2.6rem
+   serif size made the year labels touch. Keep the strip labels compact. */
+.history-strip .history-year { font-size: 1.25rem; padding-inline: .35rem; }
 .history-year > div { display: flex; border-top: 1px solid var(--accent); margin-top: 1rem; }
 .history-ui .history-dot { min-width: 44px; height: 44px; justify-content: center; }
 .history-dot span { width: .65rem; height: .65rem; background: var(--accent); border: 2px solid var(--accent); border-radius: 50%; }
