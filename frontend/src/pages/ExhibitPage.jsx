@@ -77,7 +77,7 @@ export default function ExhibitPage() {
     return (
       <>
         <Link to="/" className="back-link">{t('exhibit.backHome')}</Link>
-        <ErrorState message={detail.error} onRetry={detail.retry} />
+        <ErrorState message={detail.error} onRetry={detail.retry} notFound={detail.notFound} />
       </>
     )
   }

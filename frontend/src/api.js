@@ -65,7 +65,7 @@ export async function fetchJson(path, { signal } = {}) {
   }
   if (!res.ok) {
     const detail = body && body.error ? body.error : `Erreur ${res.status}`
-    throw new Error(detail)
+    throw Object.assign(new Error(detail), { status: res.status })
   }
   return body
 }
@@ -87,7 +87,7 @@ export async function postJson(path, body, { signal } = {}) {
   }
   if (!res.ok) {
     const detail = data && data.error ? data.error : `Erreur ${res.status}`
-    throw new Error(detail)
+    throw Object.assign(new Error(detail), { status: res.status })
   }
   return data
 }

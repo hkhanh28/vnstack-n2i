@@ -1,6 +1,7 @@
 // Small shared UI pieces: loading/error states and plural helper.
 // No image assets exist (backend serves JSON only), so the catalog uses
 // typography — catalog numbers and year badges — instead of thumbnails.
+import { Link } from 'react-router-dom'
 import { useT } from './i18n.js'
 import MuseumArtwork from './components/MuseumArtwork.jsx'
 
@@ -14,8 +15,19 @@ export function Loading() {
   )
 }
 
-export function ErrorState({ message, onRetry }) {
+export function ErrorState({ message, onRetry, notFound = false }) {
   const t = useT()
+  if (notFound) {
+    // A wrong or outdated link: retrying cannot help, point to the rooms.
+    return (
+      <div className="state state-error" role="alert">
+        <MuseumArtwork index={5} />
+        <p className="state-title">{t('ui.notFound')}</p>
+        <p className="state-detail">{t('ui.notFoundHint')}</p>
+        <Link to="/salles" className="btn">{t('ui.notFoundLink')}</Link>
+      </div>
+    )
+  }
   return (
     <div className="state state-error" role="alert">
       <MuseumArtwork index={5} />
