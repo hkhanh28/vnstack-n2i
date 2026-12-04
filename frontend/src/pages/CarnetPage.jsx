@@ -22,7 +22,7 @@ function ScrapbookCard({ exhibit, date, roomName }) {
   </Link>
 }
 export default function CarnetPage() {
-  const t = useT(), language = useLanguage()
+  const t = useT()
   usePageTitle(t('carnet.docTitle'))
   const carnet = useSyncExternalStore(carnetStore.subscribe, carnetStore.getCarnet)
   const objects = useFetch('/exhibits'), rooms = useFetch('/rooms'), [params] = useSearchParams()

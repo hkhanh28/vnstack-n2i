@@ -25,4 +25,10 @@ export default [
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
+  {
+    // Vitest test files run under the Node runtime and read the repo root via
+    // process.cwd() (e.g. no-french-jsx.test.js); give them process & friends.
+    files: ["src/**/*.test.{js,jsx}", "src/**/__tests__/**/*.test.{js,jsx}"],
+    languageOptions: { globals: { ...globals.node } },
+  },
 ];

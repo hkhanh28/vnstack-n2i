@@ -38,6 +38,22 @@ function stripComments(source) {
     .replace(/\/\/[^\n]*/g, '')
 }
 
+// Code identifiers that naturally embed a French noun stem but are NOT
+// visible/translatable UI copy (component function names, store getters, and
+// i18n t() keys). They trip the PHRASES substring check only because the
+// extraction regex catches them between > and <; drop them before matching.
+const ALLOWED_IDENTIFIERS = [
+  'CarnetPage', // pages/CarnetPage.jsx — component function name
+  'RouePage', // pages/RouePage.jsx — component function name
+  'getCarnet', // carnetStore getter used in CarnetPage.jsx & ExhibitPage.jsx
+  'home.openCarnet', // i18n key → t('home.openCarnet')
+]
+
+function dropIdentifiers(visible) {
+  for (const id of ALLOWED_IDENTIFIERS) visible = visible.replaceAll(id, '')
+  return visible
+}
+
 // Keep only *visible* copy: JSX text nodes (>…<) and quoted UI attribute
 // values (aria-label, alt, placeholder, title). Code identifiers such as
 // CarnetPage or /carnet must never trip the guard.
@@ -53,7 +69,7 @@ function visibleCopy(source) {
 
 describe('French UI text in component JSX', () => {
   for (const file of TARGETS) {
-    const visible = visibleCopy(stripComments(readFileSync(file, 'utf8')))
+    const visible = dropIdentifiers(visibleCopy(stripComments(readFileSync(file, 'utf8'))))
     const hits = PHRASES.filter((phrase) => visible.includes(phrase))
     if (ACCENTED.test(visible)) hits.push('accented French characters')
     it(`${file.replace(SRC + '/', '')} keeps French out of JSX literals`, () => {
