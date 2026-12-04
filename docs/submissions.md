@@ -66,8 +66,8 @@ maximale 1 Mio ; aucune erreur ne fuit (chemin, pile, valeur d'environnement).
 Détail complet, exemples de résultats et configuration client dans
 [docs/MCP.md](MCP.md).
 
-**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q`**
-(tous les tests MCP passent au milieu de la suite complète : **248 passed**).
+**Verifie le 2026-12-04 22:30 (CET), par : `cd backend && python3 -m pytest -q`**
+(tous les tests MCP passent au milieu de la suite complète : **250 passed**).
 
 ---
 
@@ -107,7 +107,7 @@ Deux formes d'envoi changent l'état, et toutes les deux se voient sur le site :
   `{"count": N, "total": 36, "notes": M}`, le champ `notes` étant affiché dans
   l'en-tête du site à côté du compteur collectif.
 
-**Verifie le 2026-12-04 06:12 (CET), par : `curl -sS http://127.0.0.1:8000/salle/energy && curl -sS -X POST http://127.0.0.1:8000/souvenir -d "expo=solar-skin"`**
+**Verifie le 2026-12-04 22:30 (CET), par : `curl -sS http://127.0.0.1:8000/salle/energy && curl -sS -X POST http://127.0.0.1:8000/souvenir -d "expo=solar-skin"`**
 (API du musée, que l'Edge Middleware relaie telle quelle ; les mêmes commandes
 sur https://vnstack-n2i.vercel.app ont été passées lors de la vérification de
 mise en ligne du 2026-12-04 à 04:45 CET.)
@@ -163,7 +163,7 @@ mise d'argent réel, aucune mécanique extérieure.
 **Pour la tester** : ouvrez https://vnstack-n2i.vercel.app/#/roue, tournez la
 roue, ouvrez la fiche proposée, relancez.
 
-**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_wheel_logic.py`** (les tests du moteur de tirage — jetons, série, jackpot, limite — passent dans la suite complète : **248 passed**).
+**Verifie le 2026-12-04 22:30 (CET), par : `cd backend && python3 -m pytest -q tests/test_wheel_logic.py`** (les tests du moteur de tirage — jetons, série, jackpot, limite — passent dans la suite complète : **250 passed**).
 
 ---
 
@@ -205,7 +205,7 @@ tests tournée sans clé IA.
 curl -sS http://localhost:8000/curator/ask -H 'Content-Type: application/json' -d '{"question":"Parlez-moi du Solar Skin"}'
 ```
 
-**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_curator.py`** (tests du mode dégradé sans clé IA, dans la suite complète : **248 passed**).
+**Verifie le 2026-12-04 22:30 (CET), par : `cd backend && python3 -m pytest -q tests/test_curator.py`** (tests du mode dégradé sans clé IA, dans la suite complète : **250 passed**).
 
 ---
 
@@ -228,8 +228,8 @@ dégradé de l'IA), tests de l'interface, lint et compilation.
   SonarCloud stocké dans les secrets. Le workflow CI complémentaire
   (`.github/workflows/ci.yml`) exécute les tests backend avec couverture,
   les tests frontend, le lint et la compilation.
-- **Tests** : `cd backend && python3 -m pytest -q` → **248 passed, 50 subtests** ;
-  `cd frontend && npm test -- --run` → **304 tests, 45 fichiers**. Lint
+- **Tests** : `cd backend && python3 -m pytest -q` → **250 passed, 50 subtests** ;
+  `cd frontend && npm test -- --run` → **330 tests, 49 fichiers**. Lint
   (`eslint --max-warnings 0`) et build passent.
 - **Contrôle des données** : `python backend/validate_data.py` valide les
   identifiants, les années et les références entre fiches du catalogue
@@ -241,9 +241,9 @@ d'inscription. Les douze problèmes relevés par SonarCloud sur le code neuf
 `Math.random`, égalité sur flottants, expression régulière à retour arrière)
 ont été corrigés sans aucune exclusion de règle ni de couverture.
 
-**Verifie le 2026-12-04 06:12 (CET), par : `cd backend && python3 -m pytest -q ; cd ../frontend && npm test -- --run && npm run lint && npm run build`**
-(résultat constaté : **248 passed + 50 subtests** côté backend, **304 tests /
-45 fichiers** côté frontend, lint propre, build OK).
+**Verifie le 2026-12-04 22:30 (CET), par : `cd backend && python3 -m pytest -q ; cd ../frontend && npm test -- --run && npm run lint && npm run build`**
+(résultat constaté : **250 passed + 50 subtests** côté backend, **330 tests /
+49 fichiers** côté frontend, lint propre, build OK).
 
 ---
 
