@@ -1885,6 +1885,56 @@ main.container {
   .chat-panel { width: calc(100vw - 1.5rem); }
 }
 
+/* ------------------------------------------------------------------ */
+/* Mode enfant (kid register)                                          */
+/* ------------------------------------------------------------------ */
+
+.register-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.register-toggle input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--focus);
+  cursor: pointer;
+}
+
+html.kid-mode {
+  font-size: 19px;
+  line-height: 1.7;
+}
+/* softened veil: kids glimpse the image behind the fog */
+html.kid-mode .fog-veil {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+/* larger tiles: 3 → 2 columns, 2 → 1 on mobile */
+html.kid-mode .card-grid,
+html.kid-mode .rooms-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 700px) {
+  html.kid-mode .card-grid,
+  html.kid-mode .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+html.kid-mode .corridor {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  overflow: visible;
+  scroll-snap-type: none;
+  transform: none;
+}
+html.kid-mode .fog-hint { font-size: 1rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }
   .card, .btn, .read-more::after, .back-link::before,

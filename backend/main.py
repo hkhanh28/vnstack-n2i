@@ -196,12 +196,13 @@ def sitemap_xml(request: Request) -> Response:
 
 class CuratorRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=500)
+    register: str | None = Field(default=None, max_length=20)
 
 
 @app.post("/curator/ask")
 async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
     client_ip = request.client.host if request.client else "unknown"
-    return await ai_client.curator_answer(req.question, client_ip)
+    return await ai_client.curator_answer(req.question, client_ip, register=req.register)
 
 
 @app.get("/api/ai/status", include_in_schema=False)

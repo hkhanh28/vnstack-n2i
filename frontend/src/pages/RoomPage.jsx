@@ -1,6 +1,6 @@
 // Room = a corridor: horizontal scroll-snap gallery of framed exhibits.
 // Fog-reveal kept exactly as before, covering the whole frame.
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
@@ -10,6 +10,7 @@ import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import StatusLine from '../components/StatusLine.jsx'
 import Reveal from '../Reveal.jsx'
 import * as revealStore from '../revealStore.js'
+import * as registerStore from '../registerStore.js'
 import { peephole } from '../fog.js'
 
 function catalogNo(index) {
@@ -25,6 +26,11 @@ export default function RoomPage() {
   const [reduced] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
+  const register = useSyncExternalStore(
+    registerStore.subscribe,
+    registerStore.getSnapshot
+  )
+  const isKids = register === 'kids'
 
   const room = roomsState.status === 'ok'
     ? roomsState.data.find((r) => r.id === id) || null
@@ -131,7 +137,7 @@ export default function RoomPage() {
                         <span className="badge">{ex.year}</span>
                       </div>
                       <h2>{ex.name}</h2>
-                      <p className="card-summary">{ex.summary}</p>
+                      <p className="card-summary">{isKids ? ex.kids || ex.summary : ex.summary}</p>
                       <span className="read-more">Lire la suite</span>
                       <StatusLine id={ex.id} />
                     </div>

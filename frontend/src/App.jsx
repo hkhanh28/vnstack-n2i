@@ -1,4 +1,5 @@
 import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect, useSyncExternalStore } from 'react'
 import ChatWidget from './ChatWidget.jsx'
 import MemoryBar from './components/MemoryBar.jsx'
 import { usePageTitle } from './usePageTitle.js'
@@ -8,6 +9,17 @@ import RoomPage from './pages/RoomPage.jsx'
 import ExhibitPage from './pages/ExhibitPage.jsx'
 import TourPage from './pages/TourPage.jsx'
 import CarnetPage from './pages/CarnetPage.jsx'
+import * as registerStore from './registerStore.js'
+
+// The six rooms, by id (kid mode keeps only these + home + carnet).
+const ROOM_LINKS = [
+  { id: 'energy', name: 'Énergie' },
+  { id: 'health', name: 'Santé' },
+  { id: 'space', name: 'Espace' },
+  { id: 'society', name: 'Société' },
+  { id: 'nature', name: 'Nature' },
+  { id: 'culture', name: 'Culture' },
+]
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
@@ -35,6 +47,18 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  const register = useSyncExternalStore(
+    registerStore.subscribe,
+    registerStore.getSnapshot
+  )
+
+  // The kid register drives global CSS (bigger text, softened fog, bigger
+  // tiles) through a class on <html>.
+  useEffect(() => {
+    document.documentElement.classList.toggle('kid-mode', register === 'kids')
+    return () => document.documentElement.classList.remove('kid-mode')
+  }, [register])
+
   return (
     <HashRouter>
       <a className="skip-link" href="#main">Aller au contenu principal</a>
@@ -57,13 +81,40 @@ export default function App() {
         <div className="container header-inner">
           <Link to="/" className="site-brand">Le Musée des Réussites de l’Humanité</Link>
           <nav className="site-nav" aria-label="Navigation principale">
-            <Link to="/" className="nav-link">Salles</Link>
-            <Link to="/tour" className="nav-link">Visite guidée</Link>
-            <Link to="/" className="nav-link">Frise</Link>
-            <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
-            <Link to="/salles" className="nav-link">Vue liste</Link>
-            <Link to="/carnet" className="nav-link">Mon carnet</Link>
+            {register === 'kids' ? (
+              <>
+                <Link to="/" className="nav-link">Accueil</Link>
+                {ROOM_LINKS.map((room) => (
+                  <Link key={room.id} to={`/room/${room.id}`} className="nav-link">
+                    {room.name}
+                  </Link>
+                ))}
+                <Link to="/carnet" className="nav-link">Mon carnet</Link>
+              </>
+            ) : (
+              <>
+                <Link to="/" className="nav-link">Salles</Link>
+                <Link to="/tour" className="nav-link">Visite guidée</Link>
+                <Link to="/" className="nav-link">Frise</Link>
+                <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
+                <Link to="/salles" className="nav-link">Vue liste</Link>
+                <Link to="/carnet" className="nav-link">Mon carnet</Link>
+              </>
+            )}
           </nav>
+          <label className="register-toggle">
+            <input
+              type="checkbox"
+              checked={register === 'kids'}
+              onChange={(e) =>
+                registerStore.setRegister(e.target.checked ? 'kids' : 'adult')
+              }
+            />
+            <span>Mode enfant</span>
+            <span className="visually-hidden" aria-live="polite">
+              {register === 'kids' ? 'Mode enfant activé' : 'Mode adulte activé'}
+            </span>
+          </label>
         </div>
         <div className="container">
           <MemoryBar />

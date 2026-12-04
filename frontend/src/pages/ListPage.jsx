@@ -1,12 +1,19 @@
 // /salles — plain, fully accessible list fallback: rooms and their exhibits.
+import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
+import * as registerStore from '../registerStore.js'
 
 export default function ListPage() {
   usePageTitle('Toutes les salles — Vue liste')
+  const register = useSyncExternalStore(
+    registerStore.subscribe,
+    registerStore.getSnapshot
+  )
+  const isKids = register === 'kids'
   const rooms = useFetch('/rooms')
   const exhibits = useFetch('/exhibits')
 
@@ -44,7 +51,7 @@ export default function ListPage() {
                 <Link to={`/exhibit/${ex.id}`} className="list-item">
                   <span className="list-item-year">{ex.year}</span>
                   <span className="list-item-name">{ex.name}</span>
-                  <span className="list-item-summary">{ex.summary}</span>
+                  <span className="list-item-summary">{isKids ? ex.kids || ex.summary : ex.summary}</span>
                 </Link>
               </li>
             ))}

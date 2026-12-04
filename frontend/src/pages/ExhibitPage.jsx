@@ -10,6 +10,7 @@ import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import VoiceGuide from '../components/VoiceGuide.jsx'
 import Reveal from '../Reveal.jsx'
 import * as carnetStore from '../carnetStore.js'
+import * as registerStore from '../registerStore.js'
 
 export default function ExhibitPage() {
   const { id } = useParams()
@@ -19,6 +20,11 @@ export default function ExhibitPage() {
   const lightboxCloseRef = useRef(null)
   const heroRef = useRef(null)
   const carnet = useSyncExternalStore(carnetStore.subscribe, carnetStore.getCarnet)
+  const register = useSyncExternalStore(
+    registerStore.subscribe,
+    registerStore.getSnapshot
+  )
+  const isKids = register === 'kids'
 
   usePageTitle(detail.status === 'ok' ? detail.data.name : 'Exposition')
 
@@ -91,7 +97,7 @@ export default function ExhibitPage() {
           <Reveal>
             <section>
               <h2>L’histoire</h2>
-              <p>{data.story}</p>
+              <p>{isKids ? data.kids || data.summary : data.story}</p>
             </section>
           </Reveal>
           <Reveal>

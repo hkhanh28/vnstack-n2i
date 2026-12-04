@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { postJson } from './api.js'
+import * as registerStore from './registerStore.js'
 
 const WELCOME = {
   role: 'guide',
@@ -53,7 +54,10 @@ export default function ChatWidget() {
     setMessages((prev) => [...prev, { role: 'user', text }])
     setBusy(true)
     try {
-      const body = await postJson('/curator/ask', { question: text })
+      const body = await postJson('/curator/ask', {
+        question: text,
+        register: registerStore.getRegister(),
+      })
       setMessages((prev) => [
         ...prev,
         { role: 'guide', text: body.answer, degraded: body.degraded, ids: body.exhibit_ids || [] },

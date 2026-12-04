@@ -130,8 +130,15 @@ def rate_limited(client_ip: str) -> bool:
 # Prompt + strict JSON parsing
 # --------------------------------------------------------------------------- #
 
-def build_system_prompt() -> str:
-    return _SYSTEM_PROMPT.format(exhibits=store.exhibit_compact_list())
+_KID_PREAMBLE = (
+    "L’enfant qui te parle a environ 9 ans. Réponds-lui comme à un enfant de "
+    "9 ans : au plus quatre phrases courtes, des mots simples, pas de jargon. "
+)
+
+
+def build_system_prompt(register: str | None = None) -> str:
+    base = _SYSTEM_PROMPT.format(exhibits=store.exhibit_compact_list())
+    return _KID_PREAMBLE + base if register == "kids" else base
 
 
 def parse_curator_json(text: str) -> dict[str, Any] | None:
@@ -225,11 +232,14 @@ async def _call_provider(
 async def ask_curator(
     question: str,
     *,
+    register: str | None = None,
     client: httpx.AsyncClient | None = None,
 ) -> dict[str, Any] | None:
     """One AI attempt: returns the parsed, sanitized response or None."""
     try:
-        raw = await _call_provider(question, build_system_prompt(), client=client)
+        raw = await _call_provider(
+            question, build_system_prompt(register), client=client
+        )
         return parse_curator_json(raw)
     except Exception:
         return None
@@ -243,6 +253,7 @@ async def curator_answer(
     question: str,
     client_ip: str,
     *,
+    register: str | None = None,
     client: httpx.AsyncClient | None = None,
 ) -> dict[str, Any]:
     """Full /curator/ask logic. Always returns the contract shape."""
@@ -255,7 +266,7 @@ async def curator_answer(
         return {**store.keyword_answer(question), "degraded": True}
 
     record_ai_call()  # one AI call attempt per request that passes the caps
-    result = await ask_curator(question, client=client)
+    result = await ask_curator(question, register=register, client=client)
     if result is not None:
         return {**result, "degraded": False}
 

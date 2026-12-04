@@ -257,6 +257,47 @@ def test_degraded_trap_does_not_invent(monkeypatch):
     assert "aucune fiche" in body["answer"]
 
 
+def test_kids_register_prepends_kid_preamble(monkeypatch):
+    seen = {}
+
+    async def fake(question, system_prompt, *, client=None):
+        seen["system"] = system_prompt
+        return VALID_JSON
+
+    monkeypatch.setattr(ai_client, "_call_provider", fake)
+    r = client.post("/curator/ask", json={"question": "c’est quoi le musée ?", "register": "kids"})
+    assert r.status_code == 200
+    assert r.json()["degraded"] is False
+    prompt = seen["system"]
+    assert prompt.startswith("L’enfant qui te parle")
+    assert "9 ans" in prompt and "quatre phrases" in prompt
+
+
+def test_adult_register_keeps_the_base_prompt(monkeypatch):
+    seen = {}
+
+    async def fake(question, system_prompt, *, client=None):
+        seen["system"] = system_prompt
+        return VALID_JSON
+
+    monkeypatch.setattr(ai_client, "_call_provider", fake)
+    r = client.post("/curator/ask", json={"question": "c’est quoi le musée ?", "register": "adult"})
+    assert r.status_code == 200
+    assert "9 ans" not in seen["system"]
+    r2 = client.post("/curator/ask", json={"question": "c’est quoi le musée ?"})  # no flag
+    assert r2.status_code == 200
+    assert "9 ans" not in seen["system"]
+
+
+def test_kids_register_degraded_stays_in_character(monkeypatch):
+    monkeypatch.setattr(ai_client, "has_key", lambda: False)
+    r = client.post("/curator/ask", json={"question": "le four du soir", "register": "kids"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["degraded"] is True
+    assert body["exhibit_ids"] == ["four-du-soir"]
+
+
 # --------------------------------------------------------------------------- #
 # Task A: env-tunable caps + AI status endpoint
 # --------------------------------------------------------------------------- #
