@@ -1,0 +1,238 @@
+/* =============================================================
+   Thème tricolore — blanc / bleu / rouge (release build).
+   Imported LAST, after redesign.css. Inverts the semantic tokens;
+   Codex's hardcoded dark surfaces (hero shade, peephole veils, room
+   covers, floor plan, lightbox, intro, year previews) keep their
+   dark photo/ink look with white text; text sitting on white goes
+   navy. Room accent values are untouched; accent *text* on white is
+   darkened to WCAG AA (>= 4.5:1).
+   ============================================================= */
+
+:root {
+  --fr-blue: #002395;        /* bleu */
+  --fr-navy: #0B1B4A;        /* texte */
+  --fr-red: #ED2939;         /* rouge tricolore (décor) */
+  --fr-red-deep: #D90A1E;    /* rouge texte/bouton — 5.2:1 sur blanc */
+  --fr-white: #FFFFFF;
+  --fr-mist: #EEF2FB;        /* bleu très clair */
+
+  --ink: #FFFFFF;
+  --paper: #0B1B4A;
+  --dust: #4A5675;
+  --ink-raise: #FFFFFF;
+  --ink-raise-2: #EEF2FB;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2FB;
+  --text: #0B1B4A;
+  --muted: #4A5675;          /* 7.3:1 sur blanc — AA */
+  --hairline: rgba(11, 27, 74, .2);
+  --border: var(--hairline);
+  --accent: #002395;
+  --accent-text: #FFFFFF;
+  --link: #002395;
+  --focus: #ED2939;
+  --badge-bg: #EEF2FB;
+  --badge-text: #002395;     /* 11.2:1 — AA */
+  --error-bg: #FDECEE;
+  --error-text: #A1121F;     /* 7.0:1 sur #FDECEE — AA */
+}
+
+body { background: var(--bg); color: var(--text); }
+.deco-fog, .deco-grain { display: none; }
+
+/* --- tricolore stripe under the sticky white header --- */
+.site-header {
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.site-header::after {
+  content: "";
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, var(--fr-blue) 0 33.33%, var(--fr-white) 33.33% 66.66%, var(--fr-red) 66.66% 100%);
+}
+.site-brand, .nav-link { color: var(--fr-navy); }
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--fr-red-deep); }
+
+/* --- navy footer with a red top border --- */
+.site-footer {
+  background: var(--fr-navy);
+  color: var(--fr-white);
+  border-top: 5px solid var(--fr-red);
+}
+.site-footer a, .site-footer .footer-link { color: var(--fr-white); }
+
+/* --- buttons: blue, deep-red on hover/focus (white text >= 4.5:1) --- */
+.btn { background: var(--fr-blue); color: var(--fr-white); border: 2px solid var(--fr-blue); }
+.btn:hover, .btn:focus-visible { background: var(--fr-red-deep); border-color: var(--fr-red-deep); }
+h1, h2, h3 { color: var(--fr-navy); }
+
+/* Eyebrows: deep red on white (AA), gold kept inside dark scopes */
+.eyebrow { color: var(--fr-red-deep); }
+.museum-hero .eyebrow,
+.room-cover-card .eyebrow,
+.intro-copy .eyebrow,
+.tour-info .eyebrow,
+.exhibit-overlay .eyebrow { color: #FFD3D7; }
+
+/* =============================================================
+   Dark photo surfaces keep white text (Codex's hardcoded shades)
+   ============================================================= */
+
+.museum-hero .hero-editorial h1,
+.museum-hero .hero-editorial p,
+.museum-hero .hero-editorial a:not(.btn) { color: var(--fr-white); }
+.hero-scroll { color: rgba(255, 255, 255, .92); }
+
+.room-cover-card { color: var(--fr-white); }
+.room-cover-card h3,
+.room-cover-card div { color: var(--fr-white); }
+
+.tour-info h1 { color: var(--fr-white); }
+.tour-info p { color: #E6E9F5; }
+.tour-counter { color: #E6E9F5; }
+
+.exhibit-overlay-title { color: var(--fr-white); }
+.exhibit-overlay .badge { background: rgba(238, 242, 251, .96); color: var(--fr-navy); }
+
+dialog.lightbox, .lightbox { color: var(--fr-white); }
+dialog.lightbox .lightbox-close, .lightbox .lightbox-close {
+  background: var(--fr-mist);
+  color: var(--fr-navy);
+}
+
+/* floor plan keeps its dark map; its buttons and labels turn white */
+.floor-surface {
+  border-color: rgba(11, 27, 74, .25);
+  background: radial-gradient(circle 180px at var(--light-x,50%) var(--light-y,50%),#00239514,transparent), var(--fr-navy);
+}
+.floor-room-button { color: var(--fr-white); }
+.floor-room-button span { color: rgba(255, 255, 255, .82); }
+.floor-passage { stroke: rgba(255, 255, 255, .3); }
+.floor-zone { fill: rgba(11, 27, 74, .45); }
+.floor-drawing text { fill: var(--fr-white); }
+
+/* prologue scenes */
+.intro-copy h1, .intro-copy h2, .intro-copy p { color: var(--fr-white); }
+.intro-skip { color: var(--fr-white); border-color: var(--fr-white); }
+
+/* year previews stay dark; links inside go white */
+.year-preview { background: var(--fr-navy); border-color: var(--fr-blue); }
+.year-preview a, .year-preview a span { color: var(--fr-white); }
+
+/* =============================================================
+   Veiled tiles: Codex's ink veil stays dark; labels under it sit
+   on white and turn navy
+   ============================================================= */
+.peephole-veil { background: #0e1116ed; }
+.wall-label { border-color: rgba(11, 27, 74, .25); }
+.wall-label h3, .wall-label h3 a { color: var(--fr-navy); }
+.wall-label h3 a:hover { color: var(--fr-red-deep); }
+.label-top {
+  color: color-mix(in srgb, var(--exhibit-c, var(--room-c)) 70%, var(--fr-navy)); /* >= 4.6:1 */
+}
+.label-top time { color: var(--fr-navy); }
+.memory-status { color: var(--muted); }
+.lost-year .year-dot, .lost-year .year-dot span { color: var(--fr-navy); border-color: var(--fr-navy); }
+.year-dot { color: var(--fr-navy); }
+
+/* =============================================================
+   Cards, notebook, list: white surfaces, navy text
+   ============================================================= */
+.carnet, .carnet-card, .card, .list-item {
+  background: var(--fr-white);
+  border-color: rgba(11, 27, 74, .18);
+}
+.carnet-card-room,
+.carnet-card-room span {
+  color: color-mix(in srgb, var(--exhibit-c, var(--room-c)) 70%, var(--fr-navy));
+}
+.carnet-card-date { color: var(--muted); }
+.exhibit-fragment, .exhibit-room-badge {
+  color: color-mix(in srgb, var(--exhibit-c, var(--room-c)) 70%, var(--fr-navy));
+}
+
+/* =============================================================
+   Voice guide: white bar, navy controls
+   ============================================================= */
+.voice-guide {
+  background: var(--fr-white);
+  border-color: rgba(11, 27, 74, .2);
+  border-left-color: var(--room-c, var(--fr-blue));
+}
+.voice-btn {
+  background: var(--fr-white);
+  color: var(--fr-navy);
+  border-color: rgba(11, 27, 74, .3);
+}
+.voice-btn:hover { border-color: var(--fr-red-deep); }
+.voice-toggle.is-on, .voice-btn.is-active {
+  border-color: var(--room-c, var(--fr-blue));
+  background: color-mix(in srgb, var(--room-c, var(--fr-blue)) 14%, var(--fr-white));
+  color: var(--fr-navy);
+}
+.voice-voice { color: var(--fr-navy); }
+.voice-voice select {
+  background: var(--fr-white);
+  color: var(--fr-navy);
+  border-color: rgba(11, 27, 74, .3);
+}
+.voice-status, .voice-guide-unavailable { color: var(--fr-navy); }
+
+/* =============================================================
+   Chat widget on white
+   ============================================================= */
+.chat-toggle {
+  background: var(--fr-blue);
+  color: var(--fr-white);
+  border: 2px solid var(--fr-blue);
+}
+.chat-toggle:hover, .chat-toggle[aria-expanded="true"] { background: var(--fr-red-deep); border-color: var(--fr-red-deep); }
+.chat-panel, .chat-header, .chat-form, .chat-examples { background: var(--fr-white); }
+.chat-example {
+  background: var(--fr-white);
+  color: var(--fr-navy);
+  border-color: rgba(11, 27, 74, .3);
+}
+.chat-example:hover { border-color: var(--fr-red-deep); }
+
+/* =============================================================
+   Roue du Temps page on the tricolore theme
+   ============================================================= */
+.wheel-label { fill: var(--fr-navy); }
+.wheel-disc { stroke: var(--fr-navy); }
+.roue-card { background: var(--fr-navy); color: var(--fr-white); }
+.roue-card, .roue-card * { color: var(--fr-white); }
+.roue-card .badge { background: rgba(238, 242, 251, .16); color: var(--fr-white); }
+.roue-card-img { border-color: rgba(255, 255, 255, .3); }
+.roue-card-body h2 { color: var(--fr-white); }
+.roue-card-meta { color: rgba(255, 255, 255, .85); }
+.roue-comment { border-color: rgba(255, 255, 255, .3); }
+.roue-comment-label { color: var(--fr-white); }
+.roue-comment-text { color: rgba(255, 255, 255, .92); }
+.jackpot-banner { background: var(--fr-white); color: var(--fr-navy); border-color: var(--fr-red-deep); }
+.jackpot-banner, .jackpot-banner * { color: var(--fr-navy); }
+.slot-reel {
+  background: var(--fr-mist);
+  border-color: rgba(11, 27, 74, .3);
+}
+.slot-strip, .slot-digit, .slot-cell { color: var(--fr-navy); }
+.btn-allin {
+  background: transparent;
+  border: 2px solid var(--fr-navy);
+  color: var(--fr-navy);
+}
+.btn-allin:hover:not(:disabled), .btn-allin:focus-visible {
+  background: var(--fr-navy);
+  color: var(--fr-white);
+}
+
+/* kid-mode veil softening on the tricolore theme */
+html.kid-mode .fog-veil,
+html.kid-mode .peephole-veil {
+  opacity: 0.55;
+}

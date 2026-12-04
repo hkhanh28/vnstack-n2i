@@ -5,6 +5,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles.css'
 import './styles/redesign.css'
+import './styles/france.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
