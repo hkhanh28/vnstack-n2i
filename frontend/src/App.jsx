@@ -210,113 +210,52 @@ function MuseumBrand() {
 }
 
 // --------------------------------------------------------------------------- //
-// Méthode : comment fonctionne le guide IA (Copilote), en français clair
+// Explanation pages (/methode, /how-it-works): one layout, two sets of copy.
+// Each section shows `${prefix}.<id>Title` and `${prefix}.<id>Text`, unless
+// `bodies[id]` supplies richer content for that paragraph.
 // --------------------------------------------------------------------------- //
 
-function MethodPage() {
+function ExplainerPage({ prefix, sections, bodies = {}, children }) {
   const t = useT()
-  usePageTitle(t('method.docTitle'))
+  usePageTitle(t(`${prefix}.docTitle`))
 
   return (
     <article className="how-it-works">
-      <Link to="/" className="back-link">{t('method.back')}</Link>
-      <h1>{t('method.title')}</h1>
-      <p className="lead">
-        {t('method.lead')}
-      </p>
-
-      <section>
-        <h2>{t('method.modelTitle')}</h2>
-        <p>
-          {t('method.modelPre')}<strong>{t('method.modelName')}</strong>{t('method.modelPost')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('method.dataTitle')}</h2>
-        <p>
-          {t('method.dataText')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('method.costTitle')}</h2>
-        <p>
-          {t('method.costText')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('method.limitsTitle')}</h2>
-        <p>
-          {t('method.limitsText')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('method.degradedTitle')}</h2>
-        <p>
-          {t('method.degradedText')}
-        </p>
-      </section>
-
-      <JuryQuestions />
+      <Link to="/" className="back-link">{t(`${prefix}.back`)}</Link>
+      <h1>{t(`${prefix}.title`)}</h1>
+      <p className="lead">{t(`${prefix}.lead`)}</p>
+      {sections.map((id) => (
+        <section key={id}>
+          <h2>{t(`${prefix}.${id}Title`)}</h2>
+          <p>{bodies[id] ?? t(`${prefix}.${id}Text`)}</p>
+        </section>
+      ))}
+      {children}
     </article>
   )
 }
 
-// --------------------------------------------------------------------------- //
-// How it works: honest explanation of the AI guide (Copilote)
-// --------------------------------------------------------------------------- //
+// Méthode : comment fonctionne le guide IA (Copilote), en français clair
+const METHOD_SECTIONS = ['model', 'data', 'cost', 'limits', 'degraded']
 
-function HowItWorksPage() {
+function MethodPage() {
   const t = useT()
-  usePageTitle(t('how.docTitle'))
+  const model = (
+    <>{t('method.modelPre')}<strong>{t('method.modelName')}</strong>{t('method.modelPost')}</>
+  )
 
   return (
-    <article className="how-it-works">
-      <Link to="/" className="back-link">{t('how.back')}</Link>
-      <h1>{t('how.title')}</h1>
-      <p className="lead">
-        {t('how.lead')}
-      </p>
-
-      <section>
-        <h2>{t('how.doesTitle')}</h2>
-        <p>
-          {t('how.doesText')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('how.dataTitle')}</h2>
-        <p>
-          {t('how.dataText')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('how.limitsTitle')}</h2>
-        <p>
-          {t('how.limitsText')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('how.degradedTitle')}</h2>
-        <p>
-          {t('how.degradedText')}
-        </p>
-      </section>
-
-      <section>
-        <h2>{t('how.privacyTitle')}</h2>
-        <p>
-          {t('how.privacyText')}
-        </p>
-      </section>
-    </article>
+    <ExplainerPage prefix="method" sections={METHOD_SECTIONS} bodies={{ model }}>
+      <JuryQuestions />
+    </ExplainerPage>
   )
+}
+
+// How it works: honest explanation of the AI guide (Copilote)
+const HOW_SECTIONS = ['does', 'data', 'limits', 'degraded', 'privacy']
+
+function HowItWorksPage() {
+  return <ExplainerPage prefix="how" sections={HOW_SECTIONS} />
 }
 
 // --------------------------------------------------------------------------- //
