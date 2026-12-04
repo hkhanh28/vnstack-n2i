@@ -35,7 +35,13 @@ export default function StorytellerGuide({ text }) {
     paused.current = false
     setActive(-1)
     setPhase(next)
-    try { window.speechSynthesis?.cancel() } catch { /* the text remains available */ }
+    try {
+      const speech = window.speechSynthesis
+      speech?.cancel()
+      // cancel() empties the queue but preserves the engine's paused state.
+      // Resume the empty queue so the next explicit reading can start.
+      if (speech?.paused) speech.resume()
+    } catch { /* the text remains available */ }
   }, [])
 
   useEffect(() => {
