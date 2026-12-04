@@ -9,7 +9,7 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 - DONE ToursPage `/parcours` — 5 page tests pass (40 frontend total).
 - DONE QuizPage `/quiz` — 6 page tests pass (46 frontend total).
 - DONE GlossaryPage `/glossaire` — 6 page tests pass (52 frontend total).
-- TODO VoicesPage `/voix`
+- DONE VoicesPage `/voix` — 6 page tests pass (58 frontend total).
 
 ## Decisions
 
@@ -51,3 +51,8 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 
 - 52/52 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
 - Accent-insensitive live search includes definitions. A–Z navigation retains search/focus and supports direct hash deep links through HashRouter. Each definition links to its sources and associated milestone.
+
+## Validation — VoicesPage
+
+- 58/58 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
+- Fiction banner precedes all voice cards, including while loading or showing an error. Every card has a Fiction tag and the source attribution.
