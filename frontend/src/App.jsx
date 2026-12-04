@@ -12,6 +12,13 @@ import ExhibitPage from './pages/ExhibitPage.jsx'
 import TourPage from './pages/TourPage.jsx'
 import CarnetPage from './pages/CarnetPage.jsx'
 import PlanPage from './pages/PlanPage.jsx'
+import HistoryPage from './pages/HistoryPage.jsx'
+import MilestonePage from './pages/MilestonePage.jsx'
+import ChapterPage from './pages/ChapterPage.jsx'
+import ToursPage from './pages/ToursPage.jsx'
+import QuizPage from './pages/QuizPage.jsx'
+import GlossaryPage from './pages/GlossaryPage.jsx'
+import VoicesPage from './pages/VoicesPage.jsx'
 import { useReducedMotion } from './visuals.js'
 import RouePage from './pages/RouePage.jsx'
 import * as registerStore from './registerStore.js'
@@ -84,6 +91,7 @@ export default function App() {
                 <Link to="/roue" className="nav-link">La Roue</Link>
                 <Link to="/?section=frise" className="nav-link">Frise</Link>
                 <Link to="/plan" className="nav-link">Le plan</Link>
+                <Link to="/histoire" className="nav-link">Histoire</Link>
                 <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
                 <Link to="/salles" className="nav-link">Vue liste</Link>
                 <Link to="/carnet" className="nav-link">Mon carnet</Link>
@@ -162,6 +170,13 @@ function RouteStage() {
           <Route path="/plan" element={<PlanPage />} />
           <Route path="/roue" element={<RouePage />} />
           <Route path="/methode" element={<MethodPage />} />
+          <Route path="/histoire" element={<HistoryPage />} />
+          <Route path="/jalon/:id" element={<MilestonePage />} />
+          <Route path="/chapitre/:id" element={<ChapterPage />} />
+          <Route path="/parcours" element={<ToursPage />} />
+          <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/glossaire" element={<GlossaryPage />} />
+          <Route path="/voix" element={<VoicesPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
