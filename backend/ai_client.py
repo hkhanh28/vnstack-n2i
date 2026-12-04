@@ -55,6 +55,11 @@ def _env_float(name: str, default: float) -> float:
 # can take well over 8 s, and a short timeout silently hands the visitor the
 # degraded keyword answer although the key and the model work.
 TIMEOUT_SECONDS = _env_float("AI_TIMEOUT_SECONDS", 15.0)
+# httpx's timeout above applies to each read, and OpenRouter keeps slow
+# answers alive with whitespace, so a complete answer may legitimately take
+# longer than TIMEOUT_SECONDS. This separate deadline only stops a provider
+# that never finishes; it is never shorter than the per-read timeout.
+TOTAL_TIMEOUT_SECONDS = max(_env_float("AI_TOTAL_TIMEOUT_SECONDS", 30.0), TIMEOUT_SECONDS)
 MAX_TOKENS = _env_int("AI_MAX_TOKENS", 400)        # per-response token budget
 DAILY_CAP = _env_int("AI_DAILY_CALL_CAP", 300)     # AI calls per day (UTC), in-memory
 RATE_PER_MIN = 10                                  # requests per minute per client IP
@@ -269,11 +274,11 @@ async def ask_curator(
 ) -> dict[str, Any] | None:
     """One AI attempt: returns the parsed, sanitized response or None."""
     try:
-        # httpx's timeout applies to each read, so a provider that trickles
-        # bytes could hold the visitor forever; cap the whole call instead.
+        # Cap the whole call: a provider that trickles bytes never trips
+        # httpx's per-read timeout.
         raw = await asyncio.wait_for(
             _call_provider(question, build_system_prompt(register, lang), client=client),
-            timeout=TIMEOUT_SECONDS,
+            timeout=TOTAL_TIMEOUT_SECONDS,
         )
         return parse_curator_json(raw)
     except Exception:

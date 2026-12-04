@@ -128,9 +128,25 @@ def test_ask_curator_caps_the_whole_provider_call(monkeypatch):
         return "{}"
 
     monkeypatch.setattr(ai_client, "_call_provider", trickling_provider)
-    monkeypatch.setattr(ai_client, "TIMEOUT_SECONDS", 0.05)
+    monkeypatch.setattr(ai_client, "TOTAL_TIMEOUT_SECONDS", 0.05)
 
     async def run():
         return await asyncio.wait_for(ai_client.ask_curator("Bonjour"), timeout=2)
 
     assert asyncio.run(run()) is None
+
+
+def test_total_deadline_never_shorter_than_read_timeout(monkeypatch):
+    # A short AI_TIMEOUT_SECONDS must not cut off answers that the provider
+    # keeps alive past it; the whole-call deadline stays at least as long.
+    import importlib
+    monkeypatch.setenv("AI_TIMEOUT_SECONDS", "2")
+    monkeypatch.delenv("AI_TOTAL_TIMEOUT_SECONDS", raising=False)
+    reloaded = importlib.reload(ai_client)
+    try:
+        assert reloaded.TOTAL_TIMEOUT_SECONDS == 30.0
+        monkeypatch.setenv("AI_TIMEOUT_SECONDS", "45")
+        assert importlib.reload(ai_client).TOTAL_TIMEOUT_SECONDS == 45.0
+    finally:
+        monkeypatch.delenv("AI_TIMEOUT_SECONDS", raising=False)
+        importlib.reload(ai_client)
