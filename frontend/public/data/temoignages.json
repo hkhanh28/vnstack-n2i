@@ -2,97 +2,133 @@
   {
     "id": "repair-worker",
     "persona": "Une réparatrice",
+    "persona_en": "A repairer",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je pose les pièces sur le tissu pour qu'aucune ne roule sous la table. Le carnet indique ce qui a déjà été changé. Je commence par le lire. Une trace de réparation peut éviter de refaire le même essai, mais elle ne me dispense pas de regarder l'objet.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I lay the parts on the cloth so none of them rolls under the table. The logbook shows what has already been replaced. I start by reading it. A repair record can save me from repeating the same attempt, but it does not excuse me from looking at the object.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "data-reader",
     "persona": "Un lecteur de données",
+    "persona_en": "A data reader",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je croyais que les couleurs du ciel étaient celles d'une photographie. La légende parle de mesures radio. Je reviens alors vers l'anneau orange. Il n'a pas changé, mais ce que je peux en dire a changé avec la ligne de texte placée dessous.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I thought the colors of the sky were those of a photograph. The caption talks about radio measurements. So I go back to the orange ring. It has not changed, but what I can say about it changed with the line of text placed beneath it.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "night-carer",
     "persona": "Une soignante de fiction",
+    "persona_en": "A fictional carer",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je garde un stylo dans la poche et je note avant d'oublier. Le récit du musée tient dans quelques dates. Mon carnet imaginaire contiendrait aussi des attentes et des gestes répétés. Je ne voudrais pas qu'un flacon parle à la place de toutes les personnes qui l'entourent.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I keep a pen in my pocket and write things down before I forget. The museum's story fits into a few dates. My imaginary notebook would also hold the waiting and the repeated gestures. I would not want a vial to speak for all the people around it.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "young-visitor",
     "persona": "Une enfant en visite",
+    "persona_en": "A child on a visit",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je compte les personnes au pied de la fusée. Sans elles, je ne savais pas si le cylindre était haut comme une porte ou comme un immeuble. Maintenant je cherche les personnes dans les autres images. Parfois il n'y en a pas, alors je lis les dimensions.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I count the people at the foot of the rocket. Without them, I could not tell whether the cylinder was as tall as a door or as a building. Now I look for people in the other pictures. Sometimes there are none, so I read the dimensions.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "archive-worker",
     "persona": "Une personne chargée des archives",
+    "persona_en": "An archivist",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je conserve aussi l'ancienne légende, celle qui a été corrigée. La supprimer rendrait le dossier plus propre, mais cacherait le chemin de la correction. Je préfère qu'on puisse voir quelle preuve nous a fait changer une attribution. Une archive peut garder ses hésitations sans les transformer en faits.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I also keep the old caption, the one that was corrected. Deleting it would make the file tidier, but it would hide the path of the correction. I would rather people could see which evidence made us change an attribution. An archive can keep its hesitations without turning them into facts.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "garden-reader",
     "persona": "Un jardinier",
+    "persona_en": "A gardener",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je regarde le réservoir après la pluie. La mesure concerne ce coin de cour. De l'autre côté du mur, le sol reste différent. Mon carnet commence par le lieu et la date ; le chiffre vient ensuite. Je ne voudrais pas que mon petit relevé devienne la météo de toute la ville.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I check the tank after the rain. The reading concerns this corner of the yard. On the other side of the wall, the soil is still different. My notebook starts with the place and the date; the number comes after. I would not want my little reading to become the weather for the whole city.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "accessible-visitor",
     "persona": "Une visiteuse qui écoute",
+    "persona_en": "A visitor who listens",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "J'écoute la description du miroir avant son histoire. J'ai besoin de savoir où se trouve la personne et ce qui l'entoure. Les mots ne remplacent pas mes yeux ; ils me donnent des repères pour suivre la même visite. Je peux ensuite choisir d'écouter le récit ou de passer à l'objet suivant.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I listen to the description of the mirror before its story. I need to know where the person is and what is around them. Words do not replace my eyes; they give me landmarks so I can follow the same tour. Then I can choose to listen to the story or move on to the next object.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "lab-worker",
     "persona": "Un technicien de laboratoire",
+    "persona_en": "A lab technician",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "J'aligne les récipients et je vérifie leurs étiquettes. Deux contenants identiques peuvent avoir des histoires différentes. Ce qui compte dans mon travail imaginaire n'est pas leur ressemblance sur la photographie. C'est de pouvoir relier chacun à son dossier sans demander à ma mémoire de deviner.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I line up the containers and check their labels. Two identical containers can have different histories. What matters in my imaginary job is not how alike they look in the photograph. It is being able to link each one to its file without asking my memory to guess.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "translator",
     "persona": "Une traductrice",
+    "persona_en": "A translator",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je relis le mot compatible dans l'annonce scientifique. Il serait facile de l'enlever pour faire une phrase plus courte. Je le garde. Il indique ce qui restait à vérifier. Mon travail ne consiste pas seulement à changer de langue, mais à conserver la place exacte du doute.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I reread the word “consistent” in the scientific announcement. It would be easy to drop it and make the sentence shorter. I keep it. It shows what still had to be checked. My work is not only about changing language, but about keeping doubt exactly where it was.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "student-reader",
     "persona": "Un étudiant",
+    "persona_en": "A student",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je pensais qu'un résultat arrivait le jour de son annonce. La frise montre une mesure en septembre et une publication en février. Je dessine une ligne entre les deux. Elle me rappelle qu'une donnée enregistrée doit encore être examinée avant de soutenir un récit public.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I thought a result arrived on the day it was announced. The timeline shows a measurement in September and a publication in February. I draw a line between the two. It reminds me that recorded data still have to be examined before they can support a public story.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "community-worker",
     "persona": "Une personne qui organise un lieu frais",
+    "persona_en": "Someone who runs a cool room",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "J'ouvre la salle et je vérifie les sièges disponibles. Dans ce récit inventé, l'objet utile serait peut-être la clé, plutôt que le bâtiment. Une pièce commune ne reste pas commune toute seule. Il faut des horaires, quelqu'un pour l'entretien et une manière de savoir à qui demander de l'aide.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I open the room and check which seats are free. In this invented story, the useful object might be the key rather than the building. A shared room does not stay shared on its own. It needs opening hours, someone to look after it and a way to know whom to ask for help.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   },
   {
     "id": "future-curator",
     "persona": "Une conservatrice du futur imaginé",
+    "persona_en": "A curator of the imagined future",
     "label": "Texte de fiction écrit pour le musée",
     "fictional": true,
     "text": "Je trouve un emplacement vide à côté d'un titre au conditionnel. Je pourrais remplir ce vide avec une image séduisante. Je préfère laisser la place telle quelle. Le visiteur saurait alors que cette vitrine propose un avenir possible, sans prétendre en posséder déjà la preuve.",
-    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+    "text_en": "I find an empty space next to a title written in the conditional. I could fill that gap with an appealing image. I would rather leave the space as it is. Visitors would then know that this display case offers a possible future, without claiming to hold the proof already.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée.",
+    "attribution_en": "A literary voice written for VNStack; no real person is quoted."
   }
 ]
