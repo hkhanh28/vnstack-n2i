@@ -1,0 +1,1714 @@
+[
+  {
+    "id": "pandemic-night",
+    "title": "La nuit où le monde s'est arrêté",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "Le titre de ce chapitre désigne une rupture vécue de façons différentes. Il ne prétend pas que tous les pays se sont arrêtés ensemble. Suivons plutôt des objets précis : une image, une date, une instruction et un flacon. Chacun ne raconte qu'une partie de la pandémie.",
+    "pull_quote": "Le flacon ne raconte pas à lui seul le trajet qui permet de le recevoir.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "pandemic-night-step-1",
+        "order": 1,
+        "title": "Regarder une image colorisée",
+        "text": "Dans la première image, des formes jaunes recouvrent une surface violette. Les couleurs ont été ajoutées à une micrographie électronique. Elles aident à distinguer des structures ; elles ne reproduisent pas ce que verrait un œil. Ce détail change notre manière d'entrer dans le récit. Nous regardons déjà une représentation préparée par des personnes, avec un instrument et des choix de traitement. La photographie ne peut montrer ni la fatigue d'un soignant, ni une personne qui attend des nouvelles. Elle montre autre chose : un travail pour rendre un agent infectieux observable.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "coronavirus-micrograph",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/SARS-CoV-2_scanning_electron_microscope_image.jpg/960px-SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "credit": "National Institute of Allergy and Infectious Diseases (NIAID)",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "alt_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "description_longue": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "description_longue_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "les petites formes jaunes sur la surface violette",
+          "detail_en": "the small yellow shapes on the purple surface"
+        },
+        "image_caption": "Micrographie électronique colorisée du SARS-CoV-2, NIAID.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : chronologie de l'Organisation mondiale de la santé ; image NIAID."
+      },
+      {
+        "id": "pandemic-night-step-2",
+        "order": 2,
+        "title": "Garder deux dates",
+        "text": "Sur le cartel, deux dates se suivent. Le 30 janvier 2020 correspond à la déclaration d'une urgence de santé publique internationale. Le 11 mars correspond à la qualification de pandémie. Les réunir sous une date unique effacerait une partie de la réponse. Le second mot décrit l'extension de la maladie ; il n'annule pas la possibilité d'agir. Dans une frise, cet intervalle semble court. Pour lire l'histoire, il faut pourtant conserver les deux décisions, leurs contextes et ce que chacune permettait alors de dire. La chronologie contient des changements d'évaluation, pas seulement des cases.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Terre photographiée en 1972 ; illustration d'échelle, sans données épidémiologiques.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : liste chronologique des réponses de l'Organisation mondiale de la santé."
+      },
+      {
+        "id": "pandemic-night-step-3",
+        "order": 3,
+        "title": "Ne pas inventer une journée commune",
+        "text": "Le titre parle d'une nuit. La frise ne fournit pourtant aucune preuve d'une journée identique vécue partout. Le mot pandémie ne fixe pas une heure mondiale de fermeture. Les expériences dépendent des lieux, des métiers et des situations. Cette limite empêche le musée de fabriquer un souvenir collectif trop lisse. Une date institutionnelle peut être documentée ; une scène intime exige une autre source. Les témoignages littéraires proposés ailleurs sont donc signalés comme des fictions. Ici, nous restons devant des documents dont nous pouvons préciser la portée, sans leur faire raconter la vie d'une personne absente.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "coronavirus-micrograph",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/SARS-CoV-2_scanning_electron_microscope_image.jpg/960px-SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "credit": "National Institute of Allergy and Infectious Diseases (NIAID)",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "alt_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "description_longue": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "description_longue_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "les petites formes jaunes sur la surface violette",
+          "detail_en": "the small yellow shapes on the purple surface"
+        },
+        "image_caption": "Une image de laboratoire ne documente pas une expérience individuelle du confinement.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : déclaration de pandémie et chronologie de l'Organisation mondiale de la santé."
+      },
+      {
+        "id": "pandemic-night-step-4",
+        "order": 4,
+        "title": "Lire l'instruction",
+        "text": "L'étape suivante tient dans une instruction temporaire. Les vaccins à acide ribonucléique messager donnent aux cellules une information pour produire une protéine virale. Le système immunitaire peut ensuite la reconnaître. Pour un enfant, le musée propose la comparaison d'une recette. La comparaison s'arrête là : une cellule ne cuisine pas et un vaccin n'est pas un livre. Expliquer le principe demande de garder ce qui est transporté, ce qui est produit et ce que le système immunitaire apprend. Un même verbe, protéger, cache plusieurs opérations qu'il faut remettre dans l'ordre.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Flacon de 2024 ; version ultérieure illustrant un principe utilisé en 2020.",
+        "sources": [
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
+        ],
+        "source_line": "Document : CDC, description des vaccins à acide ribonucléique messager."
+      },
+      {
+        "id": "pandemic-night-step-5",
+        "order": 5,
+        "title": "Distinguer deux décisions réglementaires",
+        "text": "En décembre 2020, les décisions américaines concernent un usage d'urgence. Le terme ne doit pas être remplacé par celui d'une approbation complète ultérieure. Les autorités examinent des données dans un cadre défini. La date et le type de décision appartiennent donc au même cartel. Effacer l'un des deux donnerait une histoire plus courte, mais moins exacte. Le musée ne demande pas au visiteur de déduire une décision médicale personnelle d'une vitrine. Il montre comment un produit entre dans un cadre d'utilisation, puis continue d'être étudié et surveillé après cette étape.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Le conditionnement photographié ne remplace pas le document d'autorisation de 2020.",
+        "sources": [
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
+        ],
+        "source_line": "Document : CDC, comptes rendus des autorisations américaines de décembre 2020."
+      },
+      {
+        "id": "pandemic-night-step-6",
+        "order": 6,
+        "title": "L'étiquette donne une autre année",
+        "text": "Le flacon photographié porte une étiquette précise. Il s'agit d'une version de vaccin de 2024, pas d'un objet sorti des premiers essais de 2020. Cette différence est visible dans la légende. Un musée peut employer une illustration ultérieure pour expliquer une technique, à condition de conserver sa date. Sinon, le visiteur croirait regarder une preuve matérielle de la première campagne. Le bouchon gris, le verre et les caractères imprimés restent des détails observables. Ils ne permettent pas, à eux seuls, de connaître le contenu d'un essai ou le résultat d'une surveillance.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Spikevax JN.1 photographié en 2024 ; ne pas dater ce flacon de 2020.",
+        "sources": [
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
+        ],
+        "source_line": "Documents : autorisations FDA ; page descriptive et licence de la photographie."
+      },
+      {
+        "id": "pandemic-night-step-7",
+        "order": 7,
+        "title": "Le laboratoire dépend aussi d'un budget",
+        "text": "Pour comprendre un résultat médical, revenons un instant à une autre crise. Après le choc financier de 2008, les dépenses de recherche des entreprises baissent dans les données de l'OCDE. En 2009, le plan de relance américain attribue une aide exceptionnelle aux instituts nationaux de santé. Ce détour ne prétend pas expliquer chaque découverte de 2020. Il montre une condition matérielle du travail : disposer de personnes, de lieux et d'équipements. Une chronologie médicale qui ne garderait que les annonces de produits laisserait hors champ les décisions qui permettent de poursuivre des expériences.",
+        "exhibit_ids": [
+          "crash-research-2008",
+          "research-recovery-2009"
+        ],
+        "image": {
+          "id": "petri-context",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Petri_dishes.jpg/960px-Petri_dishes.jpg",
+          "credit": "Suneksiriaaron",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Petri_dishes.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "alt_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "description_longue": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "description_longue_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les deux cercles transparents sur le fond noir",
+          "detail_en": "the two transparent circles against the black surface"
+        },
+        "image_caption": "Récipients de laboratoire ; aucune attribution à un projet financé particulier.",
+        "sources": [
+          "https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/09/oecd-science-technology-and-industry-outlook-2012_g1g1b331/sti_outlook-2012-en.pdf",
+          "https://www.gao.gov/products/gao-10-848",
+          "https://www.nih.gov/about-nih/nih-almanac/chronology-events"
+        ],
+        "source_line": "Documents : OCDE, dépenses de recherche ; GAO, financement exceptionnel des instituts de santé."
+      },
+      {
+        "id": "pandemic-night-step-8",
+        "order": 8,
+        "title": "La recommandation n'est pas la distribution",
+        "text": "Un autre vaccin aide à regarder le trajet après une décision. En 2021, l'Organisation mondiale de la santé recommande un usage élargi du vaccin contre le paludisme. En 2024, le Cameroun l'intègre dans ses services de vaccination habituels. Ce parallèle ne mélange pas les maladies ni les produits. Il sépare deux étapes souvent réunies dans un seul titre : recommander et faire parvenir. Les doses doivent être stockées, les équipes formées et les rendez-vous organisés. Le trajet d'un vaccin contient ainsi des objets moins souvent exposés que son flacon, mais tout aussi concrets.",
+        "exhibit_ids": [
+          "malaria-recommendation-2021",
+          "malaria-rollout-2024"
+        ],
+        "image": {
+          "id": "petri-context",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Petri_dishes.jpg/960px-Petri_dishes.jpg",
+          "credit": "Suneksiriaaron",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Petri_dishes.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "alt_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "description_longue": "Deux récipients transparents et ronds reposent sur une surface noire. Des reflets clairs et la silhouette du photographe apparaissent dans le plastique.",
+          "description_longue_en": "Two round transparent dishes rest on a black surface. Pale reflections and the photographer's silhouette appear in the plastic.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les deux cercles transparents sur le fond noir",
+          "detail_en": "the two transparent circles against the black surface"
+        },
+        "image_caption": "Illustration de recherche ; les deux maladies et leurs vaccins restent distincts.",
+        "sources": [
+          "https://www.who.int/news/item/06-10-2021-who-recommends-groundbreaking-malaria-vaccine-for-children-at-risk",
+          "https://afro.who.int/countries/cameroon/news/cameroon-kicks-malaria-vaccine-rollout"
+        ],
+        "source_line": "Documents : recommandation OMS de 2021 ; rapport OMS du déploiement camerounais de 2024."
+      },
+      {
+        "id": "pandemic-night-step-9",
+        "order": 9,
+        "title": "Le mot fin demande un périmètre",
+        "text": "Une urgence internationale et une maladie ne sont pas la même chose. La documentation de l'Organisation mondiale de la santé distingue la fin du statut d'urgence de la disparition du problème. Cette distinction compte aussi dans le musée. Une dernière date sur une frise peut donner l'impression que toutes les conséquences s'arrêtent avec elle. Le document ne permet pas cette conclusion. Nous pouvons dater une décision sans dater la fin de chaque parcours individuel. Le visiteur quitte donc l'étape avec une question de méthode : préciser ce qui se termine avant d'écrire que tout est terminé.",
+        "exhibit_ids": [
+          "pandemic-2020"
+        ],
+        "image": {
+          "id": "coronavirus-micrograph",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/SARS-CoV-2_scanning_electron_microscope_image.jpg/960px-SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "credit": "National Institute of Allergy and Infectious Diseases (NIAID)",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_scanning_electron_microscope_image.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "alt_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "description_longue": "De petites formes rondes jaunes et orange couvrent une surface violette. Un volume ovale gris-vert occupe le centre de l'image.",
+          "description_longue_en": "Small yellow and orange round shapes cover a purple surface. A grey-green oval volume occupies the centre.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "les petites formes jaunes sur la surface violette",
+          "detail_en": "the small yellow shapes on the purple surface"
+        },
+        "image_caption": "Micrographie de recherche ; aucune image ne résume tous les effets d'une pandémie.",
+        "sources": [
+          "https://www.who.int/europe/emergencies/situations/COVID-19",
+          "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+        ],
+        "source_line": "Document : OMS, distinction entre statut d'urgence internationale et situation de la maladie."
+      },
+      {
+        "id": "pandemic-night-step-10",
+        "order": 10,
+        "title": "Sortir avec un objet et ses limites",
+        "text": "À la fin du chapitre, le même flacon semble plus chargé qu'au début. Il renvoie à une instruction, à des essais, à une décision et à une organisation des soins. Aucun de ces éléments ne remplace les autres. Le conserver avec ses limites permet de raconter une réussite sans lui attribuer tous les effets espérés. La légende n'est donc pas un petit texte ajouté après l'histoire. Elle décide de ce que l'objet peut soutenir. Le bouchon reste un bouchon ; la preuve vient aussi des documents que le musée garde à portée de lecture.",
+        "exhibit_ids": [
+          "mrna-vaccines-2020"
+        ],
+        "image": {
+          "id": "vaccine-vial",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/COVID-19_vaccine_vial_%282024%29.jpg/960px-COVID-19_vaccine_vial_%282024%29.jpg",
+          "credit": "Whispyhistory",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "alt_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "description_longue": "Un petit flacon transparent est posé sur une surface claire. Son bouchon est gris et son étiquette porte des caractères noirs et rouges.",
+          "description_longue_en": "A small transparent vial sits on a pale surface. It has a grey cap and a label with black and red lettering.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le bouchon gris au-dessus de l'étiquette rouge et noire",
+          "detail_en": "the grey cap above the red and black label"
+        },
+        "image_caption": "Flacon de 2024 conservé comme illustration datée du principe vaccinal.",
+        "sources": [
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+          "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
+        ],
+        "source_line": "Documents : FDA et sources originales liées à la fiche des vaccins à acide ribonucléique messager."
+      }
+    ]
+  },
+  {
+    "id": "seeing-invisible",
+    "title": "Voir l'invisible",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "Une passerelle jaune, une ligne blanche dans un désert et un anneau orange. Ces trois images ne donnent pas accès au ciel de la même façon. Entre le détecteur, le signal et sa représentation, des équipes doivent établir ce que leurs instruments permettent de conclure.",
+    "pull_quote": "Une trace ne devient une découverte qu'après avoir résisté aux autres explications.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "seeing-invisible-step-1",
+        "order": 1,
+        "title": "Commencer par l'échafaudage",
+        "text": "La passerelle jaune coupe un enchevêtrement de tubes. La photographie montre ATLAS pendant son assemblage, en 2006. Rien n'y ressemble au portrait d'une particule. Pourtant, cette construction prépare une manière de chercher ce qui ne restera pas visible longtemps. Les dimensions de l'installation et celles de l'objet étudié ne se déduisent pas l'une de l'autre. Le visiteur peut commencer par suivre les escaliers, les garde-corps et les pièces encore accessibles. Avant de produire des résultats, le détecteur est un lieu où des personnes doivent pouvoir monter, installer et contrôler du matériel.",
+        "exhibit_ids": [
+          "lhc-first-beam-2008",
+          "higgs-2012"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "ATLAS pendant son assemblage, 2006.",
+        "sources": [
+          "https://home.cern/science/accelerators/large-hadron-collider/",
+          "https://videos.cern.ch/record/1125916",
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+        ],
+        "source_line": "Documents : CERN, fonctionnement du LHC et résultats ATLAS de juillet 2012."
+      },
+      {
+        "id": "seeing-invisible-step-2",
+        "order": 2,
+        "title": "Faire un tour avant de chercher",
+        "text": "Le premier tour complet du faisceau intervient le 10 septembre 2008. Les protons parcourent un anneau de vingt-sept kilomètres. Faire circuler le faisceau est une étape instrumentale ; ce n'est pas encore observer une nouvelle particule. La distinction semble petite lorsque les dates tiennent sur deux lignes. Elle correspond pourtant à deux questions différentes. Il faut d'abord vérifier la conduite des particules. On peut ensuite chercher si les résultats des collisions demandent une nouvelle explication. La première question doit recevoir une réponse pratique avant que la seconde puisse être étudiée avec les données attendues.",
+        "exhibit_ids": [
+          "lhc-first-beam-2008"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "La photographie d'assemblage précède le premier faisceau de 2008.",
+        "sources": [
+          "https://home.cern/science/accelerators/large-hadron-collider/",
+          "https://videos.cern.ch/record/1125916"
+        ],
+        "source_line": "Documents : CERN, premier faisceau et description de l'anneau."
+      },
+      {
+        "id": "seeing-invisible-step-3",
+        "order": 3,
+        "title": "Chercher ce qui reste après",
+        "text": "L'annonce de juillet 2012 ne présente pas un boson posé devant une caméra. Les expériences étudient les produits de désintégration et leur répartition dans les données. Autour d'une masse d'environ cent vingt-cinq gigaélectronvolts, un excès attire l'attention. Le détail doit être lu avec le comportement attendu des autres processus. Une bosse n'est pas automatiquement une particule nouvelle. Il faut savoir quelle distribution on attend sans elle. Le détecteur fournit ainsi des traces à interpréter, plutôt qu'une petite image dont la forme suffirait à reconnaître immédiatement l'objet recherché.",
+        "exhibit_ids": [
+          "higgs-2012"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "Instrument ATLAS ; aucune particule individuelle n'est visible sur cette photographie.",
+        "sources": [
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+        ],
+        "source_line": "Documents : communications scientifiques ATLAS et CMS du 4 juillet 2012."
+      },
+      {
+        "id": "seeing-invisible-step-4",
+        "order": 4,
+        "title": "Garder la prudence de l'annonce",
+        "text": "ATLAS et CMS annoncent une particule compatible avec le boson de Higgs. Le mot compatible garde une tâche ouverte : vérifier ses propriétés. Deux expériences distinctes apportent des résultats, mais leur accord ne dispense pas de poursuivre les mesures. Le cartel conserve donc la formulation de cette étape plutôt que de prêter aux équipes toutes les connaissances acquises ensuite. Le récit avance lorsque des données supplémentaires arrivent. Il peut aussi préciser ce qu'une première annonce ne déterminait pas encore. Une découverte possède une histoire après le jour où son nom entre dans les journaux.",
+        "exhibit_ids": [
+          "higgs-2012"
+        ],
+        "image": {
+          "id": "atlas-assembly",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/CERN-20060225-12.jpg/960px-CERN-20060225-12.jpg",
+          "credit": "Fanny Schertzer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CERN-20060225-12.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "alt_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "description_longue": "Une passerelle jaune traverse un assemblage de tubes et d'échafaudages. À droite, deux poutres orange se détachent devant un mur blanc.",
+          "description_longue_en": "A yellow platform crosses an assembly of pipes and scaffolding. Two orange beams stand in front of a white wall on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la passerelle jaune entre les échafaudages",
+          "detail_en": "the yellow platform between the scaffolds"
+        },
+        "image_caption": "Photographie de l'instrument ; résultats et interprétation sont liés dans les sources.",
+        "sources": [
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+        ],
+        "source_line": "Documents : annonces ATLAS et CMS ; explications du CERN sur l'identification du boson."
+      },
+      {
+        "id": "seeing-invisible-step-5",
+        "order": 5,
+        "title": "Suivre la ligne blanche",
+        "text": "À Hanford, une structure blanche rejoint l'horizon dans un terrain couvert de buissons. L'image ne montre ni trou noir ni étoile. Elle montre l'un des instruments LIGO. Ici, la mesure porte sur des variations de distance détectées avec des lasers. Le paysage ajoute une difficulté au récit : le laboratoire se trouve sur Terre, au milieu de perturbations possibles. Une variation doit être séparée du bruit et des causes locales. Le trajet visuel le long de la structure permet de regarder l'installation avant de lire l'événement qu'elle a contribué à enregistrer.",
+        "exhibit_ids": [
+          "ligo-signal-2015"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Un bras de l'installation LIGO Hanford ; vue ultérieure.",
+        "sources": [
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf",
+          "https://www.ligo.caltech.edu/page/timeline"
+        ],
+        "source_line": "Documents : article GW150914 et description de la première détection LIGO."
+      },
+      {
+        "id": "seeing-invisible-step-6",
+        "order": 6,
+        "title": "Deux instruments, un événement",
+        "text": "Le 14 septembre 2015, les deux détecteurs enregistrent un signal associé ensuite à une fusion de trous noirs. La comparaison entre sites compte dans l'interprétation. Une perturbation proche d'un instrument ne suffit pas à expliquer n'importe quel accord avec l'autre. Les équipes examinent aussi la forme du signal et les prévisions des modèles. La mesure ne devient pas un son venu directement d'un microphone spatial. Les représentations sonores rendent une variation accessible à l'oreille. Il faut garder la différence entre le phénomène étudié, la grandeur mesurée et la manière choisie pour la présenter.",
+        "exhibit_ids": [
+          "ligo-signal-2015",
+          "ligo-announcement-2016"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Le site terrestre documente l'instrument, pas la source céleste.",
+        "sources": [
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf",
+          "https://www.ligo.caltech.edu/page/timeline",
+          "https://www.ligo.caltech.edu/page/press-release-gw150914"
+        ],
+        "source_line": "Documents : LIGO-Virgo, article scientifique et dossier GW150914."
+      },
+      {
+        "id": "seeing-invisible-step-7",
+        "order": 7,
+        "title": "Laisser cinq mois dans la frise",
+        "text": "La publication arrive en février 2016, après l'enregistrement de septembre. Le musée laisse cet intervalle visible. Ce temps n'est pas un blanc qu'il faudrait remplir avec une scène inventée. Il correspond aux analyses et aux vérifications qui soutiennent l'annonce. Dans un récit trop rapide, la date de mesure et celle de publication se confondraient. Les distinguer permet de suivre le passage d'un signal enregistré à un résultat communiqué. L'expérience comprend donc aussi le travail sur les données, dont l'image du bâtiment ne révèle ni les écrans ni les discussions.",
+        "exhibit_ids": [
+          "ligo-announcement-2016"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Photographie de l'installation ; le travail d'analyse est documenté par la publication.",
+        "sources": [
+          "https://www.ligo.caltech.edu/page/press-release-gw150914",
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf"
+        ],
+        "source_line": "Documents : publication du 11 février 2016 et communiqué LIGO."
+      },
+      {
+        "id": "seeing-invisible-step-8",
+        "order": 8,
+        "title": "Ajouter de la lumière",
+        "text": "En août 2017, un événement différent permet de rapprocher ondes gravitationnelles et observations lumineuses. La source est associée à deux étoiles à neutrons. L'alerte mobilise de nombreux observatoires, au sol et dans l'espace. Une seule installation ne peut donc pas porter tout le récit. Les équipes mettent en relation des horaires, des directions et des types de signaux. Le même événement devient accessible par plusieurs mesures. Cette étape ne remplace pas les précédentes ; elle ajoute une manière de vérifier des liens entre ce que différents instruments reçoivent du ciel.",
+        "exhibit_ids": [
+          "neutron-stars-2017"
+        ],
+        "image": {
+          "id": "ligo-hanford",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg/960px-LIGO_at_Hanford%2C_Washington_%28LIGO_Pano_01-CC%29.jpg",
+          "credit": "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LIGO_at_Hanford,_Washington_(LIGO_Pano_01-CC).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "alt_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "description_longue": "Une longue structure blanche rejoint l'horizon dans un terrain jaune couvert de buissons. Un conteneur rouge et un chariot se trouvent à droite.",
+          "description_longue_en": "A long white structure reaches the horizon across yellow scrubland. A red container and a forklift stand on the right.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la ligne blanche qui rejoint l'horizon",
+          "detail_en": "the white line stretching to the horizon"
+        },
+        "image_caption": "Hanford représente un seul élément du réseau d'observatoires mobilisé.",
+        "sources": [
+          "https://www.ligo.caltech.edu/page/press-release-gw170817",
+          "https://www.ligo.caltech.edu/MIT/news/ligo20171016"
+        ],
+        "source_line": "Documents : LIGO-Virgo, annonce GW170817 et suivi mondial."
+      },
+      {
+        "id": "seeing-invisible-step-9",
+        "order": 9,
+        "title": "Assembler l'anneau orange",
+        "text": "L'image dévoilée en avril 2019 repose sur des observations radio de 2017. Plusieurs télescopes ont enregistré leurs données pendant la même campagne. Les équipes les combinent pour reconstruire les abords du trou noir au centre de Messier quatre-vingt-sept. L'anneau orange n'est donc pas le résultat d'une visite rapprochée. Les couleurs servent à présenter des mesures radio. Au centre, la région sombre n'est pas une surface solide. Regarder la différence de luminosité entre le haut et le bas aide à lire l'image sans la transformer en photographie ordinaire d'une planète.",
+        "exhibit_ids": [
+          "black-hole-image-2019"
+        ],
+        "image": {
+          "id": "m87-ring",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/960px-Black_hole_-_Messier_87.jpg",
+          "credit": "Event Horizon Telescope Collaboration",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "alt_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "description_longue": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "description_longue_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "la partie basse de l'anneau, plus lumineuse",
+          "detail_en": "the brighter lower part of the ring"
+        },
+        "image_caption": "Image EHT publiée en 2019 à partir de mesures de 2017.",
+        "sources": [
+          "https://www.eso.org/public/images/eso1907a/",
+          "https://www.hq.eso.org/public/news/eso1907/"
+        ],
+        "source_line": "Documents : collaboration EHT, présentation de l'image et communiqué ESO."
+      },
+      {
+        "id": "seeing-invisible-step-10",
+        "order": 10,
+        "title": "Trois chemins vers une preuve",
+        "text": "Nous terminons avec trois objets qui ont des fonctions différentes. L'échafaudage montre la construction d'un détecteur. La ligne blanche montre une partie d'un instrument de mesure. L'anneau montre une reconstruction issue d'observations radio. Les appeler simplement trois photos de découvertes effacerait ce qui les rend utiles. Chaque image doit garder sa date, son crédit et sa légende. Le visiteur peut alors revenir aux données et aux publications sans demander à une couleur de prouver davantage qu'elle ne peut montrer. Voir l'invisible demande aussi d'apprendre à décrire exactement ce qui est visible.",
+        "exhibit_ids": [
+          "higgs-2012",
+          "ligo-announcement-2016",
+          "black-hole-image-2019"
+        ],
+        "image": {
+          "id": "m87-ring",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/960px-Black_hole_-_Messier_87.jpg",
+          "credit": "Event Horizon Telescope Collaboration",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "alt_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "description_longue": "Un anneau orange flou entoure une zone sombre sur un fond noir. La partie inférieure de l'anneau est plus lumineuse que le haut.",
+          "description_longue_en": "A blurred orange ring surrounds a dark region against black. The lower part of the ring is brighter than the top.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "la partie basse de l'anneau, plus lumineuse",
+          "detail_en": "the brighter lower part of the ring"
+        },
+        "image_caption": "L'anneau est une représentation scientifique ; sa légende fait partie de la lecture.",
+        "sources": [
+          "https://cms.cern/news/observation-new-particle-mass-125-gev",
+          "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search",
+          "https://www.ligo.caltech.edu/page/press-release-gw150914",
+          "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf",
+          "https://www.eso.org/public/images/eso1907a/",
+          "https://www.hq.eso.org/public/news/eso1907/"
+        ],
+        "source_line": "Documents : sources primaires CERN, LIGO-Virgo et EHT liées aux trois objets."
+      }
+    ]
+  },
+  {
+    "id": "leaving-earth",
+    "title": "Quitter la Terre",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "La fusée quitte le sol, puis l'image du lancement s'arrête. Les objets de ce chapitre demandent de regarder après cette coupure. Un étage doit revenir, une capsule doit être retrouvée et un miroir doit se déplier. Partir ne désigne qu'une opération parmi celles qui rendent une mission possible.",
+    "pull_quote": "Pour rapporter une poussière, il faut réussir tout le trajet du contenant.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "leaving-earth-step-1",
+        "order": 1,
+        "title": "Le premier retour tient dans une capsule",
+        "text": "En janvier 2006, la capsule Stardust atteint le sol de l'Utah. Elle contient des particules recueillies près d'une comète. La photographie montre un cône sombre, un disque blanc et des sangles claires. Aucun paysage de comète ne l'entoure. C'est précisément l'intérêt de l'objet : la matière a changé de lieu. Des instruments terrestres peuvent désormais étudier un prélèvement venu de Wild deux. Le trajet ne sert donc pas seulement à produire des images depuis loin. Il peut aussi transporter un petit échantillon jusqu'aux laboratoires capables de l'examiner autrement.",
+        "exhibit_ids": [
+          "stardust-2006"
+        ],
+        "image": {
+          "id": "stardust-capsule",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Stardust_Capsule_on_Ground.jpg/960px-Stardust_Capsule_on_Ground.jpg",
+          "credit": "NASA",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Stardust_Capsule_on_Ground.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une capsule sombre et conique repose inclinée sur un sol gris. Un disque blanc marque son flanc et des sangles claires s'étendent à droite.",
+          "alt_en": "A dark conical capsule lies tilted on grey ground. A white disc marks its side and pale straps extend to the right.",
+          "description_longue": "Une capsule sombre et conique repose inclinée sur un sol gris. Un disque blanc marque son flanc et des sangles claires s'étendent à droite.",
+          "description_longue_en": "A dark conical capsule lies tilted on grey ground. A white disc marks its side and pale straps extend to the right.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le disque blanc sur le flanc sombre de la capsule",
+          "detail_en": "the white disc on the capsule's dark side"
+        },
+        "image_caption": "Capsule Stardust au sol après son retour en 2006.",
+        "sources": [
+          "https://science.nasa.gov/mission/stardust/",
+          "https://www.jpl.nasa.gov/news/nasas-comet-tale-draws-to-a-successful-close-in-utah-desert/"
+        ],
+        "source_line": "Documents : NASA, mission Stardust et compte rendu du retour dans l'Utah."
+      },
+      {
+        "id": "leaving-earth-step-2",
+        "order": 2,
+        "title": "Faire revenir la capsule Dragon",
+        "text": "En décembre 2010, Dragon effectue un vol orbital avant de revenir dans le Pacifique. Le programme teste un transport commercial de fret. La capsule qui revient ne doit pas être confondue avec un étage de fusée qui se pose debout. Les deux opérations concernent des matériels et des contraintes différents. Cette distinction évite de faire commencer toute l'histoire de la récupération à une seule date. Le musée conserve le nom de l'objet récupéré à côté de l'année. Revenir de l'orbite et préparer un étage pour un nouveau vol restent deux démonstrations séparées.",
+        "exhibit_ids": [
+          "dragon-return-2010"
+        ],
+        "image": {
+          "id": "falcon-landed",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Falcon_9_first_stage_at_LZ-1%28three%29.jpg/960px-Falcon_9_first_stage_at_LZ-1%28three%29.jpg",
+          "credit": "SpaceX",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Falcon_9_first_stage_at_LZ-1(three).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un étage de fusée blanc se tient debout à côté d'une grue rouge. Des personnes et des véhicules occupent la dalle sous un ciel rose.",
+          "alt_en": "A white rocket stage stands beside a red crane. People and vehicles occupy the concrete pad beneath a pink sky.",
+          "description_longue": "Un étage de fusée blanc se tient debout à côté d'une grue rouge. Des personnes et des véhicules occupent la dalle sous un ciel rose.",
+          "description_longue_en": "A white rocket stage stands beside a red crane. People and vehicles occupy the concrete pad beneath a pink sky.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les personnes au pied de la fusée près de la grue rouge",
+          "detail_en": "the people below the rocket beside the red crane"
+        },
+        "image_caption": "Étage de 2015 utilisé pour comparer les objets ; Dragon n'est pas photographié ici.",
+        "sources": [
+          "https://space.commerce.gov/historic-first-flight-of-private-space-capsule/",
+          "https://nssdc.gsfc.nasa.gov/spacewarn/spx686.html"
+        ],
+        "source_line": "Documents : compte rendu du vol Dragon de 2010 et bulletin NASA associé."
+      },
+      {
+        "id": "leaving-earth-step-3",
+        "order": 3,
+        "title": "Les pieds de la fusée",
+        "text": "La photographie suivante montre un premier étage Falcon neuf revenu au sol en décembre 2015. Il se tient près d'une grue rouge. Les personnes au pied du cylindre donnent une échelle que le seul ciel ne donnerait pas. Cet étage a participé à un lancement orbital avant de redescendre. L'image documente son état après le retour, pas toutes les opérations de sa trajectoire. Les moteurs ont servi au freinage ; la dalle aménagée l'accueille. Le prochain chapitre de l'objet se jouera pourtant encore au sol, lorsqu'il faudra l'examiner et décider ce qu'il peut supporter.",
+        "exhibit_ids": [
+          "falcon-landing-2015"
+        ],
+        "image": {
+          "id": "falcon-landed",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Falcon_9_first_stage_at_LZ-1%28three%29.jpg/960px-Falcon_9_first_stage_at_LZ-1%28three%29.jpg",
+          "credit": "SpaceX",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Falcon_9_first_stage_at_LZ-1(three).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un étage de fusée blanc se tient debout à côté d'une grue rouge. Des personnes et des véhicules occupent la dalle sous un ciel rose.",
+          "alt_en": "A white rocket stage stands beside a red crane. People and vehicles occupy the concrete pad beneath a pink sky.",
+          "description_longue": "Un étage de fusée blanc se tient debout à côté d'une grue rouge. Des personnes et des véhicules occupent la dalle sous un ciel rose.",
+          "description_longue_en": "A white rocket stage stands beside a red crane. People and vehicles occupy the concrete pad beneath a pink sky.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les personnes au pied de la fusée près de la grue rouge",
+          "detail_en": "the people below the rocket beside the red crane"
+        },
+        "image_caption": "Premier étage récupéré en décembre 2015, près d'une grue et des équipes.",
+        "sources": [
+          "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/"
+        ],
+        "source_line": "Documents : NASA, présentation du retour d'un premier étage Falcon neuf."
+      },
+      {
+        "id": "leaving-earth-step-4",
+        "order": 4,
+        "title": "Vérifier le deuxième départ",
+        "text": "En mars 2017, un étage ayant déjà volé participe au lancement de SES-dix. Ce deuxième départ donne un contenu concret au mot réutilisation. La réussite ne se résume plus à conserver un cylindre intact après sa descente. Le matériel doit de nouveau traverser les contraintes d'un lancement. Il faut aussi garder la portée de l'affirmation : un étage réutilisé ne signifie pas une fusée entièrement récupérée. Le même mot peut couvrir plusieurs degrés de récupération. Le musée préfère donc nommer la pièce et le vol plutôt que promettre un système dont chaque élément serait automatiquement réemployé.",
+        "exhibit_ids": [
+          "booster-reflight-2017"
+        ],
+        "image": {
+          "id": "falcon-landed",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Falcon_9_first_stage_at_LZ-1%28three%29.jpg/960px-Falcon_9_first_stage_at_LZ-1%28three%29.jpg",
+          "credit": "SpaceX",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Falcon_9_first_stage_at_LZ-1(three).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un étage de fusée blanc se tient debout à côté d'une grue rouge. Des personnes et des véhicules occupent la dalle sous un ciel rose.",
+          "alt_en": "A white rocket stage stands beside a red crane. People and vehicles occupy the concrete pad beneath a pink sky.",
+          "description_longue": "Un étage de fusée blanc se tient debout à côté d'une grue rouge. Des personnes et des véhicules occupent la dalle sous un ciel rose.",
+          "description_longue_en": "A white rocket stage stands beside a red crane. People and vehicles occupy the concrete pad beneath a pink sky.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les personnes au pied de la fusée près de la grue rouge",
+          "detail_en": "the people below the rocket beside the red crane"
+        },
+        "image_caption": "Étage de 2015 ; illustration de la récupération, distincte du matériel SES-dix.",
+        "sources": [
+          "https://www.nasa.gov/wp-content/uploads/2023/01/FY-2017-Pres-Report_TAGGED.pdf"
+        ],
+        "source_line": "Documents : rapport spatial américain de 2017 et dossier technique du lanceur."
+      },
+      {
+        "id": "leaving-earth-step-5",
+        "order": 5,
+        "title": "Quand deux personnes montent à bord",
+        "text": "Le 30 mai 2020, Crew Dragon emporte Robert Behnken et Douglas Hurley pour un vol d'essai. La flamme de l'image rappelle un départ de fret, mais le contenu de la capsule change les vérifications. Le système doit transporter un équipage et permettre des essais de contrôle manuel. La démonstration comprend plus que l'instant du décollage. La hauteur du véhicule peut attirer l'œil ; les opérations attendues du petit volume à son sommet demandent aussi de l'attention. Le programme teste ainsi un ensemble de transport humain, depuis les installations au sol jusqu'aux activités de l'équipage.",
+        "exhibit_ids": [
+          "crew-dragon-2020"
+        ],
+        "image": {
+          "id": "crew-launch",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Launch_of_Crew_Dragon_Demo-2_%28screenshot%29.png/960px-Launch_of_Crew_Dragon_Demo-2_%28screenshot%29.png",
+          "credit": "NASA",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Launch_of_Crew_Dragon_Demo-2_(screenshot).png",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une fusée blanche monte au-dessus d'une tour sombre. Une flamme jaune s'étire sous elle et des nuages de fumée couvrent le bas de l'image.",
+          "alt_en": "A white rocket rises above a dark tower. A yellow flame stretches below it and smoke covers the bottom of the image.",
+          "description_longue": "Une fusée blanche monte au-dessus d'une tour sombre. Une flamme jaune s'étire sous elle et des nuages de fumée couvrent le bas de l'image.",
+          "description_longue_en": "A white rocket rises above a dark tower. A yellow flame stretches below it and smoke covers the bottom of the image.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "la flamme jaune sous le corps blanc de la fusée",
+          "detail_en": "the yellow flame below the white rocket"
+        },
+        "image_caption": "Départ de Demo-deux, image extraite d'une retransmission NASA.",
+        "sources": [
+          "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/"
+        ],
+        "source_line": "Document : NASA, objectifs du vol d'essai habité de mai 2020."
+      },
+      {
+        "id": "leaving-earth-step-6",
+        "order": 6,
+        "title": "Un mur noir reçoit de la lumière",
+        "text": "Dans une salle blanche, un panneau de Juno s'étend au-dessus de personnes en combinaison. Les sièges bleus et les mains levées donnent la mesure de l'objet. La sonde part vers Jupiter en 2011 et rejoint la planète en 2016. Pendant ce trajet, ses panneaux doivent fournir de l'électricité grâce au Soleil. Le matériel photographié permet de suivre une contrainte moins spectaculaire que la flamme d'un lancement : continuer à alimenter les instruments. La lumière reçue devient une condition du travail scientifique, même lorsque l'objectif de la mission se trouve loin de la Terre.",
+        "exhibit_ids": [
+          "juno-launch-2011",
+          "juno-arrival-2016"
+        ],
+        "image": {
+          "id": "juno-panel",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/One_of_Juno%27s_solar_panels.jpg/960px-One_of_Juno%27s_solar_panels.jpg",
+          "credit": "NASA/Jack Pfaller",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:One_of_Juno%27s_solar_panels.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "De grands panneaux noirs forment une bande horizontale dans une salle blanche. Des personnes en combinaison blanche sont assises ou debout devant cette bande.",
+          "alt_en": "Large black panels form a horizontal strip inside a white room. People in white suits sit or stand in front of the strip.",
+          "description_longue": "De grands panneaux noirs forment une bande horizontale dans une salle blanche. Des personnes en combinaison blanche sont assises ou debout devant cette bande.",
+          "description_longue_en": "Large black panels form a horizontal strip inside a white room. People in white suits sit or stand in front of the strip.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les grands rectangles noirs au-dessus des sièges bleus",
+          "detail_en": "the large black rectangles above the blue chairs"
+        },
+        "image_caption": "Préparation d'un panneau solaire de Juno avant le départ.",
+        "sources": [
+          "https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-launches-to-jupiter/",
+          "https://www.nasa.gov/history/10-years-ago-juno-launched-to-observe-jupiter/",
+          "https://www.jpl.nasa.gov/missions/juno/"
+        ],
+        "source_line": "Documents : NASA-JPL, lancement de Juno et arrivée autour de Jupiter."
+      },
+      {
+        "id": "leaving-earth-step-7",
+        "order": 7,
+        "title": "Freiner pour ne pas seulement passer",
+        "text": "Arriver près d'une planète ne suffit pas pour l'étudier depuis une orbite. Juno doit ralentir afin de rester autour de Jupiter. Rosetta, de son côté, doit rejoindre une comète et l'accompagner plutôt que la croiser rapidement. Ces manœuvres ne portent pas le même nom que le lancement, mais elles décident de la durée d'observation possible. La mosaïque de la comète montre ensuite un relief que des images plus lointaines ne détaillaient pas ainsi. Le trajet et la mesure se répondent : se placer autrement permet de poser d'autres questions à l'objet observé.",
+        "exhibit_ids": [
+          "juno-arrival-2016",
+          "rosetta-arrival-2014"
+        ],
+        "image": {
+          "id": "comet-67p",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Comet_67P_on_19_September_2014_NavCam_mosaic.jpg/960px-Comet_67P_on_19_September_2014_NavCam_mosaic.jpg",
+          "credit": "ESA/Rosetta/NAVCAM",
+          "licence": "CC BY-SA 3.0 IGO",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une forme grise irrégulière se détache sur un fond noir. Deux volumes rocheux se rejoignent par une zone plus étroite, éclairée au centre.",
+          "alt_en": "An irregular grey shape stands out against black. Two rocky lobes meet at a narrower region lit near the centre.",
+          "description_longue": "Une forme grise irrégulière se détache sur un fond noir. Deux volumes rocheux se rejoignent par une zone plus étroite, éclairée au centre.",
+          "description_longue_en": "An irregular grey shape stands out against black. Two rocky lobes meet at a narrower region lit near the centre.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "la zone étroite entre les deux volumes rocheux",
+          "detail_en": "the narrow region between the two rocky lobes"
+        },
+        "image_caption": "Mosaïque Rosetta de septembre 2014, après le rendez-vous avec la comète.",
+        "sources": [
+          "https://www.jpl.nasa.gov/missions/juno/",
+          "https://www.nasa.gov/history/10-years-ago-juno-launched-to-observe-jupiter/",
+          "https://www.esa.int/Newsroom/Press_Releases/Rosetta_arrives_at_comet_destination",
+          "https://www.esa.int/missions/about-us/directorates/science/rosetta/rosetta"
+        ],
+        "source_line": "Documents : NASA-JPL, insertion de Juno ; ESA, arrivée de Rosetta."
+      },
+      {
+        "id": "leaving-earth-step-8",
+        "order": 8,
+        "title": "Le miroir doit entrer dans une coiffe",
+        "text": "Le miroir de Webb paraît immense devant la personne en tenue blanche. Ses panneaux dorés forment des hexagones assemblés. Pour le lancement de décembre 2021, l'observatoire doit pourtant être replié. Le problème n'est pas de faire disparaître cette taille, mais de retrouver ensuite une forme de travail dans l'espace. Des éléments se déploient après le départ de Guyane. La photographie des essais aide à comprendre ce qui voyage dans la coiffe d'Ariane cinq. Elle rappelle aussi que la position des panneaux n'est pas seulement une question de silhouette : elle conditionne l'observation.",
+        "exhibit_ids": [
+          "webb-launch-2021"
+        ],
+        "image": {
+          "id": "webb-mirror",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Webb_Space_Telescope.jpg/960px-Webb_Space_Telescope.jpg",
+          "credit": "NASA/Chris Gunn",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Webb_Space_Telescope.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des panneaux dorés hexagonaux forment une grande surface dans une salle blanche. Trois longues barres encadrent une pièce noire devant les panneaux.",
+          "alt_en": "Gold hexagonal panels form a large surface in a white room. Three long struts frame a black component in front of the panels.",
+          "description_longue": "Des panneaux dorés hexagonaux forment une grande surface dans une salle blanche. Trois longues barres encadrent une pièce noire devant les panneaux.",
+          "description_longue_en": "Gold hexagonal panels form a large surface in a white room. Three long struts frame a black component in front of the panels.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les contours hexagonaux des panneaux dorés",
+          "detail_en": "the hexagonal edges of the gold panels"
+        },
+        "image_caption": "Miroir de Webb pendant des essais au sol, avant son lancement.",
+        "sources": [
+          "https://science.nasa.gov/mission/webb/launch/",
+          "https://science.nasa.gov/mission/webb/webb-mission-timeline/"
+        ],
+        "source_line": "Documents : NASA et partenaires, lancement et chronologie de Webb."
+      },
+      {
+        "id": "leaving-earth-step-9",
+        "order": 9,
+        "title": "Attendre les premières observations",
+        "text": "Les premières images scientifiques sont dévoilées en juillet 2022, plusieurs mois après le lancement. L'intervalle contient les déploiements, les réglages et la préparation des instruments. Il ne faut donc pas dater l'ensemble des résultats du seul jour du départ. Webb observe principalement l'infrarouge ; les images visibles demandent une représentation des mesures. Le passage du miroir doré à une image du ciel comporte ainsi plusieurs transformations. Le visiteur peut admirer le résultat tout en conservant les étapes qui le rendent lisible. Le télescope reçoit de la lumière ; les équipes construisent ensuite une manière de la présenter.",
+        "exhibit_ids": [
+          "webb-launch-2021",
+          "webb-images-2022"
+        ],
+        "image": {
+          "id": "webb-six-mirrors",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/James_Webb_Primary_Mirror.jpg/960px-James_Webb_Primary_Mirror.jpg",
+          "credit": "NASA/MSFC/David Higginbotham",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:James_Webb_Primary_Mirror.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Six surfaces dorées occupent le fond d'une enceinte cylindrique grise. Une personne en tenue blanche se tient devant elles, au centre.",
+          "alt_en": "Six gold surfaces fill the far end of a grey cylindrical chamber. A person in white stands in front of them, in the centre.",
+          "description_longue": "Six surfaces dorées occupent le fond d'une enceinte cylindrique grise. Une personne en tenue blanche se tient devant elles, au centre.",
+          "description_longue_en": "Six gold surfaces fill the far end of a grey cylindrical chamber. A person in white stands in front of them, in the centre.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "la personne en blanc devant les six surfaces dorées",
+          "detail_en": "the person in white before the six gold surfaces"
+        },
+        "image_caption": "Essai de segments du miroir en 2011 ; illustration de la préparation instrumentale.",
+        "sources": [
+          "https://science.nasa.gov/mission/webb/launch/",
+          "https://science.nasa.gov/mission/webb/webb-mission-timeline/",
+          "https://www.nasa.gov/news-release/nasa-reveals-webb-telescopes-first-images-of-unseen-universe/"
+        ],
+        "source_line": "Documents : NASA, chronologie et publication des premières images de Webb."
+      },
+      {
+        "id": "leaving-earth-step-10",
+        "order": 10,
+        "title": "Revenir vers la matière conservée",
+        "text": "Le prélèvement de Bennu revient en 2023, après sa collecte en 2020. À l'arrivée, la capsule rejoint une salle propre temporaire et un environnement contrôlé. Cette dernière étape protège la matière avant son étude. Elle ramène le récit vers le début du chapitre : rapporter exige aussi de conserver. Le contenant n'est pas un simple emballage abandonné après le voyage. Il fait partie de la preuve que les chercheurs pourront examiner. Quitter la Terre peut donc se terminer par un geste de laboratoire, avec des règles de manipulation plus discrètes que la lumière d'un décollage.",
+        "exhibit_ids": [
+          "bennu-samples-2023",
+          "stardust-2006"
+        ],
+        "image": {
+          "id": "stardust-capsule",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Stardust_Capsule_on_Ground.jpg/960px-Stardust_Capsule_on_Ground.jpg",
+          "credit": "NASA",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Stardust_Capsule_on_Ground.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Une capsule sombre et conique repose inclinée sur un sol gris. Un disque blanc marque son flanc et des sangles claires s'étendent à droite.",
+          "alt_en": "A dark conical capsule lies tilted on grey ground. A white disc marks its side and pale straps extend to the right.",
+          "description_longue": "Une capsule sombre et conique repose inclinée sur un sol gris. Un disque blanc marque son flanc et des sangles claires s'étendent à droite.",
+          "description_longue_en": "A dark conical capsule lies tilted on grey ground. A white disc marks its side and pale straps extend to the right.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le disque blanc sur le flanc sombre de la capsule",
+          "detail_en": "the white disc on the capsule's dark side"
+        },
+        "image_caption": "Capsule Stardust ; comparaison datée de la fonction de retour d'échantillons.",
+        "sources": [
+          "https://www.nasa.gov/news-release/nasas-first-asteroid-sample-has-landed-now-secure-in-clean-room/",
+          "https://science.nasa.gov/mission/osiris-rex/",
+          "https://science.nasa.gov/mission/stardust/",
+          "https://www.jpl.nasa.gov/news/nasas-comet-tale-draws-to-a-successful-close-in-utah-desert/"
+        ],
+        "source_line": "Documents : NASA, retour OSIRIS-REx et mission Stardust."
+      }
+    ]
+  },
+  {
+    "id": "repairing-life",
+    "title": "Réparer le vivant",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "Des contours verts entourent des formes roses et violettes. Cette colonie de cellules est une image de recherche, pas le portrait d'une guérison. Pour rejoindre un traitement, le trajet doit passer par des questions différentes : comprendre une fonction, modifier une cellule, suivre des patients et définir une indication.",
+    "pull_quote": "Le nom du patient ne disparaît pas derrière celui de la technique.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "repairing-life-step-1",
+        "order": 1,
+        "title": "Commencer avec une cellule de souris",
+        "text": "En 2006, Takahashi et Yamanaka travaillent sur la reprogrammation de cellules de souris. L'équipe part de vingt-quatre facteurs candidats et en retient quatre. Le résultat concerne des propriétés cellulaires, pas un traitement disponible au guichet d'un hôpital. La photographie de la vitrine montre une colonie humaine obtenue plus tard. Garder cette différence évite de faire voyager trop vite le résultat entre espèces, dates et usages. Les couleurs signalent des structures dans l'image ; elles ne permettent pas de lire toutes les capacités d'une cellule. Pour cela, des expériences et leurs résultats restent nécessaires.",
+        "exhibit_ids": [
+          "reprogramming-2006"
+        ],
+        "image": {
+          "id": "stem-colony",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Human_induced_pluripotent_stem_cell_colony_%2851816035910%29.jpg",
+          "credit": "National Eye Institute/NIH, via NIH Image Gallery",
+          "licence": "Public domain (US government)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-NIH",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Human_induced_pluripotent_stem_cell_colony_(51816035910).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "alt_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "description_longue": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "description_longue_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les contours verts autour des formes roses et violettes",
+          "detail_en": "the green outlines around the pink and purple shapes"
+        },
+        "image_caption": "Colonie humaine photographiée ultérieurement ; expérience de 2006 menée chez la souris.",
+        "sources": [
+          "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+          "https://www.jst.go.jp/EN/achievements/research/shinya_yamanaka2016.html"
+        ],
+        "source_line": "Documents : exposé scientifique du prix Nobel et agence japonaise de recherche."
+      },
+      {
+        "id": "repairing-life-step-2",
+        "order": 2,
+        "title": "Reprogrammer ne veut pas dire réparer",
+        "text": "Une cellule peut retrouver certaines possibilités de différenciation sans devenir automatiquement un traitement. Le mot reprogrammer décrit une opération de recherche. Le mot réparer introduit une fonction à restaurer dans un organisme. Entre les deux, il faut préciser les cellules, l'objectif et les vérifications. Le musée ne traite donc pas toutes les expériences sur le vivant comme une même recette. Dans la colonie photographiée, les cellules sont proches les unes des autres. Cette proximité visible n'explique pas à elle seule leur comportement. L'image doit rester accompagnée du contexte expérimental qui permet de la lire.",
+        "exhibit_ids": [
+          "reprogramming-2006",
+          "crispr-clinical-2020"
+        ],
+        "image": {
+          "id": "stem-colony",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Human_induced_pluripotent_stem_cell_colony_%2851816035910%29.jpg",
+          "credit": "National Eye Institute/NIH, via NIH Image Gallery",
+          "licence": "Public domain (US government)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-NIH",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Human_induced_pluripotent_stem_cell_colony_(51816035910).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "alt_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "description_longue": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "description_longue_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les contours verts autour des formes roses et violettes",
+          "detail_en": "the green outlines around the pink and purple shapes"
+        },
+        "image_caption": "Image de modèle cellulaire, sans démonstration clinique représentée.",
+        "sources": [
+          "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+          "https://www.jst.go.jp/EN/achievements/research/shinya_yamanaka2016.html",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa2031054"
+        ],
+        "source_line": "Documents : reprogrammation cellulaire et étude clinique d'édition génétique de 2020."
+      },
+      {
+        "id": "repairing-life-step-3",
+        "order": 3,
+        "title": "Lire avant de modifier",
+        "text": "Le coût de production d'une séquence humaine brouillon baisse fortement au cours de la décennie. Les données suivies par l'institut américain distinguent ce travail d'une interprétation médicale complète. Le séquenceur photographié ressemble à un appareil de paillasse, avec un écran et un compartiment ouvert. Sa présence rend la lecture matérielle. Elle ne réduit pas le génome à un résultat immédiatement compris. Produire des lettres, assembler une référence et expliquer des variantes sont des tâches différentes. Le prix d'une seule de ces opérations ne doit donc pas servir de facture imaginaire pour tout le parcours d'un patient.",
+        "exhibit_ids": [
+          "genome-cost-2015",
+          "gapless-genome-2022"
+        ],
+        "image": {
+          "id": "miseq-machine",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Illumina_MiSeq_sequencer_2.jpg/960px-Illumina_MiSeq_sequencer_2.jpg",
+          "credit": "Konrad Förstner",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Illumina_MiSeq_sequencer_2.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un appareil blanc et noir repose sur une table de laboratoire. Un écran est allumé au-dessus d'un compartiment ouvert contenant un récipient rose.",
+          "alt_en": "A black and white instrument rests on a laboratory bench. A screen is lit above an open compartment holding a pink container.",
+          "description_longue": "Un appareil blanc et noir repose sur une table de laboratoire. Un écran est allumé au-dessus d'un compartiment ouvert contenant un récipient rose.",
+          "description_longue_en": "A black and white instrument rests on a laboratory bench. A screen is lit above an open compartment holding a pink container.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "le compartiment ouvert sous l'écran allumé",
+          "detail_en": "the open compartment below the lit screen"
+        },
+        "image_caption": "Séquenceur MiSeq comme illustration de la lecture, sans attribution du coût à ce modèle.",
+        "sources": [
+          "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost",
+          "https://www.genome.gov/Pages/About/NACHGR/February2016AgendaDocuments/Director%27s_Report_February_2016.pdf",
+          "https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome",
+          "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project"
+        ],
+        "source_line": "Documents : NHGRI, coût du séquençage et assemblage des régions manquantes."
+      },
+      {
+        "id": "repairing-life-step-4",
+        "order": 4,
+        "title": "Choisir l'endroit de la coupure",
+        "text": "En 2012, le système CRISPR-Cas neuf devient un outil programmable de coupure du matériel génétique. Une molécule guide l'enzyme vers une séquence choisie. Le modèle présente des volumes violets traversés de filaments bleus et roses. Ces couleurs ne sont pas celles de ciseaux visibles au microscope. Elles aident à représenter les composants. La coupure constitue une étape, pas la garantie qu'un organisme entier retrouvera une fonction. Le visiteur peut donc retenir deux questions séparées : la cible est-elle atteinte et quel résultat biologique suit cette intervention. L'une ne remplace pas l'autre.",
+        "exhibit_ids": [
+          "crispr-2012"
+        ],
+        "image": {
+          "id": "crispr-model",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/CRISPR_CAS9_technology.png/960px-CRISPR_CAS9_technology.png",
+          "credit": "Elena I Leonova",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CRISPR_CAS9_technology.png",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un assemblage violet de rubans et de cylindres apparaît sur un fond noir. Des filaments bleus et roses le traversent et dépassent sur les côtés.",
+          "alt_en": "A purple assembly of ribbons and cylinders appears against black. Blue and pink strands pass through it and extend beyond its sides.",
+          "description_longue": "Un assemblage violet de rubans et de cylindres apparaît sur un fond noir. Des filaments bleus et roses le traversent et dépassent sur les côtés.",
+          "description_longue_en": "A purple assembly of ribbons and cylinders appears against black. Blue and pink strands pass through it and extend beyond its sides.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les filaments bleus et roses qui dépassent du volume violet",
+          "detail_en": "the blue and pink strands extending from the purple structure"
+        },
+        "image_caption": "Représentation moléculaire de CRISPR-Cas9, distincte d'une photographie d'expérience.",
+        "sources": [
+          "https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf"
+        ],
+        "source_line": "Document : synthèse scientifique de l'Académie royale des sciences sur les travaux de 2012."
+      },
+      {
+        "id": "repairing-life-step-5",
+        "order": 5,
+        "title": "Suivre les cellules hors du corps",
+        "text": "L'étude clinique publiée en 2020 concerne notamment la drépanocytose et la bêta-thalassémie. Des cellules sont prélevées puis modifiées hors du corps. La cible agit sur une régulation de la production d'hémoglobine. Cette organisation du travail compte autant que le nom de l'outil. Un suivi médical permet ensuite d'observer les effets chez les personnes traitées. Le résultat clinique n'est pas la répétition exacte d'une expérience dans un tube. Il ajoute des questions sur les patients, la durée et les conséquences de l'intervention. La petite taille d'une première étude limite aussi ce qu'elle permet de généraliser.",
+        "exhibit_ids": [
+          "crispr-clinical-2020"
+        ],
+        "image": {
+          "id": "crispr-model",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/CRISPR_CAS9_technology.png/960px-CRISPR_CAS9_technology.png",
+          "credit": "Elena I Leonova",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CRISPR_CAS9_technology.png",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un assemblage violet de rubans et de cylindres apparaît sur un fond noir. Des filaments bleus et roses le traversent et dépassent sur les côtés.",
+          "alt_en": "A purple assembly of ribbons and cylinders appears against black. Blue and pink strands pass through it and extend beyond its sides.",
+          "description_longue": "Un assemblage violet de rubans et de cylindres apparaît sur un fond noir. Des filaments bleus et roses le traversent et dépassent sur les côtés.",
+          "description_longue_en": "A purple assembly of ribbons and cylinders appears against black. Blue and pink strands pass through it and extend beyond its sides.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les filaments bleus et roses qui dépassent du volume violet",
+          "detail_en": "the blue and pink strands extending from the purple structure"
+        },
+        "image_caption": "L'outil représenté ne montre ni prélèvement ni suivi hospitalier.",
+        "sources": [
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa2031054"
+        ],
+        "source_line": "Document : étude clinique originale publiée dans le New England Journal of Medicine."
+      },
+      {
+        "id": "repairing-life-step-6",
+        "order": 6,
+        "title": "Un lymphocyte appartient à une personne",
+        "text": "Kymriah utilise des lymphocytes T du patient, modifiés génétiquement. Son autorisation américaine initiale de 2017 concerne une leucémie précise chez des personnes jusqu'à vingt-cinq ans, dans certaines situations. Le nom de la maladie, l'âge et les conditions ne sont pas de petites notes secondaires. Ils définissent la portée de l'autorisation. Le musée ne peut donc pas transformer le résultat en traitement de tous les cancers. Le parcours matériel commence par les cellules d'une personne déterminée. Cette origine distingue aussi le produit d'un médicament identique sorti d'une même boîte pour chaque patient.",
+        "exhibit_ids": [
+          "car-t-2017"
+        ],
+        "image": {
+          "id": "stem-colony",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Human_induced_pluripotent_stem_cell_colony_%2851816035910%29.jpg",
+          "credit": "National Eye Institute/NIH, via NIH Image Gallery",
+          "licence": "Public domain (US government)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-NIH",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Human_induced_pluripotent_stem_cell_colony_(51816035910).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "alt_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "description_longue": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "description_longue_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les contours verts autour des formes roses et violettes",
+          "detail_en": "the green outlines around the pink and purple shapes"
+        },
+        "image_caption": "Illustration d'une culture cellulaire différente ; aucun produit Kymriah n'est photographié.",
+        "sources": [
+          "https://www.cancer.gov/news-events/cancer-currents-blog/2017/tisagenlecleucel-fda-childhood-leukemia",
+          "https://pubmed.ncbi.nlm.nih.gov/30309857/"
+        ],
+        "source_line": "Documents : FDA, autorisation initiale et dossier du produit Kymriah."
+      },
+      {
+        "id": "repairing-life-step-7",
+        "order": 7,
+        "title": "Lire le nom du gène dans l'indication",
+        "text": "Pour Luxturna, le cartel conserve le nom RPE65. L'autorisation européenne de 2018 concerne certaines maladies rétiniennes avec des mutations dans les deux copies de ce gène. Elle exige aussi suffisamment de cellules rétiniennes viables. Deux personnes ayant perdu la vue ne relèvent donc pas nécessairement de la même indication. Le schéma d'implant présenté en comparaison décrit une autre approche. Agir par une thérapie génique et transmettre des signaux à un dispositif implanté ne sont pas des gestes interchangeables. Les réunir dans une salle peut aider à comparer ; les réunir dans une promesse unique serait trompeur.",
+        "exhibit_ids": [
+          "retinal-gene-therapy-2018",
+          "retinal-prosthesis-2013"
+        ],
+        "image": {
+          "id": "retinal-diagram",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Visual_Processing_Through_Bionic_Eye.svg/960px-Visual_Processing_Through_Bionic_Eye.svg.png",
+          "credit": "Edesjardins19",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Visual_Processing_Through_Bionic_Eye.svg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un soleil jaune et des triangles occupent la partie gauche du schéma. Une flèche claire pointe vers un petit disque puis vers une forme rose.",
+          "alt_en": "A yellow sun and triangles occupy the left of the diagram. A pale arrow points towards a small disc and then a pink shape.",
+          "description_longue": "Un soleil jaune et des triangles occupent la partie gauche du schéma. Une flèche claire pointe vers un petit disque puis vers une forme rose.",
+          "description_longue_en": "A yellow sun and triangles occupy the left of the diagram. A pale arrow points towards a small disc and then a pink shape.",
+          "changes": "Rendu PNG et redimensionnement fournis par Wikimedia ; schéma original de 2018.",
+          "detail": "la flèche entre les triangles jaunes et le petit disque",
+          "detail_en": "the arrow between the yellow triangles and the small disc",
+          "recommended_background": "#ffffff"
+        },
+        "image_caption": "Schéma d'un dispositif implanté ; comparaison uniquement, pas représentation de Luxturna.",
+        "sources": [
+          "https://www.ema.europa.eu/en/medicines/human/orphan-designations/eu-3-12-981",
+          "https://www.ema.europa.eu/hr/medicines/human/EPAR/luxturna",
+          "https://www.nei.nih.gov/research-and-training/research-news/nei-funded-device-people-rp-gets-fda-approval",
+          "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=375562"
+        ],
+        "source_line": "Documents : EMA, indication de Luxturna ; NIH, description d'Argus II."
+      },
+      {
+        "id": "repairing-life-step-8",
+        "order": 8,
+        "title": "Passer de l'essai à l'autorisation",
+        "text": "En novembre 2023, le régulateur britannique annonce l'autorisation de Casgevy. Le produit utilise l'édition de cellules pour certaines maladies du sang. La décision suit des essais et définit une population concernée. Elle ne donne pas une disponibilité immédiate dans tous les pays. Le musée conserve l'annonce comme un jalon. Il reste ensuite à organiser des parcours, suivre les résultats et examiner la sécurité dans la durée. L'histoire du traitement ne se termine donc pas sur le nom de l'outil. Elle continue avec les personnes qui peuvent effectivement accéder à ce parcours.",
+        "exhibit_ids": [
+          "casgevy-2023"
+        ],
+        "image": {
+          "id": "crispr-model",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/CRISPR_CAS9_technology.png/960px-CRISPR_CAS9_technology.png",
+          "credit": "Elena I Leonova",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:CRISPR_CAS9_technology.png",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un assemblage violet de rubans et de cylindres apparaît sur un fond noir. Des filaments bleus et roses le traversent et dépassent sur les côtés.",
+          "alt_en": "A purple assembly of ribbons and cylinders appears against black. Blue and pink strands pass through it and extend beyond its sides.",
+          "description_longue": "Un assemblage violet de rubans et de cylindres apparaît sur un fond noir. Des filaments bleus et roses le traversent et dépassent sur les côtés.",
+          "description_longue_en": "A purple assembly of ribbons and cylinders appears against black. Blue and pink strands pass through it and extend beyond its sides.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les filaments bleus et roses qui dépassent du volume violet",
+          "detail_en": "the blue and pink strands extending from the purple structure"
+        },
+        "image_caption": "Modèle moléculaire de l'outil ; la décision réglementaire est liée dans les sources.",
+        "sources": [
+          "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+        ],
+        "source_line": "Document : agence britannique du médicament, annonce et périmètre de l'autorisation."
+      },
+      {
+        "id": "repairing-life-step-9",
+        "order": 9,
+        "title": "Une forme prédite reste une prédiction",
+        "text": "AlphaFold pose une autre question : prévoir des structures de protéines. L'évaluation à l'aveugle de 2020 confronte les propositions à des résultats expérimentaux non encore publics. La base ouverte de 2022 rend ensuite accessibles de très nombreux modèles. Ces formes peuvent aider la recherche, mais elles ne deviennent pas des mesures simplement parce qu'elles sont consultables. Le ruban orange de l'image est une représentation calculée. Les indications de confiance doivent accompagner son usage. Pour un chercheur comme pour un visiteur, regarder une structure demande donc aussi de demander comment elle a été obtenue.",
+        "exhibit_ids": [
+          "alphafold-2020",
+          "protein-database-2022"
+        ],
+        "image": {
+          "id": "protein-model",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/C17orf58_protein_%28UPF0450%29_structure_with_AlphaFold.png",
+          "credit": "Luyu9927",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:C17orf58_protein_(UPF0450)_structure_with_AlphaFold.png",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un long tracé orange forme des boucles autour d'un assemblage de rubans jaunes et bleus. L'ensemble se détache sur un fond blanc.",
+          "alt_en": "A long orange trace loops around yellow and blue ribbons. The structure appears against white.",
+          "description_longue": "Un long tracé orange forme des boucles autour d'un assemblage de rubans jaunes et bleus. L'ensemble se détache sur un fond blanc.",
+          "description_longue_en": "A long orange trace loops around yellow and blue ribbons. The structure appears against white.",
+          "changes": "Redimensionnement Wikimedia ; couleurs et traitements de la source conservés.",
+          "detail": "les rubans bleus au centre des boucles orange",
+          "detail_en": "the blue ribbons inside the orange loops"
+        },
+        "image_caption": "Modèle calculé ultérieurement ; illustration de la représentation et de ses limites.",
+        "sources": [
+          "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
+          "https://deepmind.google/blog/enabling-high-accuracy-protein-structure-prediction-at-the-proteome-scale/",
+          "https://www.ebi.ac.uk/about/news/technology-and-innovation/alphafold-200-million/",
+          "https://www.alphafold.ebi.ac.uk/"
+        ],
+        "source_line": "Documents : résultats CASP14 et Institut européen de bioinformatique, base de prédictions."
+      },
+      {
+        "id": "repairing-life-step-10",
+        "order": 10,
+        "title": "Conserver la condition à côté de la possibilité",
+        "text": "Le chapitre se termine sans placer une étiquette unique de guérison sur toutes les vitrines. Les quatre facteurs de reprogrammation, l'enzyme guidée et les cellules d'un patient remplissent des fonctions différentes. Les indications médicales conservent leurs limites. Les modèles conservent leur statut de prédiction. Cette précision ne retire rien aux résultats documentés ; elle permet de savoir ce qui a été fait. Le visiteur peut revenir à chaque dossier avec une demande concrète : quelle cellule, quelle cible, quelle mesure et quel suivi. Le vivant n'est pas une seule machine dont toutes les pièces se répareraient de la même façon.",
+        "exhibit_ids": [
+          "reprogramming-2006",
+          "casgevy-2023",
+          "alphafold-2020"
+        ],
+        "image": {
+          "id": "stem-colony",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Human_induced_pluripotent_stem_cell_colony_%2851816035910%29.jpg",
+          "credit": "National Eye Institute/NIH, via NIH Image Gallery",
+          "licence": "Public domain (US government)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-NIH",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Human_induced_pluripotent_stem_cell_colony_(51816035910).jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "alt_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "description_longue": "Un amas presque rond contient de nombreuses formes roses et violettes. Des contours verts les entourent, sur un fond noir.",
+          "description_longue_en": "A roughly circular cluster contains many pink and purple shapes. Green outlines surround them against a black background.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les contours verts autour des formes roses et violettes",
+          "detail_en": "the green outlines around the pink and purple shapes"
+        },
+        "image_caption": "Modèle cellulaire humain de recherche ; aucune guérison individuelle représentée.",
+        "sources": [
+          "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+          "https://www.jst.go.jp/EN/achievements/research/shinya_yamanaka2016.html",
+          "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia",
+          "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
+          "https://deepmind.google/blog/enabling-high-accuracy-protein-structure-prediction-at-the-proteome-scale/"
+        ],
+        "source_line": "Documents : sources primaires liées aux expériences, au traitement et à la prédiction de structures."
+      }
+    ]
+  },
+  {
+    "id": "climate-years",
+    "title": "Le climat, année après année",
+    "language": "fr",
+    "kind": "documentary_narrative",
+    "introduction": "Des mains jointes au-dessus d'une table, des cellules bleues sur un panneau, une chambre de métal éclairée. Ces images permettent de raconter des décisions et des expériences. Elles ne donnent pas, à elles seules, le bilan du climat. Ce chapitre garde les réussites techniques à côté des mesures qui continuent de les mettre à l'épreuve.",
+    "pull_quote": "Un coût qui baisse et une température qui monte peuvent appartenir à la même année.",
+    "quote_type": "museum_editorial",
+    "quote_attribution": "Texte de la rédaction du musée, sans citation d'une personne réelle.",
+    "source_line": "Documents institutionnels et publications scientifiques liés à chaque étape.",
+    "steps": [
+      {
+        "id": "climate-years-step-1",
+        "order": 1,
+        "title": "En 2007, rapprocher les observations",
+        "text": "Le quatrième rapport du groupe d'experts sur le climat rapproche plusieurs séries d'observations. Température de l'air, température de l'océan, glaces et niveau marin contribuent au constat. Une seule photographie de la Terre ne permettrait pas de produire cette conclusion. Le globe bleu exposé provient d'une mission de 1972. Il donne une échelle visuelle, pas une courbe de réchauffement. Le premier geste du chapitre consiste donc à séparer ce qui se regarde de ce qui se mesure dans la durée. Plusieurs indices doivent être conservés ensemble pour comprendre pourquoi le constat ne dépend pas d'une seule journée.",
+        "exhibit_ids": [
+          "climate-evidence-2007"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Terre photographiée en 1972 ; aucune mesure de température dans l'image.",
+        "sources": [
+          "https://archive.ipcc.ch/publications_and_data/ar4/syr/en/spms1.html",
+          "https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/spmsspm-direct-observations.html"
+        ],
+        "source_line": "Documents : rapport de synthèse du GIEC de 2007 et observations physiques associées."
+      },
+      {
+        "id": "climate-years-step-2",
+        "order": 2,
+        "title": "La durée change la lecture",
+        "text": "Une année chaude, une journée chaude et un climat plus chaud ne sont pas trois expressions interchangeables. Le rapport de 2007 examine des observations réunies sur des périodes longues. Le visiteur doit garder cette durée lorsqu'il parcourt une frise qui avance d'une case par année. Le dessin du calendrier est une commodité de lecture ; il ne décide pas du temps nécessaire pour interpréter une série. Cette précaution reviendra à la fin du chapitre. Elle permet déjà de comprendre pourquoi plusieurs mesures cohérentes comptent davantage qu'une image frappante accompagnée d'une température isolée.",
+        "exhibit_ids": [
+          "climate-evidence-2007"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Une photographie instantanée illustre la planète, pas une série climatique.",
+        "sources": [
+          "https://archive.ipcc.ch/publications_and_data/ar4/syr/en/spms1.html",
+          "https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/spmsspm-direct-observations.html"
+        ],
+        "source_line": "Document : GIEC, synthèse des observations et tendances de long terme."
+      },
+      {
+        "id": "climate-years-step-3",
+        "order": 3,
+        "title": "La recherche traverse aussi les crises",
+        "text": "La crise financière de 2008 entre dans cette histoire par les moyens de recherche. Les données de l'OCDE enregistrent ensuite une baisse des dépenses des entreprises. Cette baisse ne dit pas quels projets climatiques auraient abouti avec un autre financement. Le musée n'invente pas ce scénario. Il garde une contrainte vérifiable : les équipes travaillent avec des budgets et des équipements. Le développement d'une technique ne se déroule donc pas dans une ligne protégée des autres événements. Un laboratoire peut devoir poursuivre ses mesures au moment même où les décisions financières deviennent plus difficiles.",
+        "exhibit_ids": [
+          "crash-research-2008",
+          "research-recovery-2009"
+        ],
+        "image": {
+          "id": "stock-exchange",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Stock_Exchange_NYC.jpg/960px-Stock_Exchange_NYC.jpg",
+          "credit": "Cody escadron delta",
+          "licence": "Public domain (author dedication)",
+          "licence_url": "https://commons.wikimedia.org/wiki/File:Stock_Exchange_NYC.jpg#Licensing",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Stock_Exchange_NYC.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un grand drapeau américain pend devant des colonnes de pierre claire. Un lampadaire sombre et des immeubles hauts occupent la partie gauche.",
+          "alt_en": "A large American flag hangs in front of pale stone columns. A dark street lamp and tall buildings fill the left side.",
+          "description_longue": "Un grand drapeau américain pend devant des colonnes de pierre claire. Un lampadaire sombre et des immeubles hauts occupent la partie gauche.",
+          "description_longue_en": "A large American flag hangs in front of pale stone columns. A dark street lamp and tall buildings fill the left side.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "le grand drapeau devant les colonnes claires",
+          "detail_en": "the large flag in front of the pale columns"
+        },
+        "image_caption": "Façade de la Bourse de New York photographiée en 2012 ; contexte financier.",
+        "sources": [
+          "https://www.oecd.org/content/dam/oecd/en/publications/reports/2012/09/oecd-science-technology-and-industry-outlook-2012_g1g1b331/sti_outlook-2012-en.pdf",
+          "https://www.gao.gov/products/gao-10-848",
+          "https://www.nih.gov/about-nih/nih-almanac/chronology-events"
+        ],
+        "source_line": "Documents : OCDE, dépenses de recherche après la crise ; financement exceptionnel américain."
+      },
+      {
+        "id": "climate-years-step-4",
+        "order": 4,
+        "title": "En 2015, lever les mains",
+        "text": "À Paris, les personnes photographiées lèvent leurs mains jointes après l'adoption de l'accord. L'instant est documenté. Le texte vise un réchauffement bien inférieur à deux degrés et poursuit les efforts vers un degré et demi. Ces objectifs n'existent pas dans les gestes visibles sur la scène. Ils se lisent dans les articles de l'accord. La photographie et le document se complètent donc sans se remplacer. Un accord définit une direction et des obligations de communication. Il faut ensuite regarder les actions et leurs effets pour savoir comment cette direction se traduit dans les émissions.",
+        "exhibit_ids": [
+          "paris-agreement-2015"
+        ],
+        "image": {
+          "id": "paris-adoption",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg/960px-S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "credit": "Arnaud BOUISSOU / MEDDE / SG COP21",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "alt_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "description_longue": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "description_longue_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les mains jointes levées au-dessus de la table",
+          "detail_en": "the joined hands raised above the table"
+        },
+        "image_caption": "Séance d'adoption de l'accord de Paris, décembre 2015.",
+        "sources": [
+          "https://unfccc.int/news/finale-cop21",
+          "https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf"
+        ],
+        "source_line": "Documents : texte de l'accord et compte rendu de son adoption par la convention des Nations Unies."
+      },
+      {
+        "id": "climate-years-step-5",
+        "order": 5,
+        "title": "Le panneau se répète, son coût change",
+        "text": "Les petits carrés bleus se répètent sur les panneaux de la photographie. La baisse de coût mesurée entre 2010 et 2019 ne se voit pas dans leur couleur. Elle vient d'une comparaison internationale publiée l'année suivante. Le coût actualisé de l'électricité solaire de grandes installations diminue de quatre-vingt-deux pour cent dans cette série. La photographie rend la technologie concrète ; le rapport donne le périmètre du chiffre. Conserver les deux évite de transformer une surface bleue en preuve financière. Le coût réunit des dépenses et une production attendue sur la durée de vie de l'installation.",
+        "exhibit_ids": [
+          "solar-cost-2019"
+        ],
+        "image": {
+          "id": "solar-armenia",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Solar_panels.jpg/960px-Solar_panels.jpg",
+          "credit": "Arthur Grigoryan",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Solar_panels.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "alt_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "description_longue": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "description_longue_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les petits carrés bleus alignés au premier plan",
+          "detail_en": "the small blue squares aligned in the foreground"
+        },
+        "image_caption": "Panneaux en Arménie en 2013 ; illustration de la technologie étudiée.",
+        "sources": [
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
+        ],
+        "source_line": "Document : Agence internationale pour les énergies renouvelables, coûts de production en 2019."
+      },
+      {
+        "id": "climate-years-step-6",
+        "order": 6,
+        "title": "Une facture demande un autre calcul",
+        "text": "Le chiffre précédent ne signifie pas que chaque facture domestique baisse du même pourcentage. Il concerne de grandes installations et une méthode de comparaison. Le prix payé par un ménage ne se déduit pas de cette seule valeur. Cette limite n'annule pas la baisse observée ; elle empêche de lui faire promettre autre chose. Le musée conserve donc les mots coût de production à côté du pourcentage. Le visiteur peut ensuite demander quelles dépenses entrent dans le calcul et quelle production est retenue. La précision du dénominateur compte ici autant que dans une enquête sur les usages.",
+        "exhibit_ids": [
+          "solar-cost-2019"
+        ],
+        "image": {
+          "id": "solar-armenia",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Solar_panels.jpg/960px-Solar_panels.jpg",
+          "credit": "Arthur Grigoryan",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Solar_panels.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "alt_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "description_longue": "Des panneaux bleus quadrillés occupent le premier plan. Une personne en haut blanc se tient derrière eux, près d'un mur de pierre.",
+          "description_longue_en": "Gridded blue panels fill the foreground. A person in a white top stands behind them beside a stone wall.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les petits carrés bleus alignés au premier plan",
+          "detail_en": "the small blue squares aligned in the foreground"
+        },
+        "image_caption": "Photographie d'installation ; aucun tarif domestique n'est représenté.",
+        "sources": [
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
+        ],
+        "source_line": "Document : rapport IRENA, définition du coût actualisé de l'électricité."
+      },
+      {
+        "id": "climate-years-step-7",
+        "order": 7,
+        "title": "En 2022, compter à la cible",
+        "text": "Le résultat de fusion de décembre 2022 demande une autre frontière de calcul. L'énergie produite par la fusion dépasse l'énergie laser reçue par la cible. Le bilan ne comprend pas toute l'électricité nécessaire au fonctionnement de l'installation. La chambre photographiée, avec ses ouvertures et ses panneaux métalliques, aide à saisir cette différence d'échelle. Un petit objet au centre et une installation entière ne possèdent pas le même bilan. La réussite expérimentale est documentée. Elle ne constitue pas encore une centrale fournissant du courant au réseau, et le chapitre ne la présente pas ainsi.",
+        "exhibit_ids": [
+          "fusion-ignition-2022"
+        ],
+        "image": {
+          "id": "fusion-chamber",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/National_Ignition_Facility%27s_target_chamber.jpg/960px-National_Ignition_Facility%27s_target_chamber.jpg",
+          "credit": "Lawrence Livermore National Security / photographie : Philip Saltonstall",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:National_Ignition_Facility%27s_target_chamber.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des panneaux métalliques bleus couvrent une paroi circulaire percée d'ouvertures. Un tube incliné s'avance depuis le bas gauche vers le centre éclairé.",
+          "alt_en": "Blue metal panels cover a circular wall pierced by openings. A sloping tube extends from the lower left towards the lit centre.",
+          "description_longue": "Des panneaux métalliques bleus couvrent une paroi circulaire percée d'ouvertures. Un tube incliné s'avance depuis le bas gauche vers le centre éclairé.",
+          "description_longue_en": "Blue metal panels cover a circular wall pierced by openings. A sloping tube extends from the lower left towards the lit centre.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "le tube incliné vers le centre bleu",
+          "detail_en": "the tube angled towards the blue centre"
+        },
+        "image_caption": "Chambre du laboratoire photographiée en 2008 ; illustration de l'installation.",
+        "sources": [
+          "https://annual.llnl.gov/fy-2022/national-ignition-facility-2022",
+          "https://lmf.llnl.gov/news/look-back-first-inertial-confinement-fusion-experiment-1974"
+        ],
+        "source_line": "Documents : laboratoire de Livermore, bilan du tir du 5 décembre 2022."
+      },
+      {
+        "id": "climate-years-step-8",
+        "order": 8,
+        "title": "Revenir aux températures mesurées",
+        "text": "Le rapport climatique mondial sur 2024 donne une moyenne annuelle supérieure d'environ 1,55 degré à celle de la période 1850–1900. L'estimation comporte une incertitude publiée avec elle. Le chiffre ne peut pas être remplacé par une photographie de panneau solaire ou par un résultat de fusion. Ces objets racontent des moyens d'action et des expériences. La série climatique mesure un autre résultat. Les réunir dans une même salle oblige à garder leurs unités, leurs périodes et leurs périmètres. Une amélioration technique peut être réelle pendant que les indicateurs climatiques continuent de signaler un réchauffement.",
+        "exhibit_ids": [
+          "climate-evidence-2007",
+          "solar-cost-2019"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "Globe photographié en 1972 ; les données de 2024 sont dans le rapport lié.",
+        "sources": [
+          "https://archive.ipcc.ch/publications_and_data/ar4/syr/en/spms1.html",
+          "https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/spmsspm-direct-observations.html",
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf",
+          "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024",
+          "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024_en.pdf"
+        ],
+        "source_line": "Document : Organisation météorologique mondiale, État du climat mondial en 2024."
+      },
+      {
+        "id": "climate-years-step-9",
+        "order": 9,
+        "title": "Une année n'est pas le seuil de long terme",
+        "text": "L'organisation météorologique précise qu'une seule année au-dessus d'un degré et demi ne signifie pas le franchissement du niveau de long terme visé à Paris. Les deux valeurs portent sur des durées différentes. Cette distinction ne donne pas une raison d'écarter le signal annuel. Elle permet de le lire correctement. Le visiteur retrouve ici la précaution placée au début du parcours : garder la période avec la mesure. La difficulté ne se résout pas en choisissant le chiffre le plus rassurant ou le plus inquiétant. Il faut conserver ce que chaque indicateur permet effectivement de conclure.",
+        "exhibit_ids": [
+          "paris-agreement-2015"
+        ],
+        "image": {
+          "id": "paris-adoption",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg/960px-S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "credit": "Arnaud BOUISSOU / MEDDE / SG COP21",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:S%C3%A9ance_pleini%C3%A8re_de_la_COP21_pour_l%E2%80%99adoption_de_l%E2%80%99accord_de_Paris_2015.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "alt_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "description_longue": "Des personnes debout derrière une longue table lèvent leurs mains jointes. Le mur derrière elles porte les mots Nations Unies et Paris, France.",
+          "description_longue_en": "People standing behind a long table raise their joined hands. The wall behind them bears the words Nations Unies and Paris, France.",
+          "changes": "Redimensionnement fourni par Wikimedia ; aucun recadrage.",
+          "detail": "les mains jointes levées au-dessus de la table",
+          "detail_en": "the joined hands raised above the table"
+        },
+        "image_caption": "L'accord de 2015 et les mesures annuelles sont des documents de nature différente.",
+        "sources": [
+          "https://unfccc.int/news/finale-cop21",
+          "https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf",
+          "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024",
+          "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024_en.pdf"
+        ],
+        "source_line": "Documents : OMM, mesure annuelle et objectif de long terme ; article 2 de l'accord de Paris."
+      },
+      {
+        "id": "climate-years-step-10",
+        "order": 10,
+        "title": "La dernière vitrine reste ouverte",
+        "text": "Le chapitre ne ferme pas la porte sur une victoire climatique. Il conserve un accord, une baisse de coût et une expérience de fusion, puis revient aux observations. Le rapport mondial décrit encore des records et des effets qui durent. Aucun objet isolé ne permet de soustraire ces mesures du récit. Les prochaines années devront être ajoutées avec leurs données, leurs incertitudes et leurs décisions. La vitrine ouverte ne promet pas ce qu'elles contiendront. Elle laisse une place au travail de mesure et aux actions dont les effets restent à établir. Elle ne choisit pas à l'avance une fin heureuse.",
+        "exhibit_ids": [
+          "paris-agreement-2015",
+          "solar-cost-2019",
+          "fusion-ignition-2022"
+        ],
+        "image": {
+          "id": "earth-apollo",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/960px-The_Blue_Marble.jpg",
+          "credit": "NASA / équipage Apollo 17 ; adaptation : Deglr6328",
+          "licence": "Public domain (NASA)",
+          "licence_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+          "source_page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg",
+          "rights_verified": true,
+          "reviewed_on": "2026-12-03",
+          "alt": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "alt_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "description_longue": "Un globe bleu et blanc se détache sur un fond noir. L'Afrique occupe le haut du disque et des nuages blancs couvrent une partie des océans.",
+          "description_longue_en": "A blue and white globe stands against black. Africa occupies the upper part of the disc and white clouds cover part of the oceans.",
+          "changes": "Redimensionnement Wikimedia ; adaptations antérieures attribuées dans le crédit et sur la page source.",
+          "detail": "les bandes de nuages blancs au-dessus de l'océan bleu",
+          "detail_en": "the white cloud bands over the blue ocean"
+        },
+        "image_caption": "La photographie de la Terre clôt le parcours sans annoncer une résolution du réchauffement.",
+        "sources": [
+          "https://unfccc.int/news/finale-cop21",
+          "https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf",
+          "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf",
+          "https://annual.llnl.gov/fy-2022/national-ignition-facility-2022",
+          "https://lmf.llnl.gov/news/look-back-first-inertial-confinement-fusion-experiment-1974",
+          "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024"
+        ],
+        "source_line": "Documents : rapport OMM de 2024 et dossiers des objets de ce chapitre."
+      }
+    ]
+  }
+]

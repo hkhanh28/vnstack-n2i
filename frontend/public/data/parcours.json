@@ -1,0 +1,218 @@
+[
+  {
+    "id": "reading-evidence",
+    "title": "Comment une preuve se construit",
+    "introduction": "Huit arrêts pour distinguer l'objet, la mesure, la représentation et la décision.",
+    "ordering_reason": "L'ordre suit une question de méthode : observer, vérifier, interpréter, puis conserver les corrections.",
+    "stops": [
+      {
+        "order": 1,
+        "exhibit_id": "reprogramming-2006",
+        "reason": "Commencer par une expérience sur des cellules de souris, avec sa portée précise.",
+        "kind": "history",
+        "year": 2006,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 2,
+        "exhibit_id": "higgs-2012",
+        "reason": "Passer des cellules aux traces de particules pour changer de forme de preuve.",
+        "kind": "history",
+        "year": 2012,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 3,
+        "exhibit_id": "ligo-announcement-2016",
+        "reason": "Séparer la date de mesure de celle de publication et garder le temps des vérifications.",
+        "kind": "history",
+        "year": 2016,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 4,
+        "exhibit_id": "black-hole-image-2019",
+        "reason": "Lire une image reconstruite après avoir rencontré des signaux enregistrés.",
+        "kind": "history",
+        "year": 2019,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 5,
+        "exhibit_id": "alphafold-2020",
+        "reason": "Comparer une prédiction à une mesure, sans confondre leurs statuts.",
+        "kind": "history",
+        "year": 2020,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 6,
+        "exhibit_id": "fusion-ignition-2022",
+        "reason": "Vérifier la frontière du bilan avant d'interpréter le mot gain.",
+        "kind": "history",
+        "year": 2022,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 7,
+        "exhibit_id": "ai-use-2023",
+        "reason": "Lire une enquête d'usage sans en déduire la fiabilité des réponses.",
+        "kind": "history",
+        "year": 2023,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 8,
+        "exhibit_id": "memory-caption-2046",
+        "reason": "Terminer par une projection qui imaginerait la conservation visible des corrections.",
+        "kind": "projection",
+        "year": 2046,
+        "label": "Projection — ce musée imagine"
+      }
+    ]
+  },
+  {
+    "id": "returning-objects",
+    "title": "Les objets qui reviennent",
+    "introduction": "Suivre des contenants, des étages et des pièces entre le départ, le retour et le réemploi.",
+    "ordering_reason": "Les étapes vont du retour de matière à la réutilisation, puis à une hypothèse explicite de réparation en milieu spatial.",
+    "stops": [
+      {
+        "order": 1,
+        "exhibit_id": "stardust-2006",
+        "reason": "Voir d'abord une capsule qui rapporte de la matière jusqu'aux instruments terrestres.",
+        "kind": "history",
+        "year": 2006,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 2,
+        "exhibit_id": "dragon-return-2010",
+        "reason": "Distinguer le retour orbital d'une capsule du retour d'un étage de fusée.",
+        "kind": "history",
+        "year": 2010,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 3,
+        "exhibit_id": "falcon-landing-2015",
+        "reason": "Observer l'étage posé au sol et le travail qui reste avant un éventuel réemploi.",
+        "kind": "history",
+        "year": 2015,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 4,
+        "exhibit_id": "booster-reflight-2017",
+        "reason": "Passer de la récupération à un deuxième lancement effectivement réalisé.",
+        "kind": "history",
+        "year": 2017,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 5,
+        "exhibit_id": "webb-launch-2021",
+        "reason": "Changer de contrainte : un instrument replié doit retrouver sa forme de travail.",
+        "kind": "history",
+        "year": 2021,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 6,
+        "exhibit_id": "webb-images-2022",
+        "reason": "Relier le déploiement et les réglages aux observations publiées plusieurs mois après.",
+        "kind": "history",
+        "year": 2022,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 7,
+        "exhibit_id": "bennu-samples-2023",
+        "reason": "Revenir à la conservation des prélèvements après leur arrivée sur Terre.",
+        "kind": "history",
+        "year": 2023,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 8,
+        "exhibit_id": "lunar-tools-2038",
+        "reason": "Ouvrir une projection qui envisagerait des pièces d'usure remplaçables loin de la Terre.",
+        "kind": "projection",
+        "year": 2038,
+        "label": "Projection — ce musée imagine"
+      }
+    ]
+  },
+  {
+    "id": "care-pathways",
+    "title": "Du laboratoire à la personne",
+    "introduction": "Huit objets pour suivre les conditions d'un soin et les étapes nécessaires à son accès.",
+    "ordering_reason": "L'ordre avance de la possibilité cellulaire vers les essais, les autorisations et l'organisation concrète des services.",
+    "stops": [
+      {
+        "order": 1,
+        "exhibit_id": "reprogramming-2006",
+        "reason": "Partir d'une propriété cellulaire avant de parler de traitement.",
+        "kind": "history",
+        "year": 2006,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 2,
+        "exhibit_id": "crispr-2012",
+        "reason": "Identifier l'outil et sa cible avant les applications cliniques.",
+        "kind": "history",
+        "year": 2012,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 3,
+        "exhibit_id": "car-t-2017",
+        "reason": "Lire une autorisation avec l'âge, la maladie et les conditions qu'elle précise.",
+        "kind": "history",
+        "year": 2017,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 4,
+        "exhibit_id": "mrna-vaccines-2020",
+        "reason": "Distinguer le principe d'une technique de l'autorisation d'un produit daté.",
+        "kind": "history",
+        "year": 2020,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 5,
+        "exhibit_id": "malaria-recommendation-2021",
+        "reason": "Observer la différence entre une recommandation et une distribution organisée.",
+        "kind": "history",
+        "year": 2021,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 6,
+        "exhibit_id": "malaria-rollout-2024",
+        "reason": "Suivre le stockage, la formation et les rendez-vous qui permettent l'accès.",
+        "kind": "history",
+        "year": 2024,
+        "label": "Histoire documentée"
+      },
+      {
+        "order": 7,
+        "exhibit_id": "shared-cool-room-2030",
+        "reason": "Passer à une fiction qui imaginerait un lieu partagé pendant les fortes chaleurs.",
+        "kind": "projection",
+        "year": 2030,
+        "label": "Projection — ce musée imagine"
+      },
+      {
+        "order": 8,
+        "exhibit_id": "clinic-language-kit-2046",
+        "reason": "Terminer sur une projection où la compréhension resterait vérifiée par une personne.",
+        "kind": "projection",
+        "year": 2046,
+        "label": "Projection — ce musée imagine"
+      }
+    ]
+  }
+]
