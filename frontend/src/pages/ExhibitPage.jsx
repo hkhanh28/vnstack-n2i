@@ -11,6 +11,13 @@ import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import Reveal from '../Reveal.jsx'
 import * as carnetStore from '../carnetStore.js'
 import * as revealStore from '../revealStore.js'
+function Neighbour({ exhibit, next, language }) {
+  const accent = useExhibitAccent(exhibit)
+  return <Link to={`/exhibit/${exhibit.id}`} className={`sib-item${next ? ' sib-next' : ''}`} style={{ '--exhibit-c': accent }}>
+    <ExhibitVisual exhibit={exhibit} room={exhibit.room} className="vis-thumb" />
+    <span className="sib-label" lang={language}><small>{next ? 'Suivant' : 'Précédent'}</small>{exhibit.name}</span><span className="badge">{exhibit.year}</span>
+  </Link>
+}
 
 export default function ExhibitPage() {
   const { id } = useParams()
@@ -142,20 +149,8 @@ export default function ExhibitPage() {
 
       {/* prev / next with thumbnails */}
       <nav className="siblings" aria-label="Expositions voisines dans la salle">
-        {prev ? (
-          <Link to={`/exhibit/${prev.id}`} className="sib-item">
-            <ExhibitVisual exhibit={prev} room={data.room} className="vis-thumb" />
-            <span className="sib-label" lang={language}><small>Précédent</small>{prev.name}</span>
-            <span className="badge">{prev.year}</span>
-          </Link>
-        ) : <span className="sib-placeholder" />}
-        {next ? (
-          <Link to={`/exhibit/${next.id}`} className="sib-item sib-next">
-            <ExhibitVisual exhibit={next} room={data.room} className="vis-thumb" />
-            <span className="sib-label" lang={language}><small>Suivant</small>{next.name}</span>
-            <span className="badge">{next.year}</span>
-          </Link>
-        ) : <span className="sib-placeholder" />}
+        {prev ? <Neighbour exhibit={prev} language={language} /> : <span className="sib-placeholder" />}
+        {next ? <Neighbour exhibit={next} next language={language} /> : <span className="sib-placeholder" />}
       </nav>
 
       {lightbox && (

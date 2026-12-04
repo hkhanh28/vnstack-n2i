@@ -4,11 +4,20 @@ import { useFetch } from '../hooks.js'
 import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
+import { useLanguage } from '../language.js'
+import { useExhibitAccent } from '../visuals.js'
+function ListItem({ exhibit, language }) {
+  const accent = useExhibitAccent(exhibit)
+  return <li lang={language} style={{ '--exhibit-c': accent }}><Link to={`/exhibit/${exhibit.id}`} className="list-item">
+    <span className="list-item-year">{exhibit.year}</span><span className="list-item-name">{exhibit.name}</span><span className="list-item-summary">{exhibit.summary}</span>
+  </Link></li>
+}
 
 export default function ListPage() {
   usePageTitle('Toutes les salles — Vue liste')
   const rooms = useFetch('/rooms')
   const exhibits = useFetch('/exhibits')
+  const language = useLanguage()
 
   const anyLoading = rooms.status === 'loading' || exhibits.status === 'loading'
   const errorState = rooms.status === 'error' ? rooms : exhibits.status === 'error' ? exhibits : null
@@ -34,20 +43,12 @@ export default function ListPage() {
         <section key={room.id} className="list-room">
           <h2 className="list-room-title">
             <span className="list-room-dot" style={{ background: roomAccent(room.id) }} aria-hidden="true" />
-            <Link to={`/room/${room.id}`}>{room.name}</Link>
+            <Link lang={language} to={`/room/${room.id}`}>{room.name}</Link>
             <span className="badge">{pluralExhibits(room.exhibit_count)}</span>
           </h2>
-          <p className="list-room-desc">{room.description}</p>
+          <p className="list-room-desc" lang={language}>{room.description}</p>
           <ul className="list-exhibits">
-            {room.items.map((ex) => (
-              <li key={ex.id}>
-                <Link to={`/exhibit/${ex.id}`} className="list-item">
-                  <span className="list-item-year">{ex.year}</span>
-                  <span className="list-item-name">{ex.name}</span>
-                  <span className="list-item-summary">{ex.summary}</span>
-                </Link>
-              </li>
-            ))}
+            {room.items.map((ex) => <ListItem key={ex.id} exhibit={ex} language={language} />)}
           </ul>
         </section>
       ))}

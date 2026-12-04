@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { usePageTitle } from '../usePageTitle.js'
 import { ErrorState, Loading } from '../ui.jsx'
@@ -13,10 +13,17 @@ import YearFrieze from '../components/YearFrieze.jsx'
 export default function HomePage() {
   usePageTitle('Le Musée des Réussites de l’Humanité')
   const rooms = useFetch('/rooms'), objects = useFetch('/exhibits'), language = useLanguage()
+  const location = useLocation()
   const [ambient, setAmbient] = useState('#b99c6b')
   const [introSeen, setIntroSeen] = useState(() => {
+    if (location.search.includes('section=frise')) return true
     try { return localStorage.getItem('vnstack.introSeen') === '1' } catch { return false }
   })
+  useEffect(() => {
+    if (!location.search.includes('section=frise')) return
+    const timer = setTimeout(() => document.getElementById('frise')?.scrollIntoView(), 100)
+    return () => clearTimeout(timer)
+  }, [location.search, objects.status])
   function enter() {
     try { localStorage.setItem('vnstack.introSeen', '1') } catch { /* session only */ }
     setIntroSeen(true); window.scrollTo(0, 0)
@@ -40,9 +47,9 @@ export default function HomePage() {
         <div><span className="eyebrow">Salle {String(i + 1).padStart(2, '0')} · {room.exhibit_count} objets</span><h3 lang={language}>{room.name}</h3></div>
       </Link>)}</div>
     </Reveal>
-    <Reveal as="section" className="frieze-section"><div className="section-heading"><h2>II. La frise</h2><span>2006 — 2046</span></div>
+    <section className="frieze-section" id="frise"><div className="section-heading"><h2>II. La frise</h2><span>2006 — 2046</span></div>
       <p>Quarante années, et quelques silences. Survolez une année ou parcourez-la au clavier.</p><YearFrieze exhibits={exhibits} />
-    </Reveal>
+    </section>
     <Reveal as="section" className="notebook-invitation"><span className="eyebrow">Ce qui reste, c’est ce que l’on garde</span><h2>III. Le carnet</h2>
       <p>Rassemblez les objets qui vous parlent. Un carnet pour vous souvenir, et pour transmettre.</p><Link className="btn" to="/carnet">Ouvrir mon carnet</Link><Link to="/tour">Suivre la visite guidée</Link>
     </Reveal>

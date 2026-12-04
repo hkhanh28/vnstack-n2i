@@ -6,7 +6,7 @@ Branch: `khoa/redesign`, isolated worktree from `origin/main` (61292f6).
 - DONE — 0. Research, explicit FR/EN selection and regression test (lint, 10 tests, build passed).
 - DONE — 1. Image-derived accents, sharp peephole reveals, home gallery and rooms (lint, 11 tests, build passed).
 - DONE — 2. Exhibit reading layout, lightbox, shareable printable carnet (lint, 13 tests, build passed).
-- TODO — 3. Additive accessible floor plan, motion, final interaction checks.
+- DONE — 3. Additive accessible floor plan, motion, final interaction checks (lint, 17 tests, build passed).
 
 ## Research
 1. [Louvre](https://www.louvre.fr/): image-led exhibition entry and concise visit navigation → a room-cover hero with a short invitation.
@@ -32,3 +32,29 @@ Unit 0: ESLint passed; Vitest 10/10 passed; Vite build passed (216.97 kB JS with
 Unit 1: ESLint passed; Vitest 11/11 passed including persistent reveal and readable links; Vite build passed, 216.98 kB raw JS / 70.68 kB gzip. Live browser verification follows with the final map unit.
 
 Unit 2: fixed the single lint warning found during development; ESLint then passed, Vitest 13/13 passed (shared links cannot overwrite personal saves; clipboard fallback; modal Tab/Escape/focus return), Vite build passed, 220.05 kB JS. Native dialog provides background inertness; shared notebooks do not invent save dates.
+
+Unit 3: ESLint passed; Vitest 17/17 passed across 8 files; production build passed. Added regressions for superseded native transitions and direct hash navigation that retains a history key. Final JS is below 300 kB (about 228 kB raw, 74 kB gzip). No dependencies were added to either manifest.
+
+### Browser checks
+- Real FastAPI API and Vite preview return HTTP 200 / health ok. Edge desktop and 390×844 mobile were exercised.
+- Home contains 36 object tiles and 41 year stops. Loaded photographs use saturation only, never blur; sampled accent observed as hsl(29 49% 72%). Keyboard arrows moved the row from ~5px to ~401px.
+- Reveal persists and updates the memory meter. The frieze's keyboard path opens its preview and focuses the exhibit link.
+- Map touch choice and keyboard movement open the correct room link; room corridor has 6 objects. Mobile corridor becomes block/masonry with no horizontal document overflow.
+- Explicit EN gives “An Alphabet in Clay”; FR gives “L’alphabet de terre”. Image remains loaded at opacity 1 after switching. Real API probes also confirmed English Accept-Language without lang, explicit French over English headers, and explicit English over French headers.
+- Native lightbox opens modally; Escape closes it and restores focus to the hero. Exhibit hero title overlays the image; reading layout has separate fragment, story and metadata columns.
+- Personal carnet held 1 object. Opening a shared 2-object carnet did not change it. Copy fallback displays immediately, including when clipboard permission has not resolved.
+- Plain `/salles` contains 36 links and zero images. Rapid navigation and direct hash URL changes both resolve to the latest destination. No console errors/warnings were present on the final inspected pages.
+- Core text contrast checked: body 16.22:1; muted 9.28:1; plaque 10.14:1; paper label 6.32:1; darkest room accent 5.27:1. This is a palette check, not a claim of a complete assistive-technology audit.
+- Reduced motion was checked through mocked matchMedia tests and stylesheet review; browser/OS reduced-motion emulation and a physical print preview were not performed. Print rules, focus rings, language regions and image dimensions are implemented.
+
+### Review routes
+The existing HashRouter is retained. Local preview: `http://localhost:5173/`.
+- `/#/` — prologue on first visit, hero, objects, six rooms, carnet entry.
+- `/#/?section=frise` — direct entry to the 2006–2046 frieze.
+- `/#/room/energy` — corridor (also health, space, society, nature, culture).
+- `/#/exhibit/alphabet-de-terre` — story, marginal fragment, save, zoom, neighbours.
+- `/#/carnet` and `/#/carnet?ids=alphabet-de-terre,solar-skin` — personal/shared notebooks.
+- `/#/plan`, `/#/salles`, `/#/tour` — map, image-free catalogue and guided tour.
+
+### Scope verification
+`git diff --check` passed. Only `frontend/src/**` and this progress file changed. Backend, .github, public data/i18n, middleware, API.md and ChatWidget.jsx are unchanged. The entire HowItWorksPage function was compared against origin/main and is unchanged. The original dirty checkout remains intact. Every unit was committed and pushed on `khoa/redesign`; main was not changed.

@@ -1,4 +1,6 @@
-import { HashRouter, Link, Route, Routes } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import ChatWidget from './ChatWidget.jsx'
 import MemoryBar from './components/MemoryBar.jsx'
 import LanguageControl from './components/LanguageControl.jsx'
@@ -9,6 +11,8 @@ import RoomPage from './pages/RoomPage.jsx'
 import ExhibitPage from './pages/ExhibitPage.jsx'
 import TourPage from './pages/TourPage.jsx'
 import CarnetPage from './pages/CarnetPage.jsx'
+import PlanPage from './pages/PlanPage.jsx'
+import { useReducedMotion } from './visuals.js'
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
@@ -17,7 +21,7 @@ import CarnetPage from './pages/CarnetPage.jsx'
 export default function App() {
   return (
     <HashRouter>
-      <a className="skip-link" href="#main">Aller au contenu principal</a>
+      <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus() }}>Aller au contenu principal</a>
 
       {/* decorative layers: grain and fog */}
       <div className="deco-grain" aria-hidden="true">
@@ -36,11 +40,12 @@ export default function App() {
 
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" className="site-brand">Le Musée des Réussites de l’Humanité</Link>
+          <MuseumBrand />
           <nav className="site-nav" aria-label="Navigation principale">
             <Link to="/" className="nav-link">Salles</Link>
             <Link to="/tour" className="nav-link">Visite guidée</Link>
-            <Link to="/" className="nav-link">Frise</Link>
+            <Link to="/?section=frise" className="nav-link">Frise</Link>
+            <Link to="/plan" className="nav-link">Le plan</Link>
             <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
             <Link to="/salles" className="nav-link">Vue liste</Link>
             <Link to="/carnet" className="nav-link">Mon carnet</Link>
@@ -52,17 +57,8 @@ export default function App() {
         </div>
       </header>
 
-      <main id="main" className="container">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/room/:id" element={<RoomPage />} />
-          <Route path="/exhibit/:id" element={<ExhibitPage />} />
-          <Route path="/salles" element={<ListPage />} />
-          <Route path="/tour" element={<TourPage />} />
-          <Route path="/carnet" element={<CarnetPage />} />
-          <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+      <main id="main" className="container" tabIndex={-1}>
+        <RouteStage />
       </main>
 
       <footer className="site-footer">
@@ -75,6 +71,59 @@ export default function App() {
       <ChatWidget />
     </HashRouter>
   )
+}
+
+function RouteStage() {
+  const location = useLocation(), reduced = useReducedMotion()
+  const identity = `${location.key}:${location.pathname}:${location.search}:${location.hash}`
+  const [pageLocation, setPageLocation] = useState(location)
+  const rendered = useRef(identity)
+  useEffect(() => {
+    if (rendered.current === identity) return
+    let active = true
+    const change = () => {
+      if (!active) return
+      rendered.current = identity
+      flushSync(() => setPageLocation(location))
+      window.scrollTo(0, 0)
+      document.getElementById('main')?.focus({ preventScroll: true })
+    }
+    let transition
+    if (!reduced && document.startViewTransition) {
+      transition = document.startViewTransition(change)
+      transition.ready.catch(() => {})
+      transition.finished.catch(() => {})
+      transition.updateCallbackDone.catch(() => {})
+    } else change()
+    return () => { active = false; transition?.skipTransition() }
+  }, [location, reduced, identity])
+  return <div className="route-stage" key={`${pageLocation.key}:${pageLocation.pathname}:${pageLocation.search}`}>
+        <Routes location={pageLocation}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/room/:id" element={<RoomPage />} />
+          <Route path="/exhibit/:id" element={<ExhibitPage />} />
+          <Route path="/salles" element={<ListPage />} />
+          <Route path="/tour" element={<TourPage />} />
+          <Route path="/carnet" element={<CarnetPage />} />
+          <Route path="/plan" element={<PlanPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+  </div>
+}
+
+function MuseumBrand() {
+  const [idle, setIdle] = useState(false), reduced = useReducedMotion()
+  useEffect(() => {
+    if (reduced) return
+    let timer
+    const active = () => { setIdle(false); clearTimeout(timer); timer = setTimeout(() => setIdle(true), 12000) }
+    active()
+    const events = ['pointermove','pointerdown','keydown','scroll']
+    events.forEach((name) => window.addEventListener(name, active, { passive: true }))
+    return () => { clearTimeout(timer); events.forEach((name) => window.removeEventListener(name, active)) }
+  }, [reduced])
+  return <Link to="/" className={`site-brand${idle ? ' museum-idle' : ''}`} aria-label="Le Musée des Réussites de l’Humanité"><span aria-hidden="true">Le Musée des Réussites de l’Humanit<span className="fading-letter">é</span></span></Link>
 }
 
 // --------------------------------------------------------------------------- //

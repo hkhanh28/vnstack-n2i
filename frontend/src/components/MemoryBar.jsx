@@ -1,7 +1,8 @@
 // Header: the visitor's personal memory ("Mémoire du musée : N %") and the
 // collective memory of the museum ("Mémoire collective : N/36", from GET
 // /memory). The collective part renders nothing when the API is unreachable.
-import { useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useReducedMotion } from '../visuals.js'
 import { useFetch } from '../hooks.js'
 import * as revealStore from '../revealStore.js'
 
@@ -10,7 +11,23 @@ export default function MemoryBar() {
   const totalState = useFetch('/exhibits')
   const memoryState = useFetch('/memory')
   const total = totalState.status === 'ok' ? totalState.data.length : 0
-  const pct = total > 0 ? Math.round((revealed / total) * 100) : 0
+  const pct = total > 0 ? Math.min(100, Math.round((revealed / total) * 100)) : 0
+  const [displayPct, setDisplayPct] = useState(pct)
+  const shown = useRef(pct)
+  const reduced = useReducedMotion()
+  useEffect(() => {
+    if (reduced || typeof requestAnimationFrame === 'undefined') { shown.current = pct; setDisplayPct(pct); return }
+    const from = shown.current, start = performance.now()
+    let frame
+    const animate = (now) => {
+      const progress = Math.min(1, (now - start) / 650)
+      shown.current = Math.round(from + (pct - from) * (1 - (1-progress) ** 3))
+      setDisplayPct(shown.current)
+      if (progress < 1) frame = requestAnimationFrame(animate)
+    }
+    frame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(frame)
+  }, [pct, reduced])
 
   const collective = memoryState.status === 'ok' && memoryState.data
     ? `${memoryState.data.count}/${memoryState.data.total}`
@@ -25,7 +42,7 @@ export default function MemoryBar() {
       aria-valuenow={pct}
       aria-label={`Mémoire du musée : ${pct} %`}
     >
-      <span className="memory-bar-label">Mémoire du musée : {pct} %</span>
+      <span className="memory-bar-label">Mémoire du musée : {displayPct} %</span>
       <span className="memory-bar-track" aria-hidden="true">
         <span className="memory-bar-fill" style={{ width: `${pct}%` }} />
       </span>

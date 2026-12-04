@@ -32,6 +32,7 @@ export default function CarnetPage() {
   async function shareNotebook() {
     const url = notebookUrl(saved.map(([id]) => id))
     setShare(url)
+    setShareStatus('Copiez le lien ci-dessous pour transmettre ces souvenirs.')
     try { await navigator.clipboard.writeText(url); setShareStatus('Lien copié. Ces souvenirs peuvent maintenant voyager.') }
     catch { setShareStatus('Copiez le lien ci-dessous pour transmettre ces souvenirs.') }
   }
@@ -39,7 +40,7 @@ export default function CarnetPage() {
     <Link className="back-link" to="/">Retour au musée</Link>
     <header className="carnet-head"><span className="eyebrow">Une petite archive personnelle</span><h1>{isShared ? 'Un carnet transmis' : 'Mon carnet'}</h1>
       <p className="lead">Les objets dont vous vous souvenez, rassemblés comme des notes fixées à la hâte, avant que la brume ne les reprenne.</p>
-      <p className="carnet-note" aria-live="polite">{isShared ? `Ce carnet rassemble ${saved.length} souvenirs sur ${objects.data?.length || 36}.` : `Vous avez sauvé ${saved.length} souvenirs sur ${objects.data?.length || 36}.`}</p>
+      <p className="carnet-note" aria-live="polite">{isShared ? `Ce carnet rassemble ${saved.length} ${saved.length === 1 ? 'souvenir' : 'souvenirs'} sur ${objects.data?.length || 36}.` : `Vous avez sauvé ${saved.length} ${saved.length === 1 ? 'souvenir' : 'souvenirs'} sur ${objects.data?.length || 36}.`}</p>
       {isShared && <p>Les souvenirs de ce carnet restent ceux de son auteur. <Link to="/carnet">Retrouver mon carnet</Link></p>}
       {saved.length > 0 && <div className="carnet-actions"><button className="btn" type="button" onClick={shareNotebook}>Partager mon carnet</button><button className="btn" type="button" onClick={() => window.print()}>Imprimer mon carnet</button></div>}
       {share && <div className="notebook-share"><p role="status">{shareStatus}</p><label htmlFor="notebook-url">Lien du carnet</label><input id="notebook-url" value={share} readOnly onFocus={(event) => event.target.select()} /></div>}

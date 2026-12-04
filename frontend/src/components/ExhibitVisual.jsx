@@ -18,14 +18,12 @@ function loadAlts() {
 }
 
 export default function ExhibitVisual({ exhibit, room, className = '', eager = false }) {
-  const [failed, setFailed] = useState(false)
-  const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(null)
+  const [loaded, setLoaded] = useState(null)
   const [altText, setAltText] = useState(exhibit.name)
 
   useEffect(() => {
     let alive = true
-    setFailed(false)
-    setLoaded(false)
     setAltText(exhibit.name)
     loadAlts().then((map) => {
       if (alive && map[exhibit.id]) setAltText(map[exhibit.id])
@@ -36,11 +34,11 @@ export default function ExhibitVisual({ exhibit, room, className = '', eager = f
   }, [exhibit.id, exhibit.name])
 
   const accent = roomAccent(room)
-  const cls = `exhibit-visual ${loaded ? 'image-loaded' : ''} ${className}`.trim()
+  const cls = `exhibit-visual ${loaded === exhibit.id ? 'image-loaded' : ''} ${className}`.trim()
 
   return (
     <div className={cls} style={{ '--vis-accent': accent }}>
-      {failed ? (
+      {failed === exhibit.id ? (
         <div className="vis-fallback" role="img" aria-label={altText}
              style={{ background: roomGradient(room), color: accent }}>
           <svg viewBox="0 0 48 48" aria-hidden="true" className="vis-glyph">
@@ -58,10 +56,10 @@ export default function ExhibitVisual({ exhibit, room, className = '', eager = f
           decoding="async"
           width="800"
           height="600"
-          onLoad={(event) => { setLoaded(true); sampleAccent(event.currentTarget, exhibit.id) }}
+          onLoad={(event) => { setLoaded(exhibit.id); sampleAccent(event.currentTarget, exhibit.id) }}
           onDragStart={(event) => event.preventDefault()}
           className="vis-img"
-          onError={() => setFailed(true)}
+          onError={() => setFailed(exhibit.id)}
         />
       )}
     </div>
