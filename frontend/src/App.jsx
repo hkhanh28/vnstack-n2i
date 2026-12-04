@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
-import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import ChatWidget from './ChatWidget.jsx'
 import MemoryBar from './components/MemoryBar.jsx'
 import LanguageControl from './components/LanguageControl.jsx'
@@ -146,17 +146,25 @@ export default function App() {
 }
 
 function RouteStage() {
-  const location = useLocation(), reduced = useReducedMotion()
+  const location = useLocation(), reduced = useReducedMotion(), navigationType = useNavigationType()
   const identity = `${location.key}:${location.pathname}:${location.search}:${location.hash}`
-  const [pageLocation, setPageLocation] = useState(location)
+  const [{ pageLocation, stageId }, setStage] = useState({ pageLocation: location, stageId: 0 })
   const rendered = useRef(identity)
+  // A page that rewrites its own query string in place (the tour's ?n=5)
+  // is not a new page: update it without a transition, remount or refetch.
+  const inPlace = navigationType === 'REPLACE' && location.pathname === pageLocation.pathname
   useEffect(() => {
     if (rendered.current === identity) return
+    if (inPlace) {
+      rendered.current = identity
+      setStage((stage) => ({ ...stage, pageLocation: location }))
+      return
+    }
     let active = true
     const change = () => {
       if (!active) return
       rendered.current = identity
-      flushSync(() => setPageLocation(location))
+      flushSync(() => setStage((stage) => ({ pageLocation: location, stageId: stage.stageId + 1 })))
       window.scrollTo(0, 0)
       document.getElementById('main')?.focus({ preventScroll: true })
     }
@@ -168,8 +176,8 @@ function RouteStage() {
       transition.updateCallbackDone.catch(() => {})
     } else change()
     return () => { active = false; transition?.skipTransition() }
-  }, [location, reduced, identity])
-  return <div className="route-stage" key={`${pageLocation.key}:${pageLocation.pathname}:${pageLocation.search}`}>
+  }, [location, reduced, identity, inPlace])
+  return <div className="route-stage" key={stageId}>
         <Routes location={pageLocation}>
           <Route path="/" element={<HomePage />} />
           <Route path="/room/:id" element={<RoomPage />} />
