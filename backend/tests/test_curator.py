@@ -432,3 +432,18 @@ def test_no_match_says_so(mock_provider):
     assert body["exhibit_ids"] == []
     # the fallback no_match text admits the museum has nothing on this
     assert "aucune fiche" in body["answer"]
+
+
+def test_timeout_is_long_enough_for_a_cold_provider(monkeypatch):
+    """A cold provider call takes more than 8 s; a short timeout would send
+    every visitor to the degraded answer while the key works."""
+    assert ai_client.TIMEOUT_SECONDS >= 12
+
+
+def test_timeout_reads_its_environment_override(monkeypatch):
+    monkeypatch.setenv("AI_TIMEOUT_SECONDS", "21.5")
+    assert ai_client._env_float("AI_TIMEOUT_SECONDS", 15.0) == 21.5
+    monkeypatch.setenv("AI_TIMEOUT_SECONDS", "not-a-number")
+    assert ai_client._env_float("AI_TIMEOUT_SECONDS", 15.0) == 15.0
+    monkeypatch.delenv("AI_TIMEOUT_SECONDS")
+    assert ai_client._env_float("AI_TIMEOUT_SECONDS", 15.0) == 15.0

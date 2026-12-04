@@ -31,7 +31,6 @@ logger = logging.getLogger("curator")
 PROVIDER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "deepseek/deepseek-v4-flash-0731"
 
-TIMEOUT_SECONDS = 8.0
 TEMPERATURE = 0.3
 
 
@@ -43,6 +42,18 @@ def _env_int(name: str, default: int) -> int:
         return default
 
 
+def _env_float(name: str, default: float) -> float:
+    """Read a float environment variable with a safe default."""
+    try:
+        return float(os.environ.get(name, "") or str(default))
+    except ValueError:
+        return default
+
+
+# One AI attempt per question. The provider's first call after an idle period
+# can take well over 8 s, and a short timeout silently hands the visitor the
+# degraded keyword answer although the key and the model work.
+TIMEOUT_SECONDS = _env_float("AI_TIMEOUT_SECONDS", 15.0)
 MAX_TOKENS = _env_int("AI_MAX_TOKENS", 400)        # per-response token budget
 DAILY_CAP = _env_int("AI_DAILY_CALL_CAP", 300)     # AI calls per day (UTC), in-memory
 RATE_PER_MIN = 10                                  # requests per minute per client IP
