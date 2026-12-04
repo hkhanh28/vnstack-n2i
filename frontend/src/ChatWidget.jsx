@@ -25,6 +25,7 @@ export default function ChatWidget() {
   const [busy, setBusy] = useState(false)
   const openButtonRef = useRef(null)
   const inputRef = useRef(null)
+  const listRef = useRef(null)
 
   // External "ask" channel: jury demo buttons on /methode and the home page
   // call chatStore.ask(question); open the panel and send it.
@@ -40,6 +41,17 @@ export default function ChatWidget() {
       void sendRef.current(question)
     }
   }, [asked])
+
+  // Keep the latest exchange in view: put the newest question at the top of
+  // the list so its answer can be read from the first line.
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const questions = list.querySelectorAll('.chat-msg-user')
+    const last = questions[questions.length - 1]
+    if (!last) return
+    list.scrollTop += last.getBoundingClientRect().top - list.getBoundingClientRect().top - 8
+  }, [messages, busy, open])
 
   // Focus the input the moment the panel opens.
   useEffect(() => {
@@ -124,7 +136,7 @@ export default function ChatWidget() {
             </button>
           </header>
 
-          <div className="chat-messages" aria-live="polite">
+          <div className="chat-messages" aria-live="polite" ref={listRef}>
             {messages.map((m, i) => (
               <div key={i} className={`chat-msg chat-msg-${m.role}${m.isError ? ' chat-msg-error' : ''}`}>
                 {m.degraded && (

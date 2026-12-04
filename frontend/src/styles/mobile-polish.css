@@ -72,7 +72,9 @@
 
   /* intro: skip button bottom-left, story text keeps clear of it */
   .intro-skip { left: 1rem; right: auto; bottom: 1rem; min-height: 44px; }
-  .intro-scene { padding-bottom: 6rem; }
+  /* Text starts near the top of each scene so the fixed skip button at the
+     bottom never sits on it. */
+  .intro-scene { padding-bottom: 6rem; align-items: start; padding-top: 3rem; }
 }
 
 /* =============================================================

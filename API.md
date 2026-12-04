@@ -54,10 +54,10 @@ voiced by backend/data/fallback_answers.json (degraded_notice, no_match,
 per-room narration) over the keyword search results.
 The answer must admit uncertainty when the museum has no matching exhibit.
 
-## POST /collection  (still 501 — later step)
-Request: { "session_id": "string", "exhibit_id": "string" }
-Response 200: { "saved": true, "count": 4 }
-## GET /collection/{session_id}  (still 501)  ->  { "exhibit_ids": ["..."], "tokens": 12 }
+## Collections
+The site keeps each visitor's scrapbook in the browser (no account, no
+server state). Server-side collections exist only for AI visitors, through
+the MCP tools add_to_collection and get_collection (see below).
 
 ## GET /wheel/spin?session_id=...   (casino mechanic: "Wheel of Time")
 Response 200: { "year": 2031, "exhibit_id": "solar-skin", "tokens_won": 3, "tokens_total": 15 }

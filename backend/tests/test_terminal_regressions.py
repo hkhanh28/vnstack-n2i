@@ -136,3 +136,13 @@ def test_note_posts_keep_existing_rate_limit(monkeypatch):
     assert client.post("/souvenir", data={"texte": "premier"}).status_code == 200
     assert client.post("/souvenir", data={"texte": "second"}).status_code == 429
     assert main._SOUVENIR_NOTES == ["premier"]
+
+
+@pytest.mark.parametrize("path", ["/expo/%1b%5b31mx", "/salle/%1b%5b31mx"])
+def test_unknown_ids_cannot_inject_terminal_codes(path):
+    # The id comes from the URL and is echoed in the 404 text: an ESC byte
+    # there must be shown, not sent to the visitor's terminal.
+    response = TestClient(main.app).get(path, headers={"User-Agent": "curl/8.5.0"})
+    assert response.status_code == 404
+    assert "\x1b[31mx" not in response.text
+    assert "\\x1b[31mx" in response.text

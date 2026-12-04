@@ -251,3 +251,9 @@ html.kid-mode .peephole-veil {
   opacity: 0.55;
 }
 
+
+/* The header stays on screen from 700px up: keep anything scrolled into
+   view (the wheel's result card, anchors, focused elements) below it. */
+@media (min-width: 700px) {
+  html { scroll-padding-top: 12rem; }
+}

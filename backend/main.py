@@ -221,20 +221,6 @@ def ai_status() -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- #
-# Not implemented yet — return 501 (built in later steps)
-# --------------------------------------------------------------------------- #
-
-@app.post("/collection")
-def collection_add() -> None:
-    raise HTTPException(status_code=501, detail="not implemented")
-
-
-@app.get("/collection/{session_id}")
-def collection_get(session_id: str) -> None:
-    raise HTTPException(status_code=501, detail="not implemented")
-
-
-# --------------------------------------------------------------------------- #
 # Wheel of Time: GET /wheel/spin?session_id=... (casino mechanic)
 # --------------------------------------------------------------------------- #
 
@@ -370,7 +356,7 @@ def salle_screen(room_id: str, request: Request) -> PlainTextResponse:
     room = store.ROOMS.get(room_id)
     if room is None:
         return PlainTextResponse(
-            f"Salle inconnue : {room_id}. Consultez /salles pour la liste des salles.",
+            f"Salle inconnue : {curl_text.escape_terminal_text(room_id)}. Consultez /salles pour la liste des salles.",
             status_code=404, media_type="text/plain; charset=utf-8",
         )
     body = curl_text.render_salle(
@@ -388,7 +374,7 @@ def expo_screen(exhibit_id: str, request: Request) -> PlainTextResponse:
     ex = store.get_exhibit(exhibit_id)
     if ex is None:
         return PlainTextResponse(
-            f"Exposition inconnue : {exhibit_id}. Consultez /salles pour la liste.",
+            f"Exposition inconnue : {curl_text.escape_terminal_text(exhibit_id)}. Consultez /salles pour la liste.",
             status_code=404, media_type="text/plain; charset=utf-8",
         )
     room = store.ROOMS.get(ex["room"], {"name": ex["room"]})
@@ -461,7 +447,7 @@ def souvenir(
     ex = store.get_exhibit(expo)
     if ex is None:
         return PlainTextResponse(
-            f"Exposition inconnue : {expo!r}. Consultez /salles pour la liste des salles.",
+            f"Exposition inconnue : {curl_text.escape_terminal_text(repr(expo))}. Consultez /salles pour la liste des salles.",
             status_code=400, media_type="text/plain; charset=utf-8",
         )
     total = memoire.revive(expo)
