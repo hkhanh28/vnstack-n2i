@@ -36,8 +36,9 @@ class CurlTextTests(unittest.TestCase):
                 self.assertEqual(entry in normalized, item["room"] == room["id"])
         self.assertIn("/exhibits/{id}", output)
 
-    def test_wrap_long_words_and_empty_rooms(self):
+    def test_keep_long_words_and_empty_rooms(self):
         rooms = [{"id": "art", "name": "Art", "description": "A" * 100}]
         output = render_museum_text(rooms, [], width=24)
-        self.assertLessEqual(max(map(len, output.splitlines())), 24)
+        # A word wider than the terminal must remain intact (task #2).
+        self.assertIn("A" * 100, output.splitlines())
         self.assertIn("\nArt\n", output)

@@ -1,8 +1,8 @@
 """Plain-text visitor screens for the "curl-moi ça" challenge.
 
 Every screen stays within `width` visible columns: ANSI escape sequences
-count as zero width (never exceed 80 characters per line once the escapes
-are stripped). No screen ever emits HTML. Colours are 24-bit ANSI and are
+count as zero width. Words are kept intact, even when a single word is
+wider than the requested width. Colours are 24-bit ANSI and are
 disabled when `color=False` (no TTY support or ?nocolor=1).
 """
 from __future__ import annotations
@@ -11,6 +11,7 @@ import re
 import textwrap
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
+from itertools import zip_longest
 from typing import Any
 
 # --------------------------------------------------------------------------- #
@@ -60,7 +61,26 @@ def pad(text: str, width: int) -> str:
 
 
 def wrap(text: str, width: int) -> list[str]:
-    return textwrap.wrap(text, width=width) or [""]
+    return textwrap.wrap(
+        strip_ansi(text), width=width,
+        break_long_words=False, break_on_hyphens=False,
+    ) or [""]
+
+
+def escape_terminal_text(text: str) -> str:
+    """Make C0/C1 controls visible, so visitor input cannot drive a terminal."""
+    return re.sub(r"[\x00-\x1f\x7f-\x9f]",
+                  lambda match: f"\\x{ord(match[0]):02x}", text)
+
+
+def _table_row(cells: list[str], widths: list[int], codes: list[str], color: bool) -> list[str]:
+    """Wrap plain cells, then pad and colour each physical table row."""
+    columns = [wrap(cell, width) for cell, width in zip(cells, widths)]
+    return [
+        "".join(_paint(pad(cell, width), code, color)
+                for cell, width, code in zip(row, widths, codes)).rstrip()
+        for row in zip_longest(*columns, fillvalue="")
+    ]
 
 
 # --------------------------------------------------------------------------- #
@@ -71,7 +91,7 @@ COMMANDS: list[tuple[str, str]] = [
     ("/salles", "les six salles du musée"),
     ("/salle/{id}", "une salle et ses expositions"),
     ("/expo/{id}", "la fiche d'une exposition"),
-    ("/souvenir", "raviver une exposition (POST, expo={id})"),
+    ("/souvenir", "laisser une note (POST, texte=bonjour)"),
     ("/memoire", "ce que les visiteurs ont ravivé"),
     ("/memory", "la mémoire collective en JSON"),
     ("/exhibits/{id}", "fiche JSON d'une exposition"),
@@ -88,7 +108,7 @@ def _progress_bar(saved: int, total: int, bar_len: int) -> str:
 
 def _header(width: int, color: bool) -> list[str]:
     """ASCII museum header: box-drawing frame, fog-like shading, bold title."""
-    if width < 30:
+    if width < 44:
         return (
             wrap("MUSEUM OF HUMAN ACHIEVEMENTS", width)
             + wrap("musée des réussites de l'humanité · 2006-2046", width)
@@ -122,7 +142,9 @@ def _command_list(width: int, color: bool) -> list[str]:
     lines = [_paint("Commandes disponibles :", BOLD, color)]
     if width >= 44:
         for cmd, desc in COMMANDS:
-            lines.append(pad(_paint(cmd, _rgb(*CHROME), color), 20) + desc)
+            desc_lines = wrap(desc, width - 20)
+            lines.append(pad(_paint(cmd, _rgb(*CHROME), color), 20) + desc_lines[0])
+            lines.extend(" " * 20 + line for line in desc_lines[1:])
     else:
         for cmd, desc in COMMANDS:
             lines.extend(wrap(f"{cmd} — {desc}", width))
@@ -132,6 +154,15 @@ def _command_list(width: int, color: bool) -> list[str]:
 def _suivant(target: str, base_url: str, width: int) -> list[str]:
     url = f"{base_url}{target}" if base_url else target
     return wrap(f"Suivant : curl -s {url}", width)
+
+
+def _souvenir_command(base_url: str, width: int) -> list[str]:
+    url = f"{base_url or 'http://localhost:8000'}/souvenir"
+    command = f'curl -s -X POST {url} -d "texte=bonjour"'
+    if len(command) <= width:
+        return [command]
+    # A shell continuation keeps the displayed command safe to copy verbatim.
+    return [f"curl -s -X POST {url} \\", '  -d "texte=bonjour"']
 
 
 def room_accent_code(room_id: str) -> str:
@@ -154,7 +185,6 @@ def render_museum_text(
     """Root screen: name, three lines of purpose, memory bar, commands."""
     if width < 1:
         raise ValueError("width must be positive")
-    width = min(width, 80)
     groups: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
     for exhibit in exhibits:
         groups[exhibit["room"]].append(exhibit)
@@ -188,6 +218,8 @@ def render_museum_text(
 
     lines.append("")
     lines += _command_list(width, color)
+    lines += wrap("Laisser un souvenir :", width)
+    lines += _souvenir_command(base_url, width)
     lines += _suivant("/salles", base_url, width)
     return "\n".join(lines) + "\n"
 
@@ -201,7 +233,6 @@ def render_salles(
     """/salles: the six rooms as an aligned table (name, count, one-liner)."""
     if width < 1:
         raise ValueError("width must be positive")
-    width = min(width, 80)
     rooms = list(rooms)
     lines: list[str] = _header(width, color) + [""]
     lines.append(_paint("SALLES DU MUSÉE", BOLD, color))
@@ -209,14 +240,15 @@ def render_salles(
 
     name_w = min(max(12, max((vlen(r["name"]) for r in rooms), default=7) + 2), 22)
     count_w = 4
-    desc_w = max(10, width - name_w - count_w - 3)
-    head = pad("SALLE", name_w) + pad("EXPO", count_w) + " " + pad("DESCRIPTION", desc_w)
+    desc_col = name_w + count_w + 1
+    desc_w = max(1, width - desc_col)
+    head = pad("SALLE", name_w) + pad("EXPO", count_w) + " " + "DESCRIPTION"
     lines.append(_paint(head, DIM, color))
     for room in rooms:
         accent = room_accent_code(room["id"])
         name = _paint(room["name"].upper(), BOLD + accent, color)
-        desc_lines = wrap(room["description"], desc_w) or [""]
-        indent = " " * (name_w + count_w + 2)
+        desc_lines = wrap(room["description"], desc_w)
+        indent = " " * desc_col
         lines.append(pad(name, name_w) + pad(str(room["exhibit_count"]).rjust(count_w), count_w)
                      + " " + desc_lines[0])
         for extra in desc_lines[1:]:
@@ -237,7 +269,6 @@ def render_salle(
     """/salle/{id}: one room, its exhibits as an aligned year|name|id table."""
     if width < 1:
         raise ValueError("width must be positive")
-    width = min(width, 80)
     exhibits = list(exhibits)
     accent = room_accent_code(room["id"])
     lines: list[str] = _header(width, color) + [""]
@@ -251,10 +282,10 @@ def render_salle(
     head = pad("ANNÉE", year_w) + pad("NOM", name_w) + pad("ID", id_w)
     lines.append(_paint(head, DIM, color))
     for ex in exhibits:
-        row = (pad(str(ex["year"]).rjust(year_w - 1), year_w)
-               + pad(_paint(ex["name"], BOLD, color), name_w)
-               + pad(_paint(ex["id"], accent, color), id_w))
-        lines.append(row)
+        lines += _table_row(
+            [str(ex["year"]).rjust(year_w - 1), ex["name"], ex["id"]],
+            [year_w, name_w, id_w], ["", BOLD, accent], color,
+        )
 
     first = exhibits[0]["id"] if exhibits else ""
     lines += _suivant(f"/expo/{first}" if first else "/salles", base_url, width)
@@ -272,7 +303,6 @@ def render_expo(
     """/expo/{id}: metadata, fragment line, wrapped story and impact."""
     if width < 1:
         raise ValueError("width must be positive")
-    width = min(width, 80)
     accent = room_accent_code(room["id"])
     lines: list[str] = _header(width, color) + [""]
     lines.append(_paint(exhibit["name"], BOLD, color))
@@ -303,11 +333,11 @@ def render_memoire(
     width: int = 80,
     color: bool = False,
     base_url: str = "",
+    notes: Iterable[str] = (),
 ) -> str:
     """/memoire: which exhibits were revived, and by how many visitors."""
     if width < 1:
         raise ValueError("width must be positive")
-    width = min(width, 80)
     lines: list[str] = _header(width, color) + [""]
     lines.append(_paint("MÉMOIRE DU MUSÉE", BOLD, color))
     lines.append(_paint("Ce que les visiteurs ravivent ne s'efface pas.", DIM, color))
@@ -325,7 +355,7 @@ def render_memoire(
 
     if not revived:
         lines.append("Personne n'a encore ravivé d'exposition.")
-        lines.append("POST /souvenir avec expo={id} pour graver un objet dans la mémoire.")
+        lines += wrap("POST /souvenir avec expo={id} pour graver un objet dans la mémoire.", width)
     else:
         for exhibit_id in sorted(revived):
             accent = room_accent_code(store_room_of(exhibit_id))
@@ -333,6 +363,12 @@ def render_memoire(
             once = "1 fois" if count == 1 else f"{count} fois"
             lines.append(pad(_paint(exhibit_id, accent, color), 28) + f"— ravivé {once}")
 
+    notes = list(notes)
+    lines.append("")
+    lines += wrap(f"Souvenirs partagés : {len(notes)}", width)
+    for note in notes:
+        lines += wrap(escape_terminal_text(note), width)
+    lines += _souvenir_command(base_url, width)
     lines += _suivant("/salles", base_url, width)
     return "\n".join(lines) + "\n"
 

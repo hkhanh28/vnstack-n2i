@@ -14,6 +14,7 @@ import json
 import os
 import random
 from pathlib import Path
+from threading import Lock
 from typing import Any, Optional
 
 from fastapi import FastAPI, Form, HTTPException, Query, Request
@@ -275,6 +276,16 @@ def _base_url(request: Request) -> str:
     return str(request.base_url).rstrip("/")
 
 
+def _terminal_width(request: Request) -> int:
+    try:
+        width = int(request.query_params.get("width", "80"))
+    except ValueError:
+        raise HTTPException(status_code=400, detail="La largeur doit être un entier positif.")
+    if not 1 <= width <= 500:
+        raise HTTPException(status_code=400, detail="La largeur doit être comprise entre 1 et 500.")
+    return width
+
+
 @app.get("/", include_in_schema=False)
 def root(request: Request):
     ua = request.headers.get("user-agent", "")
@@ -283,7 +294,7 @@ def root(request: Request):
         body = curl_text.render_museum_text(
             store.list_rooms(),
             store.search_exhibits(),
-            width=80,
+            width=_terminal_width(request),
             color=_terminal_color(request),
             memory_saved=memoire.total(),
             memory_total=len(store.EXHIBITS),
@@ -307,7 +318,7 @@ h1{color:#0b5}a{color:#07c}</style></head>
 def salles_screen(request: Request) -> PlainTextResponse:
     body = curl_text.render_salles(
         store.list_rooms(),
-        width=80,
+        width=_terminal_width(request),
         color=_terminal_color(request),
         base_url=_base_url(request),
     )
@@ -325,7 +336,7 @@ def salle_screen(room_id: str, request: Request) -> PlainTextResponse:
     body = curl_text.render_salle(
         room,
         store.search_exhibits(room=room_id),
-        width=80,
+        width=_terminal_width(request),
         color=_terminal_color(request),
         base_url=_base_url(request),
     )
@@ -346,7 +357,7 @@ def expo_screen(exhibit_id: str, request: Request) -> PlainTextResponse:
     next_id = siblings[index + 1]["id"] if index >= 0 and index + 1 < len(siblings) else ""
     body = curl_text.render_expo(
         ex, room,
-        width=80,
+        width=_terminal_width(request),
         color=_terminal_color(request),
         base_url=_base_url(request),
         next_id=next_id,
@@ -357,12 +368,15 @@ def expo_screen(exhibit_id: str, request: Request) -> PlainTextResponse:
 @app.get("/memoire", include_in_schema=False)
 def memoire_screen(request: Request) -> PlainTextResponse:
     revived, counts, total = memoire.snapshot()
+    with _SOUVENIR_LOCK:
+        notes = list(_SOUVENIR_NOTES)
     body = curl_text.render_memoire(
         revived, counts, total,
         exhibit_total=len(store.EXHIBITS),
-        width=80,
+        width=_terminal_width(request),
         color=_terminal_color(request),
         base_url=_base_url(request),
+        notes=notes,
     )
     return PlainTextResponse(body, media_type="text/plain; charset=utf-8")
 
@@ -371,13 +385,38 @@ def memoire_screen(request: Request) -> PlainTextResponse:
 # Collective memory: POST /souvenir (state-changing, rate-limited)
 # --------------------------------------------------------------------------- #
 
+# Like exhibit revivals, notes are shared by visitors in this server process.
+# A restart clears them; visitor input is never written into catalogue data files.
+_SOUVENIR_LOCK = Lock()
+_SOUVENIR_NOTES: list[str] = []
+
+
 @app.post("/souvenir", include_in_schema=False)
-def souvenir(request: Request, expo: str = Form(default="")) -> PlainTextResponse:
+def souvenir(
+    request: Request,
+    texte: Optional[str] = Form(default=None),
+    expo: str = Form(default=""),
+) -> PlainTextResponse:
     client_ip = request.client.host if request.client else "unknown"
     if memoire.rate_limited(client_ip):
         return PlainTextResponse(
             "Le musée est submergé de souvenirs : ralentissez un instant, puis réessayez.",
             status_code=429, media_type="text/plain; charset=utf-8",
+        )
+    if texte is not None or not expo:
+        note = curl_text.escape_terminal_text((texte or "").strip())[:280]
+        if not note:
+            return PlainTextResponse(
+                "Écrivez quelques mots dans le champ texte pour laisser un souvenir.\n",
+                status_code=400, media_type="text/plain; charset=utf-8",
+            )
+        with _SOUVENIR_LOCK:
+            _SOUVENIR_NOTES.append(note)
+            note_count = len(_SOUVENIR_NOTES)
+        return PlainTextResponse(
+            f"Merci, votre souvenir a rejoint la mémoire du musée.\n"
+            f"Souvenirs partagés : {note_count}\n",
+            media_type="text/plain; charset=utf-8",
         )
     ex = store.get_exhibit(expo)
     if ex is None:
