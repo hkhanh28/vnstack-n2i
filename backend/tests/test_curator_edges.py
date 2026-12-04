@@ -119,3 +119,18 @@ def test_call_provider_creates_and_closes_own_client(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "some-key")
     with pytest.raises(RuntimeError, match="network boom"):
         asyncio.run(ai_client._call_provider("question", "system"))
+
+def test_ask_curator_caps_the_whole_provider_call(monkeypatch):
+    # A provider that keeps sending bytes never trips httpx's per-read
+    # timeout; the curator must still give up after TIMEOUT_SECONDS.
+    async def trickling_provider(*args, **kwargs):
+        await asyncio.sleep(30)
+        return "{}"
+
+    monkeypatch.setattr(ai_client, "_call_provider", trickling_provider)
+    monkeypatch.setattr(ai_client, "TIMEOUT_SECONDS", 0.05)
+
+    async def run():
+        return await asyncio.wait_for(ai_client.ask_curator("Bonjour"), timeout=2)
+
+    assert asyncio.run(run()) is None
