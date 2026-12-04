@@ -152,7 +152,7 @@ def test_souvenir_changes_the_counter():
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/plain")
     assert "Mémoire du musée : 1/36" in r.text
-    assert client.get("/memory").json() == {"count": 1, "total": 36}
+    assert client.get("/memory").json() == {"count": 1, "total": 36, "notes": 0}
 
     client.post("/souvenir", data={"expo": "solar-skin"})
     r = client.post("/souvenir", data={"expo": "fusion-pebble"})
@@ -179,7 +179,7 @@ def test_souvenir_unknown_id_returns_400_text():
     r = client.post("/souvenir", data={"expo": "does-not-exist"})
     assert r.status_code == 400
     assert "Exposition inconnue" in r.text
-    assert client.get("/memory").json() == {"count": 0, "total": 36}
+    assert client.get("/memory").json() == {"count": 0, "total": 36, "notes": 0}
 
 
 def test_souvenir_missing_field_returns_400():
@@ -198,3 +198,20 @@ def test_souvenir_rate_limit_per_ip(monkeypatch):
     assert "ralentissez" in r.text
     # the rejected post did not count
     assert client.get("/memory").json()["count"] == 2
+
+
+def test_text_souvenir_shows_up_in_the_memory_counter():
+    """A free-text souvenir does not revive an exhibit, but the website
+    header must still show that the museum received it."""
+    before = client.get("/memory").json()["notes"]
+    r = client.post("/souvenir", data={"texte": "Bonjour du jury"})
+    assert r.status_code == 200
+    after = client.get("/memory").json()
+    assert after["notes"] == before + 1
+    assert after["count"] == 0  # a note is not an exhibit revival
+
+
+def test_rejected_text_souvenir_does_not_move_the_counter():
+    before = client.get("/memory").json()["notes"]
+    assert client.post("/souvenir", data={"texte": "   "}).status_code == 400
+    assert client.get("/memory").json()["notes"] == before

@@ -122,6 +122,7 @@ export const MESSAGES = {
     // Memory bar
     'memory.label': 'Mémoire du musée : {pct} %',
     'memory.collective': 'Mémoire collective : {value}',
+    'memory.notes': ' · {n} mot(s) laissé(s)',
 
     // Prologue (intro scenes)
     'prologue.eyebrow': '2046 · Gardien de mémoire',
@@ -598,6 +599,7 @@ export const MESSAGES = {
     // Memory bar
     'memory.label': 'Museum memory: {pct}%',
     'memory.collective': 'Collective memory: {value}',
+    'memory.notes': ' · {n} note(s) left',
 
     // Prologue (intro scenes)
     'prologue.eyebrow': '2046 · Keeper of Memory',

@@ -6,12 +6,12 @@ import MemoryBar from '../components/MemoryBar.jsx'
 // Mock the data hooks: /exhibits returns 36 cards, /memory returns the
 // collective counter; memoryMode.error simulates an unreachable API.
 const { mockUseFetch, memoryMode } = vi.hoisted(() => {
-  const memoryMode = { error: false }
+  const memoryMode = { error: false, notes: 0 }
   const mockUseFetch = (url) => {
     if (url === '/memory') {
       return memoryMode.error
         ? { status: 'error', error: 'api down' }
-        : { status: 'ok', data: { count: 3, total: 36 } }
+        : { status: 'ok', data: { count: 3, total: 36, notes: memoryMode.notes } }
     }
     return {
       status: 'ok',
@@ -61,6 +61,16 @@ describe('MemoryBar', () => {
     localStorage.removeItem('vnstack.revealed')
     render(<MemoryBar />)
     expect(screen.getByText('Mémoire collective : 3/36')).toBeTruthy()
+  })
+
+  it('counts free-text souvenirs left through curl next to the collective memory', () => {
+    memoryMode.notes = 2
+    try {
+      render(<MemoryBar />)
+      expect(screen.getByText(/Mémoire collective : 3\/36 · 2 mot/)).toBeTruthy()
+    } finally {
+      memoryMode.notes = 0
+    }
   })
 
   it('hides the collective counter when the API is unreachable', () => {

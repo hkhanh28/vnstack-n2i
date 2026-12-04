@@ -35,6 +35,8 @@ export default function MemoryBar() {
     ? `${memoryState.data.count}/${memoryState.data.total}`
     : null
 
+  const notes = memoryState.status === 'ok' && memoryState.data ? memoryState.data.notes || 0 : 0
+
   return (
     <div
       className="memory-bar"
@@ -51,6 +53,7 @@ export default function MemoryBar() {
       {collective && (
         <span className="memory-collective">
           {t('memory.collective', { value: collective })}
+          {notes > 0 && t('memory.notes', { n: notes })}
         </span>
       )}
     </div>

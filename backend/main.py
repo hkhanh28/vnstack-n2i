@@ -474,8 +474,15 @@ def souvenir(
 
 @app.get("/memory", include_in_schema=False)
 def memory_json() -> dict[str, int]:
-    """Collective memory as JSON for the web site header."""
-    return {"count": memoire.total(), "total": len(store.EXHIBITS)}
+    """Collective memory as JSON for the web site header.
+
+    count/total are the exhibits revived with POST /souvenir expo=<id>;
+    notes is the number of free-text souvenirs (POST /souvenir texte=...),
+    so both curl commands visibly change what the website header shows.
+    """
+    with _SOUVENIR_LOCK:
+        notes = len(_SOUVENIR_NOTES)
+    return {"count": memoire.total(), "total": len(store.EXHIBITS), "notes": notes}
 
 
 if __name__ == "__main__":
