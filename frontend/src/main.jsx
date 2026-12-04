@@ -9,6 +9,7 @@ import './styles/france.css'
 import './styles/history.css'
 import './styles/plan.css'
 import './styles/history-ui.css'
+import './styles/mobile-polish.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,0 +1,43 @@
+/* =============================================================
+   Mobile + touch polish (imported last).
+   Tap targets >= 44px, one-row scrollable nav on phones so the
+   header no longer eats a third of the screen, intro skip button
+   no longer covers the story text.
+   ============================================================= */
+
+.footer-link, .back-link { display: inline-block; padding-block: .7rem; }
+.list-room-title a { display: inline-block; padding-block: .6rem; }
+.voice-btn { min-height: 44px; }
+
+@media (max-width: 699px) {
+  /* a sticky 240px header would hide a third of a phone screen */
+  .site-header { position: relative; }
+
+  .site-brand { display: inline-block; padding-block: .6rem; }
+
+  .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: .1rem;
+    margin-inline: -.5rem;
+    padding-inline: .5rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 44px;
+    padding: 0 .7rem;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+
+  /* intro: skip button bottom-left, story text keeps clear of it */
+  .intro-skip { left: 1rem; right: auto; bottom: 1rem; min-height: 44px; }
+  .intro-scene { padding-bottom: 6rem; }
+}
