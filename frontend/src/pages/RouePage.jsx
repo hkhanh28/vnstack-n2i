@@ -269,8 +269,12 @@ export default function RouePage() {
     return rotation + 4 * 360 + delta
   }
 
+  // The spin response carries only exhibit_id: take the room from the loaded
+  // catalogue so the wheel stops on the room of the exhibit that was drawn.
+  const roomOf = (response) => exhibitById[response.exhibit_id]?.room || response.room || ROOM_ORDER[0]
+
   async function landOn(response) {
-    const target = landingRotation(response.room ? response.room : ROOM_ORDER[0])
+    const target = landingRotation(roomOf(response))
     setRotation(target)
     if (reduced) return
     await sleep(3650)
