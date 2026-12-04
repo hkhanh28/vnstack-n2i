@@ -24,7 +24,7 @@ function Neighbour({ exhibit, next, language }) {
 export default function ExhibitPage() {
   const { id } = useParams()
   const detail = useFetch(`/exhibits/${encodeURIComponent(id)}`)
-  const siblings = useFetch(detail.data ? `/exhibits?room=${detail.data.room}` : null)
+  const siblings = useFetch(detail.data ? `/exhibits?room=${encodeURIComponent(detail.data.room)}` : null)
   const rooms = useFetch('/rooms')
   const accent = useExhibitAccent(detail.data)
   const language = useLanguage()
