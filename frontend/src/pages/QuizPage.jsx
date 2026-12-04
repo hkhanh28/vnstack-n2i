@@ -41,7 +41,7 @@ function QuizSession({ questions, reading }) {
   </section>
 }
 export default function QuizPage() {
-  const language = useLanguage(), reading = useReading(), state = useStatic('quiz')
+  const reading = useReading(), state = useStatic('quiz')
   const t = useT()
   return <HistoryLayout title={t('quiz.title')} reading={reading} untranslated={state.data?.some((q) => !q.question_en)}>
     <DataState states={[state]}>{state.data?.length ? <QuizSession questions={state.data} reading={reading} /> : <EmptyState />}</DataState>

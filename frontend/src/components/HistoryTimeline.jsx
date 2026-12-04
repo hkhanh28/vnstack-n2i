@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../language.js'
+import { useT } from '../i18n.js'
 
 // Years picked so the strip covers the whole 2006-2025 span with varied images.
 const FEATURED = ['reprogramming-2006', 'kepler-2009', 'crispr-2012', 'philae-2014', 'alphago-2016',
   'data-rights-2018', 'alphafold-2020', 'ingenuity-2021']
 
 export default function HistoryTimeline() {
-  const language = useLanguage(), en = language === 'en', track = useRef(null)
+  const language = useLanguage(), en = language === 'en', t = useT(), track = useRef(null)
   const [items, setItems] = useState([])
   useEffect(() => {
     let alive = true
@@ -25,16 +26,14 @@ export default function HistoryTimeline() {
   const scroll = (dir) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: 'smooth' })
   return <section className="history-section" aria-labelledby="history-title">
     <div className="section-heading"><div>
-      <span className="eyebrow">{en ? 'What really happened · 2006—2025' : 'Ce qui a vraiment eu lieu · 2006—2025'}</span>
-      <h2 id="history-title">{en ? 'Twenty years we can still prove.' : 'Vingt ans que nous pouvons encore prouver.'}</h2></div>
+      <span className="eyebrow">{t('timeline.eyebrow')}</span>
+      <h2 id="history-title">{t('timeline.title')}</h2></div>
       <div className="history-nav">
-        <button type="button" onClick={() => scroll(-1)} aria-label={en ? 'Previous' : 'Précédents'}>←</button>
-        <button type="button" onClick={() => scroll(1)} aria-label={en ? 'Next' : 'Suivants'}>→</button>
+        <button type="button" onClick={() => scroll(-1)} aria-label={t('timeline.prev')}>←</button>
+        <button type="button" onClick={() => scroll(1)} aria-label={t('timeline.next')}>→</button>
       </div></div>
-    <p className="section-intro">{en
-      ? 'Real discoveries, real photographs, each one sourced. Behind them, the museum keeps inventing what comes next.'
-      : 'De vraies découvertes, de vraies photographies, chacune sourcée. Derrière elles, le musée imagine la suite.'}</p>
-    <ol className="history-track" ref={track} tabIndex={0} aria-label={en ? 'Timeline of real milestones' : 'Frise des jalons réels'}>
+    <p className="section-intro">{t('timeline.intro')}</p>
+    <ol className="history-track" ref={track} tabIndex={0} aria-label={t('timeline.trackAria')}>
       {items.map((m) => <li key={m.id} className="history-card">
         <figure>
           <img src={m.image.url} alt={en ? m.image.alt_en : m.image.alt} loading="lazy" decoding="async" width="480" height="320"
@@ -47,13 +46,12 @@ export default function HistoryTimeline() {
           <p>{en ? m.summary_en : m.summary}</p>
         </div>
       </li>)}
-      <li className="history-card history-seam" aria-label={en ? 'The museum continues in 2046' : 'Le musée continue en 2046'}>
+      <li className="history-card history-seam" aria-label={t('timeline.seamAria')}>
         <div className="history-body">
           <span className="history-year">2026 → 2046</span>
-          <h3>{en ? 'And what comes after?' : 'Et ce qui vient après ?'}</h3>
-          <p>{en ? 'From here the objects are imagined, and the memory fades. Reveal them one by one.'
-            : 'À partir d’ici les objets sont imaginés, et la mémoire s’efface. Révélez-les un par un.'}</p>
-          <a className="btn" href="#souvenirs">{en ? 'Enter the fading rooms' : 'Entrer dans les salles qui s’effacent'}</a>
+          <h3>{t('timeline.seamTitle')}</h3>
+          <p>{t('timeline.seamText')}</p>
+          <a className="btn" href="#souvenirs">{t('timeline.cta')}</a>
         </div>
       </li>
     </ol>
