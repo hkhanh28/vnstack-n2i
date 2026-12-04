@@ -69,6 +69,14 @@ def test_parse_curator_fenced_json():
     assert out["exhibit_ids"] == ["solar-skin"]
 
 
+def test_parse_curator_fence_is_linear_on_adversarial_input():
+    # A long run of backtick/space tokens made the old `.*?` + `\s*` dot-all
+    # regex backtrack super-linearly. The backtick-excluding class must
+    # resolve this quickly and return None (no valid envelope) without hanging.
+    blob = "```json\n" + "".join("` ``` `  " for _ in range(20000))
+    assert ai_client.parse_curator_json(blob) is None
+
+
 def test_parse_curator_braces_slice_ok():
     out = ai_client.parse_curator_json('prefix {"answer":"B","confidence":"low","exhibit_ids":[]} suffix')
     assert out["answer"] == "B"
