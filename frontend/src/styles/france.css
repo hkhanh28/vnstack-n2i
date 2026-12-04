@@ -12,20 +12,26 @@
   --fr-blue: #002395;        /* bleu */
   --fr-navy: #0B1B4A;        /* texte */
   --fr-red: #ED2939;         /* rouge tricolore (décor) */
-  --fr-red-deep: #D90A1E;    /* rouge texte/bouton — 5.2:1 sur blanc */
-  --fr-white: #FFFFFF;
+  --fr-red-deep: #C00A1C;    /* rouge texte/bouton — 5.0:1 sur parchemin */
+  --fr-white: #FFFFFF;       /* accent only (stripe, text on dark) */
   --fr-mist: #EEF2FB;        /* bleu très clair */
 
-  --ink: #FFFFFF;
+  /* museum palette: ivory walls, paper cards, warm-grey frames */
+  --fr-ivory: #F3EEE4;       /* page background */
+  --fr-paper: #FBF8F2;       /* cards, panels */
+  --fr-parchment: #ECE4D4;   /* secondary surfaces */
+  --fr-frame: #D9D0BF;       /* thin warm-grey card border */
+
+  --ink: #F3EEE4;
   --paper: #0B1B4A;
   --dust: #4A5675;
-  --ink-raise: #FFFFFF;
-  --ink-raise-2: #EEF2FB;
-  --bg: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-2: #EEF2FB;
+  --ink-raise: #FBF8F2;
+  --ink-raise-2: #ECE4D4;
+  --bg: #F3EEE4;
+  --surface: #FBF8F2;
+  --surface-2: #ECE4D4;
   --text: #0B1B4A;
-  --muted: #4A5675;          /* 7.3:1 sur blanc — AA */
+  --muted: #4A5675;          /* 5.8:1 sur parchemin — AA */
   --hairline: rgba(11, 27, 74, .2);
   --border: var(--hairline);
   --accent: #002395;
@@ -38,12 +44,20 @@
   --error-text: #A1121F;     /* 7.0:1 sur #FDECEE — AA */
 }
 
-body { background: var(--bg); color: var(--text); }
+body {
+  color: var(--text);
+  /* paper feel, CSS only: soft light falling from the top of the gallery */
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 252, 245, .7), transparent 70%),
+    linear-gradient(180deg, var(--fr-ivory), #EFE8DB);
+  background-attachment: fixed;
+  background-color: var(--bg);
+}
 .deco-fog, .deco-grain { display: none; }
 
 /* --- tricolore stripe under the sticky white header --- */
 .site-header {
-  background: rgba(255, 255, 255, .96);
+  background: rgba(251, 248, 242, .96);
   border-bottom: 0;
   position: sticky;
   top: 0;
@@ -144,8 +158,8 @@ dialog.lightbox .lightbox-close, .lightbox .lightbox-close {
    Cards, notebook, list: white surfaces, navy text
    ============================================================= */
 .carnet, .carnet-card, .card, .list-item {
-  background: var(--fr-white);
-  border-color: rgba(11, 27, 74, .18);
+  background: var(--fr-paper);
+  border-color: var(--fr-frame);
 }
 .carnet-card-room,
 .carnet-card-room span {
@@ -160,24 +174,24 @@ dialog.lightbox .lightbox-close, .lightbox .lightbox-close {
    Voice guide: white bar, navy controls
    ============================================================= */
 .voice-guide {
-  background: var(--fr-white);
+  background: var(--fr-paper);
   border-color: rgba(11, 27, 74, .2);
   border-left-color: var(--room-c, var(--fr-blue));
 }
 .voice-btn {
-  background: var(--fr-white);
+  background: var(--fr-paper);
   color: var(--fr-navy);
   border-color: rgba(11, 27, 74, .3);
 }
 .voice-btn:hover { border-color: var(--fr-red-deep); }
 .voice-toggle.is-on, .voice-btn.is-active {
   border-color: var(--room-c, var(--fr-blue));
-  background: color-mix(in srgb, var(--room-c, var(--fr-blue)) 14%, var(--fr-white));
+  background: color-mix(in srgb, var(--room-c, var(--fr-blue)) 14%, var(--fr-paper));
   color: var(--fr-navy);
 }
 .voice-voice { color: var(--fr-navy); }
 .voice-voice select {
-  background: var(--fr-white);
+  background: var(--fr-paper);
   color: var(--fr-navy);
   border-color: rgba(11, 27, 74, .3);
 }
@@ -192,9 +206,9 @@ dialog.lightbox .lightbox-close, .lightbox .lightbox-close {
   border: 2px solid var(--fr-blue);
 }
 .chat-toggle:hover, .chat-toggle[aria-expanded="true"] { background: var(--fr-red-deep); border-color: var(--fr-red-deep); }
-.chat-panel, .chat-header, .chat-form, .chat-examples { background: var(--fr-white); }
+.chat-panel, .chat-header, .chat-form, .chat-examples { background: var(--fr-paper); }
 .chat-example {
-  background: var(--fr-white);
+  background: var(--fr-paper);
   color: var(--fr-navy);
   border-color: rgba(11, 27, 74, .3);
 }
@@ -214,7 +228,7 @@ dialog.lightbox .lightbox-close, .lightbox .lightbox-close {
 .roue-comment { border-color: rgba(255, 255, 255, .3); }
 .roue-comment-label { color: var(--fr-white); }
 .roue-comment-text { color: rgba(255, 255, 255, .92); }
-.jackpot-banner { background: var(--fr-white); color: var(--fr-navy); border-color: var(--fr-red-deep); }
+.jackpot-banner { background: var(--fr-paper); color: var(--fr-navy); border-color: var(--fr-red-deep); }
 .jackpot-banner, .jackpot-banner * { color: var(--fr-navy); }
 .slot-reel {
   background: var(--fr-mist);
@@ -236,3 +250,4 @@ html.kid-mode .fog-veil,
 html.kid-mode .peephole-veil {
   opacity: 0.55;
 }
+
