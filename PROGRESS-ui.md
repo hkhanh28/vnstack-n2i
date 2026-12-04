@@ -8,7 +8,7 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 - DONE ChapterPage `/chapitre/:id` — 6 page tests pass (35 frontend total).
 - DONE ToursPage `/parcours` — 5 page tests pass (40 frontend total).
 - DONE QuizPage `/quiz` — 6 page tests pass (46 frontend total).
-- TODO GlossaryPage `/glossaire`
+- DONE GlossaryPage `/glossaire` — 6 page tests pass (52 frontend total).
 - TODO VoicesPage `/voix`
 
 ## Decisions
@@ -46,3 +46,8 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 
 - 46/46 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
 - Four real radio controls per boolean question. Explanation, expected answer and source links are absent until validation. Scoring is locked after validation; next question receives focus. Final result and restart reset the session. No API calls.
+
+## Validation — GlossaryPage
+
+- 52/52 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
+- Accent-insensitive live search includes definitions. A–Z navigation retains search/focus and supports direct hash deep links through HashRouter. Each definition links to its sources and associated milestone.

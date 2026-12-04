@@ -64,6 +64,7 @@
 .history-feedback { border-left: 3px solid var(--accent); padding: 1.25rem; margin-block: 1.5rem; background: var(--surface); }
 .history-alphabet { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
 .history-alphabet a { min-width: 44px; justify-content: center; border: 1px solid var(--hairline); }
+.history-letter-empty { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 1px dashed var(--hairline); }
 .history-glossary section { scroll-margin-top: 2rem; }
 .history-glossary dt { font-size: 1.35rem; font-weight: bold; margin-top: 1.5rem; }
 .history-glossary dd { margin-left: 0; border-bottom: 1px solid var(--hairline); padding-bottom: 1rem; }
