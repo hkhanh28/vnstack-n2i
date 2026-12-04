@@ -135,8 +135,16 @@ _KID_PREAMBLE = (
 )
 
 
-def build_system_prompt(register: str | None = None) -> str:
-    base = _SYSTEM_PROMPT.format(exhibits=store.exhibit_compact_list())
+_LANGUAGE_DIRECTIVE = {
+    "en": " Answer in English.",
+    "fr": " Answer in French.",
+}
+
+
+def build_system_prompt(register: str | None = None, lang: str = "fr") -> str:
+    base = _SYSTEM_PROMPT.format(exhibits=store.exhibit_compact_list()) + _LANGUAGE_DIRECTIVE.get(
+        lang, _LANGUAGE_DIRECTIVE["fr"]
+    )
     return _KID_PREAMBLE + base if register == "kids" else base
 
 
@@ -244,12 +252,13 @@ async def ask_curator(
     question: str,
     *,
     register: str | None = None,
+    lang: str = "fr",
     client: httpx.AsyncClient | None = None,
 ) -> dict[str, Any] | None:
     """One AI attempt: returns the parsed, sanitized response or None."""
     try:
         raw = await _call_provider(
-            question, build_system_prompt(register), client=client
+            question, build_system_prompt(register, lang), client=client
         )
         return parse_curator_json(raw)
     except Exception:
@@ -265,20 +274,21 @@ async def curator_answer(
     client_ip: str,
     *,
     register: str | None = None,
+    lang: str = "fr",
     client: httpx.AsyncClient | None = None,
 ) -> dict[str, Any]:
     """Full /curator/ask logic. Always returns the contract shape."""
     if rate_limited(client_ip) or daily_cap_exceeded():
         logger.warning("AI cap reached")
-        return {**store.keyword_answer(question), "degraded": True}
+        return {**store.keyword_answer(question, lang), "degraded": True}
 
     if not has_key():
         # No key configured: never an AI call — straight to degraded mode.
-        return {**store.keyword_answer(question), "degraded": True}
+        return {**store.keyword_answer(question, lang), "degraded": True}
 
     record_ai_call()  # one AI call attempt per request that passes the caps
-    result = await ask_curator(question, register=register, client=client)
+    result = await ask_curator(question, register=register, lang=lang, client=client)
     if result is not None:
         return {**result, "degraded": False}
 
-    return {**store.keyword_answer(question), "degraded": True}
+    return {**store.keyword_answer(question, lang), "degraded": True}
