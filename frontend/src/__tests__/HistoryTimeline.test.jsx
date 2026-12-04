@@ -77,6 +77,21 @@ describe('HistoryTimeline', () => {
     expect(screen.queryByText('Sans url')).toBeNull()
   })
 
+  it('scrolls to the rooms instead of changing the route', async () => {
+    await show()
+    const target = document.createElement('section')
+    target.id = 'souvenirs'
+    target.scrollIntoView = vi.fn()
+    document.body.appendChild(target)
+    const before = window.location.hash
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+    screen.getByText('Entrer dans les salles qui s’effacent').dispatchEvent(click)
+    expect(click.defaultPrevented).toBe(true)
+    expect(target.scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(window.location.hash).toBe(before)
+    target.remove()
+  })
+
   it('switches to English copy', async () => {
     await show()
     act(() => language.setLanguage('en'))

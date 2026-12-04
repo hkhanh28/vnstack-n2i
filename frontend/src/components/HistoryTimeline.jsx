@@ -50,7 +50,10 @@ export default function HistoryTimeline() {
           <span className="history-year">2026 → 2046</span>
           <h3>{t('timeline.seamTitle')}</h3>
           <p>{t('timeline.seamText')}</p>
-          <a className="btn" href="#souvenirs">{t('timeline.cta')}</a>
+          {/* HashRouter reads a bare "#souvenirs" as a route, so scroll by hand. */}
+          <a className="btn" href="#souvenirs" onClick={(event) => {
+            event.preventDefault(); document.getElementById('souvenirs')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })
+          }}>{t('timeline.cta')}</a>
         </div>
       </li>
     </ol>
