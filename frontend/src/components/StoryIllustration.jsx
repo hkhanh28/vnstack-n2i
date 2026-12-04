@@ -8,8 +8,8 @@ const motifs = {
 }
 
 // Original SVG artwork. A different trace is added for each of the 12 years.
-export default function StoryIllustration({ chapter, index, label }) {
-  return <svg viewBox="0 0 320 230" role="img" aria-label={label} className={`story-illustration story-room-${chapter.room_id}`}>
+export default function StoryIllustration({ chapter, index, label, fillFrame = false }) {
+  return <svg viewBox="0 0 320 230" preserveAspectRatio={fillFrame ? 'xMidYMid slice' : 'xMidYMid meet'} role="img" aria-label={label} className={`story-illustration story-room-${chapter.room_id}`}>
     <path d="M18 202V42Q160-14 302 42v160Z" fill="var(--surface-2)" />
     <path d="M28 202h264M150 43v141" stroke="var(--hairline)" fill="none" />
     <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{motifs[chapter.room_id]}</g>

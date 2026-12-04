@@ -11,11 +11,13 @@ import { useLanguage } from '../language.js'
 import { useT } from '../i18n.js'
 import { ROOM_ACCENTS, ROOM_ORDER } from '../museum.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
+import MuseumArtwork from '../components/MuseumArtwork.jsx'
 import { API_URL } from '../api.js'
 import './RouePage.css'
 
 const SESSION_KEY = 'vnstack.wheel.session'
 const ALL_IN_SPINS = 3
+let fallbackCounter = 0
 
 // Cryptographically random session id: prefer randomUUID, fall back to
 // getRandomValues (never Math.random). Both require a crypto object the
@@ -35,7 +37,8 @@ function makeId() {
   } catch {
     // fall through to the time-based id
   }
-  return `roue-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  fallbackCounter += 1
+  return `roue-${Date.now()}-${fallbackCounter}`
 }
 
 let memorySessionId = null
@@ -345,9 +348,13 @@ export default function RouePage() {
               onClick={handleAllIn}
               disabled={spinning || allIn}
             >
-              {allIn ? 'All in…' : 'All in'}
+              {t(allIn ? 'roue.allInBusy' : 'roue.allIn')}
             </button>
           </div>
+          <section className="roue-room-legend" aria-label={t('roue.roomsLegend')}>
+            <h2>{t('roue.roomsLegend')}</h2>
+            <ul>{ROOM_ORDER.map((room) => <li key={room} style={{ '--legend-colour': `var(--room-${room})` }}><span aria-hidden="true" />{t(`rooms.${room}`)}</li>)}</ul>
+          </section>
           {spinning && (
             <p className="roue-status" role="status">{t('roue.spinning')}</p>
           )}
@@ -374,6 +381,14 @@ export default function RouePage() {
             <HudItem label={t('roue.streak')} value={result ? result.streak : 0} />
           </div>
 
+          {!result && <section className="roue-welcome">
+            <MuseumArtwork room="culture" index={3} />
+            <h2>{t('roue.welcomeTitle')}</h2>
+            <p>{t('roue.welcomeText')}</p>
+            <ol><li>{t('roue.ruleChoose')}</li><li>{t('roue.ruleDiscover')}</li><li>{t('roue.ruleKeep')}</li></ol>
+            <Link to="/carnet">{t('nav.carnet')}</Link>
+          </section>}
+
           {result && (
             <div
               ref={resultRef}
@@ -388,6 +403,7 @@ export default function RouePage() {
               {exhibit && (
                 <ExhibitVisual exhibit={exhibit} room={exhibit.room} className="roue-card-img" />
               )}
+              {!exhibit && <MuseumArtwork room={result.room || 'culture'} index={result.year % 12} />}
               <div className="roue-card-body">
                 <h2>{exhibit ? exhibit.name : result.exhibit_id}</h2>
                 <p className="roue-card-meta">

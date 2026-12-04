@@ -8,6 +8,7 @@ import { useT } from '../i18n.js'
 import { idHash, useExhibitAccent } from '../visuals.js'
 import { notebookUrl, sharedIds } from '../notebook.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
+import MuseumArtwork from '../components/MuseumArtwork.jsx'
 import * as carnetStore from '../carnetStore.js'
 
 function ScrapbookCard({ exhibit, date, roomName }) {
@@ -54,6 +55,6 @@ export default function CarnetPage() {
     {objects.status === 'ok' && rooms.status === 'ok' && (saved.length ? <div className="carnet">{saved.map(([id,date]) => {
       const exhibit = objects.data.find((ex) => ex.id === id)
       return <ScrapbookCard key={id} exhibit={exhibit} date={date} roomName={rooms.data.find((r) => r.id === exhibit.room)?.name || exhibit.room} />
-    })}</div> : <div className="carnet-empty"><p className="carnet-empty-title">{t('carnet.emptyTitle')}</p><p>{t('carnet.emptyText')}</p><Link className="btn" to="/salles">{t('carnet.emptyCta')}</Link></div>)}
+    })}</div> : <div className="carnet-empty"><MuseumArtwork /><div><p className="carnet-empty-title">{t('carnet.emptyTitle')}</p><p>{t('carnet.emptyText')}</p><Link className="btn" to="/salles">{t('carnet.emptyCta')}</Link></div></div>)}
   </article>
 }

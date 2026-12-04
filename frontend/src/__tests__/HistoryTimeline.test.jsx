@@ -3,6 +3,7 @@
 // with the nav buttons and falls back to null on failure.
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MemoryRouter } from 'react-router-dom'
 import HistoryTimeline from '../components/HistoryTimeline.jsx'
 import * as language from '../language.js'
 
@@ -52,7 +53,7 @@ afterEach(async () => {
 })
 
 async function show() {
-  const view = render(<HistoryTimeline />)
+  const view = render(<MemoryRouter><HistoryTimeline /></MemoryRouter>)
   await screen.findByRole('heading', { name: /Vingt ans/ })
   return view
 }
@@ -101,13 +102,20 @@ describe('HistoryTimeline', () => {
 
   it('renders nothing when the fetch rejects', async () => {
     vi.stubGlobal('fetch', milestoneFetch({ reject: true }))
-    const { container } = render(<HistoryTimeline />)
+    const { container } = render(<MemoryRouter><HistoryTimeline /></MemoryRouter>)
     await waitFor(() => expect(container.querySelector('.history-section')).toBeNull())
+  })
+
+  it('scrolls without animation when reduced motion is requested', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+    await show()
+    fireEvent.click(screen.getByRole('button', { name: 'Suivants' }))
+    expect(Element.prototype.scrollBy).toHaveBeenCalledWith({ left: 0, behavior: 'auto' })
   })
 
   it('renders nothing when the response is not ok', async () => {
     vi.stubGlobal('fetch', milestoneFetch({ ok: false }))
-    const { container } = render(<HistoryTimeline />)
+    const { container } = render(<MemoryRouter><HistoryTimeline /></MemoryRouter>)
     await waitFor(() => expect(container.querySelector('.history-section')).toBeNull())
   })
 })

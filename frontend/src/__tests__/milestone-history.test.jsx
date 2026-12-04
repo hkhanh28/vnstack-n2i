@@ -15,17 +15,18 @@ it('renders detailed image metadata, source security attributes and verification
   await showPage(load, '/jalon/:id', '/jalon/reprogramming-2006')
   await screen.findByText('Une histoire conservée')
   expect(screen.getByText('Une légende').getAttribute('lang')).toBe('fr')
-  expect(screen.getByRole('link', { name: 'CC BY 2.0' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Crédits' }).getAttribute('href')).toBe('/credits#cell-image')
+  expect(document.querySelector('figcaption').textContent).not.toContain('CC BY')
   expect(screen.getByText('3 décembre 2026')).toBeTruthy()
   expect(screen.getByText('Une image décrite')).toBeTruthy()
   for (const link of document.querySelectorAll('a[target="_blank"]')) expect(link.rel).toBe('noopener noreferrer')
 })
-it('labels projections and displays their editorial note and lost image', async () => {
+it('labels projections and displays their editorial note and original drawing', async () => {
   await showPage(load, '/jalon/:id', '/jalon/rain-gauge-door-2027')
   expect(await screen.findByText('Projection — ce musée imagine')).toBeTruthy()
   expect(screen.getByText(/Fiction prospective/)).toBeTruthy()
-  expect(screen.queryByRole('img')).toBeNull()
-  expect(screen.getByText('Image perdue')).toBeTruthy()
+  expect(screen.getByRole('img', { name: /Illustration dessinée pour une projection de 2027/ })).toBeTruthy()
+  expect(screen.queryByText('Image perdue')).toBeNull()
 })
 it('starts animated content stopped for reduced motion and draws the first frame at original dimensions', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))

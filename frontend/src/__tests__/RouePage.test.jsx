@@ -89,6 +89,9 @@ describe('RouePage', () => {
     expect(screen.getByText('Jetons')).toBeTruthy()
     expect(screen.getByText('Mise')).toBeTruthy()
     expect(screen.getByText('Série')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Une nouvelle rencontre avec le musée' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Six salles à explorer' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /Dessin original d’Eddie/ })).toBeTruthy()
   })
 
   it('sends the spin to /wheel/spin with the stored session id', async () => {

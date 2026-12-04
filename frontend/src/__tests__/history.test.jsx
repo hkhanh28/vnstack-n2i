@@ -18,7 +18,8 @@ it('renders loading, both collections, credits, timeline dots and all cross-link
   await act(async () => release.forEach((resolve) => resolve()))
   expect(await screen.findByRole('heading', { name: 'Quatre facteurs' })).toBeTruthy()
   expect(screen.getByText('Projection — ce musée imagine')).toBeTruthy()
-  expect(screen.getByText('Image perdue')).toBeTruthy()
+  expect(screen.getByRole('img', { name: /Illustration dessinée pour une projection de 2027/ })).toBeTruthy()
+  expect(screen.queryByText('Image perdue')).toBeNull()
   expect(screen.getByText('Image author')).toBeTruthy()
   for (const name of ['Parcours', 'Quiz', 'Glossaire', 'Voix']) expect(screen.getByRole('link', { name, exact: true })).toBeTruthy()
   const strip = screen.getByRole('navigation', { name: /Frise/ }), dots = strip.querySelectorAll('a')
@@ -34,8 +35,9 @@ it('shows a retry after failure and recovers', async () => {
   expect(await screen.findByRole('heading', { name: 'Quatre facteurs' })).toBeTruthy()
 })
 it('switches language without refetching, filters and offers simplified and kids text', async () => {
-  localStorage.setItem('vnstack.register', 'kids')
   await show()
+  const { setRegister } = await import('../registerStore.js')
+  act(() => setRegister('kids'))
   expect((await screen.findAllByText('Une cellule apprend')).length).toBe(2)
   const calls = fetch.mock.calls.length
   const language = await import('../language.js')
