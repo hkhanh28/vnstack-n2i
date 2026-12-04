@@ -2072,3 +2072,31 @@ html.kid-mode .fog-hint { font-size: 1rem; }
   max-width: 62ch;
   color: var(--muted);
 }
+
+/* ------------------------------------------------------------------ */
+/* Expedition map (explorer-map PlanPage)                              */
+/* ------------------------------------------------------------------ */
+
+.plan-page { max-width: 72rem; margin: 0 auto; }
+.plan-head { margin: 1.4rem 0 1.6rem; }
+.plan-head h1 { font-size: clamp(2rem, 4vw, 3rem); margin: .3rem 0; }
+.plan-head p { max-width: 60ch; color: var(--muted); }
+.explorer-map { display: block; width: 100%; height: auto; }
+.isl-kicker { fill: #E9D7AE; font-size: 15px; letter-spacing: .12em; font-family: var(--sans); }
+.isl-name { fill: #F4E8C8; font-size: 21px; font-family: var(--serif); }
+.entry .isl-name { font-size: 17px; letter-spacing: .08em; }
+.compass-n { fill: #6B4E22; font-size: 20px; font-family: var(--serif); }
+.cartouche { fill: #3B2A12; font-size: 26px; letter-spacing: .18em; font-family: var(--serif); }
+.cartouche-sub { fill: #6B4E22; font-size: 15px; letter-spacing: .2em; font-family: var(--sans); }
+.trail { stroke: #6B4E22; stroke-width: 5; fill: none; stroke-dasharray: 10 8; opacity: .5; }
+.trail.is-active { opacity: .9; stroke: #B3321F; }
+.island { cursor: pointer; }
+.island:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+.island .isl-kicker, .island .isl-name { pointer-events: none; }
+.pin { transition: transform 300ms ease; }
+.plan-list { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .6rem; }
+.plan-list a { display: flex; gap: .8rem; align-items: baseline; padding: .6rem .8rem; border: 1px solid var(--hairline); color: var(--text); text-decoration: none; background: var(--surface); }
+.plan-list a:hover { border-color: var(--room-c); }
+.plan-list span { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .85rem; }
+.plan-list strong { color: var(--text); }
+.plan-list em { margin-left: auto; font-style: normal; font-size: .85rem; color: var(--muted); }

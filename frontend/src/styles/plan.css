@@ -1,0 +1,23 @@
+.plan-page { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+.plan-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .3rem 0 .6rem; }
+.plan-head p { color: var(--dust); max-width: 60ch; }
+.explorer-map { width: 100%; height: auto; display: block; margin-top: 2rem; border: 1px solid #5a4322; box-shadow: 0 0 0 6px #1b140a; }
+.explorer-map .trail { fill: none; stroke: #6B4E22; stroke-width: 3.5; stroke-dasharray: 3 11; stroke-linecap: round; opacity: .75; transition: stroke .3s, opacity .3s; }
+.explorer-map .trail.is-active { stroke: #B3321F; opacity: 1; stroke-dasharray: 2 8; animation: march 1.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -20; } }
+.island { cursor: pointer; outline: none; }
+.island image { transition: transform .5s ease; transform-box: fill-box; transform-origin: center; }
+.island:hover image, .island.is-active image { transform: scale(1.08); }
+.island:focus-visible circle:nth-of-type(2) { stroke: #fff; stroke-width: 9; }
+.isl-kicker { font: 600 11px var(--sans); letter-spacing: .14em; fill: #E9D7AE; }
+.isl-name { font: 400 19px var(--serif); fill: #F4E8C8; letter-spacing: .04em; }
+.cartouche { font: 400 26px var(--serif); fill: #3B2A12; letter-spacing: .12em; }
+.cartouche-sub { font: 600 14px var(--sans); fill: #6B4E22; letter-spacing: .3em; }
+.compass-n { font: 700 16px var(--serif); fill: #3B2A12; }
+.pin { transition: transform .55s cubic-bezier(.3, 1.4, .5, 1); pointer-events: none; filter: drop-shadow(0 3px 2px rgba(0,0,0,.4)); }
+.plan-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; }
+.plan-list a { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .6rem; padding: .8rem 1rem; border: 1px solid var(--hairline); border-left: 6px solid var(--room-c); text-decoration: none; color: var(--paper); background: var(--surface); }
+.plan-list a:hover, .plan-list a:focus-visible { background: var(--surface-2); }
+.plan-list span { color: var(--room-c); font-family: var(--serif); } .plan-list em { color: var(--dust); font-style: normal; font-size: .85rem; }
+@media (max-width: 640px) { .isl-name { font-size: 24px; } .isl-kicker { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .pin, .island image { transition: none; } .explorer-map .trail.is-active { animation: none; } }

@@ -37,5 +37,5 @@ it('updates direct hash links even when the browser retains the same history key
   })
   await waitFor(() => expect(pending.length).toBe(1))
   await act(async () => { pending[0]() })
-  expect(screen.getByRole('heading',{name:'Le plan du musée'})).toBeTruthy()
+  expect(screen.getByRole('heading',{name:'Six salles à explorer.'})).toBeTruthy()
 })

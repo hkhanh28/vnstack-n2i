@@ -38,7 +38,7 @@ export default function HomePage() {
     <HistoryTimeline />
     <section className="object-section" id="souvenirs">
       <div className="section-heading"><div><span className="eyebrow">Les archives se réveillent</span><h2>Un objet. Une vie. Une trace.</h2></div><Link to="/salles">Voir toute la collection</Link></div>
-      <p className="section-intro">Approchez-vous. Sous le voile, trente-six souvenirs attendent votre regard.</p>
+      <p className="section-intro">Approchez-vous. Sous le voile, les souvenirs attendent votre regard.</p>
       {errorState && <ErrorState message={errorState.error} onRetry={() => { rooms.retry(); objects.retry() }} />}
       {objects.status === 'loading' && <><img className="loading-object" src={`${import.meta.env.BASE_URL}exhibits/alphabet-de-terre.webp`} alt="Un premier souvenir attend : un alphabet de terre." width="400" height="300" decoding="async" /><Loading /></>}
       {exhibits.length > 0 && <GalleryRow exhibits={exhibits} rooms={roomList} onAccent={setAmbient} />}
