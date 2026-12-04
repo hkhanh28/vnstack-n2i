@@ -1,0 +1,209 @@
+/* =============================================================
+   Thème tricolore — blanc / bleu / rouge.
+   Imported LAST. Inverts the semantic tokens; image-led sections
+   (hero, room covers, room cards, veiled tiles, lightbox, tour,
+   exhibit hero, intro) keep white text on dark navy overlays.
+   Room accent colours (energy, health, space, society, nature,
+   culture) are untouched; accent *text* on white is darkened to
+   meet WCAG AA (>= 4.5:1).
+   ============================================================= */
+
+:root {
+  --fr-blue: #002395;        /* bleu */
+  --fr-navy: #0B1B4A;        /* texte */
+  --fr-red: #ED2939;         /* rouge tricolore (décor) */
+  --fr-red-deep: #D90A1E;    /* rouge texte/bouton — 5.2:1 sur blanc */
+  --fr-white: #FFFFFF;
+  --fr-mist: #EEF2FB;        /* bleu très clair */
+
+  --ink: #FFFFFF;
+  --paper: #0B1B4A;
+  --dust: #4A5675;
+  --ink-raise: #FFFFFF;
+  --ink-raise-2: #EEF2FB;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2FB;
+  --text: #0B1B4A;
+  --muted: #4A5675;          /* 7.3:1 sur blanc — AA */
+  --hairline: rgba(11, 27, 74, .2);
+  --border: var(--hairline);
+  --accent: #002395;
+  --accent-text: #FFFFFF;
+  --link: #002395;
+  --focus: #ED2939;
+  --badge-bg: #EEF2FB;
+  --badge-text: #002395;     /* 11.2:1 — AA */
+  --error-bg: #FDECEE;
+  --error-text: #A1121F;     /* 7.0:1 sur #FDECEE — AA */
+}
+
+body { background: var(--bg); color: var(--text); }
+.deco-fog, .deco-grain { display: none; }
+
+/* --- tricolore stripe under the sticky white header --- */
+.site-header {
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.site-header::after {
+  content: "";
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, var(--fr-blue) 0 33.33%, var(--fr-white) 33.33% 66.66%, var(--fr-red) 66.66% 100%);
+}
+.site-brand, .nav-link { color: var(--fr-navy); }
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--fr-red-deep); }
+
+/* --- navy footer with a red top border --- */
+.site-footer {
+  background: var(--fr-navy);
+  color: var(--fr-white);
+  border-top: 5px solid var(--fr-red);
+}
+.site-footer a, .site-footer .footer-link { color: var(--fr-white); }
+
+/* --- buttons: blue, deep-red on hover/focus (white text >= 4.5:1) --- */
+.btn { background: var(--fr-blue); color: var(--fr-white); border: 2px solid var(--fr-blue); }
+.btn:hover, .btn:focus-visible { background: var(--fr-red-deep); border-color: var(--fr-red-deep); }
+.eyebrow, .history-year { color: var(--fr-red-deep); }
+h1, h2, h3 { color: var(--fr-navy); }
+
+/* =============================================================
+   Image-led sections: navy overlays + white text (AA: >= 16:1)
+   ============================================================= */
+
+/* overlay gradients stay dark (navy), text on them turns white */
+.hero-shade {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 27, 74, 0.35) 0%,
+    rgba(11, 27, 74, 0.5) 45%,
+    var(--fr-navy) 96%
+  );
+}
+.room-cover-shade {
+  background: linear-gradient(to top, rgba(11, 27, 74, 0.9) 0%, rgba(11, 27, 74, 0.3) 60%);
+}
+.room-card-shade {
+  background: linear-gradient(to top, rgba(11, 27, 74, 0.88) 0%, rgba(11, 27, 74, 0.25) 55%);
+}
+.tour-overlay {
+  background: linear-gradient(180deg, rgba(11, 27, 74, 0) 35%, rgba(11, 27, 74, 0.82) 100%);
+}
+.exhibit-overlay {
+  background: linear-gradient(180deg, rgba(11, 27, 74, 0) 40%, rgba(11, 27, 74, 0.78) 100%);
+}
+
+/* white text on the dark photo sections */
+.hero-title, .hero-tagline, .hero-scroll-cue,
+.room-cover h1, .room-cover .lead, .room-cover .back-link,
+.room-card-name, .room-card-count,
+.tour-info h1, .tour-info p, .tour-counter,
+.exhibit-overlay-title,
+.exhibit-overlay .btn { color: var(--fr-white); }
+.room-cover .eyebrow { color: #FFD3D7; }
+.hero-scroll-cue { color: rgba(255, 255, 255, .92); }
+.hero .badge, .room-cover .badge, .tour-info .badge { background: rgba(238, 242, 251, .96); color: var(--fr-navy); }
+
+/* hero search on the photo: keep its own light box */
+.hero-search input {
+  background: var(--fr-white);
+  color: var(--fr-navy);
+  border: 2px solid var(--fr-white);
+}
+.hero-search input::placeholder { color: var(--muted); }
+
+/* =============================================================
+   Veiled tiles: dark navy fog veil, light hint pill (14.8:1)
+   ============================================================= */
+.fog-veil { background: var(--fr-navy); }
+html.kid-mode .fog-veil {
+  background: color-mix(in srgb, var(--fr-navy) 62%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.fog-hint {
+  background: var(--fr-mist);
+  color: var(--fr-navy);
+  border-color: rgba(11, 27, 74, .25);
+}
+
+/* =============================================================
+   Wall labels and memory status on white: navy text, accent
+   text darkened for AA (accents themselves stay untouched)
+   ============================================================= */
+.wall-label, .wall-label * { color: var(--fr-navy); }
+.wall-label .label-top, .wall-label-year, .memory-status { color: var(--muted); }
+.wall-label h3, .wall-label h3 a { color: var(--fr-blue); }
+.status-line { color: var(--muted); }
+.status-restored {
+  color: color-mix(in srgb, var(--ex-c, var(--room-c)) 70%, var(--fr-navy)); /* >= 4.6:1 */
+}
+.meta-card dd a, .room-badge, .carnet-card-room, .exhibit-fragment {
+  color: color-mix(in srgb, var(--ex-c, var(--room-c)) 70%, var(--fr-navy));
+}
+
+/* =============================================================
+   Voice guide: white bar, navy controls (fixes navy-on-navy)
+   ============================================================= */
+.voice-guide {
+  background: var(--fr-white);
+  border-color: rgba(11, 27, 74, .2);
+  border-left-color: var(--room-c, var(--fr-blue));
+}
+.voice-btn {
+  background: var(--fr-white);
+  color: var(--fr-navy);
+  border-color: rgba(11, 27, 74, .3);
+}
+.voice-btn:hover { border-color: var(--fr-red); }
+.voice-toggle.is-on, .voice-btn.is-active {
+  border-color: var(--room-c, var(--fr-blue));
+  background: color-mix(in srgb, var(--room-c, var(--fr-blue)) 14%, var(--fr-white));
+  color: var(--fr-navy);
+}
+.voice-voice { color: var(--fr-navy); }
+.voice-voice select {
+  background: var(--fr-white);
+  color: var(--fr-navy);
+  border-color: rgba(11, 27, 74, .3);
+}
+.voice-status, .voice-guide-unavailable { color: var(--fr-navy); }
+
+/* =============================================================
+   Chat widget on white
+   ============================================================= */
+.chat-toggle {
+  background: var(--fr-blue);
+  color: var(--fr-white);
+  border: 2px solid var(--fr-blue);
+}
+.chat-toggle:hover, .chat-toggle[aria-expanded="true"] { background: var(--fr-red-deep); border-color: var(--fr-red-deep); }
+.chat-panel, .chat-header, .chat-form, .chat-examples { background: var(--fr-white); }
+.chat-example {
+  background: var(--fr-white);
+  color: var(--fr-navy);
+  border-color: rgba(11, 27, 74, .3);
+}
+.chat-example:hover { border-color: var(--fr-red-deep); }
+
+/* =============================================================
+   Cards on white: light surfaces keep navy text
+   ============================================================= */
+.room-card, .tile, .card, .list-item, .carnet, .carnet-card {
+  background: var(--fr-white);
+  border-color: rgba(11, 27, 74, .18);
+  color: var(--fr-navy);
+}
+.carnet-card {
+  background:
+    repeating-linear-gradient(0deg, rgba(11, 27, 74, 0.045) 0 1px, transparent 1px 26px),
+    var(--fr-white);
+}
+.plan-room { color: var(--fr-navy); }
+.plan-room text, .plan-room .plan-label { fill: var(--fr-navy); }
+.plan-veil { fill: var(--fr-navy); }
