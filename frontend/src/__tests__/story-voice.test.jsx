@@ -86,6 +86,28 @@ describe('storyteller mode in VoiceGuide', () => {
     expect(speech.removeEventListener).toHaveBeenCalled()
   })
 
+  it.each(['stop', 'new-script', 'language'])('starts reading again after pausing and %s', (action) => {
+    speech.paused = false
+    speech.pause.mockImplementation(() => { speech.paused = true })
+    speech.resume.mockImplementation(() => { speech.paused = false })
+    const started = []
+    speech.speak.mockImplementation((utterance) => {
+      if (!speech.paused) started.push(utterance.text)
+    })
+    const view = renderVoice()
+    play()
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }))
+    if (action === 'stop') fireEvent.click(screen.getByRole('button', { name: 'Stop' }))
+    if (action === 'new-script') view.rerender(<VoiceGuide mode="storyteller" exhibit={{ audio: 'Another memory. A fresh page.' }} />)
+    if (action === 'language') act(() => setLanguage('en'))
+    expect(speech.paused).toBe(false)
+    expect(speech.speak).toHaveBeenCalledTimes(1)
+    play()
+    expect(started).toHaveLength(2)
+    expect(started[1]).toBe(action === 'new-script' ? 'Another memory.' : 'First sentence.')
+    expect(speech.paused).toBe(false)
+  })
+
   it('switches to the English voice and cancels French speech without autoplay', () => {
     renderVoice()
     play()

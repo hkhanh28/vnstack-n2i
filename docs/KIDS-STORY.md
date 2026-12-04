@@ -39,7 +39,9 @@ The automated checks cover bilingual IDs and lengths, source and room references
 
 Manual browser checks include French/English reading, chapter selection, collecting a souvenir, 390px and 1280px viewports, 20px passage text and parchment reader backgrounds. On the production build, keyboard-triggered English read/pause/resume/stop updated the actual browser speech controls and sentence highlight. Keyboard chapter changes retained focus on the navigation control. The optional mini quiz is outside this version; each chapter keeps its open-ended closing question.
 
-Final local gate: 246 backend tests plus 50 subtests; 299 frontend tests. The full frontend line coverage is above 96%, with 100% line coverage for the story modules. The generated `frontend/coverage/lcov.info` records the detailed metrics and remains ignored by Git.
+The follow-up review added three regression cases for reading again after pause followed by stop, a new chapter or a language change. The [Web Speech specification](https://webaudio.github.io/web-speech-api/#speechsynthesis-methods) states that canceling speech leaves the engine's paused state unchanged. Storyteller cleanup now resumes the empty queue after canceling, allowing the next explicit reading to start without autoplaying another utterance.
+
+Final local gate: 246 backend tests plus 50 subtests; 302 frontend tests. The full frontend line coverage is above 96%, with 100% line coverage for the story modules. The generated `frontend/coverage/lcov.info` records the detailed metrics and remains ignored by Git.
 
 ## Git milestones
 
