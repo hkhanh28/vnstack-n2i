@@ -15,7 +15,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -150,12 +149,21 @@ def parse_curator_json(text: str) -> dict[str, Any] | None:
     if not text or not text.strip():
         return None
     candidate = text.strip()
-    # Non-greedy `.*?` over dot-all allows super-linear backtracking on
-    # adversarial input; a backtick-excluding class is strictly linear. JSON
-    # envelopes never contain a literal backtick, so behaviour is unchanged.
-    fence = re.search(r"```(?:json)?\s*([^`]*)```", candidate)
-    if fence:
-        candidate = fence.group(1).strip()
+    # Unwrap a ```json ...``` (or bare ``` ...```) code fence by plain string
+    # find/slice — no regex, so no catastrophic backtracking on adversarial
+    # input. JSON envelopes never contain a literal backtick, so behaviour is
+    # unchanged; an unterminated fence leaves the candidate as-is.
+    fence_marker = "```"
+    open_fence = candidate.find(fence_marker)
+    if open_fence != -1:
+        body_start = open_fence + len(fence_marker)
+        rest = candidate[body_start:]
+        if rest.startswith("json"):
+            body_start += len("json")
+        close_marker = "```"
+        close_fence = candidate.find(close_marker, body_start)
+        if close_fence != -1:
+            candidate = candidate[body_start:close_fence].strip()
     try:
         data = json.loads(candidate)
     except json.JSONDecodeError:

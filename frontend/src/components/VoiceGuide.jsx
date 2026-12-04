@@ -8,6 +8,9 @@ import * as registerStore from '../registerStore.js'
 
 const SPEEDS = [0.8, 1, 1.2]
 const KID_SPEED = 0.9
+// Compare speeds with a small tolerance: these are binary floats (0.8, 0.9, 1.2)
+// and `===` is unreliable (e.g. 0.1+0.7 !== 0.8).
+const sameSpeed = (a, b) => Math.abs(a - b) < 0.01
 
 function sentencesOf(text) {
   return String(text || '')
@@ -37,7 +40,7 @@ export default function VoiceGuide({ exhibit }) {
 
   // Default reading speed depends on the register (0.9x in child mode).
   useEffect(() => {
-    setSpeed((prev) => (register === 'kids' ? KID_SPEED : prev === KID_SPEED ? 1 : prev))
+    setSpeed((prev) => (register === 'kids' ? KID_SPEED : sameSpeed(prev, KID_SPEED) ? 1 : prev))
   }, [register])
 
   // Discover French voices (getVoices() is often empty at first load).
@@ -201,8 +204,8 @@ export default function VoiceGuide({ exhibit }) {
             <button
               key={s}
               type="button"
-              className={`voice-btn voice-speed${speed === s ? ' is-active' : ''}`}
-              aria-pressed={speed === s}
+              className={`voice-btn voice-speed${sameSpeed(speed, s) ? ' is-active' : ''}`}
+              aria-pressed={sameSpeed(speed, s)}
               onClick={() => changeSpeed(s)}
             >
               {s}×

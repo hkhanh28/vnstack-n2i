@@ -135,7 +135,7 @@ export default function PlanPage() {
 
     {/* Accessible floor plan: keyboard repère, room buttons, footprints, panel */}
     <div className="floor-layout">
-      <div className="floor-surface" ref={plan} tabIndex={0} role="group" aria-label="Plan, flèches pour déplacer votre repère entre les salles"
+      <div className="floor-surface" ref={plan} role="group" aria-label="Plan, flèches pour déplacer votre repère entre les salles"
         onKeyDown={(event) => { if (event.key.startsWith('Arrow')) { event.preventDefault(); const next = NEIGHBOURS[current][event.key]; if (next) go(next) } }}
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect()

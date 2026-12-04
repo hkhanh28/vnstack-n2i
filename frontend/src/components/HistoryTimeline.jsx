@@ -34,7 +34,7 @@ export default function HistoryTimeline() {
     <p className="section-intro">{en
       ? 'Real discoveries, real photographs, each one sourced. Behind them, the museum keeps inventing what comes next.'
       : 'De vraies découvertes, de vraies photographies, chacune sourcée. Derrière elles, le musée imagine la suite.'}</p>
-    <ol className="history-track" ref={track} tabIndex={0} aria-label={en ? 'Timeline of real milestones' : 'Frise des jalons réels'}>
+    <ol className="history-track" ref={track} aria-label={en ? 'Timeline of real milestones' : 'Frise des jalons réels'}>
       {items.map((m) => <li key={m.id} className="history-card">
         <figure>
           <img src={m.image.url} alt={en ? m.image.alt_en : m.image.alt} loading="lazy" decoding="async" width="480" height="320"

@@ -42,7 +42,7 @@ export default function ChatWidget() {
     chatStore.clearPending()
     if (question) {
       setOpen(true)
-      sendRef.current(question)
+      void sendRef.current(question)
     }
   }, [asked])
 
@@ -94,7 +94,9 @@ export default function ChatWidget() {
 
   function handleSubmit(event) {
     event.preventDefault()
-    send(input)
+    // send() is async but never rejects (all failures are caught internally
+    // and turned into an in-chat error message); mark it as fire-and-forget.
+    void send(input)
   }
 
   return (
@@ -176,7 +178,7 @@ export default function ChatWidget() {
           <div className="chat-examples" aria-label="Questions d’exemple">
             <span className="chat-examples-label">Essayez :</span>
             {EXAMPLES.map((q) => (
-              <button key={q} type="button" className="chat-example" onClick={() => send(q)}>
+              <button key={q} type="button" className="chat-example" onClick={() => void send(q)}>
                 {q}
               </button>
             ))}

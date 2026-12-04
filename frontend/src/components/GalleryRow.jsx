@@ -24,7 +24,7 @@ export default function GalleryRow({ exhibits, rooms = [], corridor = false, onA
       <button type="button" onClick={() => step(-1)} aria-label="Objets précédents">Précédents</button>
       <button type="button" onClick={() => step(1)} aria-label="Objets suivants">Suivants</button>
     </div></div>
-    <div className="gallery-row" ref={row} tabIndex={0} role="region" aria-label="Galerie d’objets, flèches gauche et droite pour parcourir"
+    <div className="gallery-row" ref={row} role="region" aria-label="Galerie d’objets, flèches gauche et droite pour parcourir"
       onKeyDown={(e) => { if (['ArrowRight', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) } }}
       onScroll={(e) => e.currentTarget.style.setProperty('--depth', `${-e.currentTarget.scrollLeft * .12}px`)}
       onPointerDown={(e) => { if (e.pointerType === 'mouse' && !e.target.closest('button')) drag.current = { x: e.clientX, left: row.current.scrollLeft, moved: false } }}

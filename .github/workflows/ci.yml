@@ -18,9 +18,11 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: backend/requirements.txt
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/deps-lock.txt
       - name: Install dependencies
-        run: "pip install --only-binary=:all: -r requirements.txt"
+        run: "pip install --require-hashes --only-binary=:all: -r deps-lock.txt"
       - name: Run tests with coverage
         run: pytest -q --cov-report=xml:coverage.xml --cov=store --cov=search --cov=recommend --cov=timeline --cov=exports --cov=glossary --cov=i18n --cov=memoire --cov=quiz_logic --cov=wheel_logic --cov=curl_text --cov=main --cov=ai_client --cov=mcp_server --cov-report=term
       - name: Upload coverage to SonarCloud

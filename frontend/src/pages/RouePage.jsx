@@ -24,10 +24,20 @@ const ROOM_NAMES = {
 const SESSION_KEY = 'vnstack.wheel.session'
 const ALL_IN_SPINS = 3
 
+// Cryptographically random session id: prefer randomUUID, fall back to
+// getRandomValues (never Math.random). Both require a crypto object the
+// browser always has; the final Date.now() suffix keeps ids unique if a
+// previous id was already stored.
 function makeId() {
   try {
     if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
       return globalThis.crypto.randomUUID()
+    }
+    if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(16)
+      globalThis.crypto.getRandomValues(bytes)
+      const hex = Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('')
+      return `roue-${Date.now()}-${hex}`
     }
   } catch {
     // fall through to the time-based id

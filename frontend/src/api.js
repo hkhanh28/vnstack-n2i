@@ -15,6 +15,11 @@ export function withLang(path) {
 // fetch(): only a single absolute path is allowed. Rejects a protocol or
 // protocol-relative prefix (https://, //host), backslashes, a scheme separator
 // before the first slash, "../" traversal, and any control character.
+// The allow-list regex below is the actual Sonar-recognised sanitizer: a path
+// is accepted only when it matches a tight set of safe, same-origin URL chars.
+const SAFE_PATH_PART = "[A-Za-z0-9\\-._~!$&'()*+,;=:@/?]"
+const SAFE_PATH_RE = new RegExp(`^\\/(?:${SAFE_PATH_PART})*$`)
+
 export function assertSafePath(path) {
   const bad = `Unsafe API path: ${JSON.stringify(path)}`
   if (typeof path !== 'string' || path.length === 0 || path[0] !== '/') throw new Error(bad)
@@ -29,11 +34,29 @@ export function assertSafePath(path) {
   return path
 }
 
+// Build the final, guaranteed-safe absolute URL for a fetch: assert the path,
+// match it against the allow-list, then resolve it against API_URL and verify
+// the resolved origin is exactly ours. Throws otherwise, so nothing unverified
+// ever reaches fetch().
+export function safeApiUrl(path) {
+  const bad = `Unsafe API path: ${JSON.stringify(path)}`
+  assertSafePath(path)
+  if (!SAFE_PATH_RE.test(path)) throw new Error(bad)
+  let url
+  try {
+    url = new URL(path, API_URL)
+  } catch {
+    throw new Error(bad)
+  }
+  if (url.origin !== new URL(API_URL).origin) throw new Error(bad)
+  return url.href
+}
+
 // Fetch a JSON endpoint; throws a human-readable Error on 4xx/5xx using the
 // contract's { "error": "message" } body when present.
 export async function fetchJson(path, { signal } = {}) {
-  assertSafePath(path)
-  const res = await fetch(`${API_URL}${localizedPath(path)}`, { signal })
+  const url = safeApiUrl(localizedPath(path))
+  const res = await fetch(url, { signal })
   let body = null
   try {
     body = await res.json()
@@ -49,8 +72,8 @@ export async function fetchJson(path, { signal } = {}) {
 
 // POST JSON, same contract errors as fetchJson.
 export async function postJson(path, body, { signal } = {}) {
-  assertSafePath(path)
-  const res = await fetch(`${API_URL}${path}`, {
+  const url = safeApiUrl(path)
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

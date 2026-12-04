@@ -319,6 +319,27 @@ def test_parse_curator_json_edge_cases():
     assert ai_client.parse_curator_json(weird)["confidence"] == "medium"
 
 
+def test_parse_curator_json_no_regex_backtracking():
+    """A huge adversarial-looking candidate must return quickly, not hang.
+
+    The fence unwrapping is plain string find/slice (no regex) so a long
+    sequence of backticks / json markers can never trigger super-linear
+    backtracking.
+    """
+    import time
+
+    start = time.monotonic()
+    # A long run with many backticks but no valid fenced JSON envelope.
+    payload = ("```json " * 20_000) + "{{" + ("```" * 5_000)
+    result = ai_client.parse_curator_json(payload)
+    elapsed = time.monotonic() - start
+    assert elapsed < 2.0
+    assert result is None or result["answer"]
+    # Bare fence (no label) inside a JSON body must still recover the object.
+    bare = "```\n" + VALID_JSON + "\n```"
+    assert ai_client.parse_curator_json(bare) is not None
+
+
 # --------------------------------------------------------------------------- #
 # Task A: env-tunable caps + AI status endpoint
 # --------------------------------------------------------------------------- #

@@ -35,7 +35,9 @@ function AnimatedImage({ image }) {
       } catch { if (alive) setFrame('error') }
       finally { clearTimeout(timeout) }
     }
-    draw()
+    // Async fetch + decode is intentionally fire-and-forget; every branch is
+    // guarded by try/catch and the state only updates while the effect is alive.
+    draw().catch(() => { if (alive) setFrame('error') })
     return () => { alive = false; controller.abort(); clearTimeout(timeout) }
   }, [image.url])
   return <>
