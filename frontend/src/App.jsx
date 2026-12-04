@@ -15,6 +15,7 @@ import PlanPage from './pages/PlanPage.jsx'
 import HistoryPage from './pages/HistoryPage.jsx'
 import MilestonePage from './pages/MilestonePage.jsx'
 import ChapterPage from './pages/ChapterPage.jsx'
+import ToursPage from './pages/ToursPage.jsx'
 import { useReducedMotion } from './visuals.js'
 
 // --------------------------------------------------------------------------- //
@@ -113,6 +114,7 @@ function RouteStage() {
           <Route path="/histoire" element={<HistoryPage />} />
           <Route path="/jalon/:id" element={<MilestonePage />} />
           <Route path="/chapitre/:id" element={<ChapterPage />} />
+          <Route path="/parcours" element={<ToursPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

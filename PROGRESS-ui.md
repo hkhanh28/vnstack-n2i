@@ -6,7 +6,7 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 - DONE HistoryPage `/histoire` — 3 page tests pass (20 frontend total).
 - DONE MilestonePage `/jalon/:id` — 9 page tests pass (29 frontend total).
 - DONE ChapterPage `/chapitre/:id` — 6 page tests pass (35 frontend total).
-- TODO ToursPage `/parcours`
+- DONE ToursPage `/parcours` — 5 page tests pass (40 frontend total).
 - TODO QuizPage `/quiz`
 - TODO GlossaryPage `/glossaire`
 - TODO VoicesPage `/voix`
@@ -36,3 +36,8 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 
 - 35/35 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
 - Illustrated steps link to their milestones. Editorial quote is explicitly attributed. Sticky step progress follows reading and previous/next controls; focus moves to the selected step. Chapter links preserve HashRouter routing.
+
+## Validation — ToursPage
+
+- 40/40 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
+- Tours show ordering rationale and numbered stops. The player displays one stop at a time, announces its number, supports previous/next/finish/exit, and returns focus to the start button. Projections retain their label in both views.
