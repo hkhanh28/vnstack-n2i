@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-12-03T23:46:54.056915+00:00",
+  "checked_urls": 193,
+  "resolved_urls": 180,
+  "unresolved_urls": [
+    {
+      "url": "https://archive.ipcc.ch/publications_and_data/ar4/syr/en/spms1.html",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/spmsspm-direct-observations.html",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.gao.gov/products/gao-10-848",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf",
+      "http_status": null,
+      "detail": "The read operation timed out"
+    },
+    {
+      "url": "https://www.jpl.nasa.gov/images/pia24521-perseverances-mastcam-z-video-of-ingenuitys-first-full-flight/",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.jpl.nasa.gov/missions/juno/",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.jpl.nasa.gov/missions/mars-science-laboratory-curiosity-rover-msl/",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.jpl.nasa.gov/news/nasas-comet-tale-draws-to-a-successful-close-in-utah-desert/",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-launches-to-jupiter/",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2031054",
+      "http_status": 403,
+      "detail": "Forbidden"
+    },
+    {
+      "url": "https://www.nih.gov/about-nih/nih-almanac/chronology-events",
+      "http_status": 403,
+      "detail": "Forbidden"
+    }
+  ],
+  "method": "Requêtes GET directes ; une réponse bloquée ne prouve pas une URL supprimée.",
+  "historical_review": "Les sources historiques ont aussi été consultées par recherche et lecture Web, indépendamment de ce contrôle réseau.",
+  "image_review": "Chaque illustration a été regardée ; auteur, licence et page source sont conservés dans images.json.",
+  "image_url_failures": []
+}

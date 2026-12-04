@@ -1,0 +1,217 @@
+[
+  {
+    "id": "q01",
+    "question": "Vrai ou faux : L'expérience de reprogrammation de 2006 porte directement sur des patients humains.",
+    "answer": false,
+    "explanation": "Elle porte sur des cellules de souris. Les cellules humaines et les usages cliniques appartiennent à d'autres étapes.",
+    "exhibit_id": "reprogramming-2006",
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
+      "https://www.jst.go.jp/EN/achievements/research/shinya_yamanaka2016.html"
+    ]
+  },
+  {
+    "id": "q02",
+    "question": "Vrai ou faux : Une molécule guide aide Cas9 à atteindre une séquence choisie.",
+    "answer": true,
+    "explanation": "Le guide contribue au ciblage de l'enzyme. Atteindre une cible ne garantit pas à lui seul une réparation réussie.",
+    "exhibit_id": "crispr-2012",
+    "sources": [
+      "https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf"
+    ]
+  },
+  {
+    "id": "q03",
+    "question": "Vrai ou faux : Les équipes annoncent le boson après avoir photographié une particule immobile.",
+    "answer": false,
+    "explanation": "Les expériences analysent notamment les produits de désintégration et leur répartition. Elles ne présentent pas un portrait ordinaire du boson.",
+    "exhibit_id": "higgs-2012",
+    "sources": [
+      "https://cms.cern/news/observation-new-particle-mass-125-gev",
+      "https://atlas.cern/updates/press-statement/latest-results-atlas-higgs-search"
+    ]
+  },
+  {
+    "id": "q04",
+    "question": "Vrai ou faux : Le signal annoncé en février 2016 avait été enregistré en septembre 2015.",
+    "answer": true,
+    "explanation": "La mesure et la publication ont des dates différentes. L'intervalle comprend les analyses nécessaires à l'annonce.",
+    "exhibit_id": "ligo-announcement-2016",
+    "sources": [
+      "https://www.ligo.caltech.edu/page/press-release-gw150914",
+      "https://www.ligo.caltech.edu/system/media_files/binaries/306/original/ligo-press-kit.pdf"
+    ]
+  },
+  {
+    "id": "q05",
+    "question": "Vrai ou faux : L'anneau orange de M87 est une photographie prise par une caméra de couleurs ordinaires.",
+    "answer": false,
+    "explanation": "L'image est reconstruite à partir de mesures radio de plusieurs télescopes. Les couleurs servent à présenter ces mesures.",
+    "exhibit_id": "black-hole-image-2019",
+    "sources": [
+      "https://www.eso.org/public/images/eso1907a/",
+      "https://www.hq.eso.org/public/news/eso1907/"
+    ]
+  },
+  {
+    "id": "q06",
+    "question": "Vrai ou faux : La baisse de 82 % signifie que toutes les factures domestiques diminuent autant.",
+    "answer": false,
+    "explanation": "Le chiffre concerne le coût actualisé de production de grandes installations solaires entre 2010 et 2019. Il ne décrit pas chaque facture.",
+    "exhibit_id": "solar-cost-2019",
+    "sources": [
+      "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
+    ]
+  },
+  {
+    "id": "q07",
+    "question": "Vrai ou faux : Le coût d'une séquence brouillon comprend automatiquement toute l'interprétation médicale.",
+    "answer": false,
+    "explanation": "Le périmètre du coût de séquençage ne couvre pas tout le parcours clinique. Lire une séquence et l'interpréter restent différents.",
+    "exhibit_id": "genome-cost-2015",
+    "sources": [
+      "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost",
+      "https://www.genome.gov/Pages/About/NACHGR/February2016AgendaDocuments/Director%27s_Report_February_2016.pdf"
+    ]
+  },
+  {
+    "id": "q08",
+    "question": "Vrai ou faux : Le bilan de fusion de décembre 2022 démontre une centrale fournissant déjà de l'électricité au réseau.",
+    "answer": false,
+    "explanation": "Le gain concerne la cible par rapport à l'énergie laser reçue. Le fonctionnement de toute l'installation demande un autre bilan.",
+    "exhibit_id": "fusion-ignition-2022",
+    "sources": [
+      "https://annual.llnl.gov/fy-2022/national-ignition-facility-2022",
+      "https://lmf.llnl.gov/news/look-back-first-inertial-confinement-fusion-experiment-1974"
+    ]
+  },
+  {
+    "id": "q09",
+    "question": "Vrai ou faux : L'Organisation mondiale de la santé qualifie la COVID-19 de pandémie le 11 mars 2020.",
+    "answer": true,
+    "explanation": "Cette date correspond à la qualification de pandémie. L'urgence internationale avait été déclarée auparavant, le 30 janvier.",
+    "exhibit_id": "pandemic-2020",
+    "sources": [
+      "https://www.who.int/europe/emergencies/situations/COVID-19",
+      "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen"
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "Vrai ou faux : Un vaccin à acide ribonucléique messager apporte nécessairement un coronavirus entier capable de se multiplier.",
+    "answer": false,
+    "explanation": "Il apporte une instruction pour produire une protéine virale. Ce principe ne consiste pas à injecter un coronavirus entier capable de se multiplier.",
+    "exhibit_id": "mrna-vaccines-2020",
+    "sources": [
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
+      "https://www.cdc.gov/mmwr/volumes/69/wr/mm695152e1.htm"
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "Vrai ou faux : Une structure calculée par AlphaFold devient automatiquement une mesure expérimentale.",
+    "answer": false,
+    "explanation": "Une prédiction conserve son statut de prédiction. Elle doit être évaluée et accompagnée d'informations de confiance.",
+    "exhibit_id": "alphafold-2020",
+    "sources": [
+      "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
+      "https://deepmind.google/blog/enabling-high-accuracy-protein-structure-prediction-at-the-proteome-scale/"
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "Vrai ou faux : Webb observe principalement la lumière infrarouge.",
+    "answer": true,
+    "explanation": "Ses instruments reçoivent notamment une lumière invisible directement à nos yeux. Les images visibles reposent sur une représentation des données.",
+    "exhibit_id": "webb-images-2022",
+    "sources": [
+      "https://www.nasa.gov/news-release/nasa-reveals-webb-telescopes-first-images-of-unseen-universe/",
+      "https://science.nasa.gov/mission/webb/webb-mission-timeline/"
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "Vrai ou faux : La récupération de décembre 2015 signifie que toute la fusée revient au même endroit.",
+    "answer": false,
+    "explanation": "L'objet récupéré est le premier étage. L'autre partie poursuit la mission ; le cartel doit nommer précisément ce qui revient.",
+    "exhibit_id": "falcon-landing-2015",
+    "sources": [
+      "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/"
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "Vrai ou faux : Un étage Falcon 9 déjà utilisé participe au lancement de SES-10 en mars 2017.",
+    "answer": true,
+    "explanation": "Ce second vol distingue la réutilisation effective de la simple récupération d'un étage au sol.",
+    "exhibit_id": "booster-reflight-2017",
+    "sources": [
+      "https://www.nasa.gov/wp-content/uploads/2023/01/FY-2017-Pres-Report_TAGGED.pdf"
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "Vrai ou faux : Stardust rapporte des particules recueillies près d'une comète.",
+    "answer": true,
+    "explanation": "Le prélèvement provient notamment de la comète Wild 2. Sa capsule atteint la Terre en janvier 2006.",
+    "exhibit_id": "stardust-2006",
+    "sources": [
+      "https://science.nasa.gov/mission/stardust/",
+      "https://www.jpl.nasa.gov/news/nasas-comet-tale-draws-to-a-successful-close-in-utah-desert/"
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "Vrai ou faux : Le premier vol d'Ingenuity en avril 2021 dure environ trente-neuf secondes.",
+    "answer": true,
+    "explanation": "La NASA rapporte un vol total de 39,1 secondes. Il comprend décollage, vol stationnaire et retour au sol.",
+    "exhibit_id": "ingenuity-2021",
+    "sources": [
+      "https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+      "https://www.jpl.nasa.gov/images/pia24521-perseverances-mastcam-z-video-of-ingenuitys-first-full-flight/"
+    ]
+  },
+  {
+    "id": "q17",
+    "question": "Vrai ou faux : DART répond à une collision imminente de Dimorphos avec la Terre.",
+    "answer": false,
+    "explanation": "La mission réalise un essai planifié de déviation. Elle mesure un changement de mouvement sans répondre à cette menace imminente.",
+    "exhibit_id": "dart-2022",
+    "sources": [
+      "https://www.nasa.gov/science-research/planetary-science/from-impact-to-innovation-a-year-of-science-and-triumph-for-historic-dart-mission/",
+      "https://ntrs.nasa.gov/citations/20230000707"
+    ]
+  },
+  {
+    "id": "q18",
+    "question": "Vrai ou faux : Le taux de 56 % de Pew en 2013 décrit tous les habitants du monde.",
+    "answer": false,
+    "explanation": "Il concerne les adultes américains de l'enquête. La population et le pays doivent rester attachés au pourcentage.",
+    "exhibit_id": "smartphone-majority-2013",
+    "sources": [
+      "https://www.pewresearch.org/internet/2013/06/05/smartphone-ownership-2013/",
+      "https://www.pewresearch.org/internet/2013/08/27/broadband-and-smartphone-adoption-demographics/"
+    ]
+  },
+  {
+    "id": "q19",
+    "question": "Vrai ou faux : Une autorisation britannique rend automatiquement un traitement disponible dans tous les pays.",
+    "answer": false,
+    "explanation": "Une décision concerne un cadre et une indication précis. L'accès dans d'autres pays demande d'autres décisions et une organisation des soins.",
+    "exhibit_id": "casgevy-2023",
+    "sources": [
+      "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
+    ]
+  },
+  {
+    "id": "q20",
+    "question": "Vrai ou faux : Une recommandation vaccinale et l'intégration dans les services de routine sont deux étapes distinctes.",
+    "answer": true,
+    "explanation": "La recommandation de 2021 précède notamment le déploiement camerounais de 2024. Stockage, formation et rendez-vous font partie de cette seconde étape.",
+    "exhibit_id": "malaria-rollout-2024",
+    "sources": [
+      "https://afro.who.int/countries/cameroon/news/cameroon-kicks-malaria-vaccine-rollout",
+      "https://www.who.int/news/item/06-10-2021-who-recommends-groundbreaking-malaria-vaccine-for-children-at-risk"
+    ]
+  }
+]

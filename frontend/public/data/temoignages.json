@@ -1,0 +1,98 @@
+[
+  {
+    "id": "repair-worker",
+    "persona": "Une réparatrice",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je pose les pièces sur le tissu pour qu'aucune ne roule sous la table. Le carnet indique ce qui a déjà été changé. Je commence par le lire. Une trace de réparation peut éviter de refaire le même essai, mais elle ne me dispense pas de regarder l'objet.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "data-reader",
+    "persona": "Un lecteur de données",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je croyais que les couleurs du ciel étaient celles d'une photographie. La légende parle de mesures radio. Je reviens alors vers l'anneau orange. Il n'a pas changé, mais ce que je peux en dire a changé avec la ligne de texte placée dessous.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "night-carer",
+    "persona": "Une soignante de fiction",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je garde un stylo dans la poche et je note avant d'oublier. Le récit du musée tient dans quelques dates. Mon carnet imaginaire contiendrait aussi des attentes et des gestes répétés. Je ne voudrais pas qu'un flacon parle à la place de toutes les personnes qui l'entourent.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "young-visitor",
+    "persona": "Une enfant en visite",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je compte les personnes au pied de la fusée. Sans elles, je ne savais pas si le cylindre était haut comme une porte ou comme un immeuble. Maintenant je cherche les personnes dans les autres images. Parfois il n'y en a pas, alors je lis les dimensions.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "archive-worker",
+    "persona": "Une personne chargée des archives",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je conserve aussi l'ancienne légende, celle qui a été corrigée. La supprimer rendrait le dossier plus propre, mais cacherait le chemin de la correction. Je préfère qu'on puisse voir quelle preuve nous a fait changer une attribution. Une archive peut garder ses hésitations sans les transformer en faits.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "garden-reader",
+    "persona": "Un jardinier",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je regarde le réservoir après la pluie. La mesure concerne ce coin de cour. De l'autre côté du mur, le sol reste différent. Mon carnet commence par le lieu et la date ; le chiffre vient ensuite. Je ne voudrais pas que mon petit relevé devienne la météo de toute la ville.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "accessible-visitor",
+    "persona": "Une visiteuse qui écoute",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "J'écoute la description du miroir avant son histoire. J'ai besoin de savoir où se trouve la personne et ce qui l'entoure. Les mots ne remplacent pas mes yeux ; ils me donnent des repères pour suivre la même visite. Je peux ensuite choisir d'écouter le récit ou de passer à l'objet suivant.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "lab-worker",
+    "persona": "Un technicien de laboratoire",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "J'aligne les récipients et je vérifie leurs étiquettes. Deux contenants identiques peuvent avoir des histoires différentes. Ce qui compte dans mon travail imaginaire n'est pas leur ressemblance sur la photographie. C'est de pouvoir relier chacun à son dossier sans demander à ma mémoire de deviner.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "translator",
+    "persona": "Une traductrice",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je relis le mot compatible dans l'annonce scientifique. Il serait facile de l'enlever pour faire une phrase plus courte. Je le garde. Il indique ce qui restait à vérifier. Mon travail ne consiste pas seulement à changer de langue, mais à conserver la place exacte du doute.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "student-reader",
+    "persona": "Un étudiant",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je pensais qu'un résultat arrivait le jour de son annonce. La frise montre une mesure en septembre et une publication en février. Je dessine une ligne entre les deux. Elle me rappelle qu'une donnée enregistrée doit encore être examinée avant de soutenir un récit public.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "community-worker",
+    "persona": "Une personne qui organise un lieu frais",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "J'ouvre la salle et je vérifie les sièges disponibles. Dans ce récit inventé, l'objet utile serait peut-être la clé, plutôt que le bâtiment. Une pièce commune ne reste pas commune toute seule. Il faut des horaires, quelqu'un pour l'entretien et une manière de savoir à qui demander de l'aide.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  },
+  {
+    "id": "future-curator",
+    "persona": "Une conservatrice du futur imaginé",
+    "label": "Texte de fiction écrit pour le musée",
+    "fictional": true,
+    "text": "Je trouve un emplacement vide à côté d'un titre au conditionnel. Je pourrais remplir ce vide avec une image séduisante. Je préfère laisser la place telle quelle. Le visiteur saurait alors que cette vitrine propose un avenir possible, sans prétendre en posséder déjà la preuve.",
+    "attribution": "Voix littéraire composée pour VNStack ; aucune personne réelle citée."
+  }
+]
