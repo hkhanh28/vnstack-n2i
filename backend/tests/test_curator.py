@@ -388,7 +388,7 @@ def test_transport_success_and_parsing():
     async def handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode())
         assert payload["model"] == "deepseek/deepseek-v4-flash-0731"
-        assert payload["max_tokens"] == ai_client.MAX_TOKENS  # env-tunable, default 400
+        assert payload["max_tokens"] == ai_client.MAX_TOKENS  # env-tunable, default 1200
         assert payload["temperature"] == 0.3
         return _ok_choice(VALID_JSON)
 
