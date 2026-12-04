@@ -12,6 +12,7 @@ import ExhibitPage from './pages/ExhibitPage.jsx'
 import TourPage from './pages/TourPage.jsx'
 import CarnetPage from './pages/CarnetPage.jsx'
 import PlanPage from './pages/PlanPage.jsx'
+import HistoryPage from './pages/HistoryPage.jsx'
 import { useReducedMotion } from './visuals.js'
 
 // --------------------------------------------------------------------------- //
@@ -46,6 +47,7 @@ export default function App() {
             <Link to="/tour" className="nav-link">Visite guidée</Link>
             <Link to="/?section=frise" className="nav-link">Frise</Link>
             <Link to="/plan" className="nav-link">Le plan</Link>
+            <Link to="/histoire" className="nav-link">Histoire</Link>
             <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
             <Link to="/salles" className="nav-link">Vue liste</Link>
             <Link to="/carnet" className="nav-link">Mon carnet</Link>
@@ -106,6 +108,7 @@ function RouteStage() {
           <Route path="/tour" element={<TourPage />} />
           <Route path="/carnet" element={<CarnetPage />} />
           <Route path="/plan" element={<PlanPage />} />
+          <Route path="/histoire" element={<HistoryPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
