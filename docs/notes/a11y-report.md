@@ -17,7 +17,7 @@ Il utilise la préférence de réduction des mouvements.
 | Examiner le focus après activation | L'élément actif est `BODY`. | Le visiteur n'arrive pas sur la zone principale. |
 
 Le défaut est confirmé dans ce test. Il correspond à `href="#main"` sous un routeur utilisant déjà le fragment d'URL.
-Le lien se trouve dans [App.jsx](frontend/src/App.jsx#L19). La zone `main` ne reçoit pas de gestion de focus associée.
+Le lien se trouve dans [App.jsx](../../frontend/src/App.jsx#L19). La zone `main` ne reçoit pas de gestion de focus associée.
 Une correction devra déplacer le focus sans changer la route. Elle devra ensuite être vérifiée depuis plusieurs pages.
 Le code n'est pas modifié dans cette livraison, dont le périmètre exclut `frontend/src/`.
 
