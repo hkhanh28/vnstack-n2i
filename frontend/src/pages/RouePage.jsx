@@ -91,21 +91,17 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function SlotReel({ year, spinCount }) {
   const digits = String(year)
-  const staticLeading = digits[0] // years are 2006–2046: the "2" never changes
+  const staticLeading = digits[0] // years are 2006-2046: the "2" never changes
   const rolling = digits.slice(1).split('') // hundreds, tens, units
   return (
     <span className="slot-reel" aria-hidden="true">
       <span className="slot-digit slot-static">{staticLeading}</span>
       {rolling.map((digit, col) => (
+        // Keying on the spin restarts the drop animation on every spin. The
+        // digit is rendered directly rather than offset inside a strip of
+        // cells, which used to park each column between two digits.
         <span className="slot-column" key={`${spinCount}-${col}`}>
-          <span
-            className="slot-strip"
-            style={{ '--d': Number(digit), animationDelay: `${col * 130}ms` }}
-          >
-            {'01234567890123456789'.split('').map((d, i) => (
-              <span key={i} className="slot-cell">{d}</span>
-            ))}
-          </span>
+          <span className="slot-cell" style={{ animationDelay: `${col * 130}ms` }}>{digit}</span>
         </span>
       ))}
     </span>

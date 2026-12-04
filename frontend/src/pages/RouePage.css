@@ -227,27 +227,20 @@
   width: 0.68em;
 }
 
-.slot-strip {
-  display: flex;
-  flex-direction: column;
-  transform: translateY(var(--stop, 0em));
-}
-
 .slot-cell {
   display: block;
   height: 1em;
   line-height: 1em;
   text-align: center;
   font-variant-numeric: tabular-nums;
-}
-
-.slot-strip {
   animation: slot-roll 1.35s cubic-bezier(0.17, 0.67, 0.12, 0.99) both;
 }
 
 @keyframes slot-roll {
-  from { transform: translateY(-9em); }
-  to { transform: translateY(var(--stop, 0em)); }
+  from { transform: translateY(-1em); }
+  to { transform: translateY(0); }
+}
+  to { transform: translateY(-10em); }
 }
 
 /* ---------------------------------------------------------------- */
@@ -325,7 +318,7 @@
   .wheel-disc {
     transition: none !important;
   }
-  .slot-strip {
+  .slot-cell {
     animation: none;
   }
   .jackpot-banner {

@@ -874,12 +874,15 @@ main.container {
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
-  /* images fade from 0 / scale 1.03 when they finish loading, never pop */
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* The frame itself stays visible. It used to start at opacity 0 and wait for
+     a .vis-loaded class that ExhibitVisual never sets (it sets .image-loaded),
+     so every exhibit photograph — and the fallback drawn when one fails — was
+     invisible across the whole museum. redesign.css fades the <img> itself on
+     .image-loaded, which is where the fade belongs. */
+  opacity: 1;
+  transform: none;
 }
+.exhibit-visual.image-loaded,
 .exhibit-visual.vis-loaded { opacity: 1; transform: none; }
 
 .exhibit-visual.vis-hero { aspect-ratio: 16 / 9; border-radius: 0; }
