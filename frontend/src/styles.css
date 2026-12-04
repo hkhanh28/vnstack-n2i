@@ -1698,7 +1698,8 @@ main.container {
   bottom: 4.25rem;
   width: 350px;
   max-width: calc(100vw - 2rem);
-  height: min(26rem, 70vh);
+  /* Tall enough that two answers stay readable above the example questions. */
+  height: min(36rem, calc(100vh - 7rem));
   display: flex;
   flex-direction: column;
   background: var(--surface);
