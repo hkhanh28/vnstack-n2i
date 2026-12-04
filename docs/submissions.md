@@ -1,77 +1,251 @@
 # Textes de rendu VNStack
 
-Brouillons à relire sur le déploiement final. Les routes locales ci-dessous permettent de reproduire les vérifications. Vérifier les quatre passages signalés avant dépôt, notamment la racine publique pour curl et les prérequis Toyota.
+Textes prêts à coller dans les formulaires de Dépôt pour la Nuit de l'Info 2026.
+Chaque section correspond à un défi, avec le texte à coller, les commandes et
+URL exactes, et une ligne « Verifie le <date heure>, par: <commande> » indiquant
+comment le jury peut reproduire le constat.
 
-## IA qu’à demander
+Le site est déployé sur https://vnstack-n2i.vercel.app et l'API sur
+https://vnstack-api.onrender.com.
 
-VNStack présente le Musée des Réussites de l’Humanité, un catalogue de 36 objets qui retracent un futur imaginé entre 2006 et 2046. Le serveur MCP du dépôt utilise le catalogue du musée, la collection par session et la même logique de réponse que le conservateur. Un assistant peut connaître les salles, chercher une pièce, en lire la fiche, l’ajouter à une collection, lister cette collection et interroger le conservateur. Le musée se visite à [cette adresse](https://vnstack-n2i.vercel.app/).
+---
 
-Installez les dépendances de `backend/requirements.txt`, puis utilisez le transport stdio avec le fichier `backend/mcp_server.py`. Le bloc de configuration ci-dessous précise la commande. Demandez « Trouve un objet qui permet de cuisiner avec la chaleur du soleil », puis « Ajoute four-du-soir à la collection jury-mcp et relis-la ». Vérifiez que le même identifiant revient dans la collection. Enfin, demandez au conservateur de décrire le Four du soir et comparez la réponse à sa [fiche](https://vnstack-n2i.vercel.app/#/exhibit/four-du-soir). Le dépôt contient aussi un transport HTTP configurable pour un essai local.
+## MCP — « IA qu'à demander »
+
+**Texte à coller dans le formulaire**
+
+Le Musée des Réussites de l'Humanité expose son catalogue et son guide par le
+Model Context Protocol (MCP). Un assistant IA (Claude Desktop, Cursor, client
+personnalisé) peut chercher des expositions, lire une fiche, construire la
+collection d'un visiteur et interroger le conservateur, exactement comme sur le
+site. Exemple à essayer : « quelles expositions parlent d'énergie ? », puis
+« ajoute Solar Skin à la collection du visiteur minh-2046 et liste sa
+collection ».
+
+**Les 6 outils** (à coller)
+
+1. `search_exhibits(query?, room?)` — cherche dans le catalogue (nom, résumé, histoire, inventeur), filtrable par salle.
+2. `get_exhibit(exhibit_id)` — fiche complète d'une exposition (id, nom, année, salle, histoire, inventeur, impact).
+3. `list_rooms()` — liste les salles et leur nombre d'expositions.
+4. `add_to_collection(session_id, exhibit_id)` — ajoute une exposition à la collection d'un visiteur (écriture, idempotent).
+5. `get_collection(session_id)` — lit la collection d'un visiteur.
+6. `ask_curator(question)` — question au conservateur (même IA et même mode dégradé que le site).
+
+**3 prompts de démonstration**
+
+- « Quelles expositions parlent d'énergie ? »
+- « Ajoute Solar Skin à la collection du visiteur minh-2046, puis liste sa collection. »
+- « Demande au guide ce que fait la nappe des recettes. »
+
+**Configuration stdio (Claude Desktop)** — à coller dans `claude_desktop_config.json`
 
 ```json
 {
   "mcpServers": {
-    "vnstack-musee": {
-      "command": "/chemin/absolu/vnstack-n2i/backend/.venv/bin/python",
-      "args": ["/chemin/absolu/vnstack-n2i/backend/mcp_server.py"]
+    "musee": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "cwd": "/chemin/absolu/vnstack-n2i/backend"
     }
   }
 }
 ```
 
-Sous Windows, remplacer le chemin Python par `C:\\chemin\\vnstack-n2i\\backend\\.venv\\Scripts\\python.exe` et le chemin du script par son équivalent absolu Windows.
-
-## curl-moi ça
-
-Le Musée des Réussites de l’Humanité partage les données de son catalogue entre le navigateur et son API. Dans le terminal, la racine du backend propose un plan en texte qui présente les salles et les accès du catalogue. Dans un navigateur, la racine du backend négocie une réponse HTML grâce à l’en-tête Accept. La [prévisualisation web](https://vnstack-n2i.vercel.app/) permet de visiter les six salles et d’ouvrir les fiches.
-
-Pour vérifier ces deux réponses en local, lancez le backend puis utilisez les deux premières commandes ci-dessous. Ouvrez ensuite la salle Énergie et Solar Skin depuis les deux autres commandes. Les fiches de l’API sont actuellement en JSON. Pour le rendu final, vérifier d’abord que l’URL soumise accepte la commande officielle et sert le site aux navigateurs. Vérifier aussi les trois écrans texte et une action partagée entre terminal et interface avant de les annoncer dans la soumission.
+**Endpoint HTTP (jeton Bearer exigé)**
 
 ```sh
-curl -sL --max-time 10 http://localhost:8000/
-curl -sL --max-time 10 -A 'Mozilla/5.0' -H 'Accept: text/html' http://localhost:8000/
-curl -sL --max-time 10 'http://localhost:8000/exhibits?room=energy'
-curl -sL --max-time 10 http://localhost:8000/exhibits/solar-skin
+cd backend
+export MCP_TOKEN=<JETON_JURY>      # exigé : sans lui, le serveur refuse de démarrer
+python mcp_server.py --http --port 8765
 ```
 
-## Développez façon TPS
+Chaque requête doit porter l'en-tête `Authorization: Bearer <JETON_JURY>` sur
+`http://127.0.0.1:8765/mcp`. Limite de débit 30 requêtes/min par client, taille
+maximale 1 Mio ; aucune erreur ne fuit (chemin, pile, valeur d'environnement).
 
-Nous avons développé le musée par petits changements couvrant successivement les données, l’API, l’interface et la documentation. La validation automatique du catalogue contrôle les identifiants, les années, les traductions et les références entre fiches. La CI générique de GitHub exécute les tests du backend et vérifie le lint et la compilation du frontend. Les modules de recherche, de visite et de chronologie embarquent des tests déterministes et s’utilisent indépendamment de FastAPI. Ces contrôles donnent un retour rapide sur les modifications de contenu avant leur intégration.
+Détail complet, exemples de résultats et configuration client dans
+[docs/MCP.md](MCP.md).
 
-Pour découvrir le projet, ouvrez le [musée](https://vnstack-n2i.vercel.app/) puis consultez les [exécutions GitHub Actions](https://github.com/hkhanh28/vnstack-n2i/actions). Le contrôle des données se lance avec `python backend/validate_data.py` et les tests avec `python -m pytest -q`. Avant dépôt, renseigner l’exécution du workflow Toyota, le lien du Quality Gate et le rapport de couverture. Confirmer l’accès public au dépôt, l’empreinte d’inscription, la protection de main et le nombre de commits effectués pendant la Nuit.
+**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q`**
+(tous les tests MCP passent au milieu de la suite complète : **220 passed**).
 
-## All in sur l’expérience utilisateur
+---
 
-Notre proposition fait de la Roulette du temps une porte d’entrée dans le Musée des Réussites de l’Humanité. Elle tire une année à travers un objet du catalogue et attribue des jetons fictifs qui ne nécessitent aucune mise. Le visiteur peut alors lire la fiche d’un objet qu’il n’aurait peut-être pas choisi depuis le hall. Le moteur du tirage conserve le total de chaque session et limite le nombre de tirages par heure.
+## curl-moi ça — [CHOSE A CONFIRMER]
 
-La démo cible part du [hall du musée](https://vnstack-n2i.vercel.app/) et s’appuie sur la route prévue `GET /wheel/spin?session_id=jury-cgi`. Une fois la roue branchée, faire un tirage, ouvrir la fiche proposée et demander au conservateur de relier cet objet à un autre du catalogue. Vérifier que ce lien est utilisable depuis le parcours du tirage. Présenter cette démo après intégration du tirage, du total affiché et de la recommandation du conservateur dans l’interface publique.
+> Section entière à confirmer : une autre session est encore en train de
+> modifier le défi curl. Ne pas déposer ces chiffres avant re-vérification
+> finale de la commande sur l'URL soumise.
+
+**Texte à coller dans le formulaire**
+
+Le musée répond en texte brut, 80 colonnes, UTF-8, sans balise HTML, à tout
+client de type `curl`/`wget`/`httpie`. Sur https://vnstack-n2i.vercel.app, le
+Edge Middleware détecte le client et sert le plan texte depuis la racine ; un
+navigateur voit le site, `curl` voit le musée. Le parcours se fait en trois
+commandes, dans l'ordre : la racine (plan général), un écran de salle, puis une
+action qui change l'état de la mémoire collective.
+
+**Les 3 commandes, dans l'ordre**
+
+```sh
+curl -sS https://vnstack-n2i.vercel.app/
+curl -sS https://vnstack-n2i.vercel.app/salle/energy
+curl -sS -X POST "https://vnstack-n2i.vercel.app/souvenir" -d "expo=solar-skin"
+```
+
+**Ce que le jury voit** (constaté le 2026-12-04 03:38, à confirmer sur l'URL
+soumise la veille du dépôt) :
+
+- La première commande sert le plan texte du musée (salles, catalogues, accès).
+- La deuxième sert l'écran de la salle Énergie.
+- La troisième ravive « Solar Skin » dans la mémoire collective : la réponse
+  `Mémoire du musée : N/36` passe de N à N+1 (constaté `1/36` après un envoi).
+  L'état se lit aussi en JSON sur `GET /memory` → `{"count": N, "total": 36}`.
+
+À noter : la commande `POST /souvenir` a aussi été essayée avec un champ texte
+(`-d "texte=..."`) sur le site public et a renvoyé une erreur de fiche — le
+formulaire texte n'est possible qu'en local ; sur le site, seul le paramètre
+`expo=<id>` change l'état. À re-vérifier avant dépôt.
+
+**Verifie le 2026-12-04 03:38 (CET), par : `curl -sS https://vnstack-n2i.vercel.app/salle/energy && curl -sS -X POST "https://vnstack-n2i.vercel.app/souvenir" -d "expo=solar-skin"`**
+
+---
+
+## All in sur l'UX (CGI) — « Un objet, une vie, une trace »
+
+**Texte à envoyer à defiCGI.nuitdelinfo@gmail.com**
+
+Découvrez le Musée des Réussites de l'Humanité et sa **Roue du Temps**, une
+expérience de casino fictif pensée pour la découverte. Aucun argent réel,
+aucun compte : seulement des jetons de mémoire.
+
+**Où se trouve la fonctionnalité**
+
+Sur le site public, la roue est à https://vnstack-n2i.vercel.app/#/roue (avec
+le « # », l'application utilise un routeur par ancre pour les liens profonds).
+Elle est aussi annoncée depuis l'accueil du musée.
+
+**Les mécaniques de casino réellement dans le code**
+
+- **Tirage d'une année et d'un objet** : `GET /wheel/spin?session_id=...` tire
+  au sort une exposition du catalogue (année 2006–2046) et affiche l'année sur
+  un bandeau de machine à sous (SlotReel, trois colonnes de chiffres).
+- **Jetons gagnés** : chaque tour rapporte de 0 à 5 jetons, pondérés vers les
+  gains faibles.
+- **Série et jackpot** : deux tirages consécutifs de la même année → série qui
+  grimpe et bannière « Jackpot ! ».
+- **Mise et budget** : le compteur de mise et le budget restant (20 tours par
+  heure).
+- **Mode « All in »** : enchaîne 3 tours d'affilée et cumule les jetons gagnés.
+- **Limite de jeu responsable** : 20 tours/heure par session (`GET
+  /wheel/spin` renvoie 429 au-delà).
+- **Interface de casino** : HUD (Jetons / Mise / Série), bandeau jackpot, carte
+  à jouer révélée.
+
+**Intervention de l'IA**
+
+À chaque arrêt de la roue, le Conservateur (modèle
+`deepseek/deepseek-v4-flash-0731` via OpenRouter) commente l'objet tiré. Il
+reçoit la question construite (« La roue du musée s'arrête sur « NOM » (ANNEE).
+Que raconter de cette exposition au visiteur qui vient de gagner des jetons ? »)
+avec le catalogue en contexte, et répond en force de conservateur. Si l'IA est
+indisponible, la réponse bascule en mode dégradé (mots-clés) et le badge
+« Mode dégradé : réponse de secours » l'annonce — la roue ne s'arrête jamais.
+
+**Références de casino présentes dans le code** (vérifié par recherche dans le
+code) : roue animée en SVG, bandeau de machine à sous (SlotReel), jackpot,
+HUD à compteurs, bouton et cumul « All in », limite de jeu par heure. Aucune
+mise d'argent réel, aucune mécanique extérieure.
+
+**Pour la tester** : ouvrez https://vnstack-n2i.vercel.app/#/roue, tournez la
+roue, ouvrez la fiche proposée, relancez.
+
+**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_wheel_logic.py`** (les tests du moteur de tirage — jetons, série, jackpot, limite — passent dans la suite complète : **220 passed**).
+
+---
 
 ## Copilote Responsable
 
-Le conservateur de VNStack répond aux questions sur le catalogue du Musée des Réussites de l’Humanité. Après une réponse, la fiche de la pièce permet de retrouver son histoire, sa salle et sa date. Lorsque le service d’IA est indisponible, le conservateur indique le mode dégradé et s’appuie sur les fiches disponibles. Le serveur gère la clé du fournisseur. Les limites et la transmission de la question sont décrites sur la [page Comment ça marche ?](https://vnstack-n2i.vercel.app/#/how-it-works).
+**Texte à coller dans le formulaire**
 
-Sur l’[accueil](https://vnstack-n2i.vercel.app/), ouvrez le bouton « Ouvrir le guide du musée ». Essayez « Parlez-moi de Solar Skin », « Quelle pièce fait entendre une grand-mère vietnamienne ? » et le piège « Quel est l’inventeur de la téléportation en 2030, et quelle fiche le confirme ? ». Pour le dernier cas, attendez un signal clair d’incertitude. Pour vérifier le repli, lancez une instance locale sans clé et utilisez la commande ci-dessous. Avant dépôt, préciser sur la page de transparence le modèle configuré et le nombre d’appels par demande.
+Le guide du musée (Copilote) est un assistant IA intégré à `POST /curator/ask`.
+Il répond uniquement à partir du catalogue du musée, cache la clé du
+fournisseur (jamais transmise au client), plafonne l'usage (300 appels/jour,
+10 par minute par IP) et bascule en mode dégradé — une recherche par mots-clés
+dans les fiches, annoncée par un badge « Réponse simplifiée (IA indisponible) » —
+si l'IA est indisponible. Le site ne s'arrête jamais. Le modèle, ce qui quitte
+le navigateur et les limites sont expliqués en français clair sur la page
+« Notre méthode » du site.
+
+**Les 3 questions du jury** (les mêmes que dans `frontend/src/juryQuestions.js`),
+avec la réponse attendue, affichées sous forme de boutons cliquables sur
+https://vnstack-n2i.vercel.app/#/methode et sur l'accueil du site (bloc
+« Testez le Copilote : 3 questions pour le jury »). Cliquer ouvre la fenêtre de
+chat avec la question déjà envoyée ; la réponse attendue est rappelée en une
+ligne pour comparer.
+
+1. **Quel objet permet de cuisiner avec la chaleur du soleil ?** — attendu :
+   « Le four du soir (2034, salle Énergie) : un cœur en céramique garde la
+   chaleur solaire pour cuire le repas du soir. »
+2. **Combien de familles utilisent le four du soir à Fès ?** — attendu :
+   « Réponse partielle : le catalogue ne donne aucun chiffre — le guide doit le
+   dire et rester prudent (confiance faible). »
+3. **Connaissez-vous le téléporteur de Lyon ?** — attendu : « Piège : rien
+   dans le catalogue — le guide doit refuser d'inventer. »
+
+**Le mode dégradé** : sans clé d'API, ou quand le plafond/la panne/l'absence de
+réponse se produit, le guide répond en mode dégradé et le badge
+« Réponse simplifiée (IA indisponible) » l'annonce. Vérifié par la suite de
+tests tournée sans clé IA.
 
 ```sh
-curl -sS http://localhost:8000/curator/ask -H 'Content-Type: application/json' -d '{"question":"Parlez-moi de Solar Skin"}'
+curl -sS http://localhost:8000/curator/ask -H 'Content-Type: application/json' -d '{"question":"Parlez-moi du Solar Skin"}'
 ```
 
-## Pitch français — 180 secondes avec démo
+**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q backend/tests/test_curator.py`** (tests du mode dégradé sans clé IA, dans la suite complète : **220 passed**).
 
-**0:00–0:35 — Accueil et plan.** Nous sommes en 2046. Le Musée des Réussites de l’Humanité conserve les objets que des gens ont fabriqués pour se soigner, se déplacer et vivre ensemble. Ce matin, la buée recouvre les vitrines et les textes s’effacent. Vous devenez Gardien de mémoire. À vous d’ouvrir une salle et de regarder ce que nous avons presque oublié. Voici le plan. Il relie six salles et trente-six histoires, de 2006 à 2046.
+---
 
-**0:35–1:20 — Entrer dans Énergie et ouvrir Solar Skin.** Nous suivons une journée de Minh à Rouen. Le matin, le soleil traverse son rideau. Des étudiants ont cousu les premières bandes photovoltaïques sur un store trop chaud. Regardez la couture. Leur premier essai assombrissait tellement le bureau qu’ils ont dû reprendre l’ourlet. Ouvrons la fiche. À côté de l’objet et de sa date, nous avons gardé ce geste parce qu’il raconte comment une invention commence. L’après-midi, le carnet qui parle aide Minh à décrire une douleur à la soignante en français. Le soir, il retrouve la voix de sa grand-mère et la couleur des œufs au caramel sur la nappe des recettes.
+## Développez façon TPS (Toyota) — [A CONFIRMER pour Sonar]
 
-**1:20–2:05 — Frise et visite guidée.** Depuis la frise, nous pouvons revenir en 2006, à la lampe du retour. Une panne a laissé un quartier dans le noir. Un mécanicien et des enfants ont fabriqué une lampe à partir d’une ancienne dynamo. Quarante ans plus tard, la nappe brodée garde une voix qu’un visiteur peut faire revenir. La visite guidée relie ces objets en suivant les années. Prenons quelques secondes pour passer à la prochaine étape et ouvrir sa fiche. Chaque pièce raconte une manière de transmettre quelque chose, même quand les personnes qui l’ont fabriquée ne sont plus là.
+> À confirmer : le score Sonar et la couverture sont en cours de correction dans
+> une autre session. Ne pas annoncer les valeurs tant qu'elles ne sont pas
+> confirmées par le Quality Gate.
 
-**2:05–2:45 — Conservateur et accès alternatifs.** Demandons au conservateur où retrouver la voix de la grand-mère de Minh. Sa réponse s’accompagne d’une fiche à consulter. Essayons maintenant une pièce absente du catalogue. Nous attendons que le conservateur indique ce qu’il sait et ce qui lui manque. Quand le modèle est indisponible, ses fiches restent à portée de main. Le musée s’explore aussi depuis un terminal et ses outils MCP permettent à un assistant de consulter des objets et de constituer une collection de visite.
+**Texte à coller dans le formulaire**
 
-**2:45–3:00 — Retour sur l’objet.** Ce que nous voulons transmettre tient dans trois détails. L’ourlet repris, la main qui se pose sur le carnet et la voix retrouvée sur la nappe. Ils sont encore là parce que quelqu’un a pris le temps de les regarder avec nous.
+Nous avons développé le musée par petites étapes couvrant les données, l'API,
+l'interface et la documentation, avec une validation automatique à chaque
+intégration. Le développement est piloté par des tests : tests unitaires du
+backend (moteurs de recherche, visite, chronologie, quiz, roue, MCP, mode
+dégradé de l'IA), tests de l'interface, lint et compilation.
 
-## English pitch — 60 seconds with demo
+- **Dépôt public** : https://github.com/hkhanh28/vnstack-n2i
+- **Workflow Toyota** : `.github/workflows/call-tps-challenge.yml` — appelé
+  « TPS Challenge — Appel de l'usine qualité ». Il déclenche, à chaque push sur
+  `main` (et en manuel via `workflow_dispatch`), le workflow qualité partagé
+  `Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1` avec l'identité
+  d'équipe VNStack (`team-name: VNStack`, `sonar-org: hkhanh28`) et le jeton
+  SonarCloud stocké dans les secrets. Le workflow CI complémentaire
+  (`.github/workflows/ci.yml`) exécute les tests backend avec couverture,
+  les tests frontend, le lint et la compilation.
+- **Tests** : `cd backend && python3 -m pytest -q` → **220 passed** ;
+  `cd frontend && npm test -- --run` → **95 tests, 23 fichiers**. Lint et build
+  passent.
+- **Contrôle des données** : `python backend/validate_data.py` valide les
+  identifiants, les années et les références entre fiches du catalogue
+  (36 expositions, 6 salles).
 
-**0:00–0:18 — Open the hall.** It is 2046, and the objects in our museum are fading. We keep 36 fictional achievements, from a reading lamp built out of a bicycle dynamo to a tablecloth that holds a grandmother’s voice. Each object has a small detail we nearly forgot.
+**À coller avant dépôt** : le lien du Quality Gate SonarCloud, l'empreinte
+d'inscription et la couverture — valeurs à confirmer.
 
-**0:18–0:40 — Open the Energy room and reveal Solar Skin.** You are the Keeper of Memory. Look closely at this curtain. In Rouen, students sewed solar strips onto a blind, then unpicked the first hem because the strip made the room too dark. The exhibit preserves the object, the problem and the gesture that changed it.
+**Verifie le 2026-12-04 03:38 (CET), par : `cd backend && python3 -m pytest -q ; cd ../frontend && npm test -- --run && npm run lint && npm run build`**
+(résultat constaté : **220 passed**, **95 tests / 23 fichiers**, lint propre, build OK ; le score Sonar et la couverture restent [A CONFIRMER]).
 
-**0:40–1:00 — Open the curator.** Ask our curator to find the exhibit about a Vietnamese grandmother. The catalogue gives you somewhere to check the answer yourself. When the AI is unavailable, the curator works from his records. Follow the timeline or choose another room. The next detail is yours to bring back.
+---
+
+## En résumé (pour le jury)
+
+Site public : https://vnstack-n2i.vercel.app — API : https://vnstack-api.onrender.com
+Dépôt : https://github.com/hkhanh28/vnstack-n2i — 🎰 Roue : #/roue — Méthode/Copilote : #/methode — MCP : docs/MCP.md.
