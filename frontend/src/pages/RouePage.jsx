@@ -264,7 +264,11 @@ export default function RouePage() {
   }
 
   async function landOn(response) {
-    const target = landingRotation(response.room ? response.room : ROOM_ORDER[0])
+    // The spin response only carries exhibit_id; resolve the room from the
+    // loaded exhibit store so the wheel lands on the spun exhibit's room.
+    const exhibit = exhibitById[response.exhibit_id]
+    const room = (exhibit && exhibit.room) || response.room || ROOM_ORDER[0]
+    const target = landingRotation(room)
     setRotation(target)
     if (reduced) return
     await sleep(3650)
