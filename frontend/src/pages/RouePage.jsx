@@ -186,6 +186,9 @@ function Wheel({ rotation, spinning, reduced }) {
       path: wedgePath(from, from + WEDGE, radius, center, center),
       labelX: center + labelRadius * Math.sin(rad),
       labelY: center - labelRadius * Math.cos(rad),
+      // Labels run along the radius, so neighbouring wedges never collide;
+      // the left half is turned over to keep every word upright.
+      labelAngle: centerAngle <= 180 ? centerAngle - 90 : centerAngle + 90,
     }
   })
   return (
@@ -209,6 +212,7 @@ function Wheel({ rotation, spinning, reduced }) {
               <text
                 x={seg.labelX}
                 y={seg.labelY}
+                transform={`rotate(${seg.labelAngle} ${seg.labelX} ${seg.labelY})`}
                 className="wheel-label"
                 textAnchor="middle"
                 dominantBaseline="central"

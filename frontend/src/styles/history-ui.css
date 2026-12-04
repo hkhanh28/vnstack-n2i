@@ -66,7 +66,10 @@
 .history-tour { padding: 1.5rem; border: 1px solid var(--hairline); margin-block: 2rem; background: var(--surface); }
 .history-tour li { margin-bottom: 1rem; padding-left: .3rem; }
 .history-ui fieldset { border: 1px solid var(--hairline); padding: 1.5rem; min-width: 0; }
-.history-ui legend { font-size: 1.3rem; padding: .25rem; }
+/* A long question in a legend sat across the fieldset border on phones.
+   Floating it keeps the whole question inside the box. */
+.history-ui legend { float: left; width: 100%; font-size: 1.3rem; padding: 0 0 .75rem; }
+.history-ui legend + * { clear: both; }
 .history-choices { display: grid; gap: .75rem; margin-block: 1rem; }
 .history-choices label { border: 1px solid var(--hairline); padding: .75rem; }
 .history-feedback { border-left: 3px solid var(--accent); padding: 1.25rem; margin-block: 1.5rem; background: var(--surface); }

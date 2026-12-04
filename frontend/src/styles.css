@@ -168,7 +168,9 @@ main.container {
 .back-link:hover { text-decoration: underline; }
 .back-link:hover::before { transform: translateX(-3px); }
 
-.visually-hidden {
+/* .sr-only is used by the history list and the tours page. */
+.visually-hidden,
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1273,6 +1275,13 @@ main.container {
   max-width: 46ch;
   margin: 0 0 0.4rem;
   font-size: 1.02rem;
+}
+
+/* On a phone the image is shorter than the caption, so the year and the
+   title were cut off at the top. Put the caption under the image there. */
+@media (max-width: 640px) {
+  .tour-overlay { display: none; }
+  .tour-info { position: static; padding: 1.1rem 1.2rem 1.3rem; background: #0e1116; }
 }
 
 .tour-bar {
