@@ -4,7 +4,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import RouePage from '../pages/RouePage.jsx'
+import RouePage, { wedgePath } from '../pages/RouePage.jsx'
 
 function renderPage() {
   return render(
@@ -143,5 +143,37 @@ describe('RouePage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tourner la roue' }))
     expect(await screen.findByRole('alert')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+  })
+})
+
+// Geometry: every wedge must start at the disc centre (150,150) and stay inside
+// the 0..300 viewBox. Drawn from the origin instead, three quarters of the
+// wheel fall outside the SVG and the page shows a quarter disc.
+describe('wheel geometry', () => {
+  it('draws each wedge from the disc centre, inside the viewBox', () => {
+    const SEGMENTS = 12
+    const RADIUS = 140
+    const CENTER = 150
+    const paths = Array.from({ length: SEGMENTS }, (_, i) =>
+      wedgePath(i * (360 / SEGMENTS), (i + 1) * (360 / SEGMENTS), RADIUS, CENTER, CENTER)
+    )
+    expect(paths).toHaveLength(SEGMENTS)
+    for (const d of paths) {
+      expect(d.startsWith(`M ${CENTER} ${CENTER} L `)).toBe(true)
+      const numbers = d.match(/-?\d+(?:\.\d+)?/g).map(Number)
+      for (const n of numbers) {
+        expect(n).toBeGreaterThanOrEqual(0)
+        expect(n).toBeLessThanOrEqual(300)
+      }
+    }
+  })
+
+  it('places the first wedge at the top of the disc', () => {
+    const d = wedgePath(0, 30, 140, 150, 150)
+    expect(d).toContain('L 150.00 10.00')
+  })
+
+  it('keeps the origin-centred default usable on its own', () => {
+    expect(wedgePath(0, 30, 140)).toContain('M 0 0 L 0.00 -140.00')
   })
 })

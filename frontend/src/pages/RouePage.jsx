@@ -159,14 +159,16 @@ function HudItem({ label, value, sub }) {
 const SEGMENTS = 12
 const WEDGE = 360 / SEGMENTS // 30°
 
-function wedgePath(from, to, radius) {
+// Wedge from the disc centre (cx, cy): without the centre the whole disc is
+// drawn around the viewBox origin and only one quarter of it stays visible.
+export function wedgePath(from, to, radius, cx = 0, cy = 0) {
   const a0 = ((from - 90) * Math.PI) / 180
   const a1 = ((to - 90) * Math.PI) / 180
-  const x0 = radius * Math.cos(a0)
-  const y0 = radius * Math.sin(a0)
-  const x1 = radius * Math.cos(a1)
-  const y1 = radius * Math.sin(a1)
-  return `M 0 0 L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${radius} ${radius} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`
+  const x0 = cx + radius * Math.cos(a0)
+  const y0 = cy + radius * Math.sin(a0)
+  const x1 = cx + radius * Math.cos(a1)
+  const y1 = cy + radius * Math.sin(a1)
+  return `M ${cx} ${cy} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${radius} ${radius} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`
 }
 
 function Wheel({ rotation, spinning, reduced }) {
@@ -182,7 +184,7 @@ function Wheel({ rotation, spinning, reduced }) {
     return {
       roomId,
       color: ROOM_ACCENTS[roomId],
-      path: wedgePath(from, from + WEDGE, radius),
+      path: wedgePath(from, from + WEDGE, radius, center, center),
       labelX: center + labelRadius * Math.sin(rad),
       labelY: center - labelRadius * Math.cos(rad),
     }

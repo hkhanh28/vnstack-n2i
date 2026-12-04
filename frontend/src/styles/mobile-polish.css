@@ -41,3 +41,14 @@
   .intro-skip { left: 1rem; right: auto; bottom: 1rem; min-height: 44px; }
   .intro-scene { padding-bottom: 6rem; }
 }
+
+/* =============================================================
+   Route changes move focus to <main> so screen readers announce the
+   new page. <main> is a container, not a control: Chromium then draws
+   the 3px focus ring around the whole page, which reads as a bug.
+   Keyboard users keep every real control's ring (base.css).
+   ============================================================= */
+#main:focus,
+#main:focus-visible {
+  outline: none;
+}
