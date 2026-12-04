@@ -8,9 +8,11 @@ import { usePageTitle } from '../usePageTitle.js'
 import { useExhibitAccent } from '../visuals.js'
 import { useLanguage } from '../language.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
+import VoiceGuide from '../components/VoiceGuide.jsx'
 import Reveal from '../Reveal.jsx'
 import * as carnetStore from '../carnetStore.js'
 import * as revealStore from '../revealStore.js'
+import * as registerStore from '../registerStore.js'
 function Neighbour({ exhibit, next, language }) {
   const accent = useExhibitAccent(exhibit)
   return <Link to={`/exhibit/${exhibit.id}`} className={`sib-item${next ? ' sib-next' : ''}`} style={{ '--exhibit-c': accent }}>
@@ -32,6 +34,11 @@ export default function ExhibitPage() {
   const heroRef = useRef(null)
   const dialogRef = useRef(null)
   const carnet = useSyncExternalStore(carnetStore.subscribe, carnetStore.getCarnet)
+  const register = useSyncExternalStore(
+    registerStore.subscribe,
+    registerStore.getSnapshot
+  )
+  const isKids = register === 'kids'
 
   usePageTitle(detail.status === 'ok' ? detail.data.name : 'Exposition')
 
@@ -104,6 +111,17 @@ export default function ExhibitPage() {
       <h1 className="visually-hidden" lang={language}>{data.name}</h1>
       <p className="memory-status" role="status">{revealed ? 'Souvenir restitué' : 'En train de s’effacer'} · Cliquez sur l’image pour regarder de plus près.</p>
 
+      {/* voice guide, directly under the title */}
+      {data.audio || data.summary ? <VoiceGuide exhibit={data} /> : null}
+
+      {/* long image description for blind visitors — omitted when absent */}
+      {data.description_longue && (
+        <Reveal as="section" className="image-description">
+          <h2>Description détaillée de l’image</h2>
+          <p>{data.description_longue}</p>
+        </Reveal>
+      )}
+
       <div className="exhibit-body">
         <aside className="exhibit-fragment" lang={language}><span>Fragment retrouvé</span><blockquote>{data.fragment || data.summary}</blockquote></aside>
         <div className="exhibit-main">
@@ -111,7 +129,7 @@ export default function ExhibitPage() {
           <Reveal>
             <section>
               <h2>L’histoire</h2>
-              <p lang={language}>{data.story}</p>
+              <p lang={language}>{isKids ? data.kids || data.summary : data.story}</p>
             </section>
           </Reveal>
           <Reveal>

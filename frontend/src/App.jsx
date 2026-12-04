@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import ChatWidget from './ChatWidget.jsx'
@@ -13,12 +13,35 @@ import TourPage from './pages/TourPage.jsx'
 import CarnetPage from './pages/CarnetPage.jsx'
 import PlanPage from './pages/PlanPage.jsx'
 import { useReducedMotion } from './visuals.js'
+import * as registerStore from './registerStore.js'
+
+// The six rooms, by id (kid mode keeps only these + home + carnet).
+const ROOM_LINKS = [
+  { id: 'energy', name: 'Énergie' },
+  { id: 'health', name: 'Santé' },
+  { id: 'space', name: 'Espace' },
+  { id: 'society', name: 'Société' },
+  { id: 'nature', name: 'Nature' },
+  { id: 'culture', name: 'Culture' },
+]
 
 // --------------------------------------------------------------------------- //
 // Router + shell (night gallery)
 // --------------------------------------------------------------------------- //
 
 export default function App() {
+  const register = useSyncExternalStore(
+    registerStore.subscribe,
+    registerStore.getSnapshot
+  )
+
+  // The kid register drives global CSS (bigger text, softened fog, bigger
+  // tiles) through a class on <html>.
+  useEffect(() => {
+    document.documentElement.classList.toggle('kid-mode', register === 'kids')
+    return () => document.documentElement.classList.remove('kid-mode')
+  }, [register])
+
   return (
     <HashRouter>
       <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus() }}>Aller au contenu principal</a>
@@ -42,15 +65,42 @@ export default function App() {
         <div className="container header-inner">
           <MuseumBrand />
           <nav className="site-nav" aria-label="Navigation principale">
-            <Link to="/" className="nav-link">Salles</Link>
-            <Link to="/tour" className="nav-link">Visite guidée</Link>
-            <Link to="/?section=frise" className="nav-link">Frise</Link>
-            <Link to="/plan" className="nav-link">Le plan</Link>
-            <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
-            <Link to="/salles" className="nav-link">Vue liste</Link>
-            <Link to="/carnet" className="nav-link">Mon carnet</Link>
+            {register === 'kids' ? (
+              <>
+                <Link to="/" className="nav-link">Accueil</Link>
+                {ROOM_LINKS.map((room) => (
+                  <Link key={room.id} to={`/room/${room.id}`} className="nav-link">
+                    {room.name}
+                  </Link>
+                ))}
+                <Link to="/carnet" className="nav-link">Mon carnet</Link>
+              </>
+            ) : (
+              <>
+                <Link to="/" className="nav-link">Salles</Link>
+                <Link to="/tour" className="nav-link">Visite guidée</Link>
+                <Link to="/?section=frise" className="nav-link">Frise</Link>
+                <Link to="/plan" className="nav-link">Le plan</Link>
+                <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
+                <Link to="/salles" className="nav-link">Vue liste</Link>
+                <Link to="/carnet" className="nav-link">Mon carnet</Link>
+              </>
+            )}
           </nav>
           <LanguageControl />
+          <label className="register-toggle">
+            <input
+              type="checkbox"
+              checked={register === 'kids'}
+              onChange={(e) =>
+                registerStore.setRegister(e.target.checked ? 'kids' : 'adult')
+              }
+            />
+            <span>Mode enfant</span>
+            <span className="visually-hidden" aria-live="polite">
+              {register === 'kids' ? 'Mode enfant activé' : 'Mode adulte activé'}
+            </span>
+          </label>
         </div>
         <div className="container">
           <MemoryBar />
@@ -64,6 +114,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span>Nuit de l’Info 2026 — VNStack</span>
+          <Link to="/methode" className="footer-link">Notre méthode</Link>
           <Link to="/how-it-works" className="footer-link">Comment ça marche</Link>
         </div>
       </footer>
@@ -106,6 +157,7 @@ function RouteStage() {
           <Route path="/tour" element={<TourPage />} />
           <Route path="/carnet" element={<CarnetPage />} />
           <Route path="/plan" element={<PlanPage />} />
+          <Route path="/methode" element={<MethodPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -124,6 +176,74 @@ function MuseumBrand() {
     return () => { clearTimeout(timer); events.forEach((name) => window.removeEventListener(name, active)) }
   }, [reduced])
   return <Link to="/" className={`site-brand${idle ? ' museum-idle' : ''}`} aria-label="Le Musée des Réussites de l’Humanité"><span aria-hidden="true">Le Musée des Réussites de l’Humanit<span className="fading-letter">é</span></span></Link>
+}
+
+// --------------------------------------------------------------------------- //
+// Méthode : comment fonctionne le guide IA (Copilote), en français clair
+// --------------------------------------------------------------------------- //
+
+function MethodPage() {
+  usePageTitle('Notre méthode — le guide du musée')
+
+  return (
+    <article className="how-it-works">
+      <Link to="/" className="back-link">Retour à l’accueil</Link>
+      <h1>Notre méthode</h1>
+      <p className="lead">
+        Comment fonctionne le guide du musée (Copilote), ce qui quitte votre
+        navigateur, combien il coûte en appels, et ce qu’il ne sait pas faire.
+      </p>
+
+      <section>
+        <h2>Le modèle</h2>
+        <p>
+          Le guide utilise le modèle <strong>deepseek/deepseek-v4-flash-0731</strong>,
+          appelé via OpenRouter. Il reçoit votre question et le catalogue du musée,
+          et répond uniquement à partir de ces fiches.
+        </p>
+      </section>
+
+      <section>
+        <h2>Ce qui quitte votre navigateur</h2>
+        <p>
+          Seuls deux éléments quittent votre navigateur : le texte de votre
+          question et la liste des titres d’expositions du musée. Aucun cookie
+          de suivi n’est déposé, aucune adresse IP n’est stockée, aucun compte
+          n’est demandé.
+        </p>
+      </section>
+
+      <section>
+        <h2>Le coût d’une visite</h2>
+        <p>
+          Une question coûte un appel IA. L’usage est protégé : un plafond
+          quotidien de 300 appels pour tout le musée et une limite de 10
+          questions par minute et par adresse IP. Au-delà, le guide bascule en
+          mode simplifié au lieu de refuser la visite.
+        </p>
+      </section>
+
+      <section>
+        <h2>Les limites connues</h2>
+        <p>
+          Le modèle peut se tromper, notamment sur les dates. Les fiches du
+          musée restent la source de vérité : si un doute apparaît, vérifiez sur
+          la fiche de l’objet. Le guide ne cite jamais une exposition qui n’est
+          pas dans le catalogue.
+        </p>
+      </section>
+
+      <section>
+        <h2>Le mode dégradé</h2>
+        <p>
+          Quand l’IA est indisponible — clé manquante, plafond atteint, panne du
+          fournisseur, réponse trop lente — le guide bascule sur une recherche
+          par mots-clés dans les fiches et l’annonce clairement avec le badge
+          « Réponse simplifiée (IA indisponible) ». Le musée ne s’arrête jamais.
+        </p>
+      </section>
+    </article>
+  )
 }
 
 // --------------------------------------------------------------------------- //

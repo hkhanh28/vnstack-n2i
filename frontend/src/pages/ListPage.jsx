@@ -1,4 +1,5 @@
 // /salles — plain, fully accessible list fallback: rooms and their exhibits.
+import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
@@ -6,15 +7,22 @@ import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
 import { useLanguage } from '../language.js'
 import { useExhibitAccent } from '../visuals.js'
-function ListItem({ exhibit, language }) {
+import * as registerStore from '../registerStore.js'
+function ListItem({ exhibit, language, isKids }) {
   const accent = useExhibitAccent(exhibit)
+  const summary = isKids ? exhibit.kids || exhibit.summary : exhibit.summary
   return <li lang={language} style={{ '--exhibit-c': accent }}><Link to={`/exhibit/${exhibit.id}`} className="list-item">
-    <span className="list-item-year">{exhibit.year}</span><span className="list-item-name">{exhibit.name}</span><span className="list-item-summary">{exhibit.summary}</span>
+    <span className="list-item-year">{exhibit.year}</span><span className="list-item-name">{exhibit.name}</span><span className="list-item-summary">{summary}</span>
   </Link></li>
 }
 
 export default function ListPage() {
   usePageTitle('Toutes les salles — Vue liste')
+  const register = useSyncExternalStore(
+    registerStore.subscribe,
+    registerStore.getSnapshot
+  )
+  const isKids = register === 'kids'
   const rooms = useFetch('/rooms')
   const exhibits = useFetch('/exhibits')
   const language = useLanguage()
@@ -48,7 +56,7 @@ export default function ListPage() {
           </h2>
           <p className="list-room-desc" lang={language}>{room.description}</p>
           <ul className="list-exhibits">
-            {room.items.map((ex) => <ListItem key={ex.id} exhibit={ex} language={language} />)}
+            {room.items.map((ex) => <ListItem key={ex.id} exhibit={ex} language={language} isKids={isKids} />)}
           </ul>
         </section>
       ))}

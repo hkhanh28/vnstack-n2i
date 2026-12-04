@@ -315,15 +315,34 @@ main.container {
 /* ------------------------------------------------------------------ */
 
 .pro-scene {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4rem 1.5rem;
   border-bottom: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+/* exhibit image behind each scene, dimmed, with a slow parallax drift */
+.pro-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.pro-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.35);
+  transform: scale(1.06);
+  animation: pro-drift 26s ease-in-out infinite alternate;
+}
+@keyframes pro-drift {
+  from { transform: scale(1.06) translate(0, 0); }
+  to { transform: scale(1.14) translate(-1.2%, 1%); }
 }
 
 .pro-scene-inner {
+  position: relative;
+  z-index: 1;
   max-width: var(--measure);
   text-align: center;
 }
@@ -385,16 +404,76 @@ main.container {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero band + search                                                  */
+/* Home: hero — full viewport, cross-fading room covers (Ken Burns)    */
 /* ------------------------------------------------------------------ */
 
-.hero { padding: 1.25rem 0 0.5rem; }
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-top: -2.25rem;            /* cancel main.container's top padding */
+  margin-left: calc(50% - 50vw);   /* break out of the container */
+  width: 100vw;
+  padding: 0 0 3rem;
+}
+.hero-slides { position: absolute; inset: 0; z-index: 0; }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.hero-slide.on { opacity: 1; }
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  animation: hero-kenburns 7s linear forwards;
+}
+@keyframes hero-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 17, 22, 0.3) 0%,
+    rgba(14, 17, 22, 0.45) 45%,
+    var(--ink) 96%
+  );
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
 .hero-title {
-  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
   letter-spacing: 0.01em;
   margin-bottom: 0.6rem;
+  max-width: 24ch;
 }
 .hero-tagline { font-size: 1.15rem; max-width: 60ch; }
+.hero-scroll-cue {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+  text-decoration: none;
+  animation: hero-cue-bob 2.2s ease-in-out infinite;
+}
+@keyframes hero-cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
 
 .hero-search { display: flex; gap: 0.6rem; max-width: 34rem; margin-top: 0.4rem; }
 
@@ -421,6 +500,7 @@ main.container {
 /* ------------------------------------------------------------------ */
 
 .plan-wrap {
+  position: relative;
   margin-top: 0.8rem;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
@@ -431,6 +511,16 @@ main.container {
   animation: drift 14s ease-in-out infinite alternate;
   transition: transform 0.48s ease;
   will-change: transform;
+}
+
+/* a soft light follows the cursor on the plan */
+.plan-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--plan-x, 50%) var(--plan-y, 50%),
+    rgba(242, 237, 228, 0.07), transparent 70%);
+  pointer-events: none;
 }
 
 .plan { display: block; width: 100%; height: auto; }
@@ -584,19 +674,145 @@ main.container {
 /* Home: timeline 2006-2046                                            */
 /* ------------------------------------------------------------------ */
 
-.timeline-block { margin-top: 1rem; }
+/* ------------------------------------------------------------------ */
+/* Home: the gallery row — 36 exhibits, horizontal scroll-snap          */
+/* ------------------------------------------------------------------ */
 
-.timeline {
+.gallery-block { position: relative; margin-top: 2.6rem; }
+.gallery-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    55% 45% at 50% 40%,
+    color-mix(in srgb, var(--gallery-c, transparent) 9%, transparent),
+    transparent 75%
+  );
+  transition: background 0.5s ease;
+  pointer-events: none;
+}
+.gallery {
+  display: flex;
+  gap: 1.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0.25rem 1.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+  cursor: grab;
+}
+.gallery:active { cursor: grabbing; }
+.gallery-tile {
+  flex: none;
+  width: min(78vw, 21rem);
+  scroll-snap-align: center;
+  --fog-ar: 4 / 3;
+}
+.gallery-link { display: block; text-decoration: none; color: var(--text); }
+.gallery-frame { aspect-ratio: 4 / 3; }
+.gallery-tile .fog-veil { aspect-ratio: 4 / 3; }
+.gallery-frame .vis-img {
+  transform: scale(1);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.gallery-tile:hover .gallery-frame .vis-img { transform: scale(1.05); }
+
+/* wall-label plaque under each tile */
+.wall-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.8rem;
+}
+.wall-label-name { font-variant: small-caps; letter-spacing: 0.08em; color: var(--text); }
+.wall-label-year { font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* ------------------------------------------------------------------ */
+/* Home: the six room cards (image covers, accent underline sweep)     */
+/* ------------------------------------------------------------------ */
+
+.rooms-block { margin-top: 2.8rem; }
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+.room-card {
   position: relative;
-  height: 5.5rem;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  text-decoration: none;
+  color: var(--text);
+}
+.room-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.room-card-img.loaded { opacity: 1; }
+.room-card:hover .room-card-img { transform: scale(1.05); }
+.room-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 17, 22, 0.84) 0%, rgba(14, 17, 22, 0.15) 55%);
+}
+.room-card-name {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 2.1rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+.room-card-count {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.room-card-underline {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.55rem;
+  height: 2px;
+  width: 0;
+  background: var(--room-c);
+  transition: width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.room-card:hover .room-card-underline,
+.room-card:focus-visible .room-card-underline { width: 3.2rem; }
+.room-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ------------------------------------------------------------------ */
+/* Home: the frieze 2006-2046 (années perdues faint and dotted)        */
+/* ------------------------------------------------------------------ */
+
+.timeline-block { margin-top: 2.8rem; }
+
+.frieze {
+  position: relative;
+  height: 6.5rem;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   background: var(--surface);
-  overflow: hidden;
   margin-top: 0.6rem;
 }
-
-.timeline-axis {
+.frieze-axis {
   position: absolute;
   left: 2%;
   right: 2%;
@@ -604,63 +820,47 @@ main.container {
   height: 2px;
   background: var(--hairline);
 }
-
-.tl-dot {
+.frieze-year {
   position: absolute;
   top: 50%;
+  transform: translate(-50%, -50%);
   width: 0.85rem;
   height: 0.85rem;
   border-radius: 50%;
-  background: var(--dot-c);
-  transform: translate(-50%, -50%);
+  background: var(--dot-c, var(--paper));
   border: 1px solid rgba(0, 0, 0, 0.35);
   transition: transform 0.15s ease;
 }
-
-.tl-dot:hover, .tl-dot:focus-visible {
-  transform: translate(-50%, -50%) scale(1.55);
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--dot-c) 70%, transparent));
+.frieze-year:hover, .frieze-year:focus-visible {
+  transform: translate(-50%, -50%) scale(1.45);
   outline: none;
 }
-
-.tl-dot:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 50%;
+.frieze-year:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.frieze-lost {
+  background: transparent;
+  border: 1px dashed var(--dust);
+  opacity: 0.5;
 }
-
-.tl-tip {
+.frieze-lost span { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.frieze-tip {
   position: absolute;
-  bottom: 150%;
+  bottom: 175%;
   left: 50%;
-  transform: translateX(-50%) translateY(4px);
+  transform: translateX(-50%);
+  width: 10.5rem;
   background: var(--surface-2);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  padding: 0.25rem 0.55rem;
-  font-size: 0.8rem;
-  color: var(--text);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  padding: 0.5rem;
+  display: none;
+  text-align: left;
 }
-
-.tl-dot:hover .tl-tip, .tl-dot:focus-visible .tl-tip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.tl-label {
-  position: absolute;
-  top: calc(50% + 1.05rem);
-  transform: translateX(-50%);
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-}
+.frieze-year:hover .frieze-tip, .frieze-year:focus-visible .frieze-tip { display: block; }
+.vis-frieze { aspect-ratio: 4 / 3; }
+.frieze-tip-name { display: block; margin-top: 0.4rem; font-size: 0.78rem; color: var(--text); }
 
 .visit-block { margin: 2.2rem 0 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.copilot-block { flex: 1 1 100%; }
 .btn-lg { font-size: 1.1rem; padding: 0.8rem 1.8rem; }
 .visit-hint { color: var(--muted); margin: 0; font-size: 0.92rem; }
 
@@ -674,7 +874,13 @@ main.container {
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
+  /* images fade from 0 / scale 1.03 when they finish loading, never pop */
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+.exhibit-visual.vis-loaded { opacity: 1; transform: none; }
 
 .exhibit-visual.vis-hero { aspect-ratio: 16 / 9; border-radius: 0; }
 .exhibit-visual.vis-full { aspect-ratio: 16 / 9; border-radius: var(--radius); }
@@ -858,9 +1064,24 @@ main.container {
 
 .exhibit-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 17rem;
   gap: 2.5rem;
   align-items: start;
+}
+
+/* the fragment sentence, set as marginalia in the LEFT margin */
+.exhibit-marginalia { position: relative; }
+.exhibit-fragment {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ex-c, var(--room-c));
+  border-top: 1px solid var(--hairline);
+  padding-top: 0.7rem;
+  margin: 0;
+  position: sticky;
+  top: 1.2rem;
 }
 
 .exhibit-main section { margin-top: 1.8rem; }
@@ -880,7 +1101,7 @@ main.container {
 .meta-card {
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-top: 3px solid var(--room-c);
+  border-top: 3px solid var(--ex-c, var(--room-c));
   border-radius: var(--radius);
   padding: 1.1rem 1.2rem;
   position: sticky;
@@ -901,9 +1122,9 @@ main.container {
   padding: 0.65rem 0.9rem;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
-.btn-carnet:hover { border-color: var(--room-c); color: var(--room-c); transform: translateY(-1px); }
+.btn-carnet:hover { border-color: var(--ex-c, var(--room-c)); color: var(--ex-c, var(--room-c)); transform: translateY(-1px); }
 .btn-carnet:active { transform: scale(0.98); transition-duration: 0.05s; }
-.btn-carnet-saved { border-color: var(--room-c); color: var(--room-c); }
+.btn-carnet-saved { border-color: var(--ex-c, var(--room-c)); color: var(--ex-c, var(--room-c)); }
 .btn-carnet-saved::before { content: "✓ "; }
 
 .meta-card dt {
@@ -914,6 +1135,7 @@ main.container {
   margin-top: 0.85rem;
 }
 .meta-card dd { margin: 0.1rem 0 0; font-size: 1rem; }
+.meta-card dd a { color: var(--ex-c, var(--room-c)); }
 
 /* prev / next with thumbnails */
 .siblings {
@@ -938,7 +1160,7 @@ main.container {
   transition: border-color 0.12s ease, transform 0.12s ease;
 }
 
-.sib-item:hover { border-color: var(--room-c); transform: translateY(-1px); }
+.sib-item:hover { border-color: var(--ex-c, var(--room-c)); transform: translateY(-1px); }
 .sib-item .exhibit-visual { flex: none; width: 7.5rem; }
 
 .sib-label {
@@ -1171,7 +1393,7 @@ main.container {
 .carnet-page { max-width: 64rem; margin: 0 auto; }
 .carnet-head { margin-bottom: 1.6rem; }
 .carnet-note { color: var(--muted); margin: 0.6rem 0 0; }
-.carnet-actions { margin-top: 1rem; }
+.carnet-actions { margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
 .carnet {
   display: flex;
@@ -1199,7 +1421,7 @@ main.container {
   transform: rotate(var(--tilt));
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
-.carnet-card:hover { border-color: var(--room-c); transform: rotate(var(--tilt)) translateY(-3px); }
+.carnet-card:hover { border-color: var(--ex-c, var(--room-c)); transform: rotate(var(--tilt)) translateY(-3px); }
 .carnet-card:active { transform: rotate(var(--tilt)) scale(0.98); transition-duration: 0.05s; }
 .carnet-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
@@ -1213,7 +1435,7 @@ main.container {
 }
 .carnet-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .carnet-card-room {
-  color: var(--room-c);
+  color: var(--ex-c, var(--room-c));
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1233,6 +1455,71 @@ main.container {
 }
 .carnet-empty-title { font-family: var(--serif); font-size: 1.4rem; margin: 0; }
 .carnet-empty p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+.fog-card:hover .card { border-color: var(--ex-c, var(--room-c)); }
+
+.status-line {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.status-restored { color: var(--ex-c, var(--room-c)); }
+.status-fading { color: var(--muted); }
+
+/* room badge in the exhibit's colour (meta card) */
+.room-badge {
+  display: inline-block;
+  border: 1px solid var(--ex-c, var(--room-c));
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--ex-c, var(--room-c));
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Room page: full-bleed cover with the name over it                   */
+/* ------------------------------------------------------------------ */
+
+.room-cover {
+  position: relative;
+  min-height: 44vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-top: -2.25rem;
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
+  margin-bottom: 1.6rem;
+}
+.room-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.room-cover-img.loaded { opacity: 1; }
+.room-cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 17, 22, 0.88) 0%, rgba(14, 17, 22, 0.25) 60%);
+}
+.room-cover-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.8rem;
+}
+.room-cover .back-link { color: var(--paper); }
+.room-cover h1 { margin: 0.2rem 0 0.4rem; }
+.room-cover .lead { margin: 0; }
 
 /* ------------------------------------------------------------------ */
 /* Fog-reveal (behavior unchanged)                                     */
@@ -1262,24 +1549,69 @@ main.container {
 .fog-toggle:not(:checked) ~ .card .card-inner { filter: none; }
 .fog-toggle:checked ~ .card .card-inner { filter: none; }
 
-.fog-screen {
+/* Fog peephole: the image stays sharp, clipped to an irregular aperture
+   (deterministic per exhibit); an ink veil with a faint blur + grain covers
+   the rest. On reveal the aperture grows to fill the frame, the veil fades,
+   the image saturates and the exhibit's own colour glows briefly. The text
+   (plaque) is outside the veil and readable at all times. */
+.fog-frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: var(--fog-ar, 16 / 10);
+  overflow: hidden;
+}
+.fog-frame .exhibit-visual {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  border-radius: var(--radius);
-  background: rgba(14, 17, 22, 0.62);
-  transition: opacity 0.45s ease;
+  z-index: 1;
+  clip-path: var(--peep-a);
+  transition: clip-path 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 0.6s ease,
+    opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+.fog-frame .vis-img { filter: saturate(0.85); }
+.fog-toggle:checked ~ .card .fog-frame .exhibit-visual { clip-path: var(--peep-b); }
+.fog-toggle:checked ~ .card .fog-frame .vis-img { filter: saturate(1); }
 
-.fog-toggle:checked ~ .fog-screen {
-  opacity: 0;
+.fog-veil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: var(--fog-ar, 16 / 10);
+  z-index: 0;
+  background: var(--ink);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  cursor: pointer;
+  transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.fog-toggle:checked ~ .fog-veil { opacity: 0; pointer-events: none; }
+
+.fog-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fog-grain-shift 9s steps(8) infinite;
   pointer-events: none;
+}
+@keyframes fog-grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4%, 3%); }
+  50% { transform: translate(3%, -4%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
 }
 
 .fog-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
   background: var(--surface-2);
   border: 1px solid var(--hairline);
   color: var(--text);
@@ -1287,17 +1619,31 @@ main.container {
   padding: 0.45rem 1rem;
   font-weight: 650;
   font-size: 0.92rem;
-  transition: background 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.fog-toggle:checked ~ .card .fog-hint { opacity: 0; }
+
+/* brief glow in the exhibit's own colour when it is revealed */
+.fog-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.fog-toggle:checked ~ .card .fog-frame::after {
+  animation: fog-reveal-glow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes fog-reveal-glow {
+  0% { box-shadow: 0 0 0 0 transparent; }
+  35% { box-shadow: 0 0 30px 6px color-mix(in srgb, var(--ex-c, var(--room-c)) 70%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
-.fog-screen:hover .fog-hint {
-  background: var(--badge-bg);
-  transform: translateY(-1px);
-}
-
-.fog-toggle:focus-visible ~ .fog-screen {
+.fog-toggle:focus-visible ~ .fog-veil {
   outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .fog-toggle:focus-visible:checked ~ .card {
@@ -1475,6 +1821,60 @@ main.container {
 .chat-send:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
 .chat-send:disabled { opacity: 0.5; cursor: default; }
 
+/* clickable example questions under the chat box (jury test queries) */
+.chat-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem 0.8rem;
+  border-top: 1px solid var(--hairline);
+}
+.chat-examples-label {
+  flex: 0 0 100%;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.chat-example {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.chat-example:hover { border-color: var(--focus); }
+.chat-example:active { transform: scale(0.97); }
+
+/* F: 150 ms accent underline grow on links and buttons, not a colour change */
+.btn, .nav-link, .back-link, .footer-link { position: relative; }
+.btn::after, .nav-link::after, .back-link::after, .footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 2px;
+  width: 0;
+  background: currentColor;
+  transition: width 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.btn:hover::after, .btn:focus-visible::after,
+.nav-link:hover::after, .nav-link:focus-visible::after,
+.back-link:hover::after, .back-link:focus-visible::after,
+.footer-link:hover::after, .footer-link:focus-visible::after { width: 100%; }
+.btn:hover { filter: none; transform: none; }
+.nav-link:hover { color: var(--muted); }
+
+/* 250 ms crossfade between routes */
+.route-fade { animation: route-fade-in 0.25s cubic-bezier(0.22, 0.61, 0.36, 1); }
+@keyframes route-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* ------------------------------------------------------------------ */
 /* Responsive + reduced motion                                         */
 /* ------------------------------------------------------------------ */
@@ -1485,6 +1885,56 @@ main.container {
   .chat-widget { right: 0.75rem; bottom: 0.75rem; }
   .chat-panel { width: calc(100vw - 1.5rem); }
 }
+
+/* ------------------------------------------------------------------ */
+/* Mode enfant (kid register)                                          */
+/* ------------------------------------------------------------------ */
+
+.register-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.register-toggle input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--focus);
+  cursor: pointer;
+}
+
+html.kid-mode {
+  font-size: 19px;
+  line-height: 1.7;
+}
+/* softened veil: kids glimpse the image behind the fog */
+html.kid-mode .fog-veil {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+/* larger tiles: 3 → 2 columns, 2 → 1 on mobile */
+html.kid-mode .card-grid,
+html.kid-mode .rooms-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 700px) {
+  html.kid-mode .card-grid,
+  html.kid-mode .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+html.kid-mode .corridor {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  overflow: visible;
+  scroll-snap-type: none;
+  transform: none;
+}
+html.kid-mode .fog-hint { font-size: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }
@@ -1530,6 +1980,21 @@ main.container {
   }
   .carnet-card { transition: none; }
   .carnet-card:hover, .carnet-card:active { transform: rotate(var(--tilt)); }
+  .fog-frame .exhibit-visual, .fog-veil, .fog-grain, .fog-hint { transition: none; animation: none; }
+  .fog-frame::after { animation: none !important; }
+  .hero-slide { transition: none; }
+  .hero-slide img { animation: none; }
+  .hero-scroll-cue { animation: none; }
+  .pro-bg img { animation: none; }
+  .gallery-frame .vis-img, .room-card-img, .room-card-underline { transition: none; }
+  .gallery-tile:hover .gallery-frame .vis-img,
+  .room-card:hover .room-card-img { transform: none; }
+  .room-card:hover .room-card-underline { width: 3.2rem; }
+  .frieze-year { transition: none; }
+  .route-fade { animation: none; }
+  .exhibit-visual { opacity: 1; transform: none; transition: none; }
+  .room-card-img, .room-cover-img { opacity: 1; transition: none; }
+  .btn::after, .nav-link::after, .back-link::after, .footer-link::after { transition: none; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1549,4 +2014,61 @@ main.container {
   }
   .carnet-card:hover { transform: none; }
   .carnet-note { color: #000; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mode enfant (kid register) — re-applied on the Codex redesign      */
+/* ------------------------------------------------------------------ */
+
+.register-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.register-toggle input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--focus);
+  cursor: pointer;
+}
+
+html.kid-mode {
+  font-size: 19px;
+  line-height: 1.7;
+}
+/* softened veils: kids glimpse the image behind the fog */
+html.kid-mode .fog-veil,
+html.kid-mode .peephole-veil {
+  opacity: 0.6;
+}
+/* larger tiles: 3 → 2 columns, 2 → 1 on mobile */
+html.kid-mode .card-grid,
+html.kid-mode .rooms-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 700px) {
+  html.kid-mode .card-grid,
+  html.kid-mode .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+html.kid-mode .fog-hint { font-size: 1rem; }
+
+/* Copilot presentation block on the home page */
+.copilot-block {
+  margin-top: 2.2rem;
+  border: 1px solid var(--hairline);
+  padding: 1.4rem 1.6rem;
+}
+.copilot-block h2 {
+  margin: 0.2rem 0 0.5rem;
+}
+.copilot-block p {
+  max-width: 62ch;
+  color: var(--muted);
 }

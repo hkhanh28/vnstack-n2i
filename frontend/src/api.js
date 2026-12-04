@@ -3,6 +3,14 @@
 import { localizedPath } from './language.js'
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
+// The site is French; the API defaults to fr but honours Accept-Language,
+// so we can pin lang=fr explicitly.
+export function withLang(path) {
+  if (path.includes('lang=')) return path
+  const sep = path.includes('?') ? '&' : '?'
+  return `${path}${sep}lang=fr`
+}
+
 // Fetch a JSON endpoint; throws a human-readable Error on 4xx/5xx using the
 // contract's { "error": "message" } body when present.
 export async function fetchJson(path, { signal } = {}) {

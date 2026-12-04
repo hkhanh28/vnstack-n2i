@@ -242,6 +242,102 @@ def test_prompt_injection_stays_in_character(mock_provider):
     assert body["exhibit_ids"] == ["solar-skin"]
 
 
+def test_degraded_trap_does_not_invent(monkeypatch):
+    """Degraded mode: an invention the museum does not hold must be refused,
+    never invented (jury trap case)."""
+    monkeypatch.setattr(ai_client, "has_key", lambda: False)
+    r = client.post("/curator/ask", json={
+        "question": "Connaissez-vous le téléporteur de Lyon ?",
+    })
+    assert r.status_code == 200
+    body = r.json()
+    assert body["degraded"] is True
+    assert body["exhibit_ids"] == []
+    assert "téléporteur" not in body["answer"]
+    assert "aucune fiche" in body["answer"]
+
+
+def test_kids_register_prepends_kid_preamble(monkeypatch):
+    seen = {}
+
+    async def fake(question, system_prompt, *, client=None):
+        seen["system"] = system_prompt
+        return VALID_JSON
+
+    monkeypatch.setattr(ai_client, "_call_provider", fake)
+    r = client.post("/curator/ask", json={"question": "c’est quoi le musée ?", "register": "kids"})
+    assert r.status_code == 200
+    assert r.json()["degraded"] is False
+    prompt = seen["system"]
+    assert prompt.startswith("L’enfant qui te parle")
+    assert "9 ans" in prompt and "quatre phrases" in prompt
+
+
+def test_adult_register_keeps_the_base_prompt(monkeypatch):
+    seen = {}
+
+    async def fake(question, system_prompt, *, client=None):
+        seen["system"] = system_prompt
+        return VALID_JSON
+
+    monkeypatch.setattr(ai_client, "_call_provider", fake)
+    r = client.post("/curator/ask", json={"question": "c’est quoi le musée ?", "register": "adult"})
+    assert r.status_code == 200
+    assert "9 ans" not in seen["system"]
+    r2 = client.post("/curator/ask", json={"question": "c’est quoi le musée ?"})  # no flag
+    assert r2.status_code == 200
+    assert "9 ans" not in seen["system"]
+
+
+def test_kids_register_degraded_stays_in_character(monkeypatch):
+    monkeypatch.setattr(ai_client, "has_key", lambda: False)
+    r = client.post("/curator/ask", json={"question": "le four du soir", "register": "kids"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["degraded"] is True
+    assert body["exhibit_ids"] == ["four-du-soir"]
+
+
+# --------------------------------------------------------------------------- #
+# Task A: env-tunable caps + AI status endpoint
+# --------------------------------------------------------------------------- #
+
+def test_env_int_defaults_and_overrides(monkeypatch):
+    # unset -> default; valid override; garbage -> default
+    monkeypatch.delenv("AI_DAILY_CALL_CAP", raising=False)
+    monkeypatch.delenv("AI_MAX_TOKENS", raising=False)
+    assert ai_client._env_int("AI_DAILY_CALL_CAP", 300) == 300
+    assert ai_client._env_int("AI_MAX_TOKENS", 400) == 400
+    monkeypatch.setenv("AI_DAILY_CALL_CAP", "7")
+    monkeypatch.setenv("AI_MAX_TOKENS", "123")
+    assert ai_client._env_int("AI_DAILY_CALL_CAP", 300) == 7
+    assert ai_client._env_int("AI_MAX_TOKENS", 400) == 123
+    monkeypatch.setenv("AI_DAILY_CALL_CAP", "beaucoup")
+    assert ai_client._env_int("AI_DAILY_CALL_CAP", 300) == 300
+
+
+def test_daily_cap_zero_degrades_in_character_http_200(monkeypatch):
+    """Cap 0: degraded answer, stays in the museum's voice, never a 500."""
+    monkeypatch.setattr(ai_client, "DAILY_CAP", 0)
+    r = client.post("/curator/ask", json={"question": "parle-moi du musée"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["degraded"] is True
+    assert body["confidence"] in ("low", "medium")
+    assert "mémoire" in body["answer"]  # in character: the museum's fading memory
+
+
+def test_ai_status_reports_counters_without_keys():
+    r = client.get("/api/ai/status")
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body) == {"calls_today", "daily_cap", "rate_per_min", "model"}
+    assert isinstance(body["calls_today"], int)
+    assert body["daily_cap"] == ai_client.DAILY_CAP
+    assert "OPENROUTER_API_KEY" not in json.dumps(body)
+    assert "sk-" not in json.dumps(body)
+
+
 # --------------------------------------------------------------------------- #
 # Direct provider-layer tests via httpx.MockTransport (still no network)
 # --------------------------------------------------------------------------- #
@@ -250,7 +346,7 @@ def test_transport_success_and_parsing():
     async def handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode())
         assert payload["model"] == "deepseek/deepseek-v4-flash-0731"
-        assert payload["max_tokens"] == 1000
+        assert payload["max_tokens"] == ai_client.MAX_TOKENS  # env-tunable, default 400
         assert payload["temperature"] == 0.3
         return _ok_choice(VALID_JSON)
 

@@ -53,5 +53,8 @@ export default function HomePage() {
     <Reveal as="section" className="notebook-invitation"><span className="eyebrow">Ce qui reste, c’est ce que l’on garde</span><h2>III. Le carnet</h2>
       <p>Rassemblez les objets qui vous parlent. Un carnet pour vous souvenir, et pour transmettre.</p><Link className="btn" to="/carnet">Ouvrir mon carnet</Link><Link to="/tour">Suivre la visite guidée</Link>
     </Reveal>
+    <Reveal as="section" className="copilot-block"><span className="eyebrow">Un guide, pas un oracle</span><h2>Le guide du musée</h2>
+      <p>Le Copilote répond à vos questions sur les expositions, uniquement à partir de leurs fiches. Il peut se tromper : en cas de doute, les textes du musée font autorité.</p><Link className="btn" to="/methode">Découvrir notre méthode</Link>
+    </Reveal>
   </div>
 }

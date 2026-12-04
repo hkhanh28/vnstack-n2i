@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { postJson } from './api.js'
+import * as registerStore from './registerStore.js'
 
 const WELCOME = {
   role: 'guide',
@@ -8,6 +9,15 @@ const WELCOME = {
   degraded: false,
   ids: [],
 }
+
+// The three jury test queries, shown under the chat box as clickable examples:
+// (a) a normal question, (b) a comparison, (c) the trap (an invention the
+// museum does not hold — the guide must say it does not know).
+const EXAMPLES = [
+  'Parlez-moi du Solar Skin.',
+  'Comparez le Solar Skin et la Lampe du retour.',
+  'Connaissez-vous le téléporteur de Lyon ?',
+]
 
 // Floating chat with the AI guide "Copilote" — shown on every page.
 // Keyboard: the round button toggles the panel (aria-expanded), Escape closes
@@ -37,15 +47,17 @@ export default function ChatWidget() {
     }
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault()
-    const question = input.trim()
-    if (!question || busy) return
+  async function send(question) {
+    const text = String(question || '').trim()
+    if (!text || busy) return
     setInput('')
-    setMessages((prev) => [...prev, { role: 'user', text: question }])
+    setMessages((prev) => [...prev, { role: 'user', text }])
     setBusy(true)
     try {
-      const body = await postJson('/curator/ask', { question })
+      const body = await postJson('/curator/ask', {
+        question: text,
+        register: registerStore.getRegister(),
+      })
       setMessages((prev) => [
         ...prev,
         { role: 'guide', text: body.answer, degraded: body.degraded, ids: body.exhibit_ids || [] },
@@ -62,6 +74,11 @@ export default function ChatWidget() {
     } finally {
       setBusy(false)
     }
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    send(input)
   }
 
   return (
@@ -118,6 +135,9 @@ export default function ChatWidget() {
             )}
           </div>
 
+          {/*
+            ChatWidget children
+          */}
           <form className="chat-form" onSubmit={handleSubmit}>
             <label htmlFor="chat-input" className="visually-hidden">
               Votre question au guide
@@ -136,6 +156,15 @@ export default function ChatWidget() {
               Envoyer
             </button>
           </form>
+
+          <div className="chat-examples" aria-label="Questions d’exemple">
+            <span className="chat-examples-label">Essayez :</span>
+            {EXAMPLES.map((q) => (
+              <button key={q} type="button" className="chat-example" onClick={() => send(q)}>
+                {q}
+              </button>
+            ))}
+          </div>
         </section>
       )}
     </div>
