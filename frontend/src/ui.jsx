@@ -22,7 +22,7 @@ export function ErrorState({ message, onRetry, notFound = false }) {
     return (
       <div className="state state-error" role="alert">
         <MuseumArtwork index={5} />
-        <p className="state-title">{t('ui.notFound')}</p>
+        <h1 className="state-title">{t('ui.notFound')}</h1>
         <p className="state-detail">{t('ui.notFoundHint')}</p>
         <Link to="/salles" className="btn">{t('ui.notFoundLink')}</Link>
       </div>
