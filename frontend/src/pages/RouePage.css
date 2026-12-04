@@ -240,8 +240,6 @@
   from { transform: translateY(-1em); }
   to { transform: translateY(0); }
 }
-  to { transform: translateY(-10em); }
-}
 
 /* ---------------------------------------------------------------- */
 /* Jackpot banner + commentary                                       */

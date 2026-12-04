@@ -38,11 +38,16 @@
 .history-room-culture { border-left: 4px solid var(--room-culture); }
 .history-image { margin: 0; }
 .history-image-frame, .history-image-lost { width: 100%; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
-.history-image-frame :is(img, canvas) { width: 100%; height: 100%; object-fit: contain; }
+.history-image-frame :is(img, canvas) { width: 100%; height: 100%; object-fit: cover; }
+.history-image-detailed .history-image-frame :is(img, canvas) { object-fit: contain; }
+.history-projection-art .story-illustration { width: 100%; height: 100%; }
+.history-image-fallback { display: grid; place-content: center; justify-items: center; height: 100%; text-align: center; padding: 1rem; }
+.history-image-fallback .story-sticker, .history-image-lost .story-sticker { width: 4rem; height: 4rem; }
 .history-image-frame [hidden] { display: none; }
 .history-image-lost { border: 2px dashed var(--hairline); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1.5rem; }
 .history-image-lost span { font-size: 1.5rem; }
 .history-image figcaption { padding: .75rem 1rem; font-size: .9rem; color: var(--text); }
+.history-image figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .history-image details { margin: 1rem; }
 .history-detail, .history-reading-column { max-width: 76ch; margin-inline: auto; }
 .history-detail > .history-image { margin-block: 2rem; }

@@ -21,6 +21,8 @@ import QuizPage from './pages/QuizPage.jsx'
 import GlossaryPage from './pages/GlossaryPage.jsx'
 import VoicesPage from './pages/VoicesPage.jsx'
 import KidsStoryPage from './pages/KidsStoryPage.jsx'
+import CreditsPage from './pages/CreditsPage.jsx'
+import { KidDecor } from './components/MuseumArtwork.jsx'
 import { useReducedMotion } from './visuals.js'
 import RouePage from './pages/RouePage.jsx'
 import * as registerStore from './registerStore.js'
@@ -125,6 +127,7 @@ export default function App() {
       </header>
 
       <main id="main" className="container" tabIndex={-1}>
+        {register === 'kids' && <KidDecor />}
         <RouteStage />
       </main>
 
@@ -133,6 +136,7 @@ export default function App() {
           <span>{t('footer.name')}</span>
           <Link to="/methode" className="footer-link">{t('footer.method')}</Link>
           <Link to="/how-it-works" className="footer-link">{t('footer.how')}</Link>
+          <Link to="/credits" className="footer-link">{t('histImg.credits')}</Link>
         </div>
       </footer>
 
@@ -185,6 +189,7 @@ function RouteStage() {
           <Route path="/voix" element={<VoicesPage />} />
           <Route path="/histoires" element={<KidsStoryPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/credits" element={<CreditsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
   </div>

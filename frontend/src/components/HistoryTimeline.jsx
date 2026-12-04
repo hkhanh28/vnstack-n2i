@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../language.js'
 import { useT } from '../i18n.js'
+import HistoryImage from './HistoryImage.jsx'
+import { useReducedMotion } from '../visuals.js'
 
 // Years picked so the strip covers the whole 2006-2025 span with varied images.
 const FEATURED = ['reprogramming-2006', 'kepler-2009', 'crispr-2012', 'philae-2014', 'alphago-2016',
@@ -8,6 +10,7 @@ const FEATURED = ['reprogramming-2006', 'kepler-2009', 'crispr-2012', 'philae-20
 
 export default function HistoryTimeline() {
   const language = useLanguage(), en = language === 'en', t = useT(), track = useRef(null)
+  const reduced = useReducedMotion()
   const [items, setItems] = useState([])
   useEffect(() => {
     let alive = true
@@ -23,7 +26,7 @@ export default function HistoryTimeline() {
     return () => { alive = false }
   }, [])
   if (items.length === 0) return null
-  const scroll = (dir) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: 'smooth' })
+  const scroll = (dir) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: reduced ? 'auto' : 'smooth' })
   return <section className="history-section" aria-labelledby="history-title">
     <div className="section-heading"><div>
       <span className="eyebrow">{t('timeline.eyebrow')}</span>
@@ -35,11 +38,7 @@ export default function HistoryTimeline() {
     <p className="section-intro">{t('timeline.intro')}</p>
     <ol className="history-track" ref={track} aria-label={t('timeline.trackAria')}>
       {items.map((m) => <li key={m.id} className="history-card">
-        <figure>
-          <img src={m.image.url} alt={en ? m.image.alt_en : m.image.alt} loading="lazy" decoding="async" width="480" height="320"
-            onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} />
-          <figcaption>{m.image.credit} · {m.image.licence}</figcaption>
-        </figure>
+        <HistoryImage item={m} />
         <div className="history-body">
           <span className="history-year">{m.year}</span>
           <h3>{en ? m.title_en : m.title}</h3>

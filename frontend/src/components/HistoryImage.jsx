@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../language.js'
 import { useT } from '../i18n.js'
 import { useReducedMotion } from '../visuals.js'
 import { LocalText, pick } from './HistoryShared.jsx'
+import StoryIllustration, { StorySticker } from './StoryIllustration.jsx'
 
 function AnimatedImage({ image }) {
   const language = useLanguage(), t = useT(), reduced = useReducedMotion()
@@ -41,22 +43,22 @@ function AnimatedImage({ image }) {
     <div className="history-image-frame">
       {playing && <img src={image.url} alt={pick(image, 'alt', language)} onError={() => { setPlaying(false); setFrame('error') }} />}
       <canvas ref={canvas} hidden={playing || frame !== 'ok'} role="img" aria-label={pick(image, 'alt', language)}>{pick(image, 'alt', language)}</canvas>
-      {!playing && frame !== 'ok' && <p role="status">{frame === 'loading' ? t('histImg.frame') : t('histImg.unavailable')}</p>}
+      {!playing && frame !== 'ok' && <div className="history-image-fallback" role="status"><span aria-hidden="true"><StorySticker index={5} label="" /></span><p>{frame === 'loading' ? t('histImg.frame') : t('histImg.unavailable')}</p></div>}
     </div>
     <button type="button" aria-pressed={playing} onClick={() => setPlaying((p) => !p)}>{playing ? t('histImg.pause') : t('histImg.play')}</button>
   </>
 }
 export default function HistoryImage({ item, detailed = false }) {
   const language = useLanguage(), t = useT(), image = item.image
-  const [failed, setFailed] = useState(false)
-  const projection = item.kind === 'projection' || item.image_lost
-  return <figure className="history-image">
-    {projection || !image || failed ? <div className="history-image-lost"><span aria-hidden="true">{t('histImg.lost')}</span><p>{projection ? t('histImg.imagined') : t('histImg.unavailable')}</p></div>
-      : image.animated ? <AnimatedImage image={image} /> : <div className="history-image-frame"><img src={image.url} alt={pick(image, 'alt', language)} loading="lazy" width="960" height="720" onError={() => setFailed(true)} /></div>}
+  const [failed, setFailed] = useState(null)
+  const projection = item.kind === 'projection'
+  return <figure className={detailed ? 'history-image history-image-detailed' : 'history-image'}>
+    {projection ? <div className="history-image-frame history-projection-art"><StoryIllustration chapter={{ room_id: item.room }} index={item.year % 12} fillFrame label={t('histImg.projectionIllustration', { year: item.year, room: t(`rooms.${item.room}`) })} /></div>
+      : !image || failed === image.url ? <div className="history-image-lost"><span aria-hidden="true"><StorySticker index={5} label="" /></span><p>{t('histImg.unavailable')}</p></div>
+      : image.animated ? <AnimatedImage key={image.url} image={image} /> : <div className="history-image-frame"><img src={image.url} alt={pick(image, 'alt', language)} loading="lazy" width="960" height="720" onError={() => setFailed(image.url)} /></div>}
     <figcaption>
-      {detailed && item.image_caption && <LocalText item={item} field="image_caption" language={language} />}
-      {image && <><span>{image.credit}</span>{detailed && <> · <span>{t('histImg.licence')}: <a href={image.licence_url} target="_blank" rel="noopener noreferrer">{image.licence}</a></span><br /><a href={image.source_page} target="_blank" rel="noopener noreferrer">{t('histImg.source')}</a></>}</>}
+      {projection ? <span>{t('histImg.drawn')}</span> : image && <><span>{image.credit}</span><Link to={`/credits#${image.id || item.id}`}>{t('histImg.credits')}</Link></>}
     </figcaption>
-    {detailed && <details><summary>{t('histImg.description')}</summary><LocalText item={item.description_longue ? item : image} field="description_longue" language={language} /></details>}
+    {detailed && <details><summary>{t('histImg.description')}</summary>{item.image_caption && <LocalText item={item} field="image_caption" language={language} />}<LocalText item={item.description_longue ? item : image} field="description_longue" language={language} /></details>}
   </figure>
 }

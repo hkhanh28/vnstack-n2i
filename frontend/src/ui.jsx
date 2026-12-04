@@ -2,6 +2,7 @@
 // No image assets exist (backend serves JSON only), so the catalog uses
 // typography — catalog numbers and year badges — instead of thumbnails.
 import { useT } from './i18n.js'
+import MuseumArtwork from './components/MuseumArtwork.jsx'
 
 export function Loading() {
   const t = useT()
@@ -17,6 +18,7 @@ export function ErrorState({ message, onRetry }) {
   const t = useT()
   return (
     <div className="state state-error" role="alert">
+      <MuseumArtwork index={5} />
       <p className="state-title">{t('ui.error')}</p>
       <p className="state-detail">{message}</p>
       {onRetry && (
