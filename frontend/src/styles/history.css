@@ -1,0 +1,18 @@
+.history-section { max-width: 1200px; margin: 0 auto; padding: 5rem 1.5rem 3rem; }
+.history-nav { display: flex; gap: .5rem; }
+.history-nav button { background: transparent; color: var(--paper); border: 1px solid var(--hairline); width: 3rem; height: 3rem; font-size: 1.2rem; cursor: pointer; }
+.history-nav button:hover, .history-nav button:focus-visible { border-color: var(--paper); }
+.history-track { list-style: none; margin: 2rem -1.5rem 0; padding: 0 1.5rem 1.5rem; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.history-card { flex: 0 0 min(80vw, 360px); scroll-snap-align: start; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--hairline); }
+.history-card figure { margin: 0; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--ink-raise-2); }
+.history-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.history-card:hover img { transform: scale(1.04); }
+.history-card figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: .4rem .7rem; font-size: .72rem; color: var(--paper); background: linear-gradient(transparent, rgba(0,0,0,.8)); }
+.history-body { padding: 1.1rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: .4rem; }
+.history-year { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--room-energy); }
+.history-body h3 { font-family: var(--serif); font-size: 1.25rem; margin: 0; font-weight: 400; }
+.history-body p { margin: 0; color: var(--dust); font-size: .95rem; line-height: 1.5; }
+.history-seam { justify-content: center; border-style: dashed; background: transparent; }
+.history-seam .history-year { color: var(--paper); font-size: 2rem; }
+.history-seam .btn { align-self: flex-start; margin-top: .8rem; }
+@media (prefers-reduced-motion: reduce) { .history-card img { transition: none; } .history-track { scroll-behavior: auto; } }

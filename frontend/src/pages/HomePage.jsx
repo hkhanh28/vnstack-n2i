@@ -10,6 +10,7 @@ import Prologue from '../components/Prologue.jsx'
 import MuseumHero from '../components/MuseumHero.jsx'
 import GalleryRow from '../components/GalleryRow.jsx'
 import YearFrieze from '../components/YearFrieze.jsx'
+import HistoryTimeline from '../components/HistoryTimeline.jsx'
 export default function HomePage() {
   usePageTitle('Le Musée des Réussites de l’Humanité')
   const rooms = useFetch('/rooms'), objects = useFetch('/exhibits'), language = useLanguage()
@@ -34,6 +35,7 @@ export default function HomePage() {
   const exhibits = objects.data || [], roomList = rooms.data || []
   return <div className="redesign-home" style={{ '--ambient': ambient }}>
     <MuseumHero />
+    <HistoryTimeline />
     <section className="object-section" id="souvenirs">
       <div className="section-heading"><div><span className="eyebrow">Les archives se réveillent</span><h2>Un objet. Une vie. Une trace.</h2></div><Link to="/salles">Voir toute la collection</Link></div>
       <p className="section-intro">Approchez-vous. Sous le voile, trente-six souvenirs attendent votre regard.</p>
