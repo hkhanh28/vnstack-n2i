@@ -1,0 +1,254 @@
+{
+  "fr": {
+    "title": "Eddie et la Mémoire perdue",
+    "intro": "Dans le musée, les souvenirs de 2006 à 2046 pâlissent. Eddie, un enfant curieux, suit Lumie, une luciole lumineuse. Ensemble, ils cherchent les petits gestes cachés derrière les objets. Tu peux les accompagner dans chaque salle, à ton rythme. Cette aventure est inventée. Les premières dates racontent des faits du passé. Dès 2028, les objets et leur avenir sont imaginés.",
+    "chapters": [
+      {
+        "id": "eddie-2006",
+        "year": 2006,
+        "title": "Le dessin des petites cellules",
+        "text": "Eddie entre dans la salle Santé avec son carnet vide. Une luciole brille près du dessin d'une petite cellule. Elle s'appelle Lumie et cherche des souvenirs qui pâlissent. Le panneau raconte une expérience de 2006 sur des cellules. Elles viennent de souris et changent dans un laboratoire. Cela ne veut pas dire que tous les malades guérissent. Eddie dessine un cercle pour garder cette idée précise. Lumie éclaire doucement la première page de son carnet.",
+        "room_id": "health",
+        "question": "Et toi, que dessinerais-tu pour garder ce souvenir ?",
+        "kind": "history",
+        "source_id": "reprogramming-2006"
+      },
+      {
+        "id": "eddie-2009",
+        "year": 2009,
+        "title": "La lumière qui baisse",
+        "text": "Dans la salle Espace, Lumie survole une étoile en papier. Son ombre cache un instant un petit point lumineux. Eddie remarque que la lumière baisse quand elle passe. Un panneau raconte le départ d'un télescope en 2009. Il observe des étoiles pour chercher des planètes lointaines. Une planète peut cacher un peu de leur lumière. Il faut vérifier les mesures avant de raconter une découverte. Eddie note cette patience et dessine plusieurs petits points.",
+        "room_id": "space",
+        "question": "Et toi, comment vérifierais-tu une petite baisse de lumière ?",
+        "kind": "history",
+        "source_id": "kepler-2009"
+      },
+      {
+        "id": "eddie-2012",
+        "year": 2012,
+        "title": "Des roues sur la planète rouge",
+        "text": "Eddie trouve une maquette posée sur du sable rouge. Lumie regarde ses roues et ses bras pleins d'outils. Le cartel raconte l'arrivée d'un robot sur Mars en 2012. Il peut observer les pierres avec plusieurs instruments. Eddie imagine les questions envoyées depuis la Terre. Le robot cherche des indices sur le passé de Mars. Cela ne veut pas dire qu'il a trouvé des habitants. Dans son carnet, Eddie dessine une roue et une question.",
+        "room_id": "space",
+        "question": "Et toi, quelle question poserais-tu au robot de Mars ?",
+        "kind": "history",
+        "source_id": "curiosity-2012"
+      },
+      {
+        "id": "eddie-2015",
+        "year": 2015,
+        "title": "La promesse du grand jardin",
+        "text": "Un dessin de jardin attend Eddie dans la salle Nature. Lumie éclaire une table entourée de chaises différentes. Le panneau parle d'un accord adopté à Paris en 2015. Des pays veulent limiter le réchauffement de notre planète. Mais une promesse demande ensuite des actions et des efforts. Eddie pense au jardin partagé près de chez lui. Chacun peut y apporter une idée et écouter les autres. Il dessine plusieurs mains autour d'une petite feuille verte.",
+        "room_id": "nature",
+        "question": "Et toi, quelle idée proposerais-tu pour un jardin partagé ?",
+        "kind": "history",
+        "source_id": "paris-agreement-2015"
+      },
+      {
+        "id": "eddie-2019",
+        "year": 2019,
+        "title": "Le soleil dans le carnet",
+        "text": "Eddie suit Lumie vers un dessin de grands panneaux solaires. Ces panneaux utilisent la lumière pour produire de l'électricité. Le cartel compare de grandes installations entre 2010 et 2019. Le coût moyen de leur électricité a beaucoup baissé. Cela ne décrit pas la facture de chaque maison. Eddie garde cette différence dans un petit dessin clair. Il trace un soleil, des panneaux et une maison séparée. Lumie pose sa lumière au milieu de cette nouvelle page.",
+        "room_id": "energy",
+        "question": "Et toi, comment dessinerais-tu le chemin de cette lumière ?",
+        "kind": "history",
+        "source_id": "solar-cost-2019"
+      },
+      {
+        "id": "eddie-2022",
+        "year": 2022,
+        "title": "Les couleurs du ciel lointain",
+        "text": "Une image du ciel remplit le mur près d'Eddie. Lumie y cherche un point aussi petit que sa lumière. Le panneau raconte des images scientifiques dévoilées en juillet 2022. Un télescope mesure une lumière invisible pour nos yeux. Des couleurs choisies permettent de montrer ces mesures. Elles ne sont pas simplement celles que nous verrions dehors. Eddie ajoute une légende sous les couleurs de son dessin. Un souvenir devient plus clair quand on explique son image.",
+        "room_id": "space",
+        "question": "Et toi, quelle légende ajouterais-tu à ton dessin du ciel ?",
+        "kind": "history",
+        "source_id": "webb-images-2022"
+      },
+      {
+        "id": "eddie-2028",
+        "year": 2028,
+        "title": "Le chemin des gouttes",
+        "text": "Une pancarte annonce un futur inventé, imaginé pour 2028. Eddie découvre la maquette d'une cour dans la salle Nature. Des pavés pourraient garder une partie de la pluie. Ils guideraient cette eau vers le jardin de l'école. Lumie suit les flèches bleues dessinées entre les petits arbres. Eddie imagine des enfants observant les flaques avec leur classe. Il ajoute une goutte au carnet pour garder leur idée. Ce projet du musée reste une histoire à imaginer ensemble.",
+        "room_id": "nature",
+        "question": "Et toi, où guiderais-tu la pluie dans cette cour ?",
+        "kind": "projection",
+        "source_id": "pave-eponge"
+      },
+      {
+        "id": "eddie-2031",
+        "year": 2031,
+        "title": "Le rideau qui garde le jour",
+        "text": "Lumie se pose près d'un rideau dans la salle Énergie. Le cartel propose une invention pour une année future, 2031. Des bandes cousues pourraient transformer la lumière en électricité. Eddie imagine une fenêtre laissant aussi passer un joli rayon. Le rideau ne prendrait donc pas toute la lumière. Une couture visible rappelle les essais de ses créateurs imaginaires. Eddie dessine un fil reliant le rideau à son soleil. Le carnet garde maintenant le souvenir patient de leurs essais.",
+        "room_id": "energy",
+        "question": "Et toi, que voudrais-tu essayer avec ce rideau imaginaire ?",
+        "kind": "projection",
+        "source_id": "solar-skin"
+      },
+      {
+        "id": "eddie-2033",
+        "year": 2033,
+        "title": "Une poignée pour chaque taille",
+        "text": "Dans la salle Société, Eddie observe une poignée de train. Elle appartient à un voyage inventé pour le futur, 2033. Sur la maquette, certaines mains ne peuvent pas l'atteindre. Une voyageuse imaginaire proposerait de la fixer plus bas. Les enfants pourraient alors se tenir pendant le trajet. Lumie éclaire les deux marques laissées par cet essai. Eddie comprend pourquoi une petite remarque mérite une grande écoute. Il dessine plusieurs mains, chacune à une hauteur différente.",
+        "room_id": "society",
+        "question": "Et toi, comment rendrais-tu ce train accueillant pour chacun ?",
+        "kind": "projection",
+        "source_id": "maglev-loop"
+      },
+      {
+        "id": "eddie-2038",
+        "year": 2038,
+        "title": "La table des petits rythmes",
+        "text": "Eddie arrive devant une table dans la salle Culture. Le musée imagine cette table musicale pour l'année 2038. Dans cette histoire, sa surface pourrait transmettre de petites vibrations. On pourrait sentir différents rythmes en posant la main. Lumie dessine des cercles lumineux au-dessus des places choisies. Eddie imagine des amis découvrant le morceau de plusieurs façons. Personne ne serait obligé d'écouter ou de toucher la table. Il dessine des cercles pour garder toutes ces façons de partager.",
+        "room_id": "culture",
+        "question": "Et toi, comment aimerais-tu partager un petit rythme ?",
+        "kind": "projection",
+        "source_id": "table-vibrante"
+      },
+      {
+        "id": "eddie-2042",
+        "year": 2042,
+        "title": "La réserve du quartier",
+        "text": "Une armoire dessinée attend Eddie dans la salle Énergie. Le musée imagine cette réserve commune pour l'année 2042. Des batteries déjà utilisées pourraient servir encore au quartier. Les habitants choisiraient ensemble les appareils à alimenter en premier. Sur la porte, une liste commencerait par le réfrigérateur partagé. Eddie imagine les voisins discutant autour de leur table. Lumie éclaire une place libre pour une nouvelle idée. Eddie dessine cette place dans son carnet presque rempli de souvenirs.",
+        "room_id": "energy",
+        "question": "Et toi, quelle question poserais-tu aux habitants du quartier ?",
+        "kind": "projection",
+        "source_id": "batterie-du-quartier"
+      },
+      {
+        "id": "eddie-2046",
+        "year": 2046,
+        "title": "La nappe des souvenirs partagés",
+        "text": "Dans la salle Culture, Eddie découvre une nappe brodée. Cette invention de 2046 appartient au futur imaginé du musée. Une famille pourrait y garder une recette enregistrée avec permission. Des mots écrits aideraient aussi à suivre la voix. Lumie éclaire le dessin d'une petite marmite sur le tissu. Eddie ouvre son carnet et retrouve les douze traces recueillies. Les souvenirs pâlis ont maintenant une place dans son histoire. Il devient gardien de mémoire en les partageant à son rythme.",
+        "room_id": "culture",
+        "question": "Et toi, quel souvenir partagerais-tu avec l'accord de ta famille ?",
+        "kind": "projection",
+        "source_id": "nappe-des-recettes"
+      }
+    ]
+  },
+  "en": {
+    "title": "Eddie and the Lost Memory",
+    "intro": "Memories from 2006 to 2046 are fading inside the museum. Eddie, a curious child, meets a glowing firefly called Lumie. They explore the rooms to remember the people behind each object. You can join them whenever you like, at your own pace. Their adventure is made up. The early years include facts from history. From 2028, the objects belong to an imagined future.",
+    "chapters": [
+      {
+        "id": "eddie-2006",
+        "year": 2006,
+        "title": "A Circle for a Tiny Cell",
+        "text": "Eddie brings an empty notebook into the Health room. A little firefly glows beside a drawing of a cell. Her name is Lumie, and she collects fading memories. A label describes work with mouse cells in 2006. Inside a lab, scientists changed what those cells could become. That does not mean they could make every sick person well. Eddie draws a small circle to remember this careful work. Lumie lights the page, ready to explore another museum room.",
+        "room_id": "health",
+        "question": "What picture would help you remember this careful work?",
+        "kind": "history",
+        "source_id": "reprogramming-2006"
+      },
+      {
+        "id": "eddie-2009",
+        "year": 2009,
+        "title": "The Little Dip in Starlight",
+        "text": "Lumie flies across a paper star in the Space room. For a moment, her shadow makes its little light dimmer. Eddie spots the change and looks at the nearby label. A telescope began its journey in 2009 to look for planets. A passing planet can block a little of its star's light. Scientists check the changes carefully before announcing a new discovery. Eddie draws a row of dots with one darker space. His notebook has room for patience as well as pictures.",
+        "room_id": "space",
+        "question": "How could you check whether the light changes again?",
+        "kind": "history",
+        "source_id": "kepler-2009"
+      },
+      {
+        "id": "eddie-2012",
+        "year": 2012,
+        "title": "Wheels on Red Sand",
+        "text": "A model robot stands on red sand behind the glass. Eddie counts its wheels while Lumie examines its useful tools. The label says a rover reached Mars in 2012. It carries instruments to study rocks and the planet's past. Eddie wonders what questions people sent from faraway Earth. Studying those rocks does not mean the rover found living creatures. He draws a wheel beside a large question mark. There is always space for another question in his growing notebook.",
+        "room_id": "space",
+        "question": "What would you like the Mars rover to look at?",
+        "kind": "history",
+        "source_id": "curiosity-2012"
+      },
+      {
+        "id": "eddie-2015",
+        "year": 2015,
+        "title": "A Promise Around a Table",
+        "text": "In the Nature room, Eddie finds a picture of a garden. Lumie hovers above a table with many different chairs. A label describes an agreement adopted in Paris in 2015. Countries agreed to work towards limiting the planet's warming. Agreeing is a beginning, with work still left to do. Eddie thinks about neighbours looking after a shared garden. They need to listen and decide how to help together. He draws many hands around a leaf to remember their promise.",
+        "room_id": "nature",
+        "question": "What idea would you bring to a shared garden?",
+        "kind": "history",
+        "source_id": "paris-agreement-2015"
+      },
+      {
+        "id": "eddie-2019",
+        "year": 2019,
+        "title": "Following a Sunbeam",
+        "text": "Eddie finds a picture of large solar panels catching daylight. They turn some of that light into electricity people can use. The museum label compares large solar plants from 2010 to 2019. On average, the electricity they produced became much cheaper. That does not describe the bill for every single home. Eddie draws a sun and a long row of panels. He adds a separate house to remember the difference. Lumie rests beside the sun, making one more tiny beam.",
+        "room_id": "energy",
+        "question": "How would you draw the journey of this sunbeam?",
+        "kind": "history",
+        "source_id": "solar-cost-2019"
+      },
+      {
+        "id": "eddie-2022",
+        "year": 2022,
+        "title": "Colours for a Faraway Sky",
+        "text": "A bright picture of space stretches across the museum wall. Eddie and Lumie search for the smallest points of light. Its label describes scientific images first shared in July 2022. A telescope measures light our eyes cannot see by themselves. People choose colours to show what those measurements tell them. Those colours need an explanation beside the beautiful picture. Eddie writes a short note beneath his own drawing. Now someone opening his notebook can understand the colours he chose.",
+        "room_id": "space",
+        "question": "What note would you add beside your picture of space?",
+        "kind": "history",
+        "source_id": "webb-images-2022"
+      },
+      {
+        "id": "eddie-2028",
+        "year": 2028,
+        "title": "A Path for Raindrops",
+        "text": "A sign invites Eddie into a made-up future called 2028. In the Nature room, a model shows a school playground. Special paving stones could hold some of the falling rain. They would guide that water towards the school's little garden. Lumie follows blue arrows between the model trees and flowers. Eddie imagines a class watching puddles and sharing their ideas. He draws a drop of water beside a green leaf. This museum invention is still a possibility inside their story.",
+        "room_id": "nature",
+        "question": "Where would you guide the rain in this playground?",
+        "kind": "projection",
+        "source_id": "pave-eponge"
+      },
+      {
+        "id": "eddie-2031",
+        "year": 2031,
+        "title": "The Curtain and the Sunshine",
+        "text": "Lumie settles beside a curtain in the Energy room. The museum imagines this invention for a future year, 2031. Strips sewn onto cloth could turn daylight into electricity. Eddie pictures a sunny window with space for reading underneath. The curtain would still let some light into the room. A line of stitches tells of its imaginary makers' patient trials. Eddie draws a thread between the curtain and his sun. His notebook remembers their small changes as well as their idea.",
+        "room_id": "energy",
+        "question": "What would you like to try with this imaginary curtain?",
+        "kind": "projection",
+        "source_id": "solar-skin"
+      },
+      {
+        "id": "eddie-2033",
+        "year": 2033,
+        "title": "A Handle Within Reach",
+        "text": "Eddie spots a train handle inside the Society room. It belongs to an imagined journey in the year 2033. On the model, some small hands cannot reach high enough. An imaginary passenger would suggest moving the handle further down. Children could hold it while travelling with the other passengers. Lumie shines beside two marks showing where it could fit. Eddie draws hands reaching comfortably at several different heights. A small suggestion can help people when someone takes time to listen.",
+        "room_id": "society",
+        "question": "How would you help everyone feel welcome on this train?",
+        "kind": "projection",
+        "source_id": "maglev-loop"
+      },
+      {
+        "id": "eddie-2038",
+        "year": 2038,
+        "title": "A Table Full of Rhythm",
+        "text": "In the Culture room, Eddie discovers a musical table. The label imagines how this invention might work in 2038. Its wooden surface could carry gentle movements from a tune. People could feel different rhythms by resting a hand there. Lumie traces circles above the places they might choose. Eddie imagines friends enjoying the same music in different ways. Everyone could choose whether to listen, touch, or simply watch. He fills a notebook page with circles for their many choices.",
+        "room_id": "culture",
+        "question": "How would you like to share a little rhythm?",
+        "kind": "projection",
+        "source_id": "table-vibrante"
+      },
+      {
+        "id": "eddie-2042",
+        "year": 2042,
+        "title": "A Cupboard for the Neighbours",
+        "text": "A drawing of a cupboard brings Eddie back to Energy. The museum imagines this shared store of electricity for 2042. Batteries used before could have another job in the neighbourhood. People would discuss which shared things should receive power first. A list on the door would begin with their shared fridge. Eddie pictures the neighbours making space for everyone to speak. Lumie lights an empty chair beside their meeting table. He draws that space for another person and another useful idea.",
+        "room_id": "energy",
+        "question": "What would you ask the neighbours around that table?",
+        "kind": "projection",
+        "source_id": "batterie-du-quartier"
+      },
+      {
+        "id": "eddie-2046",
+        "year": 2046,
+        "title": "The Cloth That Keeps a Story",
+        "text": "An embroidered tablecloth waits in the museum's Culture room. This invention belongs to the imagined future year of 2046. A family could save a recipe recording with everyone's permission. Written words would help people follow the voice as well. Lumie shines beside a little cooking pot stitched into the cloth. Eddie opens his notebook and finds all twelve memory drawings. The fading moments have a place inside his own story now. He becomes a memory keeper, sharing whenever he feels ready.",
+        "room_id": "culture",
+        "question": "Which family memory would you ask permission to share?",
+        "kind": "projection",
+        "source_id": "nappe-des-recettes"
+      }
+    ]
+  }
+}

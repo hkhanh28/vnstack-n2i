@@ -7,6 +7,7 @@ import './VoiceGuide.css'
 import { useLanguage } from '../language.js'
 import { useT } from '../i18n.js'
 import * as registerStore from '../registerStore.js'
+import StorytellerGuide from './StorytellerGuide.jsx'
 
 const SPEEDS = [0.8, 1, 1.2]
 const KID_SPEED = 0.9
@@ -24,7 +25,11 @@ function sentencesOf(text) {
     .filter(Boolean)
 }
 
-export default function VoiceGuide({ exhibit }) {
+export default function VoiceGuide({ mode, ...props }) {
+  return mode === 'storyteller' ? <StorytellerGuide text={props.exhibit.audio || props.exhibit.summary || ''} /> : <ExhibitVoiceGuide {...props} />
+}
+
+function ExhibitVoiceGuide({ exhibit }) {
   const language = useLanguage(), t = useT()
   const script = exhibit.audio || exhibit.summary || ''
   const [supported, setSupported] = useState(false)
