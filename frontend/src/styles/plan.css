@@ -21,3 +21,5 @@
 .plan-list span { color: var(--room-c); font-family: var(--serif); } .plan-list em { color: var(--dust); font-style: normal; font-size: .85rem; }
 @media (max-width: 640px) { .isl-name { font-size: 24px; } .isl-kicker { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .pin, .island image { transition: none; } .explorer-map .trail.is-active { animation: none; } }
+/* Six rooms: two even rows of three instead of five plus a lone sixth. */
+@media (min-width: 720px) { .plan-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
