@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { postJson } from './api.js'
 import * as registerStore from './registerStore.js'
+import * as chatStore from './chatStore.js'
 
 const WELCOME = {
   role: 'guide',
@@ -29,6 +30,21 @@ export default function ChatWidget() {
   const [busy, setBusy] = useState(false)
   const openButtonRef = useRef(null)
   const inputRef = useRef(null)
+
+  // External "ask" channel: jury demo buttons on /methode and the home page
+  // call chatStore.ask(question); open the panel and send it.
+  const asked = useSyncExternalStore(chatStore.subscribe, chatStore.getSnapshot)
+  const sendRef = useRef(send)
+  sendRef.current = send
+  useEffect(() => {
+    if (asked <= 0) return
+    const question = chatStore.getPendingQuestion()
+    chatStore.clearPending()
+    if (question) {
+      setOpen(true)
+      sendRef.current(question)
+    }
+  }, [asked])
 
   // Focus the input the moment the panel opens.
   useEffect(() => {

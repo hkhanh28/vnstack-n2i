@@ -11,6 +11,26 @@
       "nature": "La cour d’école a gardé un peu de pluie grâce à ses pavés. À la mare, le micro récupérait les sons que les visites du dimanche laissaient échapper. Nous avons gardé l’enregistrement avec ses premiers pas dans la boue.",
       "culture": "La nappe des recettes conserve la voix d’une grand-mère vietnamienne. Les molettes de la boîte des voix donnent à entendre la façon de compter avant de se cacher. Nous avons gardé ces voix avec l’accord de ceux qui les ont confiées."
     },
+    "queries": [
+      {
+        "q": "Quel objet permet de cuisiner avec la chaleur du soleil ?",
+        "a": "C’est le four du soir (2034, salle Énergie) : son cœur en céramique garde assez de chaleur solaire pour cuire le repas du soir.",
+        "confidence": "high",
+        "exhibit_ids": ["four-du-soir"]
+      },
+      {
+        "q": "Combien de familles utilisent le four du soir à Fès ?",
+        "a": "Le catalogue ne donne aucun chiffre : il dit seulement que le four du soir (2034, salle Énergie) garde la chaleur du soleil pour cuire le repas du soir. Je ne peux pas confirmer le reste.",
+        "confidence": "low",
+        "exhibit_ids": ["four-du-soir"]
+      },
+      {
+        "q": "Connaissez-vous le téléporteur de Lyon ?",
+        "a": "Je ne retrouve aucune fiche qui mentionne un tel appareil, à Lyon ou ailleurs. Je ne l’inventerai pas.",
+        "confidence": "low",
+        "exhibit_ids": []
+      }
+    ],
     "faq": [
       {
         "q": "Qu’est-ce que ce musée ?",
@@ -74,6 +94,26 @@
       "nature": "The schoolyard kept some of its rain in the paving. At the pond, a microphone picked up sounds missed by Sunday visits. We saved that recording with the first footsteps in the mud.",
       "culture": "The Recipe Tablecloth holds the voice of a Vietnamese grandmother. The Voice Box lets us hear how children counted before a game of hide-and-seek. We kept these voices with the permission of the people who shared them."
     },
+    "queries": [
+      {
+        "q": "Quel objet permet de cuisiner avec la chaleur du soleil ?",
+        "a": "It is the Evening Oven (2034, Energy room): its ceramic core keeps enough solar heat to cook the evening meal.",
+        "confidence": "high",
+        "exhibit_ids": ["four-du-soir"]
+      },
+      {
+        "q": "Combien de familles utilisent le four du soir à Fès ?",
+        "a": "The catalogue gives no figure: it only says the Evening Oven (2034, Energy room) keeps the sun's heat for the evening meal. I cannot confirm the rest.",
+        "confidence": "low",
+        "exhibit_ids": ["four-du-soir"]
+      },
+      {
+        "q": "Connaissez-vous le téléporteur de Lyon ?",
+        "a": "I find no record mentioning such a device, in Lyon or anywhere else. I will not invent one.",
+        "confidence": "low",
+        "exhibit_ids": []
+      }
+    ],
     "faq": [
       {
         "q": "What is this museum?",

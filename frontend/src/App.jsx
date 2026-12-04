@@ -22,6 +22,7 @@ import VoicesPage from './pages/VoicesPage.jsx'
 import { useReducedMotion } from './visuals.js'
 import RouePage from './pages/RouePage.jsx'
 import * as registerStore from './registerStore.js'
+import JuryQuestions from './components/JuryQuestions.jsx'
 
 // The six rooms, by id (kid mode keeps only these + home + carnet).
 const ROOM_LINKS = [
@@ -261,6 +262,8 @@ function MethodPage() {
           « Réponse simplifiée (IA indisponible) ». Le musée ne s’arrête jamais.
         </p>
       </section>
+
+      <JuryQuestions />
     </article>
   )
 }

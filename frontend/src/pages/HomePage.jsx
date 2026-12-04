@@ -11,6 +11,7 @@ import MuseumHero from '../components/MuseumHero.jsx'
 import GalleryRow from '../components/GalleryRow.jsx'
 import YearFrieze from '../components/YearFrieze.jsx'
 import HistoryTimeline from '../components/HistoryTimeline.jsx'
+import JuryQuestions from '../components/JuryQuestions.jsx'
 export default function HomePage() {
   usePageTitle('Le Musée des Réussites de l’Humanité')
   const rooms = useFetch('/rooms'), objects = useFetch('/exhibits'), language = useLanguage()
@@ -57,6 +58,7 @@ export default function HomePage() {
     </Reveal>
     <Reveal as="section" className="copilot-block"><span className="eyebrow">Un guide, pas un oracle</span><h2>Le guide du musée</h2>
       <p>Le Copilote répond à vos questions sur les expositions, uniquement à partir de leurs fiches. Il peut se tromper : en cas de doute, les textes du musée font autorité.</p><Link className="btn" to="/methode">Découvrir notre méthode</Link>
+      <JuryQuestions />
     </Reveal>
     <Reveal as="section" className="copilot-block"><span className="eyebrow">Le hasard fait bien les choses</span><h2>La Roue du Temps</h2>
       <p>Un tour de roue ressuscite une année du musée et rapporte des jetons de mémoire.</p><Link className="btn" to="/roue">Tourner la roue</Link>
