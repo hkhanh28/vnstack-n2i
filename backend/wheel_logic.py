@@ -11,10 +11,17 @@ from time import monotonic
 class _Session:
     tokens: int = 0
     spins: deque = field(default_factory=deque)
+    last_year: int | None = None
+    streak: int = 0
 
 
 _lock = Lock()
 _sessions: dict[str, _Session] = {}
+
+JACKPOT_MESSAGE = (
+    "Jackpot ! L’année {year} revient sur la roue, {streak} fois de suite. "
+    "La mémoire du musée s’étoffe — gardez précieusement ce souvenir."
+)
 
 
 def spin(session_id: str, exhibits, rng=random) -> dict:
@@ -30,13 +37,29 @@ def spin(session_id: str, exhibits, rng=random) -> dict:
         if len(session.spins) >= 20:
             raise ValueError("spin limit reached")
         exhibit = rng.choice(exhibits)
+        year = exhibit["year"]
+        # lucky streak + jackpot: the same year spun twice in a row
+        if session.last_year == year:
+            session.streak += 1
+            jackpot = session.streak >= 2
+        else:
+            session.streak = 1
+            jackpot = False
+        session.last_year = year
         earned = rng.choices(range(6), weights=(30, 30, 20, 12, 6, 2), k=1)[0]
+        mise = len(session.spins) + 1  # jetons misés cette heure (cette tournée incluse)
         result = {
-            "year": exhibit["year"],
+            "year": year,
             "exhibit_id": exhibit["id"],
             "tokens_won": earned,
             "tokens_total": session.tokens + earned,
+            "streak": session.streak,
+            "jackpot": jackpot,
+            "mise": mise,
+            "mise_budget": 20 - mise,
         }
+        if jackpot:
+            result["jackpot_message"] = JACKPOT_MESSAGE.format(year=year, streak=session.streak)
         session.tokens = result["tokens_total"]
         session.spins.append(now)
         return result
