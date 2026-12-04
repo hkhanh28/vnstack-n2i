@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import RouePage, { wedgePath } from '../pages/RouePage.jsx'
+import { ROOM_ORDER } from '../museum.js'
 
 function renderPage() {
   return render(
@@ -24,6 +25,7 @@ const rooms = [
 ]
 const exhibits = [
   { id: 'solar-skin', name: 'Solar Skin', room: 'energy', year: 2031, summary: 'Un rideau solaire.' },
+  { id: 'miroir-pliant', name: 'Le miroir en accordéon', room: 'space', year: 2039, summary: 'Un miroir pliant.' },
 ]
 
 const { mockUseFetch } = vi.hoisted(() => ({
@@ -111,6 +113,19 @@ describe('RouePage', () => {
     expect(sessionId).toBeTruthy()
     const spinCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/wheel/spin'))
     expect(String(spinCall[0])).toContain(`session_id=${sessionId}`)
+  })
+
+  it('stops the wheel on the room of the drawn exhibit', async () => {
+    const response = { ...SPIN_RESPONSE, year: 2039, exhibit_id: 'miroir-pliant' }
+    vi.stubGlobal('fetch', mockFetchFor({ ok: true, status: 200, json: async () => response }))
+    const { container } = renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Tourner la roue' }))
+    expect(await screen.findByText('Le miroir en accordéon')).toBeTruthy()
+    // 12 wedges of 30°; the first copy of each room sits at ROOM_ORDER index.
+    const segment = ROOM_ORDER.indexOf('space')
+    const expected = 4 * 360 + (360 - (segment * 30 + 15)) % 360
+    const disc = container.querySelector('.wheel-disc')
+    expect(disc.style.transform).toBe(`rotate(${expected}deg)`)
   })
 
   it('shows the degraded-mode badge on the commentary', async () => {
