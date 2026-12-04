@@ -1,0 +1,92 @@
+/* Voice guide bar under the exhibit title (Web Speech API). */
+.voice-guide {
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--room-c, var(--focus));
+  background: var(--surface);
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.voice-guide-unavailable {
+  color: var(--muted);
+}
+.voice-guide-unavailable p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.voice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.voice-btn:hover {
+  border-color: var(--focus);
+}
+.voice-btn:active {
+  transform: scale(0.97);
+}
+.voice-toggle.is-on,
+.voice-btn.is-active {
+  border-color: var(--room-c, var(--focus));
+  background: color-mix(in srgb, var(--room-c, var(--focus)) 14%, var(--paper));
+}
+
+.voice-speed-group {
+  display: inline-flex;
+  gap: 0.3rem;
+  margin-left: 0.2rem;
+}
+.voice-speed {
+  min-width: 2.6rem;
+  justify-content: center;
+}
+
+.voice-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.voice-voice select {
+  max-width: 15rem;
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 0.3rem;
+  padding: 0.32rem 0.45rem;
+  font-size: 0.88rem;
+}
+
+.voice-status {
+  flex: 0 0 100%;
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  min-height: 1.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-btn {
+    transition: none;
+  }
+}

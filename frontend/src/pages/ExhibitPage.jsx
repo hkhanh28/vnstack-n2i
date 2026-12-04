@@ -7,6 +7,7 @@ import { ErrorState, Loading } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
+import VoiceGuide from '../components/VoiceGuide.jsx'
 import Reveal from '../Reveal.jsx'
 import * as carnetStore from '../carnetStore.js'
 
@@ -78,6 +79,9 @@ export default function ExhibitPage() {
           </span>
         </button>
       </Reveal>
+
+      {/* voice guide, directly under the title */}
+      {data.audio || data.summary ? <VoiceGuide exhibit={data} /> : null}
 
       <div className="exhibit-body">
         <aside className="exhibit-marginalia" aria-label="Fragment du souvenir">
