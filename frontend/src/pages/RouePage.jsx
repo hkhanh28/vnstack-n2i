@@ -7,19 +7,12 @@ import { Link } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { ErrorState, Loading } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
+import { useLanguage } from '../language.js'
+import { useT } from '../i18n.js'
 import { ROOM_ACCENTS, ROOM_ORDER } from '../museum.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import { API_URL } from '../api.js'
 import './RouePage.css'
-
-const ROOM_NAMES = {
-  energy: 'Énergie',
-  health: 'Santé',
-  space: 'Espace',
-  society: 'Société',
-  nature: 'Nature',
-  culture: 'Culture',
-}
 
 const SESSION_KEY = 'vnstack.wheel.session'
 const ALL_IN_SPINS = 3
@@ -69,8 +62,8 @@ class HttpError extends Error {
   }
 }
 
-async function spinOnce(sessionId) {
-  const res = await fetch(`${API_URL}/wheel/spin?session_id=${encodeURIComponent(sessionId)}`)
+async function spinOnce(sessionId, lang) {
+  const res = await fetch(`${API_URL}/wheel/spin?session_id=${encodeURIComponent(sessionId)}&lang=${encodeURIComponent(lang)}`)
   let body = null
   try {
     body = await res.json()
@@ -177,6 +170,7 @@ function wedgePath(from, to, radius) {
 }
 
 function Wheel({ rotation, spinning, reduced }) {
+  const t = useT()
   const center = 150
   const radius = 140
   const labelRadius = radius * 0.62
@@ -199,7 +193,7 @@ function Wheel({ rotation, spinning, reduced }) {
         className="wheel"
         viewBox="0 0 300 300"
         role="img"
-        aria-label="La Roue du Temps, douze segments, une salle du musée par couleur"
+        aria-label={t('roue.wheelAria')}
       >
         <g
           className="wheel-disc"
@@ -218,7 +212,7 @@ function Wheel({ rotation, spinning, reduced }) {
                 textAnchor="middle"
                 dominantBaseline="central"
               >
-                {ROOM_NAMES[seg.roomId]}
+                {t(`rooms.${seg.roomId}`)}
               </text>
             </g>
           ))}
@@ -236,7 +230,8 @@ function Wheel({ rotation, spinning, reduced }) {
 // --------------------------------------------------------------------------- //
 
 export default function RouePage() {
-  usePageTitle('La Roue du Temps')
+  const t = useT(), language = useLanguage()
+  usePageTitle(t('roue.docTitle'))
 
   const [sessionId] = useState(() => getSessionId())
   const roomsState = useFetch('/rooms')
@@ -259,7 +254,7 @@ export default function RouePage() {
 
   const roomNames = roomsState.status === 'ok'
     ? Object.fromEntries(roomsState.data.map((r) => [r.id, r.name]))
-    : ROOM_NAMES
+    : null
   const exhibitById = exhibitsState.status === 'ok'
     ? Object.fromEntries(exhibitsState.data.map((e) => [e.id, e]))
     : {}
@@ -285,14 +280,14 @@ export default function RouePage() {
     setLimitError(false)
     setError(null)
     try {
-      const response = await spinOnce(sessionId)
+      const response = await spinOnce(sessionId, language)
       await landOn(response)
       return response
     } catch (err) {
       if (err instanceof HttpError && err.status === 429) {
         setLimitError(true)
       } else {
-        setError({ message: err.message || 'La roue n’a pas répondu.' })
+        setError({ message: err.message || t('roue.error') })
       }
       return null
     } finally {
@@ -333,19 +328,18 @@ export default function RouePage() {
 
   return (
     <article className="roue-page">
-      <Link to="/" className="back-link">Retour à l’accueil</Link>
-      <h1>La Roue du Temps</h1>
+      <Link to="/" className="back-link">{t('roue.back')}</Link>
+      <h1>{t('roue.docTitle')}</h1>
       <p className="lead">
-        Un tour de roue ressuscite une année du musée et rapporte des jetons
-        de mémoire. Le Conservateur commente chaque arrêt.
+        {t('roue.lead')}
       </p>
 
       <div className="roue-layout">
-        <section className="roue-stage" aria-label="La roue">
+        <section className="roue-stage" aria-label={t('roue.stageAria')}>
           <Wheel rotation={rotation} spinning={spinning} reduced={reduced} />
           <div className="roue-actions">
             <button type="button" className="btn btn-lg" onClick={handleSpin} disabled={spinning}>
-              Tourner la roue
+              {t('roue.spin')}
             </button>
             <button
               type="button"
@@ -357,14 +351,12 @@ export default function RouePage() {
             </button>
           </div>
           {spinning && (
-            <p className="roue-status" role="status">La roue tourne…</p>
+            <p className="roue-status" role="status">{t('roue.spinning')}</p>
           )}
           {limitError && (
             <div className="roue-limit" role="alert">
               <p>
-                La roue est à bout de souffle : la limite horaire est atteinte
-                (20 tours par heure). Revenez dans une heure — la mémoire du
-                musée vous attendra.
+                {t('roue.limit')}
               </p>
             </div>
           )}
@@ -374,14 +366,14 @@ export default function RouePage() {
         </section>
 
         <aside className="roue-side" aria-live="polite">
-          <div className="roue-hud" aria-label="Compteur de jetons">
-            <HudItem label="Jetons" value={result ? result.tokens_total : 0} />
+          <div className="roue-hud" aria-label={t('roue.hudAria')}>
+            <HudItem label={t('roue.tokens')} value={result ? result.tokens_total : 0} />
             <HudItem
-              label="Mise"
+              label={t('roue.mise')}
               value={result ? result.mise : 0}
-              sub={result ? `${result.mise_budget} restants` : '20 restants'}
+              sub={result ? t('roue.budget', { budget: result.mise_budget }) : t('roue.budgetDefault')}
             />
-            <HudItem label="Série" value={result ? result.streak : 0} />
+            <HudItem label={t('roue.streak')} value={result ? result.streak : 0} />
           </div>
 
           {result && (
@@ -392,7 +384,7 @@ export default function RouePage() {
               style={{ '--ex-c': exhibit ? ROOM_ACCENTS[exhibit.room] || '#ABA398' : '#ABA398' }}
             >
               <div className="roue-card-top">
-                <span className="badge">Année {result.year}</span>
+                <span className="badge">{t('roue.year', { year: result.year })}</span>
                 <SlotReel year={result.year} spinCount={spinCount} />
               </div>
               {exhibit && (
@@ -401,10 +393,10 @@ export default function RouePage() {
               <div className="roue-card-body">
                 <h2>{exhibit ? exhibit.name : result.exhibit_id}</h2>
                 <p className="roue-card-meta">
-                  {exhibit ? roomNames[exhibit.room] || ROOM_NAMES[exhibit.room] : ''}
-                  {' · '}+{result.tokens_won} jetons
+                  {exhibit ? (roomNames ? roomNames[exhibit.room] : t(`rooms.${exhibit.room}`)) : ''}
+                  {' · '}{t('roue.tokensWon', { tokens: result.tokens_won })}
                   {result.allInSum !== undefined && (
-                    <span className="roue-allin-sum"> — All in : +{result.allInSum} jetons</span>
+                    <span className="roue-allin-sum">{t('roue.allInSum', { sum: result.allInSum })}</span>
                   )}
                 </p>
               </div>
@@ -417,10 +409,10 @@ export default function RouePage() {
 
               <div className="roue-comment">
                 <p className="roue-comment-label">
-                  Le Conservateur commente
+                  {t('roue.curator')}
                   {result.ai_comment_degraded && (
                     <span className="badge degraded-badge">
-                      Mode dégradé : réponse de secours
+                      {t('roue.degraded')}
                     </span>
                   )}
                 </p>

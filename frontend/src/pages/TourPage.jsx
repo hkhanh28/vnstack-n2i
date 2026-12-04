@@ -9,9 +9,11 @@ import { useExhibitAccent } from '../visuals.js'
 import * as revealStore from '../revealStore.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import { useLanguage } from '../language.js'
+import { useT } from '../i18n.js'
 
 export default function TourPage() {
-  usePageTitle('Visite guidée — 2006 à 2046')
+  const t = useT()
+  usePageTitle(t('tour.docTitle'))
   const { status, data, error, retry } = useFetch('/exhibits')
   const [index, setIndex] = useState(0)
   const language = useLanguage()
@@ -26,7 +28,7 @@ export default function TourPage() {
   if (status === 'error') {
     return (
       <>
-        <Link to="/" className="back-link">Retour à l’accueil</Link>
+        <Link to="/" className="back-link">{t('tour.back')}</Link>
         <ErrorState message={error} onRetry={retry} />
       </>
     )
@@ -42,7 +44,7 @@ export default function TourPage() {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1) }
   }
 
-  if (!current) return <p>Aucune exposition à visiter pour le moment.</p>
+  if (!current) return <p>{t('tour.empty')}</p>
 
   const pct = Math.round(((safeIndex + 1) / total) * 100)
 
@@ -51,19 +53,19 @@ export default function TourPage() {
       className="tour"
       role="region"
       onKeyDown={onKeyDown}
-      aria-label="Visite guidée chronologique. Utilisez les flèches gauche et droite pour naviguer."
+      aria-label={t('tour.aria')}
       style={{ '--room-c': accent, '--exhibit-c': accent }}
     >
       <div key={current.id} className="tour-screen">
         <ExhibitVisual exhibit={current} room={current.room} className="vis-full" eager />
         <div className="tour-overlay" aria-hidden="true" />
         <div className="tour-info">
-          <span className="badge">Année {current.year}</span>
+          <span className="badge">{t('tour.year', { year: current.year })}</span>
           <h1 lang={language}>{current.name}</h1>
           <p lang={language}>{current.summary}</p>
-          <p className="memory-status">{revealStore.getRevealedIds().includes(current.id) ? 'Souvenir restitué' : 'En train de s’effacer'}</p>
+          <p className="memory-status">{revealStore.getRevealedIds().includes(current.id) ? t('status.restored') : t('status.fading')}</p>
           <Link to={`/exhibit/${current.id}`} className="btn">
-            Voir la fiche
+            {t('tour.fiche')}
           </Link>
         </div>
       </div>
@@ -75,16 +77,16 @@ export default function TourPage() {
       <div className="tour-controls">
         <button type="button" className="tour-arrow" onClick={() => go(-1)}>
           <span aria-hidden="true">←</span>
-          <span className="visually-hidden">Exposition précédente</span>
+          <span className="visually-hidden">{t('tour.prev')}</span>
         </button>
         <p className="tour-counter" role="progressbar"
            aria-valuemin={1} aria-valuemax={total} aria-valuenow={safeIndex + 1}
-           aria-label="Progression de la visite">
+           aria-label={t('tour.progress')}>
           {safeIndex + 1} / {total}
         </p>
         <button type="button" className="tour-arrow" onClick={() => go(1)}>
           <span aria-hidden="true">→</span>
-          <span className="visually-hidden">Exposition suivante</span>
+          <span className="visually-hidden">{t('tour.next')}</span>
         </button>
       </div>
     </div>
