@@ -89,6 +89,14 @@ export default function ExhibitPage() {
       {/* voice guide, directly under the title */}
       {data.audio || data.summary ? <VoiceGuide exhibit={data} /> : null}
 
+      {/* long image description for blind visitors — omitted when absent */}
+      {data.description_longue && (
+        <Reveal as="section" className="image-description">
+          <h2>Description détaillée de l’image</h2>
+          <p>{data.description_longue}</p>
+        </Reveal>
+      )}
+
       <div className="exhibit-body">
         <aside className="exhibit-marginalia" aria-label="Fragment du souvenir">
           <p className="exhibit-fragment">{data.fragment}</p>
