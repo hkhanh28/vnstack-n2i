@@ -6,4 +6,7 @@ python-multipart==0.0.34
 pytest==9.2.0
 pytest-cov==7.1.0
 mcp==2.3.0
+# fastapi 0.165.1 breaks with opentelemetry-api 1.46.0 (get_logger signature);
+# keep the version from deps-lock.txt.
+opentelemetry-api==1.45.3
 python-dotenv==1.2.4
