@@ -367,6 +367,16 @@ export default function HomePage() {
 
           <Reveal as="section" className="visit-block">
             <div className="copilot-block">
+              <h2 className="section-title">La Roue du Temps</h2>
+              <p className="lead">
+                Un tour de roue ressuscite une année du musée et rapporte des
+                jetons de mémoire.
+              </p>
+              <p>
+                <Link to="/roue" className="btn">Tourner la roue</Link>
+              </p>
+            </div>
+            <div className="copilot-block">
               <h2 className="section-title">Le guide du musée</h2>
               <p className="lead">
                 Le Copilote répond à vos questions sur les expositions, uniquement
