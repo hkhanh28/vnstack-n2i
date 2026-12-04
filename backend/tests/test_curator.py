@@ -243,6 +243,46 @@ def test_prompt_injection_stays_in_character(mock_provider):
 
 
 # --------------------------------------------------------------------------- #
+# Task A: env-tunable caps + AI status endpoint
+# --------------------------------------------------------------------------- #
+
+def test_env_int_defaults_and_overrides(monkeypatch):
+    # unset -> default; valid override; garbage -> default
+    monkeypatch.delenv("AI_DAILY_CALL_CAP", raising=False)
+    monkeypatch.delenv("AI_MAX_TOKENS", raising=False)
+    assert ai_client._env_int("AI_DAILY_CALL_CAP", 300) == 300
+    assert ai_client._env_int("AI_MAX_TOKENS", 400) == 400
+    monkeypatch.setenv("AI_DAILY_CALL_CAP", "7")
+    monkeypatch.setenv("AI_MAX_TOKENS", "123")
+    assert ai_client._env_int("AI_DAILY_CALL_CAP", 300) == 7
+    assert ai_client._env_int("AI_MAX_TOKENS", 400) == 123
+    monkeypatch.setenv("AI_DAILY_CALL_CAP", "beaucoup")
+    assert ai_client._env_int("AI_DAILY_CALL_CAP", 300) == 300
+
+
+def test_daily_cap_zero_degrades_in_character_http_200(monkeypatch):
+    """Cap 0: degraded answer, stays in the museum's voice, never a 500."""
+    monkeypatch.setattr(ai_client, "DAILY_CAP", 0)
+    r = client.post("/curator/ask", json={"question": "parle-moi du musée"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["degraded"] is True
+    assert body["confidence"] in ("low", "medium")
+    assert "mémoire" in body["answer"]  # in character: the museum's fading memory
+
+
+def test_ai_status_reports_counters_without_keys():
+    r = client.get("/api/ai/status")
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body) == {"calls_today", "daily_cap", "rate_per_min", "model"}
+    assert isinstance(body["calls_today"], int)
+    assert body["daily_cap"] == ai_client.DAILY_CAP
+    assert "OPENROUTER_API_KEY" not in json.dumps(body)
+    assert "sk-" not in json.dumps(body)
+
+
+# --------------------------------------------------------------------------- #
 # Direct provider-layer tests via httpx.MockTransport (still no network)
 # --------------------------------------------------------------------------- #
 
@@ -250,7 +290,7 @@ def test_transport_success_and_parsing():
     async def handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode())
         assert payload["model"] == "deepseek/deepseek-v4-flash-0731"
-        assert payload["max_tokens"] == 1000
+        assert payload["max_tokens"] == ai_client.MAX_TOKENS  # env-tunable, default 400
         assert payload["temperature"] == 0.3
         return _ok_choice(VALID_JSON)
 

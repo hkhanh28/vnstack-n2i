@@ -33,11 +33,20 @@ PROVIDER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_MODEL = "deepseek/deepseek-v4-flash-0731"
 
 TIMEOUT_SECONDS = 8.0
-MAX_TOKENS = 1000
 TEMPERATURE = 0.3
 
-DAILY_CAP = 1000          # AI calls per day (UTC), in-memory
-RATE_PER_MIN = 10         # requests per minute per client IP
+
+def _env_int(name: str, default: int) -> int:
+    """Read an integer environment variable with a safe default."""
+    try:
+        return int(os.environ.get(name, "") or str(default))
+    except ValueError:
+        return default
+
+
+MAX_TOKENS = _env_int("AI_MAX_TOKENS", 400)        # per-response token budget
+DAILY_CAP = _env_int("AI_DAILY_CALL_CAP", 300)     # AI calls per day (UTC), in-memory
+RATE_PER_MIN = 10                                  # requests per minute per client IP
 
 _SYSTEM_PROMPT = (
     "You are the curator of the Museum of Human Achievements (inventions "

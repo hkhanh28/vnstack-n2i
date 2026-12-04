@@ -204,6 +204,17 @@ async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
     return await ai_client.curator_answer(req.question, client_ip)
 
 
+@app.get("/api/ai/status", include_in_schema=False)
+def ai_status() -> dict[str, Any]:
+    """Usage counters for the AI guide (never any key material)."""
+    return {
+        "calls_today": ai_client.ai_calls(),
+        "daily_cap": ai_client.DAILY_CAP,
+        "rate_per_min": ai_client.RATE_PER_MIN,
+        "model": os.environ.get("OPENROUTER_MODEL") or ai_client.DEFAULT_MODEL,
+    }
+
+
 # --------------------------------------------------------------------------- #
 # Not implemented yet — return 501 (built in later steps)
 # --------------------------------------------------------------------------- #
