@@ -70,6 +70,14 @@ describe('TourPage', () => {
     expect(document.querySelector('.tour').style.getPropertyValue('--room-c')).toBe('#fff')
   })
 
+  it('keeps the current step in the URL so Back returns to it', () => {
+    setFetch({ status: 'ok', data: EXHIBITS, error: '', retry: vi.fn() })
+    render(<MemoryRouter initialEntries={['/tour?n=3']}><TourPage /></MemoryRouter>)
+    expect(screen.getByRole('heading', { level: 1, name: 'Zeta' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Exposition suivante' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Alpha' })).toBeTruthy()
+  })
+
   it('cycles through the tour with prev/next, wrapping at both ends', () => {
     setFetch({ status: 'ok', data: EXHIBITS })
     renderPage()
