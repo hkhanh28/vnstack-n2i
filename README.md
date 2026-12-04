@@ -129,12 +129,19 @@ cd backend
 python mcp_server.py
 ```
 
-Ou sur HTTP (streamable HTTP, pour une mise en ligne plus tard) :
+Ou sur HTTP sécurisé (streamable HTTP, jeton Bearer exigé) :
 
 ```sh
 cd backend
-python mcp_server.py --transport http --port 8001
+export MCP_TOKEN=votre-jeton-secret   # sans lui, le serveur refuse de démarrer
+python mcp_server.py --http --port 8765
 ```
+
+Le client répond sur `http://127.0.0.1:8765/mcp` et exige l'en-tête
+`Authorization: Bearer <MCP_TOKEN>` (401 sinon), avec une limite de débit par
+client (30 requêtes/min) et une taille maximale de requête. `--transport http
+--port 8001` reste disponible en mode non authentifié (legacy). Le détail des
+outils, exemples d'appels et de configuration est dans `docs/MCP.md`.
 
 Claude Desktop (`claude_desktop_config.json`) :
 
