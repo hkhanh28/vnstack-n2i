@@ -4,12 +4,14 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useReducedMotion } from '../visuals.js'
 import { useFetch } from '../hooks.js'
+import { useT } from '../i18n.js'
 import * as revealStore from '../revealStore.js'
 
 export default function MemoryBar() {
   const revealed = useSyncExternalStore(revealStore.subscribe, revealStore.getSnapshot)
   const totalState = useFetch('/exhibits')
   const memoryState = useFetch('/memory')
+  const t = useT()
   const total = totalState.status === 'ok' ? totalState.data.length : 0
   const pct = total > 0 ? Math.min(100, Math.round((revealed / total) * 100)) : 0
   const [displayPct, setDisplayPct] = useState(pct)
@@ -40,15 +42,15 @@ export default function MemoryBar() {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}
-      aria-label={`Mémoire du musée : ${pct} %`}
+      aria-label={t('memory.label', { pct })}
     >
-      <span className="memory-bar-label">Mémoire du musée : {displayPct} %</span>
+      <span className="memory-bar-label">{t('memory.label', { pct: displayPct })}</span>
       <span className="memory-bar-track" aria-hidden="true">
         <span className="memory-bar-fill" style={{ width: `${pct}%` }} />
       </span>
       {collective && (
         <span className="memory-collective">
-          Mémoire collective : {collective}
+          {t('memory.collective', { value: collective })}
         </span>
       )}
     </div>

@@ -7,6 +7,7 @@ import { usePageTitle } from '../usePageTitle.js'
 import { roomAccent } from '../museum.js'
 import { useLanguage } from '../language.js'
 import { useExhibitAccent } from '../visuals.js'
+import { useT } from '../i18n.js'
 import * as registerStore from '../registerStore.js'
 function ListItem({ exhibit, language, isKids }) {
   const accent = useExhibitAccent(exhibit)
@@ -17,7 +18,8 @@ function ListItem({ exhibit, language, isKids }) {
 }
 
 export default function ListPage() {
-  usePageTitle('Toutes les salles — Vue liste')
+  const t = useT()
+  usePageTitle(t('list.docTitle'))
   const register = useSyncExternalStore(
     registerStore.subscribe,
     registerStore.getSnapshot
@@ -40,11 +42,10 @@ export default function ListPage() {
 
   return (
     <>
-      <Link to="/" className="back-link">Retour à l’accueil</Link>
-      <h1>Le musée, salle par salle</h1>
+      <Link to="/" className="back-link">{t('list.back')}</Link>
+      <h1>{t('list.h1')}</h1>
       <p className="lead">
-        La liste complète des 6 salles et de leurs {pluralExhibits(exhibits.data.length)}.
-        Une alternative simple au plan interactif.
+        {t('list.lead', { exhibits: pluralExhibits(exhibits.data.length, language) })}
       </p>
 
       {groups.map((room) => (
@@ -52,7 +53,7 @@ export default function ListPage() {
           <h2 className="list-room-title">
             <span className="list-room-dot" style={{ background: roomAccent(room.id) }} aria-hidden="true" />
             <Link lang={language} to={`/room/${room.id}`}>{room.name}</Link>
-            <span className="badge">{pluralExhibits(room.exhibit_count)}</span>
+            <span className="badge">{pluralExhibits(room.exhibit_count, language)}</span>
           </h2>
           <p className="list-room-desc" lang={language}>{room.description}</p>
           <ul className="list-exhibits">

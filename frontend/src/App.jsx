@@ -5,6 +5,7 @@ import ChatWidget from './ChatWidget.jsx'
 import MemoryBar from './components/MemoryBar.jsx'
 import LanguageControl from './components/LanguageControl.jsx'
 import { usePageTitle } from './usePageTitle.js'
+import { useT } from './i18n.js'
 import ListPage from './pages/ListPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import RoomPage from './pages/RoomPage.jsx'
@@ -43,6 +44,7 @@ export default function App() {
     registerStore.subscribe,
     registerStore.getSnapshot
   )
+  const t = useT()
 
   // The kid register drives global CSS (bigger text, softened fog, bigger
   // tiles) through a class on <html>.
@@ -53,7 +55,7 @@ export default function App() {
 
   return (
     <HashRouter>
-      <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus() }}>Aller au contenu principal</a>
+      <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById('main')?.focus() }}>{t('nav.skip')}</a>
 
       {/* decorative layers: grain and fog */}
       <div className="deco-grain" aria-hidden="true">
@@ -73,29 +75,29 @@ export default function App() {
       <header className="site-header">
         <div className="container header-inner">
           <MuseumBrand />
-          <nav className="site-nav" aria-label="Navigation principale">
+          <nav className="site-nav" aria-label={t('nav.aria')}>
             {register === 'kids' ? (
               <>
-                <Link to="/" className="nav-link">Accueil</Link>
+                <Link to="/" className="nav-link">{t('nav.home')}</Link>
                 {ROOM_LINKS.map((room) => (
                   <Link key={room.id} to={`/room/${room.id}`} className="nav-link">
-                    {room.name}
+                    {t(`rooms.${room.id}`)}
                   </Link>
                 ))}
-                <Link to="/roue" className="nav-link">La Roue</Link>
-                <Link to="/carnet" className="nav-link">Mon carnet</Link>
+                <Link to="/roue" className="nav-link">{t('nav.wheel')}</Link>
+                <Link to="/carnet" className="nav-link">{t('nav.carnet')}</Link>
               </>
             ) : (
               <>
-                <Link to="/" className="nav-link">Salles</Link>
-                <Link to="/tour" className="nav-link">Visite guidée</Link>
-                <Link to="/roue" className="nav-link">La Roue</Link>
-                <Link to="/?section=frise" className="nav-link">Frise</Link>
-                <Link to="/plan" className="nav-link">Le plan</Link>
-                <Link to="/histoire" className="nav-link">Histoire</Link>
-                <Link to="/how-it-works" className="nav-link">Comment ça marche</Link>
-                <Link to="/salles" className="nav-link">Vue liste</Link>
-                <Link to="/carnet" className="nav-link">Mon carnet</Link>
+                <Link to="/" className="nav-link">{t('nav.rooms')}</Link>
+                <Link to="/tour" className="nav-link">{t('nav.tour')}</Link>
+                <Link to="/roue" className="nav-link">{t('nav.wheel')}</Link>
+                <Link to="/?section=frise" className="nav-link">{t('nav.frieze')}</Link>
+                <Link to="/plan" className="nav-link">{t('nav.plan')}</Link>
+                <Link to="/histoire" className="nav-link">{t('nav.history')}</Link>
+                <Link to="/how-it-works" className="nav-link">{t('nav.how')}</Link>
+                <Link to="/salles" className="nav-link">{t('nav.list')}</Link>
+                <Link to="/carnet" className="nav-link">{t('nav.carnet')}</Link>
               </>
             )}
           </nav>
@@ -108,9 +110,9 @@ export default function App() {
                 registerStore.setRegister(e.target.checked ? 'kids' : 'adult')
               }
             />
-            <span>Mode enfant</span>
+            <span>{t('nav.kidMode')}</span>
             <span className="visually-hidden" aria-live="polite">
-              {register === 'kids' ? 'Mode enfant activé' : 'Mode adulte activé'}
+              {register === 'kids' ? t('nav.kidOn') : t('nav.adultOn')}
             </span>
           </label>
         </div>
@@ -125,9 +127,9 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>Nuit de l’Info 2026 — VNStack</span>
-          <Link to="/methode" className="footer-link">Notre méthode</Link>
-          <Link to="/how-it-works" className="footer-link">Comment ça marche</Link>
+          <span>{t('footer.name')}</span>
+          <Link to="/methode" className="footer-link">{t('footer.method')}</Link>
+          <Link to="/how-it-works" className="footer-link">{t('footer.how')}</Link>
         </div>
       </footer>
 
@@ -185,7 +187,7 @@ function RouteStage() {
 }
 
 function MuseumBrand() {
-  const [idle, setIdle] = useState(false), reduced = useReducedMotion()
+  const [idle, setIdle] = useState(false), reduced = useReducedMotion(), t = useT()
   useEffect(() => {
     if (reduced) return
     let timer
@@ -195,7 +197,7 @@ function MuseumBrand() {
     events.forEach((name) => window.addEventListener(name, active, { passive: true }))
     return () => { clearTimeout(timer); events.forEach((name) => window.removeEventListener(name, active)) }
   }, [reduced])
-  return <Link to="/" className={`site-brand${idle ? ' museum-idle' : ''}`} aria-label="Le Musée des Réussites de l’Humanité"><span aria-hidden="true">Le Musée des Réussites de l’Humanit<span className="fading-letter">é</span></span></Link>
+  return <Link to="/" className={`site-brand${idle ? ' museum-idle' : ''}`} aria-label={t('brand.label')}><span aria-hidden="true">{t('brand.prefix')}<span className="fading-letter">{t('brand.fading')}</span></span></Link>
 }
 
 // --------------------------------------------------------------------------- //
@@ -203,63 +205,49 @@ function MuseumBrand() {
 // --------------------------------------------------------------------------- //
 
 function MethodPage() {
-  usePageTitle('Notre méthode — le guide du musée')
+  const t = useT()
+  usePageTitle(t('method.docTitle'))
 
   return (
     <article className="how-it-works">
-      <Link to="/" className="back-link">Retour à l’accueil</Link>
-      <h1>Notre méthode</h1>
+      <Link to="/" className="back-link">{t('method.back')}</Link>
+      <h1>{t('method.title')}</h1>
       <p className="lead">
-        Comment fonctionne le guide du musée (Copilote), ce qui quitte votre
-        navigateur, combien il coûte en appels, et ce qu’il ne sait pas faire.
+        {t('method.lead')}
       </p>
 
       <section>
-        <h2>Le modèle</h2>
+        <h2>{t('method.modelTitle')}</h2>
         <p>
-          Le guide utilise le modèle <strong>deepseek/deepseek-v4-flash-0731</strong>,
-          appelé via OpenRouter. Il reçoit votre question et le catalogue du musée,
-          et répond uniquement à partir de ces fiches.
+          {t('method.modelPre')}<strong>{t('method.modelName')}</strong>{t('method.modelPost')}
         </p>
       </section>
 
       <section>
-        <h2>Ce qui quitte votre navigateur</h2>
+        <h2>{t('method.dataTitle')}</h2>
         <p>
-          Seuls deux éléments quittent votre navigateur : le texte de votre
-          question et la liste des titres d’expositions du musée. Aucun cookie
-          de suivi n’est déposé, aucune adresse IP n’est stockée, aucun compte
-          n’est demandé.
+          {t('method.dataText')}
         </p>
       </section>
 
       <section>
-        <h2>Le coût d’une visite</h2>
+        <h2>{t('method.costTitle')}</h2>
         <p>
-          Une question coûte un appel IA. L’usage est protégé : un plafond
-          quotidien de 300 appels pour tout le musée et une limite de 10
-          questions par minute et par adresse IP. Au-delà, le guide bascule en
-          mode simplifié au lieu de refuser la visite.
+          {t('method.costText')}
         </p>
       </section>
 
       <section>
-        <h2>Les limites connues</h2>
+        <h2>{t('method.limitsTitle')}</h2>
         <p>
-          Le modèle peut se tromper, notamment sur les dates. Les fiches du
-          musée restent la source de vérité : si un doute apparaît, vérifiez sur
-          la fiche de l’objet. Le guide ne cite jamais une exposition qui n’est
-          pas dans le catalogue.
+          {t('method.limitsText')}
         </p>
       </section>
 
       <section>
-        <h2>Le mode dégradé</h2>
+        <h2>{t('method.degradedTitle')}</h2>
         <p>
-          Quand l’IA est indisponible — clé manquante, plafond atteint, panne du
-          fournisseur, réponse trop lente — le guide bascule sur une recherche
-          par mots-clés dans les fiches et l’annonce clairement avec le badge
-          « Réponse simplifiée (IA indisponible) ». Le musée ne s’arrête jamais.
+          {t('method.degradedText')}
         </p>
       </section>
 
@@ -273,62 +261,49 @@ function MethodPage() {
 // --------------------------------------------------------------------------- //
 
 function HowItWorksPage() {
-  usePageTitle('Comment ça marche ? — Le guide du musée')
+  const t = useT()
+  usePageTitle(t('how.docTitle'))
 
   return (
     <article className="how-it-works">
-      <Link to="/" className="back-link">Retour à l’accueil</Link>
-      <h1>Comment ça marche ?</h1>
+      <Link to="/" className="back-link">{t('how.back')}</Link>
+      <h1>{t('how.title')}</h1>
       <p className="lead">
-        Tout sur le guide du musée (Copilote) : ce qu’il fait, ce qu’il sait, ses limites.
+        {t('how.lead')}
       </p>
 
       <section>
-        <h2>Ce que fait l’assistant</h2>
+        <h2>{t('how.doesTitle')}</h2>
         <p>
-          Le guide répond à vos questions sur les expositions du musée : il vous parle
-          des objets, de leur année et de leur salle. Il est conçu pour répondre
-          uniquement à partir du catalogue du musée, rien d’autre.
+          {t('how.doesText')}
         </p>
       </section>
 
       <section>
-        <h2>Les données utilisées</h2>
+        <h2>{t('how.dataTitle')}</h2>
         <p>
-          Seul le catalogue du musée est utilisé : les 36 expositions, leur nom, leur
-          année, leur salle et leur résumé. Votre question est envoyée au fournisseur
-          d’IA uniquement pour obtenir une réponse ; aucune donnée personnelle n’est
-          demandée, conservée ou partagée.
+          {t('how.dataText')}
         </p>
       </section>
 
       <section>
-        <h2>Ses limites</h2>
+        <h2>{t('how.limitsTitle')}</h2>
         <p>
-          Comme toute IA, le guide peut se tromper, être imprécis ou mal comprendre
-          une question. Les règles du guide interdisent d’inventer des expositions,
-          des dates ou des personnes : vérifiez toujours sur la fiche de l’objet.
-          N’essayez pas de lui faire quitter son rôle : il est programmé pour
-          l’ignorer et pour ne jamais révéler de secrets techniques.
+          {t('how.limitsText')}
         </p>
       </section>
 
       <section>
-        <h2>Si l’IA est indisponible (mode dégradé)</h2>
+        <h2>{t('how.degradedTitle')}</h2>
         <p>
-          Quand l’assistant IA est éteint, trop lent ou en maintenance, le musée
-          bascule automatiquement sur un mode simple : une recherche par mots-clés
-          dans les noms et résumés du catalogue. La réponse affiche alors le badge
-          « Réponse simplifiée (IA indisponible) ». Le site ne s’arrête jamais.
+          {t('how.degradedText')}
         </p>
       </section>
 
       <section>
-        <h2>Votre vie privée</h2>
+        <h2>{t('how.privacyTitle')}</h2>
         <p>
-          Aucune donnée personnelle n’est stockée. Le musée limite simplement
-          l’usage de l’IA (un quota quotidien et un rythme maximal par visiteur)
-          pour protéger le service et son coût.
+          {t('how.privacyText')}
         </p>
       </section>
     </article>
@@ -340,12 +315,13 @@ function HowItWorksPage() {
 // --------------------------------------------------------------------------- //
 
 function NotFoundPage() {
-  usePageTitle('Page introuvable')
+  const t = useT()
+  usePageTitle(t('notfound.title'))
   return (
     <>
-      <h1>Page introuvable</h1>
-      <p>Cette page n’existe pas ou n’est plus disponible.</p>
-      <Link to="/" className="btn">Retour à l’accueil</Link>
+      <h1>{t('notfound.title')}</h1>
+      <p>{t('notfound.text')}</p>
+      <Link to="/" className="btn">{t('notfound.back')}</Link>
     </>
   )
 }
