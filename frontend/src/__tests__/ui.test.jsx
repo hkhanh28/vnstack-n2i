@@ -30,7 +30,7 @@ describe('ErrorState', () => {
       </MemoryRouter>,
     )
     const alert = screen.getByRole('alert')
-    expect(alert.textContent).toContain('n’existe pas')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('n’existe pas')
     expect(alert.textContent).not.toContain('exhibit not found')
     expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
     expect(screen.getByRole('link', { name: 'Voir toutes les salles' }).getAttribute('href')).toBe('/salles')
