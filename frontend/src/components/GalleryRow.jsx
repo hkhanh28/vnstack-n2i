@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import ExhibitTile from './ExhibitTile.jsx'
 import { useReducedMotion } from '../visuals.js'
+import { useT } from '../i18n.js'
 export default function GalleryRow({ exhibits, rooms = [], corridor = false, onAccent }) {
-  const row = useRef(null), drag = useRef(null), reduced = useReducedMotion()
+  const row = useRef(null), drag = useRef(null), reduced = useReducedMotion(), t = useT()
   function step(direction) {
     const el = row.current
     el.scrollBy({ left: direction * ((el.querySelector('article')?.getBoundingClientRect().width || 332) + 28), behavior: reduced ? 'instant' : 'smooth' })
@@ -20,11 +21,11 @@ export default function GalleryRow({ exhibits, rooms = [], corridor = false, onA
     return () => el.removeEventListener('wheel', wheel)
   }, [reduced])
   return <div className={`gallery-block${corridor ? ' room-corridor' : ''}`}>
-    <div className="gallery-tools"><span>Faire défiler les souvenirs</span><div>
-      <button type="button" onClick={() => step(-1)} aria-label="Objets précédents">Précédents</button>
-      <button type="button" onClick={() => step(1)} aria-label="Objets suivants">Suivants</button>
+    <div className="gallery-tools"><span>{t('gallery.scroll')}</span><div>
+      <button type="button" onClick={() => step(-1)} aria-label={t('gallery.prevAria')}>{t('gallery.prev')}</button>
+      <button type="button" onClick={() => step(1)} aria-label={t('gallery.nextAria')}>{t('gallery.next')}</button>
     </div></div>
-    <div className="gallery-row" ref={row} role="region" aria-label="Galerie d’objets, flèches gauche et droite pour parcourir"
+    <div className="gallery-row" ref={row} role="region" aria-label={t('gallery.aria')}
       onKeyDown={(e) => { if (['ArrowRight', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) } }}
       onScroll={(e) => e.currentTarget.style.setProperty('--depth', `${-e.currentTarget.scrollLeft * .12}px`)}
       onPointerDown={(e) => { if (e.pointerType === 'mouse' && !e.target.closest('button')) drag.current = { x: e.clientX, left: row.current.scrollLeft, moved: false } }}
