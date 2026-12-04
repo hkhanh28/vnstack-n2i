@@ -66,9 +66,12 @@ def to_rss(exhibits, site_url: str) -> str:
     return _xml(root)
 
 
+# The Sitemaps 0.9 protocol namespace — a constant identifier, not a request URL.
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"  # NOSONAR
+
 def to_sitemap(exhibits, rooms, site_url: str) -> str:
     """List the crawlable entry URL of the HashRouter-based website."""
-    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    root = ET.Element("urlset", xmlns=SITEMAP_NS)
     _element(ET.SubElement(root, "url"), "loc", site_url.split("#", 1)[0].rstrip("/") + "/")
     return _xml(root)
 
