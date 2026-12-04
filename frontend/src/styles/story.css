@@ -32,6 +32,9 @@
 .story-page { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
 .story-kind { color: var(--muted); margin: 0; }
 .story-text { font-size: 1.25rem; line-height: 1.9; max-width: 50ch; }
+.story-voice-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.story-voice-status { color: var(--muted); }
+.story-current-sentence { background: var(--surface-2); text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 0.12rem; text-underline-offset: 0.2rem; }
 .story-large .story-text, .story-large .story-question { font-size: 1.6rem; }
 .story-question { padding-block: 1rem; border-block: 1px solid var(--hairline); font-weight: 600; }
 .kids-story .story-finish { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }

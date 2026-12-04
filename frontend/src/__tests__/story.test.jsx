@@ -30,7 +30,7 @@ describe('reading Eddie’s story', () => {
     expect(screen.getByRole('button', { name: 'Chapitre suivant' }).disabled).toBe(true)
     act(() => setLanguage('en'))
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(story.en.title)
-    expect(screen.getByText(story.en.chapters[11].text)).toBeTruthy()
+    expect(document.querySelector('.story-text').textContent.trim()).toBe(story.en.chapters[11].text)
     expect(screen.getByRole('button', { name: 'Next chapter' }).disabled).toBe(true)
     expect(fetch).not.toHaveBeenCalled()
   })
@@ -84,7 +84,7 @@ describe('reading Eddie’s story', () => {
     expect(screen.getByRole('progressbar').value).toBe(1)
     expect(screen.getByText('Ta lecture reste gardée pendant cette visite.')).toBeTruthy()
     fireEvent.click(chapterButton(2033))
-    expect(screen.getByText(story.fr.chapters[8].text)).toBeTruthy()
+    expect(document.querySelector('.story-text').textContent.trim()).toBe(story.fr.chapters[8].text)
   })
 
   it('starts quietly and plays gentle sounds only after explicit unmuting', async () => {

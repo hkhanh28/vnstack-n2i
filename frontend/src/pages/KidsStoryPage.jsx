@@ -6,6 +6,7 @@ import { useReducedMotion } from '../visuals.js'
 import { readStory, saveStory, story, suggestedChapter } from '../storyStore.js'
 import { playStorySound } from '../storySound.js'
 import StoryIllustration, { StorySticker } from '../components/StoryIllustration.jsx'
+import VoiceGuide from '../components/VoiceGuide.jsx'
 import '../styles/story.css'
 
 export default function KidsStoryPage() {
@@ -72,7 +73,7 @@ export default function KidsStoryPage() {
       <div className="story-page">
         <p className="story-kind">{t(chapter.kind === 'projection' ? 'story.projection' : 'story.history')}</p>
         <h2 id="story-chapter-title">{chapter.title}</h2>
-        <p className="story-text">{chapter.text}</p>
+        <VoiceGuide key={`${chapter.id}:${language}`} mode="storyteller" exhibit={{ audio: chapter.text }} />
         <p className="story-question">{chapter.question}</p>
         <button type="button" className="story-finish" disabled={finished} onClick={finish}>{t(finished ? 'story.collected' : 'story.finish')}</button>
         <p role="status" className="story-feedback">{finished ? t('story.reward', { year: chapter.year }) : t('story.takeTime')}</p>
