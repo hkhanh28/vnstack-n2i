@@ -150,7 +150,10 @@ def parse_curator_json(text: str) -> dict[str, Any] | None:
     if not text or not text.strip():
         return None
     candidate = text.strip()
-    fence = re.search(r"```(?:json)?\s*(.*?)```", candidate, re.S)
+    # Non-greedy `.*?` over dot-all allows super-linear backtracking on
+    # adversarial input; a backtick-excluding class is strictly linear. JSON
+    # envelopes never contain a literal backtick, so behaviour is unchanged.
+    fence = re.search(r"```(?:json)?\s*([^`]*)```", candidate)
     if fence:
         candidate = fence.group(1).strip()
     try:

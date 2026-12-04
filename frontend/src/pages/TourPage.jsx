@@ -49,6 +49,7 @@ export default function TourPage() {
   return (
     <div
       className="tour"
+      role="region"
       tabIndex={0}
       onKeyDown={onKeyDown}
       aria-label="Visite guidée chronologique. Utilisez les flèches gauche et droite pour naviguer."
