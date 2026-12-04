@@ -5,7 +5,7 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 
 - DONE HistoryPage `/histoire` — 3 page tests pass (20 frontend total).
 - DONE MilestonePage `/jalon/:id` — 9 page tests pass (29 frontend total).
-- TODO ChapterPage `/chapitre/:id`
+- DONE ChapterPage `/chapitre/:id` — 6 page tests pass (35 frontend total).
 - TODO ToursPage `/parcours`
 - TODO QuizPage `/quiz`
 - TODO GlossaryPage `/glossaire`
@@ -31,3 +31,8 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 - 29/29 frontend tests, lint, build; 106 backend tests + 50 subtests; data validator: all pass.
 - Reduced-motion test confirms first-frame bitmap is drawn to a 640×480 canvas, has an accessible image label, and can be switched to/from the animation. Failed photographs retain the textual description.
 - Both real and projected ids resolve; unknown ids have a friendly fallback.
+
+## Validation — ChapterPage
+
+- 35/35 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
+- Illustrated steps link to their milestones. Editorial quote is explicitly attributed. Sticky step progress follows reading and previous/next controls; focus moves to the selected step. Chapter links preserve HashRouter routing.
