@@ -7,17 +7,17 @@ Le frontend existant utilise encore son catalogue API. Cette livraison ne modifi
 
 | Ressource | Quantité | Fichier |
 | --- | ---: | --- |
-| Histoire documentée, 2006–2026 | 60 objets | [milestones.json](frontend/public/data/milestones.json) |
-| Projections conditionnelles, 2027–2046 | 25 objets | [future.json](frontend/public/data/future.json) |
-| Récits documentaires | 5 chapitres, 10 étapes chacun | [chapters.json](frontend/public/data/chapters.json) |
-| Définitions sourcées | 40 termes | [glossaire.json](frontend/public/data/glossaire.json) |
-| Voix littéraires signalées comme fictives | 12 textes | [temoignages.json](frontend/public/data/temoignages.json) |
-| Parcours avec justification de l'ordre | 3 visites de 8 arrêts | [parcours.json](frontend/public/data/parcours.json) |
-| Quiz avec réponse expliquée | 20 questions | [quiz.json](frontend/public/data/quiz.json) |
-| Illustrations et droits documentés | 39 images | [images.json](frontend/public/data/images.json) |
+| Histoire documentée, 2006–2026 | 60 objets | [milestones.json](../../frontend/public/data/milestones.json) |
+| Projections conditionnelles, 2027–2046 | 25 objets | [future.json](../../frontend/public/data/future.json) |
+| Récits documentaires | 5 chapitres, 10 étapes chacun | [chapters.json](../../frontend/public/data/chapters.json) |
+| Définitions sourcées | 40 termes | [glossaire.json](../../frontend/public/data/glossaire.json) |
+| Voix littéraires signalées comme fictives | 12 textes | [temoignages.json](../../frontend/public/data/temoignages.json) |
+| Parcours avec justification de l'ordre | 3 visites de 8 arrêts | [parcours.json](../../frontend/public/data/parcours.json) |
+| Quiz avec réponse expliquée | 20 questions | [quiz.json](../../frontend/public/data/quiz.json) |
+| Illustrations et droits documentés | 39 images | [images.json](../../frontend/public/data/images.json) |
 
-Le [manifeste](frontend/public/data/manifest.json) donne les fichiers, leurs effectifs et les limites de cette livraison.
-Le [rapport de liens](frontend/public/data/source-audit.json) conserve les réponses réseau, y compris les blocages des éditeurs.
+Le [manifeste](../../frontend/public/data/manifest.json) donne les fichiers, leurs effectifs et les limites de cette livraison.
+Le [rapport de liens](../../frontend/public/data/source-audit.json) conserve les réponses réseau, y compris les blocages des éditeurs.
 
 ## Trois comparaisons à examiner
 
