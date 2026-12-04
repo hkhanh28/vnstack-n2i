@@ -3,11 +3,13 @@
 // as "années perdues", faint and dotted.
 import { roomAccent } from '../museum.js'
 import ExhibitVisual from './ExhibitVisual.jsx'
+import { useT } from '../i18n.js'
 
 const MIN = 2006
 const SPAN = 2046 - 2006
 
 export default function Frieze({ exhibits }) {
+  const t = useT()
   const byYear = {}
   for (const ex of exhibits) {
     if (!byYear[ex.year]) byYear[ex.year] = []
@@ -17,7 +19,7 @@ export default function Frieze({ exhibits }) {
   for (let y = MIN; y <= 2046; y += 1) years.push(y)
 
   return (
-    <div className="frieze" aria-label="Frise chronologique des expositions, de 2006 à 2046">
+    <div className="frieze" aria-label={t('frieze.aria')}>
       <div className="frieze-axis" aria-hidden="true" />
       {years.map((y) => {
         const left = `${((y - MIN) / SPAN) * 100}%`
@@ -28,7 +30,7 @@ export default function Frieze({ exhibits }) {
               key={y}
               className="frieze-year frieze-lost"
               style={{ left }}
-              aria-label={`Année perdue : ${y}`}
+              aria-label={t('frieze.lost', { year: y })}
             >
               <span aria-hidden="true" />
             </span>
