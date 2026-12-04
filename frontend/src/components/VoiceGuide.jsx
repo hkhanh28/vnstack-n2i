@@ -4,6 +4,8 @@
 // sentences because Chrome cuts long utterances after ~15 seconds.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import './VoiceGuide.css'
+import { useLanguage } from '../language.js'
+import { useT } from '../i18n.js'
 import * as registerStore from '../registerStore.js'
 
 const SPEEDS = [0.8, 1, 1.2]
@@ -11,6 +13,9 @@ const KID_SPEED = 0.9
 // Compare speeds with a small tolerance: these are binary floats (0.8, 0.9, 1.2)
 // and `===` is unreliable (e.g. 0.1+0.7 !== 0.8).
 const sameSpeed = (a, b) => Math.abs(a - b) < 0.01
+
+// Speech synthesis matches the UI language (fr-FR / en-GB).
+export const SPEECH_LANG = { fr: 'fr-FR', en: 'en-GB' }
 
 function sentencesOf(text) {
   return String(text || '')
@@ -20,6 +25,7 @@ function sentencesOf(text) {
 }
 
 export default function VoiceGuide({ exhibit }) {
+  const language = useLanguage(), t = useT()
   const script = exhibit.audio || exhibit.summary || ''
   const [supported, setSupported] = useState(false)
   const [speaking, setSpeaking] = useState(false)
@@ -43,17 +49,22 @@ export default function VoiceGuide({ exhibit }) {
     setSpeed((prev) => (register === 'kids' ? KID_SPEED : sameSpeed(prev, KID_SPEED) ? 1 : prev))
   }, [register])
 
-  // Discover French voices (getVoices() is often empty at first load).
+  // Discover voices for the current language (getVoices() is often empty at
+  // first load); switching language resets the chosen voice.
   useEffect(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return
     setSupported(true)
+    const tag = language === 'en' ? 'en' : 'fr'
     const refresh = () => {
       try {
-        const french = window.speechSynthesis
+        const matching = window.speechSynthesis
           .getVoices()
-          .filter((v) => (v.lang || '').toLowerCase().startsWith('fr'))
-        setVoices(french)
-        if (!voiceURI && french.length > 0) setVoiceURI(french[0].voiceURI)
+          .filter((v) => (v.lang || '').toLowerCase().startsWith(tag))
+        setVoices(matching)
+        setVoiceURI((previous) => {
+          if (matching.some((v) => v.voiceURI === previous)) return previous
+          return matching.length > 0 ? matching[0].voiceURI : ''
+        })
       } catch {
         // voices unavailable: the written text remains, controls are hidden
       }
@@ -72,7 +83,12 @@ export default function VoiceGuide({ exhibit }) {
         // ignore
       }
     }
-  }, [voiceURI])
+  }, [language, voiceURI])
+
+  // Keep the actual voice object in sync with the selected URI.
+  useEffect(() => {
+    voiceRef.current = voices.find((v) => v.voiceURI === voiceURI) || null
+  }, [voices, voiceURI])
 
   // Leaving the exhibit (or unmount) must stop the reading.
   useEffect(() => {
@@ -85,13 +101,14 @@ export default function VoiceGuide({ exhibit }) {
         // ignore
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [script])
 
   function stop() {
     genRef.current += 1
     setSpeaking(false)
     setPaused(false)
-    setStatus('Arrêté')
+    setStatus(t('voice.stopped'))
     try {
       window.speechSynthesis?.cancel()
     } catch {
@@ -107,18 +124,18 @@ export default function VoiceGuide({ exhibit }) {
     const sentences = sentencesRef.current
     setSpeaking(true)
     setPaused(false)
-    setStatus('Lecture en cours')
+    setStatus(t('voice.playing'))
 
     const enqueue = (i) => {
       if (generation !== genRef.current) return // stopped meanwhile
       if (i >= sentences.length) {
         setSpeaking(false)
-        setStatus('Lecture terminée')
+        setStatus(t('voice.done'))
         return
       }
       indexRef.current = i
       const utterance = new SpeechSynthesisUtterance(sentences[i])
-      utterance.lang = 'fr-FR'
+      utterance.lang = SPEECH_LANG[language] || 'fr-FR'
       utterance.rate = speed
       if (voiceRef.current) utterance.voice = voiceRef.current
       utterance.onend = () => {
@@ -128,14 +145,14 @@ export default function VoiceGuide({ exhibit }) {
         if (event.error === 'canceled' || event.error === 'interrupted') return
         if (generation === genRef.current) {
           setSpeaking(false)
-          setStatus('La lecture s’est arrêtée.')
+          setStatus(t('voice.stoppedError'))
         }
       }
       try {
         synthetic.speak(utterance)
       } catch {
         setSpeaking(false)
-        setStatus('La lecture vocale n’est pas disponible sur ce navigateur.')
+        setStatus(t('voice.notSupported'))
       }
     }
     enqueue(index)
@@ -148,9 +165,9 @@ export default function VoiceGuide({ exhibit }) {
       try {
         synthetic.pause()
         setPaused(true)
-        setStatus('En pause')
+        setStatus(t('voice.paused'))
       } catch {
-        setStatus('La lecture vocale n’est pas disponible sur ce navigateur.')
+        setStatus(t('voice.notSupported'))
       }
       return
     }
@@ -158,9 +175,9 @@ export default function VoiceGuide({ exhibit }) {
       try {
         synthetic.resume()
         setPaused(false)
-        setStatus('Lecture en cours')
+        setStatus(t('voice.playing'))
       } catch {
-        setStatus('La lecture vocale n’est pas disponible sur ce navigateur.')
+        setStatus(t('voice.notSupported'))
       }
       return
     }
@@ -178,13 +195,13 @@ export default function VoiceGuide({ exhibit }) {
   if (!supported) {
     return (
       <div className="voice-guide voice-guide-unavailable">
-        <p>La lecture vocale n’est pas disponible sur ce navigateur. Le texte reste affiché ci-dessous.</p>
+        <p>{t('voice.unavailable')}</p>
       </div>
     )
   }
 
   return (
-    <section className="voice-guide" aria-label="Guide vocal de l’exposition">
+    <section className="voice-guide" aria-label={t('voice.aria')}>
       <div className="voice-controls">
         <button
           type="button"
@@ -193,13 +210,13 @@ export default function VoiceGuide({ exhibit }) {
           aria-pressed={speaking && !paused}
         >
           <span aria-hidden="true">{speaking && !paused ? '⏸' : '▶'}</span>
-          {speaking && !paused ? 'Pause' : 'Lecture'}
+          {speaking && !paused ? t('voice.pause') : t('voice.play')}
         </button>
         <button type="button" className="voice-btn" onClick={stop}>
           <span aria-hidden="true">⏹</span>
-          Stop
+          {t('voice.stop')}
         </button>
-        <span className="voice-speed-group" aria-label="Vitesse de lecture">
+        <span className="voice-speed-group" aria-label={t('voice.speed')}>
           {SPEEDS.map((s) => (
             <button
               key={s}
@@ -214,14 +231,10 @@ export default function VoiceGuide({ exhibit }) {
         </span>
         {voices.length > 0 && (
           <label className="voice-voice">
-            Voix :
+            {t('voice.voice')}
             <select
               value={voiceURI}
-              onChange={(e) => {
-                setVoiceURI(e.target.value)
-                voiceRef.current =
-                  voices.find((v) => v.voiceURI === e.target.value) || null
-              }}
+              onChange={(e) => setVoiceURI(e.target.value)}
             >
               {voices.map((v) => (
                 <option key={v.voiceURI} value={v.voiceURI}>

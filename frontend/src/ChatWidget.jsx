@@ -1,31 +1,26 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { postJson } from './api.js'
+import { getLanguage } from './language.js'
+import { useT } from './i18n.js'
 import * as registerStore from './registerStore.js'
 import * as chatStore from './chatStore.js'
 
-const WELCOME = {
-  role: 'guide',
-  text: 'Bonjour ! Je suis le guide du musée. Posez-moi une question sur les expositions.',
-  degraded: false,
-  ids: [],
-}
-
 // The three jury test queries, shown under the chat box as clickable examples:
 // (a) a normal question, (b) a comparison, (c) the trap (an invention the
-// museum does not hold — the guide must say it does not know).
-const EXAMPLES = [
-  'Parlez-moi du Solar Skin.',
-  'Comparez le Solar Skin et la Lampe du retour.',
-  'Connaissez-vous le téléporteur de Lyon ?',
-]
+// museum does not hold — the guide must say it does not know). Their exact
+// wording lives in i18n (chat.example1..3) so it follows the site language.
+const EXAMPLE_KEYS = ['chat.example1', 'chat.example2', 'chat.example3']
 
 // Floating chat with the AI guide "Copilote" — shown on every page.
 // Keyboard: the round button toggles the panel (aria-expanded), Escape closes
 // it and returns focus to the button, messages are announced via aria-live.
 export default function ChatWidget() {
+  const t = useT()
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState([WELCOME])
+  const [messages, setMessages] = useState([
+    { role: 'guide', welcome: true, degraded: false, ids: [] },
+  ])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const openButtonRef = useRef(null)
@@ -73,6 +68,7 @@ export default function ChatWidget() {
       const body = await postJson('/curator/ask', {
         question: text,
         register: registerStore.getRegister(),
+        lang: getLanguage(),
       })
       setMessages((prev) => [
         ...prev,
@@ -83,7 +79,7 @@ export default function ChatWidget() {
         ...prev,
         {
           role: 'guide',
-          text: `Impossible de joindre le guide pour le moment (${err.message}). Réessayez dans un instant.`,
+          text: t('chat.error', { message: err.message }),
           isError: true,
         },
       ])
@@ -107,7 +103,7 @@ export default function ChatWidget() {
         className="chat-toggle"
         aria-expanded={open}
         aria-controls="chat-panel"
-        aria-label={open ? 'Fermer le guide du musée' : 'Ouvrir le guide du musée'}
+        aria-label={open ? t('chat.close') : t('chat.open')}
         onClick={() => setOpen((o) => !o)}
       >
         💬
@@ -118,12 +114,12 @@ export default function ChatWidget() {
           id="chat-panel"
           className="chat-panel"
           role="dialog"
-          aria-label="Guide du musée"
+          aria-label={t('chat.title')}
           onKeyDown={onPanelKeyDown}
         >
           <header className="chat-header">
-            <h2>Guide du musée</h2>
-            <button type="button" className="chat-close" aria-label="Fermer" onClick={close}>
+            <h2>{t('chat.title')}</h2>
+            <button type="button" className="chat-close" aria-label={t('chat.closeLabel')} onClick={close}>
               ×
             </button>
           </header>
@@ -132,14 +128,14 @@ export default function ChatWidget() {
             {messages.map((m, i) => (
               <div key={i} className={`chat-msg chat-msg-${m.role}${m.isError ? ' chat-msg-error' : ''}`}>
                 {m.degraded && (
-                  <span className="badge degraded-badge">Réponse simplifiée (IA indisponible)</span>
+                  <span className="badge degraded-badge">{t('chat.degraded')}</span>
                 )}
-                <p>{m.text}</p>
+                <p>{m.welcome ? t('chat.welcome') : m.text}</p>
                 {m.ids && m.ids.length > 0 && (
                   <div className="chat-id-links">
                     {m.ids.map((id) => (
                       <Link key={id} to={`/exhibit/${id}`} className="chat-id-link">
-                        Voir : {id} →
+                        {t('chat.see', { id })} →
                       </Link>
                     ))}
                   </div>
@@ -148,17 +144,14 @@ export default function ChatWidget() {
             ))}
             {busy && (
               <div className="chat-msg chat-msg-guide">
-                <p>Le guide réfléchit<span className="busy-dots" aria-hidden="true" /></p>
+                <p>{t('chat.thinking')}<span className="busy-dots" aria-hidden="true" /></p>
               </div>
             )}
           </div>
 
-          {/*
-            ChatWidget children
-          */}
           <form className="chat-form" onSubmit={handleSubmit}>
             <label htmlFor="chat-input" className="visually-hidden">
-              Votre question au guide
+              {t('chat.inputLabel')}
             </label>
             <input
               id="chat-input"
@@ -167,19 +160,19 @@ export default function ChatWidget() {
               type="text"
               value={input}
               maxLength={500}
-              placeholder="Votre question…"
+              placeholder={t('chat.placeholder')}
               onChange={(e) => setInput(e.target.value)}
             />
             <button type="submit" className="chat-send" disabled={busy || !input.trim()}>
-              Envoyer
+              {t('chat.send')}
             </button>
           </form>
 
-          <div className="chat-examples" aria-label="Questions d’exemple">
-            <span className="chat-examples-label">Essayez :</span>
-            {EXAMPLES.map((q) => (
-              <button key={q} type="button" className="chat-example" onClick={() => void send(q)}>
-                {q}
+          <div className="chat-examples" aria-label={t('chat.examplesAria')}>
+            <span className="chat-examples-label">{t('chat.try')}</span>
+            {EXAMPLE_KEYS.map((key) => (
+              <button key={key} type="button" className="chat-example" onClick={() => void send(t(key))}>
+                {t(key)}
               </button>
             ))}
           </div>
