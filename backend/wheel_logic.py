@@ -18,13 +18,19 @@ class _Session:
 _lock = Lock()
 _sessions: dict[str, _Session] = {}
 
-JACKPOT_MESSAGE = (
-    "Jackpot ! L’année {year} revient sur la roue, {streak} fois de suite. "
-    "La mémoire du musée s’étoffe — gardez précieusement ce souvenir."
-)
+JACKPOT_MESSAGES = {
+    "en": (
+        "Jackpot! The year {year} comes back on the wheel, {streak} times in a "
+        "row. The museum's memory grows — hold on to this memory."
+    ),
+    "fr": (
+        "Jackpot ! L’année {year} revient sur la roue, {streak} fois de suite. "
+        "La mémoire du musée s’étoffe — gardez précieusement ce souvenir."
+    ),
+}
 
 
-def spin(session_id: str, exhibits, rng=random) -> dict:
+def spin(session_id: str, exhibits, rng=random, lang: str = "fr") -> dict:
     if not session_id:
         raise ValueError("session ID required")
     if not exhibits:
@@ -59,7 +65,9 @@ def spin(session_id: str, exhibits, rng=random) -> dict:
             "mise_budget": 20 - mise,
         }
         if jackpot:
-            result["jackpot_message"] = JACKPOT_MESSAGE.format(year=year, streak=session.streak)
+            result["jackpot_message"] = JACKPOT_MESSAGES.get(lang, JACKPOT_MESSAGES["fr"]).format(
+                year=year, streak=session.streak
+            )
         session.tokens = result["tokens_total"]
         session.spins.append(now)
         return result

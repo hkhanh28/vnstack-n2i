@@ -199,12 +199,14 @@ def sitemap_xml(request: Request) -> Response:
 class CuratorRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=500)
     register: str | None = Field(default=None, max_length=20)
+    lang: str | None = Field(default=None, max_length=10)
 
 
 @app.post("/curator/ask")
 async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
     client_ip = request.client.host if request.client else "unknown"
-    return await ai_client.curator_answer(req.question, client_ip, register=req.register)
+    lang = i18n.pick_language(request.headers.get("accept-language"), req.lang)
+    return await ai_client.curator_answer(req.question, client_ip, register=req.register, lang=lang)
 
 
 @app.get("/api/ai/status", include_in_schema=False)
@@ -237,9 +239,14 @@ def collection_get(session_id: str) -> None:
 # --------------------------------------------------------------------------- #
 
 @app.get("/wheel/spin")
-async def wheel_spin(request: Request, session_id: str = Query(..., min_length=1)) -> dict[str, Any]:
+async def wheel_spin(
+    request: Request,
+    session_id: str = Query(..., min_length=1),
+    lang: str = Query(default=None, max_length=10),
+) -> dict[str, Any]:
+    language = i18n.pick_language(request.headers.get("accept-language"), lang)
     try:
-        result = wheel_logic.spin(session_id, store.EXHIBITS)
+        result = wheel_logic.spin(session_id, store.EXHIBITS, lang=language)
     except ValueError as exc:
         message = str(exc)
         if "spin limit" in message:
@@ -249,13 +256,19 @@ async def wheel_spin(request: Request, session_id: str = Query(..., min_length=1
     # Useful AI commentary on the spun year; always in character — the
     # curator degrades to the keyword fallback when the AI is unavailable.
     exhibit = next((e for e in store.EXHIBITS if e["id"] == result["exhibit_id"]), None)
-    name = exhibit["name"] if exhibit else result["exhibit_id"]
-    question = (
-        f"La roue du musée s’arrête sur « {name} » ({result['year']}). "
-        f"Que raconter de cette exposition au visiteur qui vient de gagner des jetons ?"
+    localized = i18n.localize(exhibit, language) if exhibit else None
+    name = localized["name"] if localized else result["exhibit_id"]
+    question_template = (
+        "La roue du musée s’arrête sur « {name} » ({year}). "
+        "Que raconter de cette exposition au visiteur qui vient de gagner des jetons ?"
+        if language == "fr"
+        else
+        "The museum wheel stops on “{name}” ({year}). "
+        "What can you tell this visitor about the exhibit after they won tokens?"
     )
+    question = question_template.format(name=name, year=result["year"])
     client_ip = request.client.host if request.client else "unknown"
-    comment = await ai_client.curator_answer(question, client_ip)
+    comment = await ai_client.curator_answer(question, client_ip, lang=language)
     result["ai_comment"] = comment["answer"]
     result["ai_comment_degraded"] = comment["degraded"]
     return result
