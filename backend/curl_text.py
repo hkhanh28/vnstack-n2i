@@ -173,6 +173,80 @@ def room_accent_code(room_id: str) -> str:
 # Screens
 # --------------------------------------------------------------------------- #
 
+def _museum_map(rooms: list[Mapping[str, Any]], width: int, color: bool) -> list[str]:
+    """Boxed ASCII floor plan of the six rooms (two columns, three rows).
+
+    Each room is a mini-frame coloured with its room accent. Chrome (the
+    outer frame) stays the shared dust tone. Skipped when the terminal is
+    too narrow to lay out two cells side by side.
+    """
+    if len(rooms) != 6 or width < 40:
+        return []
+    inner_w = max(vlen(r["name"]) for r in rooms)   # widest accent/name
+    cell_w = inner_w + 2                             # │name│
+    gap = 3
+    row_w = cell_w * 2 + gap
+    pad_l = 2
+    inner = row_w + pad_l * 2
+    if inner + 2 > width:
+        pad_l = max(0, (width - 2 - row_w) // 2)
+        inner = row_w + pad_l * 2
+        if inner + 2 > width:
+            return []
+    hbar = "─" * inner
+    chrome = _rgb(*CHROME)
+    blank = " " * inner
+
+    def frame(line: str) -> str:
+        return _paint("│", chrome, color) + line + _paint("│", chrome, color)
+
+    def cell(name: str, accent: str) -> list[str]:
+        return [
+            "┌" + "─" * inner_w + "┐",
+            "│" + _paint(pad(name, inner_w), BOLD + accent, color) + "│",
+            "└" + "─" * inner_w + "┘",
+        ]
+
+    lines: list[str] = [_paint("┌" + hbar + "┐", chrome, color)]
+    t_left = max(0, (inner - len("PLAN DU MUSÉE")) // 2)
+    lines.append(frame(" " * t_left + _paint("PLAN DU MUSÉE", BOLD, color)
+                       + " " * max(0, inner - t_left - len("PLAN DU MUSÉE"))))
+    frames = []
+    for i in range(0, len(rooms), 2):
+        pair = rooms[i:i + 2]
+        c0 = cell(pair[0]["name"], room_accent_code(pair[0]["id"]))
+        c1 = cell(pair[1]["name"], room_accent_code(pair[1]["id"])) if len(pair) == 2 else [blank, blank, blank]
+        for row0, row1 in zip(c0, c1):
+            row = " " * pad_l + row0 + " " * gap + row1
+            frames.append(row)
+        if i + 2 < len(rooms):
+            frames.append(" " * pad_l + " " * row_w)
+    for row in frames:
+        lines.append(frame(row))
+    lines.append(_paint("└" + hbar + "┘", chrome, color))
+    return lines
+
+
+def _room_exhibit_table(
+    rows: list[Mapping[str, Any]], room_id: str, width: int, color: bool,
+) -> list[str]:
+    """Aligned ANNÉE | NOM | ID table; ids keep their parens for grep."""
+    if not rows:
+        return []
+    year_w = 7
+    id_w = min(max(12, max(len(e["id"]) for e in rows) + 4), 30)
+    name_w = max(8, width - year_w - id_w - 2)
+    head = pad("ANNÉE", year_w) + pad("NOM", name_w) + pad("ID", id_w)
+    accent = room_accent_code(room_id)
+    lines = [_paint(head, DIM, color)]
+    for e in rows:
+        lines += _table_row(
+            [str(e["year"]).rjust(year_w - 1), e["name"], f"({e['id']})"],
+            [year_w, name_w, id_w], ["", BOLD, accent], color,
+        )
+    return lines
+
+
 def render_museum_text(
     rooms: Iterable[Mapping[str, Any]],
     exhibits: Iterable[Mapping[str, Any]],
@@ -185,6 +259,7 @@ def render_museum_text(
     """Root screen: name, three lines of purpose, memory bar, commands."""
     if width < 1:
         raise ValueError("width must be positive")
+    rooms = list(rooms)
     groups: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
     for exhibit in exhibits:
         groups[exhibit["room"]].append(exhibit)
@@ -208,13 +283,15 @@ def render_museum_text(
     else:
         lines.append(f"Mémoire : {memory_saved}/{memory_total}")
 
+    lines.append("")
+    lines += _museum_map(rooms, width, color)
+
     for room in rooms:
+        accent = room_accent_code(room["id"])
         lines.append("")
-        lines.append(_paint(room["name"], BOLD, color))
+        lines.append(_paint(room["name"], BOLD + accent, color))
         lines += wrap(room["description"], width)
-        for item in groups[room["id"]]:
-            row = f"{item['year']}  {item['name']}  ({item['id']})"
-            lines += wrap(row, width) if len(row) > width else [row]
+        lines += _room_exhibit_table(groups[room["id"]], room["id"], width, color)
 
     lines.append("")
     lines += _command_list(width, color)
