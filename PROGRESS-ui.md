@@ -7,7 +7,7 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 - DONE MilestonePage `/jalon/:id` — 9 page tests pass (29 frontend total).
 - DONE ChapterPage `/chapitre/:id` — 6 page tests pass (35 frontend total).
 - DONE ToursPage `/parcours` — 5 page tests pass (40 frontend total).
-- TODO QuizPage `/quiz`
+- DONE QuizPage `/quiz` — 6 page tests pass (46 frontend total).
 - TODO GlossaryPage `/glossaire`
 - TODO VoicesPage `/voix`
 
@@ -41,3 +41,8 @@ Base: `origin/khoa/redesign`; merged `origin/content/autonomous-museum` cleanly.
 
 - 40/40 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
 - Tours show ordering rationale and numbered stops. The player displays one stop at a time, announces its number, supports previous/next/finish/exit, and returns focus to the start button. Projections retain their label in both views.
+
+## Validation — QuizPage
+
+- 46/46 frontend tests, lint, build; 106 backend tests + 50 subtests; validator: all pass.
+- Four real radio controls per boolean question. Explanation, expected answer and source links are absent until validation. Scoring is locked after validation; next question receives focus. Final result and restart reset the session. No API calls.
