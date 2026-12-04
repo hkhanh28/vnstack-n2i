@@ -20,6 +20,7 @@ import ToursPage from './pages/ToursPage.jsx'
 import QuizPage from './pages/QuizPage.jsx'
 import GlossaryPage from './pages/GlossaryPage.jsx'
 import VoicesPage from './pages/VoicesPage.jsx'
+import KidsStoryPage from './pages/KidsStoryPage.jsx'
 import { useReducedMotion } from './visuals.js'
 import RouePage from './pages/RouePage.jsx'
 import * as registerStore from './registerStore.js'
@@ -79,6 +80,7 @@ export default function App() {
             {register === 'kids' ? (
               <>
                 <Link to="/" className="nav-link">{t('nav.home')}</Link>
+                <Link to="/histoires" className="nav-link">{t('nav.stories')}</Link>
                 {ROOM_LINKS.map((room) => (
                   <Link key={room.id} to={`/room/${room.id}`} className="nav-link">
                     {t(`rooms.${room.id}`)}
@@ -95,6 +97,7 @@ export default function App() {
                 <Link to="/?section=frise" className="nav-link">{t('nav.frieze')}</Link>
                 <Link to="/plan" className="nav-link">{t('nav.plan')}</Link>
                 <Link to="/histoire" className="nav-link">{t('nav.history')}</Link>
+                <Link to="/histoires" className="nav-link">{t('nav.stories')}</Link>
                 <Link to="/how-it-works" className="nav-link">{t('nav.how')}</Link>
                 <Link to="/salles" className="nav-link">{t('nav.list')}</Link>
                 <Link to="/carnet" className="nav-link">{t('nav.carnet')}</Link>
@@ -180,6 +183,7 @@ function RouteStage() {
           <Route path="/quiz" element={<QuizPage />} />
           <Route path="/glossaire" element={<GlossaryPage />} />
           <Route path="/voix" element={<VoicesPage />} />
+          <Route path="/histoires" element={<KidsStoryPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

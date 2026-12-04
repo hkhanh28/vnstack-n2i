@@ -1,0 +1,53 @@
+/* Story-only styles, using the museum's existing palette and type tokens. */
+.kids-story { font-family: var(--sans); font-size: 1.25rem; line-height: 1.8; padding-block: 2rem 4rem; color: var(--text); }
+.kids-story h1, .kids-story h2 { font-family: var(--sans); line-height: 1.25; overflow-wrap: anywhere; }
+.kids-story h1 { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 22ch; margin-block: 0.5rem 1.25rem; }
+.kids-story h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.story-heading > p { max-width: 65ch; }
+.kids-story .eyebrow, .kids-story .story-kind { font-size: 1.25rem; }
+.kids-story button { font: inherit; line-height: 1.4; color: var(--text); background: var(--surface); border: 1px solid var(--hairline); padding: 0.65rem 1rem; min-height: 48px; cursor: pointer; border-radius: 0.5rem; }
+.kids-story button:hover { border-color: var(--link); }
+.kids-story button:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.kids-story button:disabled { cursor: default; color: var(--muted); }
+.story-tools, .story-turns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.story-tools button[aria-pressed="true"] { background: var(--surface-2); border-color: var(--text); }
+.story-progress { display: grid; gap: 0.5rem; margin-block: 1.5rem; max-width: 42rem; }
+.story-progress progress { display: block; width: 100%; height: 0.8rem; accent-color: var(--link); }
+.story-chapters { display: flex; overflow-x: auto; gap: 0.65rem; padding: 0.35rem; scroll-snap-type: x proximity; }
+.story-chapters button { flex: 0 0 min(80vw, 15rem); display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 0.35rem; scroll-snap-align: start; }
+.story-chapters button[aria-current="step"] { border: 2px solid var(--link); background: var(--surface-2); }
+.story-year { font-weight: 700; }
+.story-today { color: var(--badge-text); background: var(--badge-bg); padding: 0.1rem 0.5rem; border-radius: 0.35rem; }
+.story-invitation { color: var(--muted); }
+.story-book { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); background: var(--surface); border: 1px solid var(--hairline); border-radius: 1rem; margin-block: 2rem; overflow: hidden; }
+.story-art { padding: clamp(1rem, 3vw, 2rem); background: var(--surface-2); align-self: stretch; }
+.story-art p { text-align: center; margin-block: 0.5rem; color: var(--text); }
+.story-illustration { display: block; width: 100%; height: auto; color: var(--story-accent, var(--link)); }
+.story-room-health { --story-accent: var(--room-health); }
+.story-room-space { --story-accent: var(--room-space); }
+.story-room-nature { --story-accent: var(--room-nature); }
+.story-room-energy { --story-accent: var(--room-energy); }
+.story-room-society { --story-accent: var(--room-society); }
+.story-room-culture { --story-accent: var(--room-culture); }
+.story-page { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+.story-kind { color: var(--muted); margin: 0; }
+.story-text { font-size: 1.25rem; line-height: 1.9; max-width: 50ch; }
+.story-large .story-text, .story-large .story-question { font-size: 1.6rem; }
+.story-question { padding-block: 1rem; border-block: 1px solid var(--hairline); font-weight: 600; }
+.kids-story .story-finish { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
+.kids-story .story-finish:disabled { color: var(--text); background: var(--surface-2); border-color: var(--hairline); }
+.story-feedback { color: var(--muted); min-height: 3.6em; }
+.story-turns { justify-content: space-between; }
+.story-album { position: relative; }
+.story-album ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 1rem; }
+.story-album li { display: grid; justify-items: center; align-content: start; gap: 0.35rem; padding: 0.75rem; border: 1px dashed var(--hairline); border-radius: 0.75rem; }
+.story-album .story-kept { background: var(--surface); border-style: solid; }
+.story-sticker { width: 4.5rem; height: 4.5rem; color: var(--link); }
+.story-sticker-placeholder { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; font-size: 3rem; color: var(--muted); }
+.story-badge { border: 2px solid var(--link); padding: 1rem; background: var(--surface-2); font-weight: 700; text-align: center; }
+.story-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.story-confetti span { position: absolute; left: calc(var(--confetti-index) * 8%); top: 0; width: 0.5rem; height: 0.8rem; background: var(--link); animation: story-fall 1.2s ease-out both; }
+.story-confetti span:nth-child(even) { background: var(--room-culture); }
+@keyframes story-fall { from { transform: translateY(0) rotate(0deg); opacity: 1; } to { transform: translateY(12rem) rotate(160deg); opacity: 0; } }
+@media (max-width: 800px) { .story-book { grid-template-columns: minmax(0, 1fr); } .story-illustration { max-width: 23rem; margin-inline: auto; } .story-turns { align-items: stretch; } }
+@media (prefers-reduced-motion: reduce) { .kids-story *, .kids-story *::before, .kids-story *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .story-confetti { display: none; } }
