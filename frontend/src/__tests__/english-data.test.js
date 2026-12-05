@@ -1,6 +1,5 @@
 // English coverage of the static history data: every field that the English
-// site shows must have its *_en twin, so EN visitors never fall back to French
-// on these pages (chapter bodies are the one documented exception).
+// site shows must have its *_en twin, so EN visitors never fall back to French.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -21,6 +20,18 @@ describe('English data', () => {
   it('covers image credits and chapter titles', () => {
     expect(missing(read('data/images.json'), ['alt', 'changes'])).toEqual([])
     expect(missing(read('data/chapters.json'), ['title'])).toEqual([])
+  })
+
+  it('covers the chapters, step by step', () => {
+    const chapters = read('data/chapters.json')
+    expect(missing(chapters, ['introduction', 'pull_quote', 'quote_attribution', 'source_line'])).toEqual([])
+    expect(missing(chapters.flatMap((c) => c.steps), ['title', 'text', 'image_caption', 'source_line'])).toEqual([])
+  })
+
+  it('covers the milestones and projections, including easy-read text', () => {
+    const fields = ['title', 'summary', 'story', 'kids', 'falc', 'image_caption', 'editorial_note']
+    expect(missing(read('data/milestones.json'), fields)).toEqual([])
+    expect(missing(read('data/future.json'), fields)).toEqual([])
   })
 
   it('has an English alt text for every exhibit image', () => {

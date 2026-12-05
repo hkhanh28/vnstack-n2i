@@ -1,6 +1,6 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
-import { milestone, responseFor } from './history-fixtures.js'
+import { milestone, projection, responseFor } from './history-fixtures.js'
 import { pageContract, setupHistoryTests, showPage } from './history-test-support.jsx'
 
 setupHistoryTests()
@@ -28,6 +28,16 @@ it('labels projections and displays their editorial note and original drawing', 
   expect(screen.getByText(/Fiction prospective/)).toBeTruthy()
   expect(screen.getByRole('img', { name: /Illustration dessinée pour une projection de 2027/ })).toBeTruthy()
   expect(screen.queryByText('Image perdue')).toBeNull()
+})
+it('does not claim a missing translation for a projection without a picture', async () => {
+  const translated = { ...projection, image_caption: undefined, story_en: 'A translated story', editorial_note_en: 'Prospective fiction.' }
+  fetch.mockImplementation(async (url) => ({ ok: true, json: async () => (String(url).includes('future') ? [translated] : String(url).includes('milestones') ? [] : responseFor(url)) }))
+  await showPage(load, '/jalon/:id', '/jalon/rain-gauge-door-2027')
+  await screen.findByText('Projection — ce musée imagine')
+  const { setLanguage } = await import('../language.js')
+  act(() => setLanguage('en'))
+  expect(await screen.findByText('Prospective fiction.')).toBeTruthy()
+  expect(document.querySelector('p.history-notice')).toBeNull()
 })
 it('starts animated content stopped for reduced motion and draws the first frame at original dimensions', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))

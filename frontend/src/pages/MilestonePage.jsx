@@ -11,7 +11,7 @@ export default function MilestonePage() {
   const ready = history.status === 'ok' && future.status === 'ok'
   const item = [...(history.data || []), ...(future.data || [])].find((entry) => entry.id === id)
   const title = item ? pick(item, 'title', language) : ready ? t('milestone.missing') : t('milestone.title')
-  return <HistoryLayout title={title} titleLanguage={item ? fieldLanguage(item, 'title', language) : language} reading={item ? reading : undefined} untranslated={!!item && language === 'en' && (!item[`${reading.field(item)}_en`] || !item.image_caption_en || (item.kind === 'projection' && !item.editorial_note_en))}>
+  return <HistoryLayout title={title} titleLanguage={item ? fieldLanguage(item, 'title', language) : language} reading={item ? reading : undefined} untranslated={!!item && language === 'en' && (!item[`${reading.field(item)}_en`] || (!!item.image_caption && !item.image_caption_en) || (item.kind === 'projection' && !item.editorial_note_en))}>
     <DataState states={[history, future]}>
       {!item ? <p>{t('milestone.missingText')}</p> : <div className="history-detail">
         <div className="history-meta"><time>{item.year}</time><RoomBadge room={item.room} /><KindBadge item={item} /></div>
