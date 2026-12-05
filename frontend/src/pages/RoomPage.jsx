@@ -19,7 +19,10 @@ export default function RoomPage() {
   if (error) return <ErrorState message={error.error} onRetry={() => { rooms.retry(); exhibits.retry() }} notFound={error.notFound} />
   if (!room) return <><h1>{t('room.lost')}</h1><Link to="/salles">{t('room.find')}</Link></>
   return <article className="room-page" style={{ '--room-c': roomAccent(id) }}>
-    <header className="room-hero"><img src={hero} alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
+    <header className="room-hero">
+      {/* React 18 passes only the lowercase attribute through. */}
+      {/* eslint-disable-next-line react/no-unknown-property */}
+      <img src={hero} alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
       <div><Link to="/">{t('room.museum')}</Link><span className="eyebrow">{t('room.count', { count: exhibits.data.length })}</span><h1 lang={language}>{room.name}</h1></div></header>
     <p className="room-intro" lang={language}>{room.description}</p>
     <h2>{t('room.corridor')}</h2><p>{t('room.corridorIntro')}</p>
