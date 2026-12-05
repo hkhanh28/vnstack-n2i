@@ -96,7 +96,8 @@ Response 404: { "error": "question not found" }
 - GET / returns HTML for browsers.
 - If User-Agent matches (curl|wget|httpie) or Accept lacks text/html: return
   text/plain; charset=utf-8, 80 visible columns (ANSI = zero width), museum
-  screens. Colours on by default, off with ?nocolor=1.
+  screens. Colours on by default, off with ?nocolor=1. Width 80 by default,
+  ?width=1 to 500, drawn at 60 columns at least (other values: 400 JSON error).
 - Terminal screens (always text/plain, every client): GET /salles, /salle/{id},
   /expo/{id}, /memoire; POST /souvenir (form expo=<id>, 30/min/IP, 429 when
   over); GET /memory -> JSON { "count": N, "total": 36, "notes": M } (M = free-text
