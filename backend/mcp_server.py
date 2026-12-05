@@ -211,7 +211,7 @@ def search_exhibits(query: Optional[str] = None, room: Optional[str] = None) -> 
     if query is not None and (not isinstance(query, str) or len(query) > 200):
         raise ToolError("query must be a string of at most 200 characters")
     if room is not None and (not isinstance(room, str) or room not in store.ROOMS):
-        raise ToolError(f"unknown room: {room}")
+        raise ToolError(f"unknown room: {escape_terminal_text(str(room))[:120]}")
     return store.search_exhibits(query=query, room=room)
 
 
@@ -239,7 +239,7 @@ def add_to_collection(session_id: str, exhibit_id: str) -> dict[str, Any]:
     try:
         count = store.add_to_collection(session_id, exhibit_id)
     except ValueError as exc:
-        raise ToolError(str(exc))
+        raise ToolError(escape_terminal_text(str(exc))[:200])
     return {"saved": True, "count": count}
 
 
@@ -249,7 +249,7 @@ def get_collection(session_id: str) -> dict[str, Any]:
     try:
         return store.get_collection(session_id)
     except ValueError as exc:
-        raise ToolError(str(exc))
+        raise ToolError(escape_terminal_text(str(exc))[:200])
 
 
 @server.tool()

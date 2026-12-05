@@ -39,6 +39,26 @@ describe('edge middleware — curl-moi ça', () => {
     }
   })
 
+  it('serves exhibit images and alts.json as static files, even to image requests', async () => {
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    for (const url of ['https://example.com/exhibits/solar-skin.webp', 'https://example.com/exhibits/alts.json']) {
+      const request = fakeRequest({ url, headers: { 'user-agent': 'Mozilla/5.0', accept: 'image/avif,image/webp,*/*' } })
+      expect(await middleware(request)).toBeUndefined()
+    }
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('proxies the JSON routes and tells the museum which address the visitor typed', async () => {
+    const fetchSpy = vi.fn(() => Promise.resolve({ status: 200, headers: { get: () => 'application/json' }, body: '[]' }))
+    vi.stubGlobal('fetch', fetchSpy)
+    expect(config.matcher).toEqual(expect.arrayContaining(['/rooms', '/exhibits', '/exhibits/:path*']))
+    await middleware(fakeRequest({ url: 'https://vnstack-n2i.vercel.app/exhibits/solar-skin?lang=en' }))
+    const [target, init] = fetchSpy.mock.calls[0]
+    expect(target).toBe('https://vnstack-api.onrender.com/exhibits/solar-skin?lang=en')
+    expect(init.headers['x-museum-origin']).toBe('https://vnstack-n2i.vercel.app')
+  })
+
   it('returns plain text, never HTML, when the upstream times out', async () => {
     vi.stubGlobal(
       'fetch',

@@ -102,6 +102,15 @@ Response 404: { "error": "question not found" }
   souvenirs left with POST /souvenir texte=...).
 - Unknown path with a terminal User-Agent (curl|wget|httpie): 404 text/plain
   that points to / and /salles. Other clients get the JSON error.
+- The "Suivant : curl ..." hints print the address the visitor used: the site
+  origin sent by the Vercel middleware in X-Museum-Origin (only this team's
+  vercel.app origins are trusted), else this API's own address, in https when
+  X-Forwarded-Proto is https.
+- On the site (Vercel), frontend/middleware.js forwards /, /salles, /salle/*,
+  /expo/*, /souvenir, /memoire, /memory, /rooms, /exhibits and /exhibits/* to
+  this API for terminal clients. Files with an extension (images, alts.json)
+  and link-preview bots stay on the static site. A cold API answers in under
+  8 s with a 503 text/plain "try again" message.
 
 ## MCP server (defi "IA qu'a demander")
 Separate module /backend/mcp_server.py. Tools: search_exhibits(query, room?), get_exhibit(id), list_rooms(), add_to_collection(session_id, exhibit_id), get_collection(session_id), ask_curator(question).

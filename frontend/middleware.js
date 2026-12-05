@@ -2,7 +2,7 @@
 // terminal museum to curl/wget/httpie clients while browsers keep the SPA.
 // Browsers fall through (return undefined) to the static site + SPA rewrite.
 export const config = {
-  matcher: ['/', '/salles', '/salle/:path*', '/expo/:path*', '/souvenir', '/memoire', '/memory'],
+  matcher: ['/', '/salles', '/salle/:path*', '/expo/:path*', '/souvenir', '/memoire', '/memory', '/rooms', '/exhibits', '/exhibits/:path*'],
 }
 
 const UPSTREAM = 'https://vnstack-api.onrender.com'
@@ -28,6 +28,9 @@ function fallbackResponse() {
 }
 
 export default async function middleware(request) {
+  const url = new URL(request.url)
+  // Static files (exhibit images, alts.json) live under /exhibits too: serve them as files.
+  if (/\.[a-z0-9]+$/i.test(url.pathname)) return
   const ua = (request.headers.get('user-agent') || '').toLowerCase()
   const accept = (request.headers.get('accept') || '').toLowerCase()
   // Link-preview bots (Discord, Slack, WhatsApp...) often send Accept: */*;
@@ -39,7 +42,6 @@ export default async function middleware(request) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS)
   try {
-    const url = new URL(request.url)
     const target = UPSTREAM + url.pathname + url.search
     const upstream = await fetch(target, {
       method: request.method,
@@ -48,6 +50,8 @@ export default async function middleware(request) {
         'user-agent': request.headers.get('user-agent') || 'curl',
         accept: request.headers.get('accept') || '*/*',
         'content-type': request.headers.get('content-type') || '',
+        // Lets the museum print "curl https://<this site>/..." in its hints.
+        'x-museum-origin': url.origin,
       },
       body: ['GET', 'HEAD'].includes(request.method) ? undefined : await request.text(),
     })
