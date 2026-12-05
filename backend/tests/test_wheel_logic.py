@@ -95,3 +95,12 @@ class WheelTests(unittest.TestCase):
                 result = spin(session, exhibits, rng)
                 self.assertEqual(result["mise"], i + 1)
                 self.assertEqual(result["mise_budget"], 19 - i)
+
+
+
+def test_idle_sessions_are_forgotten_when_the_table_is_full(monkeypatch):
+    import wheel_logic
+    full = {f"old-{i}": wheel_logic._Session() for i in range(5000)}
+    monkeypatch.setattr(wheel_logic, "_sessions", full)
+    wheel_logic.spin("fresh-visitor", [{"id": "a", "year": 2030, "room": "energy"}])
+    assert list(wheel_logic._sessions) == ["fresh-visitor"]

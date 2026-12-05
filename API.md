@@ -101,7 +101,8 @@ Response 404: { "error": "question not found" }
 - Terminal screens (always text/plain, every client): GET /salles, /salle/{id},
   /expo/{id}, /memoire; POST /souvenir (form expo=<id>, 30/min/IP, 429 when
   over); GET /memory -> JSON { "count": N, "total": 36, "notes": M } (M = free-text
-  souvenirs left with POST /souvenir texte=...).
+  souvenirs left with POST /souvenir texte=...). Kept in memory: a restart
+  starts from zero; the last 200 notes are kept and /memoire shows the latest 10.
 - Unknown path with a terminal User-Agent (curl|wget|httpie): 404 text/plain
   that points to / and /salles. Other clients get the JSON error.
 - The "Suivant : curl ..." hints print the address the visitor used: the site

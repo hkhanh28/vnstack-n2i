@@ -151,7 +151,7 @@ def _command_list(width: int, color: bool) -> list[str]:
     return lines
 
 
-def _suivant(target: str, base_url: str, width: int) -> list[str]:
+def suivant(target: str, base_url: str, width: int) -> list[str]:
     url = f"{base_url}{target}" if base_url else target
     return wrap(f"Suivant : curl -s {url}", width)
 
@@ -297,7 +297,7 @@ def render_museum_text(
     lines += _command_list(width, color)
     lines += wrap("Laisser un souvenir :", width)
     lines += _souvenir_command(base_url, width)
-    lines += _suivant("/salles", base_url, width)
+    lines += suivant("/salles", base_url, width)
     return "\n".join(lines) + "\n"
 
 
@@ -332,7 +332,7 @@ def render_salles(
             lines.append(indent + extra)
 
     first = rooms[0]["id"] if rooms else ""
-    lines += _suivant(f"/salle/{first}", base_url, width)
+    lines += suivant(f"/salle/{first}", base_url, width)
     return "\n".join(lines) + "\n"
 
 
@@ -365,7 +365,7 @@ def render_salle(
         )
 
     first = exhibits[0]["id"] if exhibits else ""
-    lines += _suivant(f"/expo/{first}" if first else "/salles", base_url, width)
+    lines += suivant(f"/expo/{first}" if first else "/salles", base_url, width)
     return "\n".join(lines) + "\n"
 
 
@@ -398,7 +398,7 @@ def render_expo(
     lines.append(_paint("IMPACT", BOLD + accent, color))
     lines += wrap(exhibit["impact"], width)
 
-    lines += _suivant(f"/expo/{next_id}" if next_id else "/salles", base_url, width)
+    lines += suivant(f"/expo/{next_id}" if next_id else "/salles", base_url, width)
     return "\n".join(lines) + "\n"
 
 
@@ -443,10 +443,10 @@ def render_memoire(
     notes = list(notes)
     lines.append("")
     lines += wrap(f"Souvenirs partagés : {len(notes)}", width)
-    for note in notes:
+    for note in notes[-10:]:  # the ten most recent
         lines += wrap(escape_terminal_text(note), width)
     lines += _souvenir_command(base_url, width)
-    lines += _suivant("/salles", base_url, width)
+    lines += suivant("/salles", base_url, width)
     return "\n".join(lines) + "\n"
 
 

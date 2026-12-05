@@ -144,4 +144,4 @@ Pour un serveur HTTP distant, utilisez
 3. Depuis Claude Desktop, ajoutez le bloc `mcpServers` ci-dessus, redémarrez.
 4. Demandez : « quelles expositions parlent d'énergie ? » puis
    « ajoute Solar Skin à la collection du visiteur minh-2046, et liste sa collection ».
-5. Vérifications : `cd backend && pytest -q` → 283 tests OK, couverture ≥ 97 %.
+5. Vérifications : `cd backend && pytest -q` → 290 tests OK, couverture ≥ 97 %.
