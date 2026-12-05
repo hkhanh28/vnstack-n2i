@@ -29,6 +29,11 @@ it('hides the explanation and correct answer until validation, then shows source
   expect(screen.queryByText(question.explanation)).toBeNull()
   expect(screen.getAllByRole('radio').every((radio) => !radio.checked)).toBe(true)
 })
+it('leaves focus alone on page load so the skip link stays first', async () => {
+  await showPage(load)
+  await screen.findByText('Une question historique ?')
+  expect(document.activeElement.tagName).not.toBe('LEGEND')
+})
 it('does not award points for uncertainty and moves focus to the next question', async () => {
   fetch.mockResolvedValue({ ok: true, json: async () => [question, { ...question, id: 'q02', question: 'Deuxième question ?', answer: true }] })
   await showPage(load)

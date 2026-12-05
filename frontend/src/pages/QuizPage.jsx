@@ -8,8 +8,13 @@ import { DataState, EmptyState, HistoryLayout, LocalText, Sources, useReading } 
 function QuizSession({ questions, reading }) {
   const language = useLanguage(), t = useT()
   const [index, setIndex] = useState(0), [choice, setChoice] = useState(''), [result, setResult] = useState(null), [score, setScore] = useState(0)
-  const focusTarget = useRef(null), question = questions[index]
-  useEffect(() => { focusTarget.current?.focus({ preventScroll: true }) }, [index])
+  const focusTarget = useRef(null), shownIndex = useRef(index), question = questions[index]
+  // Move focus only when the question changes, never on page load.
+  useEffect(() => {
+    if (shownIndex.current === index) return
+    shownIndex.current = index
+    focusTarget.current?.focus({ preventScroll: true })
+  }, [index])
   function validate(event) {
     event.preventDefault()
     if (!choice || result !== null) return
@@ -19,9 +24,9 @@ function QuizSession({ questions, reading }) {
   }
   function next() { setIndex((n) => n + 1); setChoice(''); setResult(null) }
   function restart() { setIndex(0); setScore(0); setChoice(''); setResult(null) }
-  if (!question) return <section className="history-reading-column"><h2 tabIndex={-1} ref={focusTarget}>{t('quiz.final')}</h2><p role="status">{t('quiz.score')} : {score} / {questions.length}</p><button type="button" onClick={restart}>{t('quiz.restart')}</button></section>
+  if (!question) return <section className="history-reading-column"><h2 tabIndex={-1} ref={focusTarget}>{t('quiz.final')}</h2><p role="status">{t('quiz.score')} {score} / {questions.length}</p><button type="button" onClick={restart}>{t('quiz.restart')}</button></section>
   return <section className="history-reading-column">
-    <p>{t('quiz.question')} {index + 1} {t('quiz.of')} {questions.length}</p><p>{t('quiz.score')} : {score} / {questions.length}</p>
+    <p>{t('quiz.question')} {index + 1} {t('quiz.of')} {questions.length}</p><p>{t('quiz.score')} {score} / {questions.length}</p>
     <form onSubmit={validate}>
       <fieldset disabled={result !== null} aria-describedby="history-quiz-help">
         <legend ref={focusTarget} tabIndex={-1}><LocalText as="span" item={question} field={reading.field(question, 'question')} language={language} /></legend>
@@ -32,7 +37,7 @@ function QuizSession({ questions, reading }) {
     </form>
     {result !== null && <section className="history-feedback">
       <p role="status" aria-live="polite">{result ? t('quiz.correct') : t('quiz.incorrect')}</p>
-      <p>{t('quiz.answer')} : {question.answer ? t('quiz.true') : t('quiz.false')}</p>
+      <p>{t('quiz.answer')} {question.answer ? t('quiz.true') : t('quiz.false')}</p>
       <LocalText item={question} field="explanation" language={language} />
       <Sources sources={question.sources} />
       <Link to={`/jalon/${question.exhibit_id}`}>{t('quiz.detail')}</Link>

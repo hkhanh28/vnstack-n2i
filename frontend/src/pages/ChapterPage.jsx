@@ -47,7 +47,7 @@ function ChapterReading({ chapter, reading }) {
 export default function ChapterPage() {
   const { id } = useParams(), language = useLanguage(), t = useT(), reading = useReading()
   const state = useStatic('chapters'), chapters = state.data || [], index = chapters.findIndex((entry) => entry.id === id), chapter = chapters[index]
-  return <HistoryLayout title={chapter ? pick(chapter, 'title', language) : state.status === 'ok' ? t('chapter.missing') : t('chapter.title')} titleLanguage={chapter ? fieldLanguage(chapter, 'title', language) : language} reading={reading} untranslated={!!chapter && !chapter.introduction_en}>
+  return <HistoryLayout title={chapter ? pick(chapter, 'title', language) : state.status === 'ok' ? t('chapter.missing') : t('chapter.title')} titleLanguage={chapter ? fieldLanguage(chapter, 'title', language) : language} reading={chapter ? reading : undefined} untranslated={!!chapter && !chapter.introduction_en}>
     <DataState states={[state]}>{!chapter ? <p>{t('chapter.missingText')}</p> : <>
       <ChapterReading key={chapter.id} chapter={chapter} reading={reading} />
       <nav className="history-controls" aria-label={t('chapter.navigation')}>

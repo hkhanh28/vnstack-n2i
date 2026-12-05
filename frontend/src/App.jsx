@@ -161,20 +161,24 @@ function RouteStage() {
       return
     }
     let active = true
-    const change = () => {
+    // flushSync is needed inside a view transition (the new page must be in
+    // the DOM when the callback returns) but not allowed in a plain effect.
+    const change = (sync) => {
       if (!active) return
       rendered.current = identity
-      flushSync(() => setStage((stage) => ({ pageLocation: location, stageId: stage.stageId + 1 })))
+      const next = () => setStage((stage) => ({ pageLocation: location, stageId: stage.stageId + 1 }))
+      if (sync) flushSync(next)
+      else next()
       window.scrollTo(0, 0)
       document.getElementById('main')?.focus({ preventScroll: true })
     }
     let transition
     if (!reduced && document.startViewTransition) {
-      transition = document.startViewTransition(change)
+      transition = document.startViewTransition(() => change(true))
       transition.ready.catch(() => {})
       transition.finished.catch(() => {})
       transition.updateCallbackDone.catch(() => {})
-    } else change()
+    } else change(false)
     return () => { active = false; transition?.skipTransition() }
   }, [location, reduced, identity, inPlace])
   return <div className="route-stage" key={stageId}>

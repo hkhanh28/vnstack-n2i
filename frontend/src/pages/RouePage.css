@@ -198,6 +198,15 @@
 .roue-allin-sum {
   font-weight: 700;
 }
+.roue-card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.2rem;
+  color: var(--link);
+  font-weight: 650;
+}
+.roue-card-link::after { content: " →"; white-space: pre; }
 
 /* ---------------------------------------------------------------- */
 /* Slot-machine year reel                                            */

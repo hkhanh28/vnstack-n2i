@@ -7,6 +7,7 @@ import { ErrorState, Loading } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { useExhibitAccent } from '../visuals.js'
 import { useLanguage } from '../language.js'
+import { formatDay } from '../dates.js'
 import { useT } from '../i18n.js'
 import ExhibitVisual from '../components/ExhibitVisual.jsx'
 import VoiceGuide from '../components/VoiceGuide.jsx'
@@ -161,7 +162,7 @@ export default function ExhibitPage() {
               onClick={() => carnetStore.rememberExhibit(data.id)}
             >
               {carnet[data.id]
-                ? t('exhibit.saved', { date: carnet[data.id] })
+                ? t('exhibit.saved', { date: formatDay(carnet[data.id], language) })
                 : t('exhibit.remember')}
             </button>
           </Reveal>

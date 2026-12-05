@@ -18,10 +18,9 @@ export default function ExhibitTile({ exhibit, roomName, onAccent }) {
         <ExhibitVisual exhibit={exhibit} room={exhibit.room} className="tile-visual" />
       </Link>
       <div className="peephole-veil" aria-hidden="true" />
-      <button className="reveal-memory" type="button" aria-pressed={revealed}
-        aria-label={t('tile.restore', { name: exhibit.name })} onClick={() => {
+      <button className="reveal-memory" type="button" aria-pressed={revealed} onClick={() => {
           setOpened(true); revealStore.revealExhibit(exhibit.id)
-        }}>{revealed ? t('status.restored') : t('tile.reveal')}</button>
+        }}>{revealed ? t('status.restored') : t('tile.reveal')}<span className="sr-only" lang={language}> · {exhibit.name}</span></button>
     </div>
     <div className="wall-label">
       <div className="label-top"><span>{roomName || exhibit.room}</span><time>{exhibit.year}</time></div>

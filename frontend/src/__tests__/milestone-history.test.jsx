@@ -10,6 +10,7 @@ it('shows a friendly unknown id and link back without fabricating a milestone', 
   await showPage(load, '/jalon/:id', '/jalon/xyz')
   expect(await screen.findByRole('heading', { level: 1, name: 'Jalon introuvable' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Retour à l’histoire' }).getAttribute('href')).toBe('/histoire')
+  expect(screen.queryByRole('checkbox')).toBeNull() // no "simplified text" toggle on a missing page
 })
 it('renders detailed image metadata, source security attributes and verification date', async () => {
   await showPage(load, '/jalon/:id', '/jalon/reprogramming-2006')

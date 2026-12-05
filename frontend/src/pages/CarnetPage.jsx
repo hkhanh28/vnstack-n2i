@@ -4,6 +4,7 @@ import { useFetch } from '../hooks.js'
 import { ErrorState, Loading } from '../ui.jsx'
 import { usePageTitle } from '../usePageTitle.js'
 import { useLanguage } from '../language.js'
+import { formatDay } from '../dates.js'
 import { useT } from '../i18n.js'
 import { idHash, useExhibitAccent } from '../visuals.js'
 import { notebookUrl, sharedIds } from '../notebook.js'
@@ -18,7 +19,7 @@ function ScrapbookCard({ exhibit, date, roomName }) {
     <ExhibitVisual exhibit={exhibit} room={exhibit.room} className="vis-carnet" />
     <span className="carnet-card-body"><span className="carnet-card-meta"><time>{exhibit.year}</time><span lang={language}>{roomName}</span></span>
       <span className="carnet-card-name" lang={language}>{exhibit.name}</span>
-      <span className="carnet-card-date">{date ? t('carnet.savedOn', { date: new Date(`${date}T00:00:00`).toLocaleDateString(language === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) }) : t('carnet.passed')}</span>
+      <span className="carnet-card-date">{date ? t('carnet.savedOn', { date: formatDay(date, language) }) : t('carnet.passed')}</span>
     </span>
   </Link>
 }
