@@ -5,7 +5,8 @@ from copy import deepcopy
 
 
 _LANGUAGES = {"fr", "en"}
-_TRANSLATABLE = ("name", "description", "summary", "story", "impact", "fragment")
+_TRANSLATABLE = ("name", "description", "summary", "story", "impact", "fragment",
+                 "audio", "kids", "description_longue")
 _TAG = re.compile(r"[a-z]{2,8}(?:-[a-z0-9]{1,8})*", re.ASCII)
 _QUALITY = re.compile(r"(?:0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?)", re.ASCII)
 

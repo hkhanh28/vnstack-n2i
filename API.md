@@ -13,9 +13,10 @@ Both AI agents must follow this file exactly. Only the team leader edits it.
   + glyph when a file is missing. Never rely on the "image" URL.
 - Language: every content route accepts `?lang=en` (or `fr`) and the
   Accept-Language header. Localized fields (name_en, summary_en, story_en,
-  impact_en, fragment_en, description_en) are always present; when lang=en the
-  public fields (name, summary, story, impact, fragment, description) are
-  swapped to their English values.
+  impact_en, fragment_en, description_en, audio_en, kids_en,
+  description_longue_en) are always present; when lang=en the public fields
+  (name, summary, story, impact, fragment, description, audio, kids,
+  description_longue) are swapped to their English values.
 
 ## GET /health  ->  { "status": "ok" }
 

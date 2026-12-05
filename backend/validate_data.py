@@ -69,7 +69,8 @@ def validate_data(data_dir: Path = _REPO / "backend/data",
         identifier, room, year = (entry.get(field) for field in ("id", "room", "year"))
         path = f"exhibit {identifier}"
         _strings(entry, ("name", "summary", "story", "impact", "fragment", "inventor", "image",
-                         "name_en", "summary_en", "story_en", "impact_en", "fragment_en"), path, errors)
+                         "name_en", "summary_en", "story_en", "impact_en", "fragment_en",
+                         "audio_en", "kids_en", "description_longue_en"), path, errors)
         if not isinstance(room, str) or room not in room_ids:
             errors.append(f"{path}.room: unknown room {room!r}")
         else:

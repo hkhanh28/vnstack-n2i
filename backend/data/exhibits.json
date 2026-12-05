@@ -61,8 +61,11 @@
       "impact_en": "Tenants can take their small solar installation with them when they move.",
       "fragment_en": "We nearly forgot the student who unpicked the first hem.",
       "audio": "Nous sommes dans la salle Énergie, au musée des réussites de l’humanité. Voici Solar Skin, imaginé en 2031. Ce rideau transforme une partie de la lumière du jour en électricité. L’atelier des fenêtres de Rouen a cousu ces bandes sur un store qui chauffait l’après-midi. On dit de lui : « Nous avons failli oublier l’étudiant qui avait décousu le premier ourlet. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Energy room of the Museum of Human Achievements. Here is Solar Skin, imagined in 2031. This curtain turns part of the daylight into electricity. The window workshop in Rouen sewed these strips onto a blind that used to heat up in the afternoon. It is said of it: “We almost forgot the student who had unstitched the first hem.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un rideau qui fabrique de l’électricité avec le soleil.",
-      "description_longue": "La photographie présente un rideau de fenêtre, de la toile claire sur laquelle sont cousues des bandes sombres. La lumière du jour tombe sur le tissu. Au premier plan, on devine la pièce du musée qui l’expose."
+      "kids_en": "It is a curtain that makes electricity from the sun.",
+      "description_longue": "La photographie présente un rideau de fenêtre, de la toile claire sur laquelle sont cousues des bandes sombres. La lumière du jour tombe sur le tissu. Au premier plan, on devine la pièce du musée qui l’expose.",
+      "description_longue_en": "The photograph shows a window curtain, made of pale fabric with dark strips sewn onto it. Daylight falls on the cloth. In the foreground, the museum room that displays it can be made out."
     },
     {
       "id": "fusion-pebble",
@@ -81,8 +84,11 @@
       "impact_en": "The team can now see where repairs are needed between trials.",
       "fragment_en": "We nearly forgot the time etched into the edge of the pebble.",
       "audio": "Nous sommes dans la salle Énergie, au musée des réussites de l’humanité. Voici Le galet de fusion, imaginé en 2038. Ce capteur de poche enregistre la chaleur à la paroi d’un réacteur de recherche. Il se glisse dans une poche et s’appuie contre la paroi d’un réacteur de recherche. On dit de lui : « Nous avons failli oublier l’heure gravée sur la tranche du galet. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Energy room of the Museum of Human Achievements. Here is The Fusion Pebble, imagined in 2038. This pocket sensor records the heat at the wall of a research reactor. It slips into a pocket and rests against the wall of a research reactor. It is said of it: “We almost forgot the time engraved on the edge of the pebble.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une petite pierre magique qui sent la chaleur toute seule.",
-      "description_longue": "La photographie présente un petit objet arrondi, comme un galet sombre et lisse, posé sur une surface claire. Il tient dans la paume. L’image évoque la chaleur d’un réacteur que l’objet peut mesurer."
+      "kids_en": "It is a little magic stone that senses heat all by itself.",
+      "description_longue": "La photographie présente un petit objet arrondi, comme un galet sombre et lisse, posé sur une surface claire. Il tient dans la paume. L’image évoque la chaleur d’un réacteur que l’objet peut mesurer.",
+      "description_longue_en": "The photograph shows a small rounded object, like a dark, smooth pebble, resting on a light surface. It fits in the palm of a hand. The image suggests the heat of a reactor, which the object can measure."
     },
     {
       "id": "tidal-lattice",
@@ -101,8 +107,11 @@
       "impact_en": "The fish market on the quay can use some of the electricity generated on site.",
       "fragment_en": "We nearly forgot the passages the fishers had kept open.",
       "audio": "Nous sommes dans la salle Énergie, au musée des réussites de l’humanité. Voici La maille des marées, imaginé en 2029. Une petite turbine démontable récupère l’énergie du courant dans un estuaire. Elle se démonte, ce qui permet de la sortir de l’eau pour l’entretien quand la marée est basse. On dit de lui : « Nous avons failli oublier les passages que les pêcheurs avaient laissés libres. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Energy room of the Museum of Human Achievements. Here is The Tidal Lattice, imagined in 2029. A small turbine that can be taken apart collects energy from the current in an estuary. It comes apart, so it can be lifted out of the water for maintenance when the tide is low. It is said of it: “We almost forgot the passages the fishermen had left clear.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une petite turbine qui fabrique de l’électricité avec l’eau qui bouge.",
-      "description_longue": "La photographie présente une petite turbine aux pales fines, disposée dans un courant d’eau claire. Une grille métallique l’entoure. On comprend qu’elle récupère la force de la marée dans un estuaire."
+      "kids_en": "It is a little turbine that makes electricity from moving water.",
+      "description_longue": "La photographie présente une petite turbine aux pales fines, disposée dans un courant d’eau claire. Une grille métallique l’entoure. On comprend qu’elle récupère la force de la marée dans un estuaire.",
+      "description_longue_en": "The photograph shows a small turbine with thin blades, placed in a current of clear water. A metal grid surrounds it. We understand that it collects the force of the tide in an estuary."
     },
     {
       "id": "four-du-soir",
@@ -121,8 +130,11 @@
       "impact_en": "Families can collect cooking heat several hours before dinner.",
       "fragment_en": "We nearly forgot the ring of broth on the first stone.",
       "audio": "Nous sommes dans la salle Énergie, au musée des réussites de l’humanité. Voici Le four du soir, imaginé en 2034. Un cœur en céramique garde assez de chaleur solaire pour cuire le repas du soir. Son cœur de céramique emmagasine la chaleur du soleil pendant la journée. On dit de lui : « Nous avons failli oublier le cercle de bouillon sur la première pierre. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Energy room of the Museum of Human Achievements. Here is The Evening Oven, imagined in 2034. A ceramic core keeps enough solar heat to cook the evening meal. Its ceramic core stores the sun’s heat during the day. It is said of it: “We almost forgot the circle of broth on the first stone.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un four qui garde la chaleur du soleil pour cuire le repas du soir.",
-      "description_longue": "La photographie présente un four aux parois rondes et mates, dont le cœur en céramique occupe le centre. La lumière chaude du soir éclaire la scène. L’image évoque le repas qui s’y prépare."
+      "kids_en": "It is an oven that keeps the sun’s heat to cook the evening meal.",
+      "description_longue": "La photographie présente un four aux parois rondes et mates, dont le cœur en céramique occupe le centre. La lumière chaude du soir éclaire la scène. L’image évoque le repas qui s’y prépare.",
+      "description_longue_en": "The photograph shows an oven with round, matte walls, its ceramic core in the center. The warm light of evening lights the scene. The image suggests the meal being prepared there."
     },
     {
       "id": "lampe-a-manivelle",
@@ -141,8 +153,11 @@
       "impact_en": "The library could keep one table lit during outages.",
       "fragment_en": "We nearly forgot the child who took the last turn at the crank.",
       "audio": "Nous sommes dans la salle Énergie, au musée des réussites de l’humanité. Voici La lampe du retour, imaginé en 2006. Une ancienne dynamo de vélo alimente une lampe de lecture. Une ancienne dynamo de vélo, retrouvée dans une caisse, l’alimentait quand le courant se coupait. On dit de lui : « Nous avons failli oublier l’enfant à qui revenait le dernier tour de manivelle. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Energy room of the Museum of Human Achievements. Here is The Way Home Lamp, imagined in 2006. An old bicycle dynamo powers a reading lamp. An old bicycle dynamo, found in a crate, powered it when the electricity went out. It is said of it: “We almost forgot the child who got the last turn of the crank.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une lampe qu’on allume en tournant une manivelle, comme un petit vélo.",
-      "description_longue": "La photographie présente une lampe de lecture sur une table, reliée à une manivelle et à une ancienne dynamo de vélo. La lumière douce éclaire les pages d’un livre ouvert. L’image raconte les soirées sans électricité."
+      "kids_en": "It is a lamp you switch on by turning a crank, like a little bicycle.",
+      "description_longue": "La photographie présente une lampe de lecture sur une table, reliée à une manivelle et à une ancienne dynamo de vélo. La lumière douce éclaire les pages d’un livre ouvert. L’image raconte les soirées sans électricité.",
+      "description_longue_en": "The photograph shows a reading lamp on a table, connected to a crank and an old bicycle dynamo. The soft light shines on the pages of an open book. The image tells of evenings without electricity."
     },
     {
       "id": "batterie-du-quartier",
@@ -161,8 +176,11 @@
       "impact_en": "The hall keeps food cool and welcomes neighbours during outages.",
       "fragment_en": "We nearly forgot the first item at the top of the magnetic list.",
       "audio": "Nous sommes dans la salle Énergie, au musée des réussites de l’humanité. Voici La batterie du quartier, imaginé en 2042. Une armoire de batteries de seconde vie alimente les services partagés du quartier. Elle réunit des batteries de seconde vie pour faire fonctionner les services partagés du quartier. On dit de lui : « Nous avons failli oublier le premier appareil en haut de la liste aimantée. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Energy room of the Museum of Human Achievements. Here is The Neighbourhood Battery, imagined in 2042. A cabinet of second-life batteries powers the neighborhood’s shared services. It brings together second-life batteries to run the neighborhood’s shared services. It is said of it: “We almost forgot the first appliance at the top of the magnetic list.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une grande armoire qui garde de l’électricité pour tout le quartier.",
-      "description_longue": "La photographie présente une armoire haute aux portes métalliques, installée dans un local partagé. Des câbles et des voyants discrets la relient aux services du quartier. L’image évoque l’énergie redonnée à la collectivité."
+      "kids_en": "It is a big cabinet that stores electricity for the whole neighborhood.",
+      "description_longue": "La photographie présente une armoire haute aux portes métalliques, installée dans un local partagé. Des câbles et des voyants discrets la relient aux services du quartier. L’image évoque l’énergie redonnée à la collectivité.",
+      "description_longue_en": "The photograph shows a tall cabinet with metal doors, installed in a shared room. Cables and discreet indicator lights connect it to the neighborhood’s services. The image suggests energy given back to the community."
     },
     {
       "id": "carnet-qui-parle",
@@ -181,8 +199,11 @@
       "impact_en": "Patients can choose the words used to describe how they feel.",
       "fragment_en": "We nearly forgot Minh’s gesture before he played his sentence.",
       "audio": "Nous sommes dans la salle Santé, au musée des réussites de l’humanité. Voici Le carnet qui parle, imaginé en 2034. Un carnet illustré aide à décrire une sensation dans deux langues. Il faut tourner ses pages illustrées pour décrire une sensation dans deux langues. On dit de lui : « Nous avons failli oublier le geste de Minh avant qu’il fasse entendre sa phrase. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Health room of the Museum of Human Achievements. Here is The Talking Notebook, imagined in 2034. An illustrated notebook helps describe a sensation in two languages. You turn its illustrated pages to describe a sensation in two languages. It is said of it: “We almost forgot Minh’s gesture before he let his sentence be heard.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un carnet avec des images pour expliquer ce qu’on ressent, même sans mots.",
-      "description_longue": "La photographie présente un carnet ouvert aux pages illustrées, posé sur une table. Des dessins simples aident à nommer une sensation. L’image suggère la rencontre entre deux langues, dans une chambre de soin."
+      "kids_en": "It is a notebook with pictures to explain what you feel, even without words.",
+      "description_longue": "La photographie présente un carnet ouvert aux pages illustrées, posé sur une table. Des dessins simples aident à nommer une sensation. L’image suggère la rencontre entre deux langues, dans une chambre de soin.",
+      "description_longue_en": "The photograph shows an open notebook with illustrated pages, resting on a table. Simple drawings help to name a sensation. The image suggests two languages meeting, in a care room."
     },
     {
       "id": "nano-repair",
@@ -201,8 +222,11 @@
       "impact_en": "Everyone in the class can see the same detail while they practise.",
       "fragment_en": "We nearly forgot the technician who chose the blue dial.",
       "audio": "Nous sommes dans la salle Santé, au musée des réussites de l’humanité. Voici La loupe Nano Repair, imaginé en 2037. Cette visionneuse agrandit la déformation d’un minuscule implant souple. Elle grossit la déformation d’un minuscule implant souple, de la taille d’un cheveu. On dit de lui : « Nous avons failli oublier la réparatrice qui avait choisi la molette bleue. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Health room of the Museum of Human Achievements. Here is The Nano Repair Viewer, imagined in 2037. This viewer magnifies the deformation of a tiny flexible implant. It enlarges the deformation of a tiny flexible implant, the size of a hair. It is said of it: “We almost forgot the repairer who had chosen the blue dial.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une loupe très très forte, qui voit des choses minuscules.",
-      "description_longue": "La photographie présente une visionneuse avec une petite lentille, posée près d’un minuscule implant souple. La mise au point agrandit les détails invisibles à l’œil nu. L’image évoque la précision d’un atelier de réparation."
+      "kids_en": "It is a very, very strong magnifying glass that sees tiny things.",
+      "description_longue": "La photographie présente une visionneuse avec une petite lentille, posée près d’un minuscule implant souple. La mise au point agrandit les détails invisibles à l’œil nu. L’image évoque la précision d’un atelier de réparation.",
+      "description_longue_en": "The photograph shows a viewer with a small lens, placed near a tiny flexible implant. The focus enlarges details invisible to the naked eye. The image suggests the precision of a repair workshop."
     },
     {
       "id": "organ-farm",
@@ -221,8 +245,11 @@
       "impact_en": "Visitors can handle the model before asking their questions.",
       "fragment_en": "We nearly forgot what the families had asked about the flat drawing.",
       "audio": "Nous sommes dans la salle Santé, au musée des réussites de l’humanité. Voici Le rein transparent, imaginé en 2040. Une maquette transparente permet de suivre le circuit d’un liquide dans un modèle de rein. Un liquide coloré circule dans la maquette, et l’on suit son trajet à travers le modèle de rein. On dit de lui : « Nous avons failli oublier la question des familles devant le dessin à plat. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Health room of the Museum of Human Achievements. Here is The Transparent Kidney, imagined in 2040. A transparent model lets you follow the path of a liquid through a model of a kidney. A colored liquid flows through the model, and you follow its path through the kidney model. It is said of it: “We almost forgot the families’ question in front of the flat drawing.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une maquette de rein toute transparente, pour voir comment il marche.",
-      "description_longue": "La photographie présente une maquette transparente en forme de rein, posée sur un socle. Un liquide coloré y circule par de fins tuyaux. On suit son trajet à travers l’organe, comme dans une salle de classe."
+      "kids_en": "It is a see-through model of a kidney, to see how it works.",
+      "description_longue": "La photographie présente une maquette transparente en forme de rein, posée sur un socle. Un liquide coloré y circule par de fins tuyaux. On suit son trajet à travers l’organe, comme dans une salle de classe.",
+      "description_longue_en": "The photograph shows a transparent kidney-shaped model, resting on a stand. A colored liquid flows through it in fine tubes. We follow its path through the organ, as in a classroom."
     },
     {
       "id": "neural-loom",
@@ -241,8 +268,11 @@
       "impact_en": "The user can change a word before anyone hears her sentence.",
       "fragment_en": "We nearly forgot the silence the first user had asked for.",
       "audio": "Nous sommes dans la salle Santé, au musée des réussites de l’humanité. Voici Le métier à paroles, imaginé en 2036. Un bandeau de communication propose des mots qu’une personne peut sélectionner puis valider. Le bandeau propose des mots que la personne sélectionne puis valide, un à un. On dit de lui : « Nous avons failli oublier le silence que la première utilisatrice avait réclamé. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Health room of the Museum of Human Achievements. Here is The Loom for Words, imagined in 2036. A communication headband offers words that a person can select and then confirm. The headband offers words that the person selects and then confirms, one by one. It is said of it: “We almost forgot the silence that the first user had asked for.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un bandeau qui aide à dire des mots, pour ceux qui ont du mal à parler.",
-      "description_longue": "La photographie présente un bandeau souple posé sur une table, avec de petites touches illustrées de mots. Une main le désigne du doigt. L’image évoque la parole retrouvée, mot après mot."
+      "kids_en": "It is a headband that helps say words, for people who find it hard to speak.",
+      "description_longue": "La photographie présente un bandeau souple posé sur une table, avec de petites touches illustrées de mots. Une main le désigne du doigt. L’image évoque la parole retrouvée, mot après mot.",
+      "description_longue_en": "The photograph shows a flexible headband resting on a table, with small keys illustrated with words. A hand points at it with a finger. The image suggests speech regained, word after word."
     },
     {
       "id": "manche-a-the",
@@ -261,8 +291,11 @@
       "impact_en": "People in rehabilitation can practise a movement they choose themselves.",
       "fragment_en": "We nearly forgot the mended handle that shaped the sleeve.",
       "audio": "Nous sommes dans la salle Santé, au musée des réussites de l’humanité. Voici La manche à thé, imaginé en 2032. Une manche souple accompagne le mouvement du bras pour lever une tasse. Elle accompagne le mouvement du bras pour soulever une tasse sans effort. On dit de lui : « Nous avons failli oublier l’anse recollée qui avait donné sa forme à la manche. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Health room of the Museum of Human Achievements. Here is The Tea Sleeve, imagined in 2032. A flexible sleeve supports the movement of the arm to lift a cup. It supports the movement of the arm to lift a cup effortlessly. It is said of it: “We almost forgot the glued-back handle that had given the sleeve its shape.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une manche toute douce qui aide le bras à lever une tasse.",
-      "description_longue": "La photographie présente une manche souple et légère, enfilée sur un bras qui tient une tasse. Le tissu semble accompagner le geste. L’image évoque la délicatesse d’un objet qui guide, sans contraindre."
+      "kids_en": "It is a very soft sleeve that helps the arm lift a cup.",
+      "description_longue": "La photographie présente une manche souple et légère, enfilée sur un bras qui tient une tasse. Le tissu semble accompagner le geste. L’image évoque la délicatesse d’un objet qui guide, sans contraindre.",
+      "description_longue_en": "The photograph shows a light, flexible sleeve, pulled over an arm that holds a cup. The fabric seems to follow the gesture. The image suggests the delicacy of an object that guides without constraining."
     },
     {
       "id": "valise-de-soins",
@@ -281,8 +314,11 @@
       "impact_en": "The team can prepare for its next round at a glance.",
       "fragment_en": "We nearly forgot the bend in the road where the nurse got a signal again.",
       "audio": "Nous sommes dans la salle Santé, au musée des réussites de l’humanité. Voici La valise des villages, imaginé en 2016. Une valise à compartiments accompagne une permanence de soins itinérante. Ses compartiments rangent le nécessaire d’une permanence de soins qui se déplace de village en village. On dit de lui : « Nous avons failli oublier le virage où l’infirmière retrouvait du réseau. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Health room of the Museum of Human Achievements. Here is The Village Clinic Case, imagined in 2016. A case with compartments goes along with a traveling care clinic. Its compartments hold everything needed for a care clinic that moves from village to village. It is said of it: “We almost forgot the bend in the road where the nurse got a signal again.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une valise pleine de casiers pour soigner les gens dans les villages.",
-      "description_longue": "La photographie présente une valise ouverte aux compartiments ordonnés, posée sur un banc. Chaque casier contient un outil de soin à sa place. L’image raconte la médecine qui va vers les villages."
+      "kids_en": "It is a case full of little compartments to care for people in villages.",
+      "description_longue": "La photographie présente une valise ouverte aux compartiments ordonnés, posée sur un banc. Chaque casier contient un outil de soin à sa place. L’image raconte la médecine qui va vers les villages.",
+      "description_longue_en": "The photograph shows an open case with neatly arranged compartments, resting on a bench. Each compartment holds a medical tool in its place. The image tells of medicine that goes out to the villages."
     },
     {
       "id": "jardin-lunaire",
@@ -301,8 +337,11 @@
       "impact_en": "Crews can choose fresh flavours for their meals on the base.",
       "fragment_en": "We nearly forgot the six cups of mint tea at the first celebration.",
       "audio": "Nous sommes dans la salle Espace, au musée des réussites de l’humanité. Voici Le pot de la serre lunaire, imaginé en 2044. Un pot à réserve d’eau abrite les herbes fraîches d’un équipage lunaire. Sa réserve d’eau nourrit les herbes fraîches de l’équipage, à la lumière des lampes de la serre. On dit de lui : « Nous avons failli oublier les six tasses de menthe du premier repas de fête. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Space room of the Museum of Human Achievements. Here is The Lunar Greenhouse Pot, imagined in 2044. A pot with a water reserve shelters the fresh herbs of a lunar crew. Its water reserve feeds the crew’s fresh herbs, in the light of the greenhouse lamps. It is said of it: “We almost forgot the six cups of mint at the first festive meal.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un pot qui fait pousser des plantes même sur la Lune.",
-      "description_longue": "La photographie présente un pot à réserve d’eau, posé dans une serre baignée d’une lumière blanche et froide. De jeunes herbes en dépassent. L’image évoque le jardin silencieux d’un équipage lunaire."
+      "kids_en": "It is a pot that grows plants even on the Moon.",
+      "description_longue": "La photographie présente un pot à réserve d’eau, posé dans une serre baignée d’une lumière blanche et froide. De jeunes herbes en dépassent. L’image évoque le jardin silencieux d’un équipage lunaire.",
+      "description_longue_en": "The photograph shows a pot with a water reserve, placed in a greenhouse bathed in cold white light. Young herbs poke out of it. The image suggests the silent garden of a lunar crew."
     },
     {
       "id": "filet-orbital",
@@ -321,8 +360,11 @@
       "impact_en": "Crews gained another way to remove some identified debris.",
       "fragment_en": "We nearly forgot the fold that caught during every rehearsal on the ground.",
       "audio": "Nous sommes dans la salle Espace, au musée des réussites de l’humanité. Voici Le sac de retour, imaginé en 2041. Une enveloppe souple retient un fragment de satellite pendant son retrait de l’orbite. L’enveloppe souple retient le fragment pendant son retrait de l’orbite, avant sa chute contrôlée. On dit de lui : « Nous avons failli oublier le pli qui s’accrochait à chaque répétition au sol. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Space room of the Museum of Human Achievements. Here is The Return Bag, imagined in 2041. A flexible envelope holds a satellite fragment while it is removed from orbit. The flexible envelope holds the fragment during its removal from orbit, before its controlled fall. It is said of it: “We almost forgot the fold that snagged at every rehearsal on the ground.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un sac qui attrape les morceaux de satellite dans l’espace.",
-      "description_longue": "La photographie présente une enveloppe souple et repliée, aux sangles tendues, posée dans un atelier. Autour d’elle, des pièces évoquent un satellite. L’image suggère le geste précis d’un objet qui rentre de l’orbite."
+      "kids_en": "It is a bag that catches pieces of satellite in space.",
+      "description_longue": "La photographie présente une enveloppe souple et repliée, aux sangles tendues, posée dans un atelier. Autour d’elle, des pièces évoquent un satellite. L’image suggère le geste précis d’un objet qui rentre de l’orbite.",
+      "description_longue_en": "The photograph shows a folded, flexible envelope with taut straps, placed in a workshop. Around it, parts suggest a satellite. The image suggests the precise movement of an object coming back from orbit."
     },
     {
       "id": "atlas-du-ciel",
@@ -341,8 +383,11 @@
       "impact_en": "The club secured a lights-out slot for shared observations.",
       "fragment_en": "We nearly forgot the night the three drawings came together.",
       "audio": "Nous sommes dans la salle Espace, au musée des réussites de l’humanité. Voici Le cahier des nuits claires, imaginé en 2011. Un cahier quadrillé rassemble les observations du ciel faites depuis des balcons. Ses pages quadrillées rassemblent les observations du ciel faites depuis des balcons de la ville. On dit de lui : « Nous avons failli oublier la nuit où les trois dessins s’étaient rejoints. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Space room of the Museum of Human Achievements. Here is The Clear Night Notebook, imagined in 2011. A gridded notebook gathers sky observations made from balconies. Its gridded pages collect sky observations made from city balconies. It is said of it: “We almost forgot the night when the three drawings came together.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un cahier où l’on dessine les étoiles qu’on voit depuis les balcons.",
-      "description_longue": "La photographie présente un cahier quadrillé, posé près d’une fenêtre ouverte sur le ciel du soir. Des croquis de constellations remplissent les pages. L’image relie les balcons de la ville aux étoiles."
+      "kids_en": "It is a notebook where you draw the stars you see from balconies.",
+      "description_longue": "La photographie présente un cahier quadrillé, posé près d’une fenêtre ouverte sur le ciel du soir. Des croquis de constellations remplissent les pages. L’image relie les balcons de la ville aux étoiles.",
+      "description_longue_en": "The photograph shows a gridded notebook, resting near a window open to the evening sky. Sketches of constellations fill the pages. The image links the city’s balconies to the stars."
     },
     {
       "id": "lettres-en-orbite",
@@ -361,8 +406,11 @@
       "impact_en": "Families can tell each other about their day even when contact windows shift.",
       "fragment_en": "We nearly forgot the little click that announced a voice had arrived.",
       "audio": "Nous sommes dans la salle Espace, au musée des réussites de l’humanité. Voici La boîte aux lettres différées, imaginé en 2035. Une boîte conserve les messages familiaux en attendant une fenêtre de transmission. Elle conserve les messages familiaux dans l’attente d’une fenêtre de transmission vers l’orbite. On dit de lui : « Nous avons failli oublier le petit déclic qui annonçait une voix reçue. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Space room of the Museum of Human Achievements. Here is The Mailbox for Later, imagined in 2035. A box keeps family messages while waiting for a transmission window. It keeps the family messages until a transmission window to orbit opens. It is said of it: “We almost forgot the little click that announced a voice received.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une boîte qui garde les lettres pour les envoyer dans l’espace.",
-      "description_longue": "La photographie présente une boîte aux lettres aux bords arrondis, ouverte sur des enveloppes manuscrites. Une lumière bleutée évoque une liaison à venir. L’image parle de l’attente entre la Terre et l’orbite."
+      "kids_en": "It is a box that keeps letters to send them into space.",
+      "description_longue": "La photographie présente une boîte aux lettres aux bords arrondis, ouverte sur des enveloppes manuscrites. Une lumière bleutée évoque une liaison à venir. L’image parle de l’attente entre la Terre et l’orbite.",
+      "description_longue_en": "The photograph shows a mailbox with rounded edges, open to reveal handwritten envelopes. A bluish light suggests a connection to come. The image speaks of the wait between Earth and orbit."
     },
     {
       "id": "miroir-pliant",
@@ -381,8 +429,11 @@
       "impact_en": "A telescope that starts out small can gather more light once it opens.",
       "fragment_en": "We nearly forgot the first reflection the opticians managed to centre.",
       "audio": "Nous sommes dans la salle Espace, au musée des réussites de l’humanité. Voici Le miroir en accordéon, imaginé en 2039. Un miroir segmenté se déploie après le lancement d’un petit télescope. Ses segments se déploient après le lancement du petit télescope, comme un accordéon. On dit de lui : « Nous avons failli oublier le premier reflet que les opticiens avaient réussi à centrer. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Space room of the Museum of Human Achievements. Here is The Folding Mirror, imagined in 2039. A segmented mirror unfolds after the launch of a small telescope. Its segments unfold after the small telescope is launched, like an accordion. It is said of it: “We almost forgot the first reflection that the opticians had managed to center.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un miroir qui se replie pour tenir dans la fusée, puis s’ouvre dans l’espace.",
-      "description_longue": "La photographie présente un miroir segmenté, plié comme un accordéon, posé sur un plan de travail. Des équerres et des outils l’entourent. L’image évoque l’avant du lancement, quand tout doit tenir dans le petit espace."
+      "kids_en": "It is a mirror that folds up to fit in the rocket, then opens in space.",
+      "description_longue": "La photographie présente un miroir segmenté, plié comme un accordéon, posé sur un plan de travail. Des équerres et des outils l’entourent. L’image évoque l’avant du lancement, quand tout doit tenir dans le petit espace.",
+      "description_longue_en": "The photograph shows a segmented mirror, folded like an accordion, resting on a work surface. Brackets and tools surround it. The image suggests the time before launch, when everything has to fit in a small space."
     },
     {
       "id": "horloge-des-ombres",
@@ -401,8 +452,11 @@
       "impact_en": "Crews can plan routes together using a model they can feel.",
       "fragment_en": "We nearly forgot the shadow that spilled past the first notch.",
       "audio": "Nous sommes dans la salle Espace, au musée des réussites de l’humanité. Voici Le cadran des cratères, imaginé en 2046. Un cadran en relief montre comment les ombres se déplacent sur un site lunaire. Son relief fait glisser les ombres sur la surface, pour lire l’heure sur le site lunaire. On dit de lui : « Nous avons failli oublier l’ombre qui débordait de la première encoche. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Space room of the Museum of Human Achievements. Here is The Crater Dial, imagined in 2046. A relief dial shows how shadows move across a lunar site. Its relief makes the shadows slide across the surface, so you can read the time at the lunar site. It is said of it: “We almost forgot the shadow that spilled over the first notch.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une horloge qui montre l’heure avec les ombres, sur la Lune.",
-      "description_longue": "La photographie présente un cadran en relief, posé sur un sol poussiéreux éclairé par une lumière rasante. Les ombres des reliefs s’allongent sur sa surface. L’image évoque un paysage lunaire et le temps qui passe."
+      "kids_en": "It is a clock that tells the time with shadows, on the Moon.",
+      "description_longue": "La photographie présente un cadran en relief, posé sur un sol poussiéreux éclairé par une lumière rasante. Les ombres des reliefs s’allongent sur sa surface. L’image évoque un paysage lunaire et le temps qui passe.",
+      "description_longue_en": "The photograph shows a dial in relief, resting on dusty ground lit by low, raking light. The shadows of the raised features lengthen across its surface. The image suggests a lunar landscape and the passing of time."
     },
     {
       "id": "maglev-loop",
@@ -421,8 +475,11 @@
       "impact_en": "Passenger feedback changed the layout of the trains.",
       "fragment_en": "We nearly forgot the passenger who asked for a lower handhold.",
       "audio": "Nous sommes dans la salle Société, au musée des réussites de l’humanité. Voici La poignée du train suspendu, imaginé en 2033. Une poignée d’essai garde la trace des premiers voyages sur une ligne à sustentation magnétique. Elle garde la trace des premiers voyages sur une ligne à sustentation magnétique. On dit de lui : « Nous avons failli oublier la passagère qui avait demandé une poignée plus basse. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Society room of the Museum of Human Achievements. Here is The Maglev Handhold, imagined in 2033. A test handhold keeps the trace of the first journeys on a magnetic levitation line. It keeps the trace of the first journeys on a magnetic levitation line. It is said of it: “We almost forgot the passenger who had asked for a lower handhold.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une poignée qui a voyagé sur un train qui flotte au-dessus des rails.",
-      "description_longue": "La photographie présente une poignée d’essai au métal usé par le frottement des mains, suspendue dans une vitrine. Une ligne magnétique se devine en arrière-plan. L’image évoque les premiers trajets d’un train suspendu."
+      "kids_en": "It is a handle that has traveled on a train that floats above the rails.",
+      "description_longue": "La photographie présente une poignée d’essai au métal usé par le frottement des mains, suspendue dans une vitrine. Une ligne magnétique se devine en arrière-plan. L’image évoque les premiers trajets d’un train suspendu.",
+      "description_longue_en": "The photograph shows a test handhold, its metal worn by the friction of hands, hanging in a display case. A magnetic line can be made out in the background. The image suggests the first trips of a suspended train."
     },
     {
       "id": "swarm-bees",
@@ -441,8 +498,11 @@
       "impact_en": "Teams can work on some places that are difficult to reach from the bank.",
       "fragment_en": "We nearly forgot the line the workers drew in chalk.",
       "audio": "Nous sommes dans la salle Société, au musée des réussites de l’humanité. Voici Les abeilles du chantier, imaginé en 2035. De petits robots volants déposent des fibres pour réparer des structures difficiles d’accès. Les petits robots déposent des fibres pour réparer les structures difficiles d’accès. On dit de lui : « Nous avons failli oublier le trait de craie tracé par les ouvriers. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Society room of the Museum of Human Achievements. Here is The Construction Bees, imagined in 2035. Small flying robots lay down fibers to repair structures that are hard to reach. The small robots lay down fibers to repair hard-to-reach structures. It is said of it: “We almost forgot the chalk line drawn by the workers.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un essaim de petits robots volants qui réparent les murs en hauteur.",
-      "description_longue": "La photographie présente plusieurs petits robots volants aux hélices fines, en vol près d’une paroi abîmée. Des fibres s’étirent entre eux. L’image suggère un chantier léger, comme une ruche qui travaille."
+      "kids_en": "It is a swarm of little flying robots that repair high walls.",
+      "description_longue": "La photographie présente plusieurs petits robots volants aux hélices fines, en vol près d’une paroi abîmée. Des fibres s’étirent entre eux. L’image suggère un chantier léger, comme une ruche qui travaille.",
+      "description_longue_en": "The photograph shows several small flying robots with thin propellers, flying near a damaged wall. Fibers stretch between them. The image suggests a light construction site, like a hive at work."
     },
     {
       "id": "rue-flottante",
@@ -461,8 +521,11 @@
       "impact_en": "The neighbourhood can keep buildings connected during anticipated floods.",
       "fragment_en": "We nearly forgot the wheelchair that stopped between two boards.",
       "audio": "Nous sommes dans la salle Société, au musée des réussites de l’humanité. Voici La rue qui flotte, imaginé en 2043. Une passerelle modulaire maintient un passage piéton au-dessus d’une rue inondée. Ses modules s’assemblent pour maintenir un passage piéton au-dessus d’une rue inondée. On dit de lui : « Nous avons failli oublier le fauteuil qui s’était arrêté entre les deux planches. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Society room of the Museum of Human Achievements. Here is The Floating Street, imagined in 2043. A modular walkway keeps a pedestrian passage above a flooded street. Its modules fit together to keep a pedestrian passage above a flooded street. It is said of it: “We almost forgot the wheelchair that had stopped between the two planks.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une passerelle qui flotte pour traverser la rue quand il y a de l’eau.",
-      "description_longue": "La photographie présente une passerelle modulaire posée au-dessus d’une rue inondée. Ses panneaux de bois s’emboîtent bord à bord. L’image montre le passage rétabli au-dessus de l’eau."
+      "kids_en": "It is a walkway that floats so you can cross the street when there is water.",
+      "description_longue": "La photographie présente une passerelle modulaire posée au-dessus d’une rue inondée. Ses panneaux de bois s’emboîtent bord à bord. L’image montre le passage rétabli au-dessus de l’eau.",
+      "description_longue_en": "The photograph shows a modular walkway placed above a flooded street. Its wooden panels fit together edge to edge. The image shows the passage restored above the water."
     },
     {
       "id": "ticket-lisible",
@@ -481,8 +544,11 @@
       "impact_en": "Visitors can find the desk by looking for landmarks in the lobby.",
       "fragment_en": "We nearly forgot the clerk who drew the same route all day.",
       "audio": "Nous sommes dans la salle Société, au musée des réussites de l’humanité. Voici Le ticket qui se déplie, imaginé en 2014. Un ticket de rendez-vous se déplie en plan illustré du bâtiment. Il se déplie en un plan illustré, pour trouver son chemin dans le bâtiment. On dit de lui : « Nous avons failli oublier l’agente qui redessinait le même chemin toute la journée. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Society room of the Museum of Human Achievements. Here is The Fold-out Ticket, imagined in 2014. An appointment ticket unfolds into an illustrated plan of the building. It unfolds into an illustrated plan, to find your way around the building. It is said of it: “We almost forgot the clerk who redrew the same route all day long.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un ticket qu’on déplie pour trouver son chemin dans un grand bâtiment.",
-      "description_longue": "La photographie présente un ticket de rendez-vous déplié, posé sur un plan de bâtiment. Des lignes dessinées guident l’œil vers une salle. L’image explique un trajet sans demander de direction."
+      "kids_en": "It is a ticket you unfold to find your way in a big building.",
+      "description_longue": "La photographie présente un ticket de rendez-vous déplié, posé sur un plan de bâtiment. Des lignes dessinées guident l’œil vers une salle. L’image explique un trajet sans demander de direction.",
+      "description_longue_en": "The photograph shows an unfolded appointment ticket, resting on a building plan. Drawn lines guide the eye toward a room. The image explains a route without asking for directions."
     },
     {
       "id": "table-du-reemploi",
@@ -501,8 +567,11 @@
       "impact_en": "Residents can bring in a broken part and leave with a matching one.",
       "fragment_en": "We nearly forgot the child who recognised the screw by its outline.",
       "audio": "Nous sommes dans la salle Société, au musée des réussites de l’humanité. Voici La table des pièces perdues, imaginé en 2022. Une table à tiroirs permet de retrouver une petite pièce de rechange par sa forme. Ses tiroirs rangent les petites pièces de rechange par leur forme, pour les retrouver au toucher. On dit de lui : « Nous avons failli oublier l’enfant qui avait reconnu la vis à son contour. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Society room of the Museum of Human Achievements. Here is The Table of Lost Parts, imagined in 2022. A table with drawers helps you find a small spare part by its shape. Its drawers sort small spare parts by shape, so they can be found by touch. It is said of it: “We almost forgot the child who had recognized the screw by its outline.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une table avec des tiroirs pour retrouver les petites pièces perdues, même les yeux fermés.",
-      "description_longue": "La photographie présente une table basse aux tiroirs ouverts, où des pièces de rechange sont rangées par formes. Une main palpe une pièce pour la reconnaître. L’image évoque la mémoire des mains et les objets sauvés."
+      "kids_en": "It is a table with drawers to find small lost parts, even with your eyes closed.",
+      "description_longue": "La photographie présente une table basse aux tiroirs ouverts, où des pièces de rechange sont rangées par formes. Une main palpe une pièce pour la reconnaître. L’image évoque la mémoire des mains et les objets sauvés.",
+      "description_longue_en": "The photograph shows a low table with open drawers, where spare parts are sorted by shape. A hand feels a part to recognize it. The image suggests the memory of hands and rescued objects."
     },
     {
       "id": "quantum-desk",
@@ -521,8 +590,11 @@
       "impact_en": "More classes can spend their time on experiments they have already prepared.",
       "fragment_en": "We nearly forgot the question written on the first page of the notebook.",
       "audio": "Nous sommes dans la salle Société, au musée des réussites de l’humanité. Voici Le pupitre quantique partagé, imaginé en 2039. Un pupitre de bibliothèque donne accès à un instrument de calcul quantique partagé entre plusieurs écoles. Le pupitre de la bibliothèque donne accès à un instrument de calcul quantique partagé entre plusieurs écoles. On dit de lui : « Nous avons failli oublier la question recopiée à la première page du cahier. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Society room of the Museum of Human Achievements. Here is The Shared Quantum Desk, imagined in 2039. A library desk gives access to a quantum computing instrument shared between several schools. The library desk gives access to a quantum computing instrument shared between several schools. It is said of it: “We almost forgot the question copied on the first page of the notebook.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un pupitre d’école qui sert à utiliser un ordinateur très très puissant, partagé entre les classes.",
-      "description_longue": "La photographie présente un pupitre de bibliothèque équipé d’un écran discret. Des câbles le relient à un instrument plus loin dans la salle. L’image évoque le calcul partagé entre plusieurs écoles."
+      "kids_en": "It is a school desk used to reach a very, very powerful computer, shared between classes.",
+      "description_longue": "La photographie présente un pupitre de bibliothèque équipé d’un écran discret. Des câbles le relient à un instrument plus loin dans la salle. L’image évoque le calcul partagé entre plusieurs écoles.",
+      "description_longue_en": "The photograph shows a library desk fitted with a discreet screen. Cables connect it to an instrument farther away in the room. The image suggests computing shared between several schools."
     },
     {
       "id": "atlas-garden",
@@ -541,8 +613,11 @@
       "impact_en": "Gardeners know which areas need more water before turning the whole system on.",
       "fragment_en": "We nearly forgot the furrow where the wheel left its mark.",
       "audio": "Nous sommes dans la salle Nature, au musée des réussites de l’humanité. Voici Le jardin au goutte-à-goutte, imaginé en 2032. Un petit robot parcourt les rangs pour ajuster l’arrosage au pied des plants. Le petit robot parcourt les rangs et ajuste l’arrosage au pied de chaque plant. On dit de lui : « Nous avons failli oublier le sillon où la roue avait laissé son empreinte. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Nature room of the Museum of Human Achievements. Here is The Drip-water Garden, imagined in 2032. A small robot travels along the rows to adjust the watering at the foot of the plants. The small robot travels along the rows and adjusts the watering at the foot of each plant. It is said of it: “We almost forgot the furrow where the wheel had left its print.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un petit robot qui arrose les plantes juste ce qu’il faut.",
-      "description_longue": "La photographie présente un petit robot à roues, posé entre deux rangs de jeunes plants. Un tuyau d’arrosage le suit. L’image évoque le jardin qui prend soin de lui-même, goutte à goutte."
+      "kids_en": "It is a little robot that waters plants just the right amount.",
+      "description_longue": "La photographie présente un petit robot à roues, posé entre deux rangs de jeunes plants. Un tuyau d’arrosage le suit. L’image évoque le jardin qui prend soin de lui-même, goutte à goutte.",
+      "description_longue_en": "The photograph shows a small wheeled robot, placed between two rows of young plants. A watering hose follows it. The image suggests a garden that looks after itself, drop by drop."
     },
     {
       "id": "solar-glider",
@@ -561,8 +636,11 @@
       "impact_en": "Observers can compare conditions offshore with conditions at the coast.",
       "fragment_en": "We nearly forgot the names inside the cover.",
       "audio": "Nous sommes dans la salle Nature, au musée des réussites de l’humanité. Voici Solar Glider, le planeur des côtes, imaginé en 2030. Un planeur solaire emporte des capteurs au large pour observer l’atmosphère. Ses ailes solaires emportent des capteurs au large pour observer l’atmosphère. On dit de lui : « Nous avons failli oublier les noms cousus à l’intérieur de la housse. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Nature room of the Museum of Human Achievements. Here is Solar Glider, the coastal glider, imagined in 2030. A solar glider carries sensors out to sea to observe the atmosphere. Its solar wings carry sensors out to sea to observe the atmosphere. It is said of it: “We almost forgot the names sewn inside the cover.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un planeur qui vole avec le soleil et regarde le ciel de la mer.",
-      "description_longue": "La photographie présente un planeur aux ailes couvertes de cellules solaires, posé près de la côte. Des capteurs pendent sous le fuselage. L’image évoque le large et l’air qui le traverse."
+      "kids_en": "It is a glider that flies on sunlight and watches the sky over the sea.",
+      "description_longue": "La photographie présente un planeur aux ailes couvertes de cellules solaires, posé près de la côte. Des capteurs pendent sous le fuselage. L’image évoque le large et l’air qui le traverse.",
+      "description_longue_en": "The photograph shows a glider with wings covered in solar cells, resting near the coast. Sensors hang beneath the fuselage. The image suggests the open sea and the air flowing through it."
     },
     {
       "id": "pave-eponge",
@@ -581,8 +659,11 @@
       "impact_en": "The school can water its tree with rain collected on site.",
       "fragment_en": "We nearly forgot the chalk line that ended at the tree.",
       "audio": "Nous sommes dans la salle Nature, au musée des réussites de l’humanité. Voici Le pavé qui garde la pluie, imaginé en 2028. Un pavé poreux retient une partie de la pluie tombée dans une cour d’école. Le pavé poreux retient une partie de la pluie tombée dans la cour de l’école. On dit de lui : « Nous avons failli oublier le trait de craie qui finissait au pied de l’arbre. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Nature room of the Museum of Human Achievements. Here is The Rain-saving Paver, imagined in 2028. A porous paver holds back some of the rain that falls in a schoolyard. The porous paver holds back some of the rain that falls in the schoolyard. It is said of it: “We almost forgot the chalk line that ended at the foot of the tree.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un pavé qui boit l’eau de pluie, comme une éponge.",
-      "description_longue": "La photographie présente un pavé gris et poreux, posé dans une cour d’école sous une averse. De fines rigoles guident l’eau vers ses alvéoles. L’image montre la pluie qui ne s’en va plus."
+      "kids_en": "It is a paving stone that drinks rainwater, like a sponge.",
+      "description_longue": "La photographie présente un pavé gris et poreux, posé dans une cour d’école sous une averse. De fines rigoles guident l’eau vers ses alvéoles. L’image montre la pluie qui ne s’en va plus.",
+      "description_longue_en": "The photograph shows a gray, porous paver, placed in a schoolyard in a downpour. Fine channels guide the water toward its cells. The image shows rain that no longer runs away."
     },
     {
       "id": "recif-des-retours",
@@ -601,8 +682,11 @@
       "impact_en": "The team can compare which shapes local animals actually use.",
       "fragment_en": "We nearly forgot the pages where the divers had seen nothing yet.",
       "audio": "Nous sommes dans la salle Nature, au musée des réussites de l’humanité. Voici Le récif des retours, imaginé en 2036. Un module creux offre des abris de tailles différentes à la faune côtière. Ses abris de tailles différentes accueillent la faune côtière qui revient. On dit de lui : « Nous avons failli oublier les pages où les plongeurs n’avaient encore rien vu. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Nature room of the Museum of Human Achievements. Here is The Returning Reef, imagined in 2036. A hollow module offers shelters of different sizes to coastal wildlife. Its shelters of different sizes welcome the coastal wildlife that is coming back. It is said of it: “We almost forgot the pages where the divers had not yet seen anything.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une maison pour les petits poissons et les crabes, près de la mer.",
-      "description_longue": "La photographie présente un module creux aux ouvertures de tailles différentes, immergé dans une eau claire. Des algues commencent à s’y accrocher. L’image évoque le retour discret de la vie côtière."
+      "kids_en": "It is a home for little fish and crabs, near the sea.",
+      "description_longue": "La photographie présente un module creux aux ouvertures de tailles différentes, immergé dans une eau claire. Des algues commencent à s’y accrocher. L’image évoque le retour discret de la vie côtière.",
+      "description_longue_en": "The photograph shows a hollow module with openings of different sizes, submerged in clear water. Algae are beginning to cling to it. The image suggests the quiet return of coastal life."
     },
     {
       "id": "carnet-des-bourgeons",
@@ -621,8 +705,11 @@
       "impact_en": "The village has a record of seasonal changes it can add to each spring.",
       "fragment_en": "We nearly forgot the ribbon the teacher tied around the branch.",
       "audio": "Nous sommes dans la salle Nature, au musée des réussites de l’humanité. Voici Le calendrier des bourgeons, imaginé en 2009. Des feuilles calquées consignent la date d’ouverture des bourgeons d’un même pommier. Des feuilles calquées consignent la date d’ouverture des bourgeons d’un même pommier. On dit de lui : « Nous avons failli oublier le ruban que l’institutrice avait noué à la branche. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Nature room of the Museum of Human Achievements. Here is The Bud Calendar, imagined in 2009. Tracing-paper sheets record the date when the buds of a single apple tree open. Tracing-paper sheets record the date when the buds of a single apple tree open. It is said of it: “We almost forgot the ribbon the schoolteacher had tied to the branch.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un carnet qui note le jour où les bourgeons du pommier s’ouvrent, année après année.",
-      "description_longue": "La photographie présente un carnet de feuilles calquées, posé sur une table de jardin. Un dessin de bourgeon et une date remplissent la page. L’image raconte la patience d’une observation longue de plusieurs printemps."
+      "kids_en": "It is a notebook that records the day the apple tree’s buds open, year after year.",
+      "description_longue": "La photographie présente un carnet de feuilles calquées, posé sur une table de jardin. Un dessin de bourgeon et une date remplissent la page. L’image raconte la patience d’une observation longue de plusieurs printemps.",
+      "description_longue_en": "The photograph shows a notebook of tracing-paper sheets, resting on a garden table. A drawing of a bud and a date fill the page. The image tells of the patience of an observation lasting several springs."
     },
     {
       "id": "micro-des-mares",
@@ -641,8 +728,11 @@
       "impact_en": "Monitoring now includes nighttime sounds the daytime visits used to miss.",
       "fragment_en": "We nearly forgot the footsteps in the mud before the first call.",
       "audio": "Nous sommes dans la salle Nature, au musée des réussites de l’humanité. Voici Le micro de la mare, imaginé en 2045. Un enregistreur permet de suivre le retour des chants autour d’une mare restaurée. L’enregistreur suit le retour des chants autour d’une mare restaurée. On dit de lui : « Nous avons failli oublier les pas dans la boue avant le premier chant. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Nature room of the Museum of Human Achievements. Here is The Pond Recorder, imagined in 2045. A recorder makes it possible to follow the return of birdsong and calls around a restored pond. The recorder follows the return of the songs around a restored pond. It is said of it: “We almost forgot the footsteps in the mud before the first song.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un petit micro qui écoute les grenouilles revenir près de la mare.",
-      "description_longue": "La photographie présente un petit enregistreur posé au bord d’une mare, parmi les herbes hautes. De l’eau calme reflète le ciel. L’image évoque les sons qui reviennent, un à un, dans la nature."
+      "kids_en": "It is a little microphone that listens for the frogs coming back to the pond.",
+      "description_longue": "La photographie présente un petit enregistreur posé au bord d’une mare, parmi les herbes hautes. De l’eau calme reflète le ciel. L’image évoque les sons qui reviennent, un à un, dans la nature.",
+      "description_longue_en": "The photograph shows a small recorder placed at the edge of a pond, among tall grass. Calm water reflects the sky. The image suggests the sounds returning, one by one, to nature."
     },
     {
       "id": "nappe-des-recettes",
@@ -661,8 +751,11 @@
       "impact_en": "The family can pass on both the gesture and the way she describes it, even thousands of kilometres away.",
       "fragment_en": "We nearly forgot the colour Minh was looking for in his grandmother’s voice.",
       "audio": "Nous sommes dans la salle Culture, au musée des réussites de l’humanité. Voici La nappe des recettes, imaginé en 2046. Une nappe brodée conserve la voix d’une grand-mère vietnamienne qui transmet sa recette des œufs au caramel. La nappe brodée garde la voix d’une grand-mère qui transmet sa recette des œufs au caramel. On dit de lui : « Nous avons failli oublier la couleur que Minh cherchait dans la voix de sa grand-mère. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Culture room of the Museum of Human Achievements. Here is The Recipe Tablecloth, imagined in 2046. An embroidered tablecloth keeps the voice of a Vietnamese grandmother passing on her recipe for caramel eggs. The embroidered tablecloth keeps the voice of a grandmother passing on her recipe for caramel eggs. It is said of it: “We almost forgot the color that Minh was looking for in his grandmother’s voice.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une nappe où l’on a brodé la recette préférée d’une grand-mère.",
-      "description_longue": "La photographie présente une nappe brodée, étalée sur une table de cuisine. Des fils dessinent des motifs et des mots. L’image évoque une voix qui se transmet autour d’une recette, de génération en génération."
+      "kids_en": "It is a tablecloth with a grandmother’s favorite recipe embroidered on it.",
+      "description_longue": "La photographie présente une nappe brodée, étalée sur une table de cuisine. Des fils dessinent des motifs et des mots. L’image évoque une voix qui se transmet autour d’une recette, de génération en génération.",
+      "description_longue_en": "The photograph shows an embroidered tablecloth, spread over a kitchen table. Threads form patterns and words. The image suggests a voice being passed down around a recipe, from generation to generation."
     },
     {
       "id": "boite-des-voix",
@@ -681,8 +774,11 @@
       "impact_en": "Visitors can listen to individual memories and follow a transcript.",
       "fragment_en": "We nearly forgot the last syllable of the countdown from Cần Thơ.",
       "audio": "Nous sommes dans la salle Culture, au musée des réussites de l’humanité. Voici La boîte des voix, imaginé en 2031. Trois molettes donnent à entendre des souvenirs de cache-cache racontés au Vietnam. Trois molettes donnent à entendre des souvenirs de cache-cache racontés au Vietnam. On dit de lui : « Nous avons failli oublier la dernière syllabe du compte à rebours de Cần Thơ. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Culture room of the Museum of Human Achievements. Here is The Voice Box, imagined in 2031. Three dials let you hear memories of hide-and-seek told in Vietnam. Three dials let you hear memories of hide-and-seek told in Vietnam. It is said of it: “We almost forgot the last syllable of the countdown from Cần Thơ.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une boîte avec trois boutons pour écouter des histoires de cache-cache.",
-      "description_longue": "La photographie présente une boîte en bois surmontée de trois molettes. Une main s’apprête à la tourner. L’image évoque les voix de jeux d’enfance, gardées et redonnées à entendre."
+      "kids_en": "It is a box with three knobs to listen to hide-and-seek stories.",
+      "description_longue": "La photographie présente une boîte en bois surmontée de trois molettes. Une main s’apprête à la tourner. L’image évoque les voix de jeux d’enfance, gardées et redonnées à entendre.",
+      "description_longue_en": "The photograph shows a wooden box topped with three dials. A hand is about to turn one. The image suggests the voices of childhood games, kept and given back to be heard."
     },
     {
       "id": "table-vibrante",
@@ -701,8 +797,11 @@
       "impact_en": "Audience members can explore the composition together through touch.",
       "fragment_en": "We nearly forgot the hand resting on the subwoofer.",
       "audio": "Nous sommes dans la salle Culture, au musée des réussites de l’humanité. Voici La musique au bout des doigts, imaginé en 2038. Une table en bois traduit les parties instrumentales d’un morceau en vibrations localisées. Elle traduit les parties instrumentales d’un morceau en vibrations localisées, sous les doigts. On dit de lui : « Nous avons failli oublier la main posée sur le caisson de basse. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Culture room of the Museum of Human Achievements. Here is Music at Your Fingertips, imagined in 2038. A wooden table translates the instrumental parts of a piece into localized vibrations. It translates the instrumental parts of a piece into localized vibrations, under the fingers. It is said of it: “We almost forgot the hand resting on the subwoofer.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une table qui fait ressentir la musique avec les doigts.",
-      "description_longue": "La photographie présente une table en bois dont la surface est légèrement creusée. Des mains y sont posées à plat. L’image évoque la musique qui se transmet par le bout des doigts."
+      "kids_en": "It is a table that lets you feel music with your fingers.",
+      "description_longue": "La photographie présente une table en bois dont la surface est légèrement creusée. Des mains y sont posées à plat. L’image évoque la musique qui se transmet par le bout des doigts.",
+      "description_longue_en": "The photograph shows a wooden table with a slightly hollowed surface. Hands rest flat on it. The image suggests music passed on through the fingertips."
     },
     {
       "id": "cinema-a-pedales",
@@ -721,8 +820,11 @@
       "impact_en": "Residents could arrange screenings far from any cinema.",
       "fragment_en": "We nearly forgot the seam across the first screen.",
       "audio": "Nous sommes dans la salle Culture, au musée des réussites de l’humanité. Voici Le cinéma à pédales, imaginé en 2012. Une remorque transporte le matériel de projection jusque dans les villages. La remorque transporte le matériel de projection jusque dans les villages. On dit de lui : « Nous avons failli oublier la couture au milieu du premier écran. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Culture room of the Museum of Human Achievements. Here is The Pedal-powered Cinema, imagined in 2012. A trailer carries the projection equipment to the villages. The trailer carries the projection equipment all the way to the villages. It is said of it: “We almost forgot the seam in the middle of the first screen.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un cinéma qui voyage à vélo jusqu’aux villages.",
-      "description_longue": "La photographie présente une remorque équipée d’un projecteur et de pédales, arrêtée sur une place de village. Un écran se dresse au crépuscule. L’image raconte la séance qui arrive à la force des jambes."
+      "kids_en": "It is a cinema that travels by bike to the villages.",
+      "description_longue": "La photographie présente une remorque équipée d’un projecteur et de pédales, arrêtée sur une place de village. Un écran se dresse au crépuscule. L’image raconte la séance qui arrive à la force des jambes.",
+      "description_longue_en": "The photograph shows a trailer fitted with a projector and pedals, stopped in a village square. A screen stands at dusk. The image tells of a showing powered by the strength of legs."
     },
     {
       "id": "alphabet-de-terre",
@@ -741,8 +843,11 @@
       "impact_en": "People can take part in the workshop by arranging a page with their fingers.",
       "fragment_en": "We nearly forgot the reversed letter the students circled.",
       "audio": "Nous sommes dans la salle Culture, au musée des réussites de l’humanité. Voici L’alphabet de terre, imaginé en 2021. Des lettres en relief permettent de composer et d’imprimer une affiche par le toucher. Les lettres en relief permettent de composer et d’imprimer une affiche par le toucher. On dit de lui : « Nous avons failli oublier la lettre retournée que les élèves avaient entourée. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Culture room of the Museum of Human Achievements. Here is An Alphabet in Clay, imagined in 2021. Raised letters make it possible to compose and print a poster by touch. The raised letters make it possible to compose and print a poster by touch. It is said of it: “We almost forgot the upside-down letter that the pupils had circled.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est un alphabet avec des lettres en relief qu’on peut sentir avec les doigts.",
-      "description_longue": "La photographie présente des lettres en relief posées sur un plateau d’impression, près d’une presse. Une main suit le contour d’une lettre. L’image évoque l’écriture qui se lit du bout des doigts."
+      "kids_en": "It is an alphabet with raised letters that you can feel with your fingers.",
+      "description_longue": "La photographie présente des lettres en relief posées sur un plateau d’impression, près d’une presse. Une main suit le contour d’une lettre. L’image évoque l’écriture qui se lit du bout des doigts.",
+      "description_longue_en": "The photograph shows raised letters placed on a printing tray, near a press. A hand traces the outline of a letter. The image suggests writing that is read with the fingertips."
     },
     {
       "id": "atlas-des-scenes",
@@ -761,8 +866,11 @@
       "impact_en": "Visitors can still discover the backstage trades after the last performance.",
       "fragment_en": "We nearly forgot the seamstress who made the wind audible.",
       "audio": "Nous sommes dans la salle Culture, au musée des réussites de l’humanité. Voici Le plan sonore du théâtre, imaginé en 2042. Une maquette de scène associe chaque élément du décor à un récit enregistré. La maquette associe chaque élément du décor à un récit enregistré. On dit de lui : « Nous avons failli oublier la couturière qui faisait entendre le vent. ». Comme chaque pièce du musée, elle a failli être reprise par la brume. En la regardant, vous la retenez. Vous pouvez aussi la retrouver dans la visite guidée, en suivant l’ordre des années.",
+      "audio_en": "We are in the Culture room of the Museum of Human Achievements. Here is The Sound Map of a Theatre, imagined in 2042. A stage model links each element of the set to a recorded story. The model links each element of the set to a recorded story. It is said of it: “We almost forgot the seamstress who made the wind heard.” Like every piece in the museum, it almost faded back into the mist. By looking at it, you hold on to it. You can also find it again in the guided tour, following the order of the years.",
       "kids": "C’est une petite scène de théâtre qui raconte des histoires quand on touche les décors.",
-      "description_longue": "La photographie présente une maquette de scène de théâtre, avec de petits décors et des haut-parleurs discrets. Une main désigne un élément du décor. L’image évoque le récit qui habite chaque coin du plateau."
+      "kids_en": "It is a little theater stage that tells stories when you touch the sets.",
+      "description_longue": "La photographie présente une maquette de scène de théâtre, avec de petits décors et des haut-parleurs discrets. Une main désigne un élément du décor. L’image évoque le récit qui habite chaque coin du plateau.",
+      "description_longue_en": "The photograph shows a model of a theater stage, with small sets and discreet loudspeakers. A hand points to an element of the set. The image suggests the story that lives in every corner of the stage."
     }
   ]
 }

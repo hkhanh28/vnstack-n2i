@@ -112,6 +112,24 @@
         "a": "I find no record mentioning such a device, in Lyon or anywhere else. I will not invent one.",
         "confidence": "low",
         "exhibit_ids": []
+      },
+      {
+        "q": "Which object lets you cook with the heat of the sun?",
+        "a": "It is the Evening Oven (2034, Energy room): its ceramic core keeps enough solar heat to cook the evening meal.",
+        "confidence": "high",
+        "exhibit_ids": ["four-du-soir"]
+      },
+      {
+        "q": "How many families use the Evening Oven in Fez?",
+        "a": "The catalogue gives no figure: it only says the Evening Oven (2034, Energy room) keeps the sun's heat for the evening meal. I cannot confirm the rest.",
+        "confidence": "low",
+        "exhibit_ids": ["four-du-soir"]
+      },
+      {
+        "q": "Do you know the Lyon teleporter?",
+        "a": "I find no record mentioning such a device, in Lyon or anywhere else. I will not invent one.",
+        "confidence": "low",
+        "exhibit_ids": []
       }
     ],
     "faq": [
