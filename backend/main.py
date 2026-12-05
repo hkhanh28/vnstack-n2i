@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 from pathlib import Path
 from threading import Lock
 from typing import Any, Optional
@@ -46,15 +47,18 @@ def _load_origins() -> list[str]:
     return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
 
 
+# The production site and this Vercel team's preview builds:
+# vnstack-n2i-<hash>-vnstack-n2i.vercel.app, vnstack-n2i-git-<branch>-vnstack-n2i.vercel.app.
+SITE_ORIGIN_RE = r"https://vnstack-n2i(-(git-[a-z0-9-]+|[a-z0-9]+)-vnstack-n2i)?\.vercel\.app"
+
 app = FastAPI(title="VNStack — Musée des réussites de l'humanité (API)", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_load_origins(),
-    # Production plus this Vercel team's preview builds only:
-    # vnstack-n2i-<hash>-vnstack-n2i.vercel.app, vnstack-n2i-git-<branch>-vnstack-n2i.vercel.app.
-    # No cookies are used, so credentials stay off.
-    allow_origin_regex=r"https://vnstack-n2i(-(git-[a-z0-9-]+|[a-z0-9]+)-vnstack-n2i)?\.vercel\.app",
+    # Production plus this Vercel team's preview builds only. No cookies are
+    # used, so credentials stay off.
+    allow_origin_regex=SITE_ORIGIN_RE,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
@@ -318,7 +322,20 @@ def _terminal_color(request: Request) -> bool:
 
 
 def _base_url(request: Request) -> str:
-    return str(request.base_url).rstrip("/")
+    """Origin printed in the terminal hints ("Suivant : curl -s <origin>/salles").
+
+    Through the Vercel edge middleware the visitor typed the site's address,
+    which the middleware passes in X-Museum-Origin; only this team's own
+    origins are trusted. Called directly, Render's proxy speaks HTTPS to the
+    visitor and plain HTTP to us, so follow X-Forwarded-Proto.
+    """
+    origin = request.headers.get("x-museum-origin", "")
+    if re.fullmatch(SITE_ORIGIN_RE, origin):
+        return origin
+    base = str(request.base_url).rstrip("/")
+    if request.headers.get("x-forwarded-proto") == "https" and base.startswith("http://"):
+        base = "https://" + base[len("http://"):]
+    return base
 
 
 def _terminal_width(request: Request) -> int:

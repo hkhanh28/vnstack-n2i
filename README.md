@@ -89,20 +89,22 @@ GitHub Actions lance ces vérifications à chaque pull request et à chaque push
 Un client `curl`, `wget` ou `httpie` reçoit le musée en texte brut, sur 80 colonnes, avec des couleurs ANSI :
 
 ```sh
-curl https://vnstack-n2i.vercel.app             # accueil et plan
-curl https://vnstack-api.onrender.com/salles    # les six salles
-curl https://vnstack-api.onrender.com/salle/energy
-curl https://vnstack-api.onrender.com/expo/solar-skin
+curl https://vnstack-n2i.vercel.app                   # accueil et plan
+curl https://vnstack-n2i.vercel.app/salles            # les six salles
+curl https://vnstack-n2i.vercel.app/salle/energy
+curl https://vnstack-n2i.vercel.app/expo/solar-skin
 ```
 
 Chaque écran se termine par la commande suivante à taper. Pour laisser une trace dans la mémoire collective :
 
 ```sh
-curl -X POST https://vnstack-api.onrender.com/souvenir -d "expo=solar-skin"   # raviver un objet
-curl -X POST https://vnstack-api.onrender.com/souvenir -d "texte=bonjour"     # laisser une note
+curl -X POST https://vnstack-n2i.vercel.app/souvenir -d "expo=solar-skin"   # raviver un objet
+curl -X POST https://vnstack-n2i.vercel.app/souvenir -d "texte=bonjour"     # laisser une note
 ```
 
-Ajoutez `?nocolor=1` pour retirer les couleurs. Un navigateur qui ouvre la même adresse voit le site normal.
+Ajoutez `?nocolor=1` pour retirer les couleurs. Un navigateur qui ouvre la même adresse voit le site normal. Les données JSON (`/rooms`, `/exhibits`, `/exhibits/solar-skin`, `/memory`) répondent aussi à curl sur l’adresse du site.
+
+Le site transmet ces adresses à l’API par un middleware Vercel ([`frontend/middleware.js`](frontend/middleware.js)). Les mêmes chemins marchent directement sur `https://vnstack-api.onrender.com`. Si l’API dort, curl reçoit en moins de 8 secondes un court message texte (503) qui invite à réessayer.
 
 L’API est hébergée sur l’offre gratuite de Render, qui s’endort après 15 minutes. Le workflow `keepalive.yml` la réveille toutes les 10 minutes.
 
