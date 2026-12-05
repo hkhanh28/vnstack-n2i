@@ -19,7 +19,7 @@ export default function KidsStoryPage() {
   const chapter = chapters[index], finished = progress.completed.includes(chapter.id)
   const complete = progress.completed.length === chapters.length
   const today = suggestedChapter()
-  usePageTitle(book.title)
+  usePageTitle(t('hist.docTitle', { title: book.title }))
 
   useEffect(() => { setStored(saveStory(progress)) }, [progress])
   useEffect(() => {

@@ -41,7 +41,7 @@ Manual browser checks include French/English reading, chapter selection, collect
 
 The follow-up review added three regression cases for reading again after pause followed by stop, a new chapter or a language change. The [Web Speech specification](https://webaudio.github.io/web-speech-api/#speechsynthesis-methods) states that canceling speech leaves the engine's paused state unchanged. Storyteller cleanup now resumes the empty queue after canceling, allowing the next explicit reading to start without autoplaying another utterance.
 
-Final local gate (5 December 2026): 290 backend tests plus 50 subtests; 350 frontend tests. The full frontend line coverage is above 96%, with 100% line coverage for the story modules. The generated `frontend/coverage/lcov.info` records the detailed metrics and remains ignored by Git.
+Final local gate (5 December 2026): 290 backend tests plus 50 subtests; 352 frontend tests. The full frontend line coverage is above 96%, with 100% line coverage for the story modules. The generated `frontend/coverage/lcov.info` records the detailed metrics and remains ignored by Git.
 
 ## Git milestones
 

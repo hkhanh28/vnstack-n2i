@@ -229,7 +229,7 @@ dégradé de l'IA), tests de l'interface, lint et compilation.
   (`.github/workflows/ci.yml`) exécute les tests backend avec couverture,
   les tests frontend, le lint et la compilation.
 - **Tests** : `cd backend && python3 -m pytest -q` → **290 passed, 50 subtests** ;
-  `cd frontend && npm test -- --run` → **350 tests, 52 fichiers**. Lint
+  `cd frontend && npm test -- --run` → **352 tests, 52 fichiers**. Lint
   (`eslint --max-warnings 0`) et build passent.
 - **Contrôle des données** : `python backend/validate_data.py` valide les
   identifiants, les années, les champs anglais et les références entre fiches
@@ -244,7 +244,7 @@ d'inscription. Les douze problèmes relevés par SonarCloud sur le code neuf
 ont été corrigés sans aucune exclusion de règle ni de couverture.
 
 **Verifie le 2026-12-05 03:57 (CET), par : `cd backend && python3 -m pytest -q ; cd ../frontend && npm test -- --run && npm run lint && npm run build`**
-(résultat constaté : **290 passed + 50 subtests** côté backend, **350 tests /
+(résultat constaté : **290 passed + 50 subtests** côté backend, **352 tests /
 52 fichiers** côté frontend, lint propre, build OK).
 
 ---

@@ -276,7 +276,7 @@ function HowItWorksPage() {
 
 function NotFoundPage() {
   const t = useT()
-  usePageTitle(t('notfound.title'))
+  usePageTitle(t('hist.docTitle', { title: t('notfound.title') }))
   return (
     <>
       <h1>{t('notfound.title')}</h1>

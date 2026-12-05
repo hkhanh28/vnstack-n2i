@@ -10,7 +10,7 @@ import GalleryRow from '../components/GalleryRow.jsx'
 export default function RoomPage() {
   const { id } = useParams(), rooms = useFetch('/rooms'), exhibits = useFetch(`/exhibits?room=${encodeURIComponent(id)}`)
   const language = useLanguage(), t = useT(), room = rooms.data?.find((r) => r.id === id)
-  usePageTitle(room?.name || t('room.title'))
+  usePageTitle(t('hist.docTitle', { title: room?.name || t('room.title') }))
   const hero = `${import.meta.env.BASE_URL}rooms/${id}.webp`
   // Start the cover download with the API calls, not after them (faster LCP).
   useEffect(() => { const image = new Image(); image.src = hero }, [hero])
