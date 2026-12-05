@@ -9,3 +9,8 @@ constats ont été corrigés depuis. Pour l’état actuel, voir le
 - `UI-NOTES.md` : notes d’intégration entre les données et l’interface.
 - `judging-notes.md` : inventaire du contenu historique et de ses sources.
 - `a11y-report.md` : premier contrôle d’accessibilité.
+- `jury-checklist-2026-12-03.md` : checklist des exigences des défis, telle qu’au soir du 3 décembre.
+- `a11y-audit-2026-12-03.md` : audit Vercel du 3 décembre (lien d’évitement, décalage d’affichage, Lighthouse), corrigé depuis.
+- `teammate-handoff.md` : consignes d’intégration du catalogue pour l’équipe.
+
+Le contrôle d’accessibilité et de performance à jour est dans [`../a11y-report.md`](../a11y-report.md).

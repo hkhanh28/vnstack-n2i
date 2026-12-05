@@ -1,6 +1,7 @@
 .plan-page { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
 .plan-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .3rem 0 .6rem; }
 .plan-head p { color: var(--dust); max-width: 60ch; }
+.explorer-map-slot { aspect-ratio: 1200 / 760; margin-top: 2rem; display: grid; place-items: center; }
 .explorer-map { width: 100%; height: auto; display: block; margin-top: 2rem; border: 1px solid #5a4322; box-shadow: 0 0 0 6px #1b140a; }
 .explorer-map .trail { fill: none; stroke: #6B4E22; stroke-width: 3.5; stroke-dasharray: 3 11; stroke-linecap: round; opacity: .75; transition: stroke .3s, opacity .3s; }
 .explorer-map .trail.is-active { stroke: #B3321F; opacity: 1; stroke-dasharray: 2 8; animation: march 1.2s linear infinite; }

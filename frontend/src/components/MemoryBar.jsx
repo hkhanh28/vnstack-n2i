@@ -50,10 +50,16 @@ export default function MemoryBar() {
       <span className="memory-bar-track" aria-hidden="true">
         <span className="memory-bar-fill" style={{ width: `${pct}%` }} />
       </span>
-      {collective && (
+      {/* The pill keeps its place while /memory loads (no layout shift);
+          it stays invisible when the API cannot be reached. */}
+      {collective ? (
         <span className="memory-collective">
           {t('memory.collective', { value: collective })}
           {notes > 0 && t('memory.notes', { n: notes })}
+        </span>
+      ) : (
+        <span className="memory-collective is-pending" aria-hidden="true">
+          {t('memory.collective', { value: '0/36' })}
         </span>
       )}
     </div>
