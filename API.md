@@ -3,7 +3,8 @@ Both AI agents must follow this file exactly. Only the team leader edits it.
 
 ## Basics
 - Dev base URL: http://localhost:8000. Production: VITE_API_URL in the frontend.
-- JSON in, JSON out, snake_case. CORS: http://localhost:5173 and the deployed frontend URL.
+- JSON in, JSON out, snake_case. CORS: http://localhost:5173, the deployed frontend URL
+  and this Vercel team's preview builds (*-vnstack-n2i.vercel.app); no credentials.
 - Error format (4xx/5xx): { "error": "short human readable message" }. This
   also covers the framework's own errors: unknown route 404, wrong method 405
   (with an Allow header), unreadable JSON body 400, invalid fields 422.
