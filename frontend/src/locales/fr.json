@@ -403,6 +403,7 @@
   "voices.banner": "Textes de fiction : aucune de ces voix n’est celle d’une personne réelle",
   "voices.fiction": "Fiction",
   "ui.loading": "Chargement…",
+  "ui.loadingSlow": "Le serveur du musée se réveille (hébergement gratuit) : cela peut prendre jusqu’à une minute.",
   "ui.error": "Impossible de charger cette page.",
   "ui.retry": "Réessayer",
   "ui.notFound": "Cette salle ou cette exposition n’existe pas.",

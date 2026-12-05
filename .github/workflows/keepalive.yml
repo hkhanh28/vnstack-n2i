@@ -1,6 +1,8 @@
 # Keep the Render backend awake: the free tier sleeps after 15 minutes
 # and a cold start (~50 s) would break the 10-second rule of the
-# "curl-moi ça" challenge. Pings /health every 10 minutes.
+# "curl-moi ça" challenge. Asks for a ping every 10 minutes, but GitHub
+# runs scheduled jobs late or skips them (only 4 runs on 3-5 Dec), so an
+# external pinger (cron-job.org on /health) is the reliable keep-awake.
 # IMPORTANT: keep this workflow enabled until 11 December (end of the
 # challenge); it is harmless after that, but the pings cost nothing.
 name: keepalive

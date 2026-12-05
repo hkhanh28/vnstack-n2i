@@ -1,8 +1,8 @@
 // Small component tests for the shared UI pieces.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { ErrorState, Loading, pluralExhibits } from '../ui.jsx'
+import { ErrorState, Loading, SLOW_LOADING_MS, pluralExhibits } from '../ui.jsx'
 
 afterEach(cleanup)
 
@@ -11,6 +11,18 @@ describe('Loading', () => {
     render(<Loading />)
     const status = screen.getByRole('status')
     expect(status.textContent).toContain('Chargement')
+    expect(status.textContent).not.toContain('se réveille')
+  })
+
+  it('explains the server wake-up when loading takes long', () => {
+    vi.useFakeTimers()
+    try {
+      render(<Loading />)
+      act(() => { vi.advanceTimersByTime(SLOW_LOADING_MS) })
+      expect(screen.getByRole('status').textContent).toContain('se réveille')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 

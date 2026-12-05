@@ -403,6 +403,7 @@
   "voices.banner": "Fictional texts: none of these voices belongs to a real person",
   "voices.fiction": "Fiction",
   "ui.loading": "Loading…",
+  "ui.loadingSlow": "The museum server is waking up (free hosting): this can take up to a minute.",
   "ui.error": "This page could not be loaded.",
   "ui.retry": "Try again",
   "ui.notFound": "This room or exhibit does not exist.",
