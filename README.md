@@ -162,4 +162,4 @@ Les photographies de la partie historique viennent de Wikimedia Commons. Chaque 
 
 ## Licence
 
-Le code est sous licence [MIT](LICENSE). Les photographies et les contenus de tiers gardent leur propre licence, indiquée sur la page Crédits.
+Le code est sous licence [MIT](LICENSE). Les photographies et les contenus de tiers gardent leur propre licence, indiquée sur la [page Crédits](https://vnstack-n2i.vercel.app/#/credits).
