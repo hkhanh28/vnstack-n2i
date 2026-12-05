@@ -76,7 +76,8 @@ export default function PlanPage() {
       <h1>{t('plan.h1')}</h1>
       <p>{t('plan.intro')}</p></div>
     {rooms.status === 'error' && <ErrorState message={rooms.error} onRetry={rooms.retry} />}
-    {rooms.status === 'loading' && <Loading />}
+    {/* Same box as the map, so the floor plan below does not jump when it arrives. */}
+    {rooms.status === 'loading' && <div className="explorer-map-slot"><Loading /></div>}
     {list.length > 0 && <>
       <svg className="explorer-map" viewBox="0 0 1200 760" role="group" aria-label={t('plan.mapAria')}>
         <defs>

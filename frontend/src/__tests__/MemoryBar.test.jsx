@@ -77,7 +77,11 @@ describe('MemoryBar', () => {
     memoryMode.error = true
     try {
       render(<MemoryBar />)
-      expect(screen.queryByText(/Mémoire collective/)).toBeNull()
+      // The pill keeps its place (no layout shift), but it is invisible and
+      // hidden from screen readers: no false "0/36" is announced.
+      const pill = screen.getByText(/Mémoire collective/)
+      expect(pill.getAttribute('aria-hidden')).toBe('true')
+      expect(pill.classList.contains('is-pending')).toBe(true)
       // the personal meter still renders
       expect(screen.getByRole('progressbar')).toBeTruthy()
     } finally {

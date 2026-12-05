@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useFetch } from '../hooks.js'
 import { usePageTitle } from '../usePageTitle.js'
@@ -10,12 +11,15 @@ export default function RoomPage() {
   const { id } = useParams(), rooms = useFetch('/rooms'), exhibits = useFetch(`/exhibits?room=${encodeURIComponent(id)}`)
   const language = useLanguage(), t = useT(), room = rooms.data?.find((r) => r.id === id)
   usePageTitle(room?.name || t('room.title'))
+  const hero = `${import.meta.env.BASE_URL}rooms/${id}.webp`
+  // Start the cover download with the API calls, not after them (faster LCP).
+  useEffect(() => { const image = new Image(); image.src = hero }, [hero])
   if (rooms.status === 'loading' || exhibits.status === 'loading') return <Loading />
   const error = rooms.status === 'error' ? rooms : exhibits.status === 'error' ? exhibits : null
   if (error) return <ErrorState message={error.error} onRetry={() => { rooms.retry(); exhibits.retry() }} notFound={error.notFound} />
   if (!room) return <><h1>{t('room.lost')}</h1><Link to="/salles">{t('room.find')}</Link></>
   return <article className="room-page" style={{ '--room-c': roomAccent(id) }}>
-    <header className="room-hero"><img src={`${import.meta.env.BASE_URL}rooms/${id}.webp`} alt="" width="1600" height="900" decoding="async" />
+    <header className="room-hero"><img src={hero} alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
       <div><Link to="/">{t('room.museum')}</Link><span className="eyebrow">{t('room.count', { count: exhibits.data.length })}</span><h1 lang={language}>{room.name}</h1></div></header>
     <p className="room-intro" lang={language}>{room.description}</p>
     <h2>{t('room.corridor')}</h2><p>{t('room.corridorIntro')}</p>

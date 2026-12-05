@@ -28,4 +28,4 @@ En mode dégradé, charger `backend/data/fallback_answers.json`. Les clés `degr
 
 ## Points jury
 
-La [checklist](judging-notes.md) classe les points à traiter et indique les références officielles. L’[audit Vercel](a11y-report.md) reproduit le lien d’évitement qui ouvre une 404 et le décalage d’affichage de l’accueil sur ordinateur.
+La [checklist](jury-checklist-2026-12-03.md) classe les points à traiter et indique les références officielles. L’[audit Vercel](a11y-audit-2026-12-03.md) reproduit le lien d’évitement qui ouvre une 404 et le décalage d’affichage de l’accueil sur ordinateur.

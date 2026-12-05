@@ -61,6 +61,8 @@
   transition: width 0.4s ease;
 }
 
+.memory-collective.is-pending { visibility: hidden; }
+
 .memory-collective {
   flex: none;
   white-space: nowrap;
@@ -113,7 +115,9 @@
 main.container {
   padding-top: 2.25rem;
   padding-bottom: 3rem;
-  min-height: 62vh;
+  /* Keeps the footer below the fold while a page loads its data, so the
+     content that arrives does not push it (no layout shift). */
+  min-height: 100vh;
 }
 
 /* ------------------------------------------------------------------ */
