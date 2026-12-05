@@ -157,3 +157,7 @@ API.md      contrat entre le site et l’API
 VNStack : Eddie et Khoa, étudiants en première année à l’INSA Rouen. Eddie a travaillé sur le site et l’intégration de l’API, Khoa sur le catalogue, le rendu terminal et leurs tests. Chaque changement est passé par une pull request vérifiée par la CI.
 
 Les photographies de la partie historique viennent de Wikimedia Commons. Chaque auteur et chaque licence sont listés sur la page [Crédits](https://vnstack-n2i.vercel.app/#/credits).
+
+## Licence
+
+Le code est sous licence [MIT](LICENSE). Les photographies et les contenus de tiers gardent leur propre licence, indiquée sur la page Crédits.
