@@ -21,7 +21,8 @@ from fastapi import FastAPI, Form, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 import ai_client
 import curl_text
@@ -57,10 +58,20 @@ app.add_middleware(
 )
 
 
-# Contract: every 4xx/5xx body is { "error": "short human readable message" }
-@app.exception_handler(HTTPException)
-async def http_exception_handler(request: Request, exc: HTTPException) -> JSONResponse:
-    return JSONResponse(status_code=exc.status_code, content={"error": str(exc.detail)})
+# Contract: every 4xx/5xx body is { "error": "short human readable message" }.
+# Registered on Starlette's HTTPException so the framework's own 404 (no such
+# route), 405 (wrong method) and 400 (unreadable body) follow it too.
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> Response:
+    headers = getattr(exc, "headers", None)
+    no_route = exc.status_code == 404 and "endpoint" not in request.scope
+    if no_route and curl_text.is_terminal_agent(request.headers.get("user-agent")):
+        path = curl_text.escape_terminal_text(request.url.path)[:200]
+        return PlainTextResponse(
+            f"Page inconnue : {path}. Consultez / pour le plan du musée ou /salles pour la liste des salles.\n",
+            status_code=404, media_type="text/plain; charset=utf-8", headers=headers,
+        )
+    return JSONResponse(status_code=exc.status_code, content={"error": str(exc.detail)}, headers=headers)
 
 
 @app.exception_handler(RequestValidationError)
@@ -197,8 +208,12 @@ def sitemap_xml(request: Request) -> Response:
 # --------------------------------------------------------------------------- #
 
 class CuratorRequest(BaseModel):
+    # "register" would shadow BaseModel.register (ABCMeta), so the field has
+    # another Python name but keeps "register" as its JSON key.
+    model_config = ConfigDict(populate_by_name=True)
+
     question: str = Field(..., min_length=1, max_length=500)
-    register: str | None = Field(default=None, max_length=20)
+    register_: str | None = Field(default=None, max_length=20, alias="register")
     lang: str | None = Field(default=None, max_length=10)
 
 
@@ -206,7 +221,7 @@ class CuratorRequest(BaseModel):
 async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
     client_ip = request.client.host if request.client else "unknown"
     lang = i18n.pick_language(request.headers.get("accept-language"), req.lang)
-    return await ai_client.curator_answer(req.question, client_ip, register=req.register, lang=lang)
+    return await ai_client.curator_answer(req.question, client_ip, register=req.register_, lang=lang)
 
 
 @app.get("/api/ai/status", include_in_schema=False)
@@ -274,7 +289,7 @@ def quiz_next(request: Request) -> dict[str, Any]:
 
 class QuizAnswer(BaseModel):
     id: str = Field(..., min_length=1)
-    answer: bool
+    answer: StrictBool  # "yes" or 1 is a client bug, not a true
 
 
 @app.post("/quiz/answer")

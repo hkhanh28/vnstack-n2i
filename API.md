@@ -4,7 +4,9 @@ Both AI agents must follow this file exactly. Only the team leader edits it.
 ## Basics
 - Dev base URL: http://localhost:8000. Production: VITE_API_URL in the frontend.
 - JSON in, JSON out, snake_case. CORS: http://localhost:5173 and the deployed frontend URL.
-- Error format (4xx/5xx): { "error": "short human readable message" }
+- Error format (4xx/5xx): { "error": "short human readable message" }. This
+  also covers the framework's own errors: unknown route 404, wrong method 405
+  (with an Allow header), unreadable JSON body 400, invalid fields 422.
 - Images: the API "image" field is contract-only ("/img/<id>.svg"); the real files
   are served by the frontend by convention at /exhibits/<id>.webp (plus
   /rooms/<room>.webp and /hero.webp). The frontend falls back to a gradient
@@ -53,6 +55,13 @@ If the AI is down or too slow: still 200 with "degraded": true and an answer
 voiced by backend/data/fallback_answers.json (degraded_notice, no_match,
 per-room narration) over the keyword search results.
 The answer must admit uncertainty when the museum has no matching exhibit.
+Optional request fields: "register": "kids"|"adult", "lang": "fr"|"en".
+Past the per-IP rate (10/min) or the daily cap (300), the answer is degraded
+(200), not a 429.
+
+## GET /api/ai/status
+Response 200: { "calls_today": 0, "daily_cap": 300, "rate_per_min": 10, "model": "..." }
+Usage counters for the AI guide, shown on the "How it works" page. Never any key.
 
 ## Collections
 The site keeps each visitor's scrapbook in the browser (no account, no
@@ -66,10 +75,12 @@ Missing session_id -> 422 { "error": "invalid request" }.
 
 ## GET /quiz/next?lang=
 Response 200: { "id": "q1", "statement": "string", "exhibit_id": "..." }
-Response 404: { "error": "no questions left" } (all 20 asked)
+Stateless: each call returns a random question, so questions can repeat.
+Response 404: { "error": "no questions left" } only if the quiz data is empty.
 ## POST /quiz/answer  { "id": "q1", "answer": true }?lang=
 Response 200: { "correct": false, "explanation": "string", "tokens_won": 0 }
 Response 404: { "error": "question not found" }
+"answer" must be a JSON boolean; "yes", 1 or "true" -> 422 { "error": "invalid request" }.
 
 ## Special route (curl-moi ca)
 - GET / returns HTML for browsers.
@@ -79,6 +90,8 @@ Response 404: { "error": "question not found" }
 - Terminal screens (always text/plain, every client): GET /salles, /salle/{id},
   /expo/{id}, /memoire; POST /souvenir (form expo=<id>, 30/min/IP, 429 when
   over); GET /memory -> JSON { "count": N, "total": 36 }.
+- Unknown path with a terminal User-Agent (curl|wget|httpie): 404 text/plain
+  that points to / and /salles. Other clients get the JSON error.
 
 ## MCP server (defi "IA qu'a demander")
 Separate module /backend/mcp_server.py. Tools: search_exhibits(query, room?), get_exhibit(id), list_rooms(), add_to_collection(session_id, exhibit_id), get_collection(session_id), ask_curator(question).
