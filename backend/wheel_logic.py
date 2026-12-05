@@ -37,6 +37,10 @@ def spin(session_id: str, exhibits, rng=random, lang: str = "fr") -> dict:
         raise ValueError("no exhibits available")
     with _lock:
         now = monotonic()
+        if session_id not in _sessions and len(_sessions) >= 5000:
+            # Bounded memory: forget sessions with no spin in the last hour.
+            for key in [k for k, s in _sessions.items() if not s.spins or s.spins[-1] <= now - 3600]:
+                del _sessions[key]
         session = _sessions.setdefault(session_id, _Session())
         while session.spins and session.spins[0] <= now - 3600:
             session.spins.popleft()

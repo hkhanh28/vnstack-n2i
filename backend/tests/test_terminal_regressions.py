@@ -165,3 +165,23 @@ def test_unknown_ids_cannot_inject_terminal_codes(path):
     assert response.status_code == 404
     assert "\x1b[31mx" not in response.text
     assert "\\x1b[31mx" in response.text
+
+
+def test_souvenir_replies_end_with_a_newline_and_the_next_command():
+    client = TestClient(main.app)
+    headers = {"User-Agent": "curl/8", "X-Museum-Origin": "https://vnstack-n2i.vercel.app"}
+    for data in ({"expo": "solar-skin"}, {"texte": "bonjour"}):
+        text = client.post("/souvenir", data=data, headers=headers).text
+        assert text.endswith("\n")
+        assert "Suivant : curl -s https://vnstack-n2i.vercel.app/memoire" in text
+
+
+def test_notes_are_bounded_and_memoire_shows_the_latest_ten(monkeypatch):
+    monkeypatch.setattr(main, "MAX_SOUVENIR_NOTES", 5)
+    client = TestClient(main.app)
+    for i in range(12):
+        client.post("/souvenir", data={"texte": f"note-{i:02d}"})
+    assert main._SOUVENIR_NOTES == [f"note-{i:02d}" for i in range(7, 12)]
+    monkeypatch.setattr(main, "_SOUVENIR_NOTES", [f"n{i:02d}" for i in range(15)])
+    screen = client.get("/memoire?nocolor=1").text
+    assert "n04" not in screen and "n05" in screen and "n14" in screen

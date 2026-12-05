@@ -269,7 +269,8 @@ def ai_status() -> dict[str, Any]:
 @app.get("/wheel/spin")
 async def wheel_spin(
     request: Request,
-    session_id: str = Query(..., min_length=1),
+    # Same rule as the collection sessions: 1-64 letters, digits, "_" or "-".
+    session_id: str = Query(..., pattern=r"^[A-Za-z0-9_-]{1,64}$"),
     lang: str = Query(default=None, max_length=10),
 ) -> dict[str, Any]:
     language = i18n.pick_language(request.headers.get("accept-language"), lang)
@@ -478,6 +479,16 @@ def memoire_screen(request: Request) -> PlainTextResponse:
 # A restart clears them; visitor input is never written into catalogue data files.
 _SOUVENIR_LOCK = Lock()
 _SOUVENIR_NOTES: list[str] = []
+MAX_SOUVENIR_NOTES = 200  # oldest notes are forgotten first (bounded memory)
+
+
+def _next_hint(request: Request, target: str) -> str:
+    """The "Suivant : curl -s <site>/memoire" line that ends every screen."""
+    try:
+        width = _terminal_width(request)
+    except HTTPException:
+        width = 80
+    return "\n".join(curl_text.suivant(target, _base_url(request), width)) + "\n"
 
 
 @app.post("/souvenir", include_in_schema=False)
@@ -489,7 +500,7 @@ def souvenir(
     client_ip = _client_ip(request)
     if memoire.rate_limited(client_ip):
         return PlainTextResponse(
-            "Le musée est submergé de souvenirs : ralentissez un instant, puis réessayez.",
+            "Le musée est submergé de souvenirs : ralentissez un instant, puis réessayez.\n",
             status_code=429, media_type="text/plain; charset=utf-8",
         )
     if texte is not None or not expo:
@@ -501,22 +512,25 @@ def souvenir(
             )
         with _SOUVENIR_LOCK:
             _SOUVENIR_NOTES.append(note)
+            del _SOUVENIR_NOTES[:-MAX_SOUVENIR_NOTES]
             note_count = len(_SOUVENIR_NOTES)
         return PlainTextResponse(
             f"Merci, votre souvenir a rejoint la mémoire du musée.\n"
-            f"Souvenirs partagés : {note_count}\n",
+            f"Souvenirs partagés : {note_count}\n"
+            + _next_hint(request, "/memoire"),
             media_type="text/plain; charset=utf-8",
         )
     ex = store.get_exhibit(expo)
     if ex is None:
         return PlainTextResponse(
-            f"Exposition inconnue : {curl_text.escape_terminal_text(repr(expo))}. Consultez /salles pour la liste des salles.",
+            f"Exposition inconnue : {curl_text.escape_terminal_text(repr(expo))[:120]}. Consultez /salles pour la liste des salles.\n",
             status_code=400, media_type="text/plain; charset=utf-8",
         )
     total = memoire.revive(expo)
     return PlainTextResponse(
         f"« {ex['name']} » est ravivé dans la mémoire du musée.\n"
-        f"Mémoire du musée : {total}/{len(store.EXHIBITS)}",
+        f"Mémoire du musée : {total}/{len(store.EXHIBITS)}\n"
+        + _next_hint(request, "/memoire"),
         media_type="text/plain; charset=utf-8",
     )
 

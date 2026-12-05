@@ -104,3 +104,11 @@ def test_mcp_errors_never_echo_raw_control_characters(call):
     message = str(caught.value)
     assert "\x1b" not in message and "\\x1b" in message
     assert len(message) < 260
+
+
+
+@pytest.mark.parametrize("session_id", ["x" * 65, "a b", "<script>", "é"])
+def test_wheel_rejects_malformed_session_ids(session_id):
+    r = client.get("/wheel/spin", params={"session_id": session_id})
+    assert r.status_code == 422
+    assert r.json() == {"error": "invalid request"}
