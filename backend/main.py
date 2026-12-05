@@ -225,9 +225,22 @@ class CuratorRequest(BaseModel):
     lang: str | None = Field(default=None, max_length=10)
 
 
+def _client_ip(request: Request) -> str:
+    """The visitor's address, for the per-minute limits.
+
+    On Render, request.client is the platform's proxy, shared by every
+    visitor; the proxy puts the address it saw last in X-Forwarded-For.
+    Taking the last entry means a client cannot pick its own bucket.
+    """
+    last = request.headers.get("x-forwarded-for", "").split(",")[-1].strip()
+    if last:
+        return last[:64]
+    return request.client.host if request.client else "unknown"
+
+
 @app.post("/curator/ask")
 async def curator_ask(req: CuratorRequest, request: Request) -> dict[str, Any]:
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)
     lang = i18n.pick_language(request.headers.get("accept-language"), req.lang)
     return await ai_client.curator_answer(req.question, client_ip, register=req.register_, lang=lang)
 
@@ -276,7 +289,7 @@ async def wheel_spin(
         "What can you tell this visitor about the exhibit after they won tokens?"
     )
     question = question_template.format(name=name, year=result["year"])
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)
     comment = await ai_client.curator_answer(question, client_ip, lang=language)
     result["ai_comment"] = comment["answer"]
     result["ai_comment_degraded"] = comment["degraded"]
@@ -464,7 +477,7 @@ def souvenir(
     texte: Optional[str] = Form(default=None),
     expo: str = Form(default=""),
 ) -> PlainTextResponse:
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)
     if memoire.rate_limited(client_ip):
         return PlainTextResponse(
             "Le musée est submergé de souvenirs : ralentissez un instant, puis réessayez.",
