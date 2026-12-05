@@ -45,3 +45,20 @@ it('sends the question to the chat store when a button is clicked', () => {
   expect(ask).toHaveBeenCalledTimes(1)
   expect(ask).toHaveBeenCalledWith(JURY_QUESTIONS[2].question)
 })
+
+it('shows and sends the English wording when the site is in English', async () => {
+  const language = await import('../language.js')
+  const { act } = await import('@testing-library/react')
+  act(() => language.setLanguage('en'))
+  try {
+    render(<JuryQuestions />)
+    for (const item of JURY_QUESTIONS) {
+      expect(screen.getByRole('button', { name: `Ask the guide: ${item.question_en}` })).toBeTruthy()
+      expect(screen.getByText(item.expected_en)).toBeTruthy()
+    }
+    fireEvent.click(screen.getByRole('button', { name: `Ask the guide: ${JURY_QUESTIONS[2].question_en}` }))
+    expect(ask).toHaveBeenCalledWith(JURY_QUESTIONS[2].question_en)
+  } finally {
+    act(() => language.setLanguage('fr'))
+  }
+})

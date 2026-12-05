@@ -74,6 +74,21 @@ def test_jury_trap_question_honest_refusal():
     assert "téléporteur" not in body["answer"]  # never echoes the invention
 
 
+@pytest.mark.parametrize("question, confidence, ids", [
+    ("Which object lets you cook with the heat of the sun?", "high", ["four-du-soir"]),
+    ("How many families use the Evening Oven in Fez?", "low", ["four-du-soir"]),
+    ("Do you know the Lyon teleporter?", "low", []),
+])
+def test_english_jury_questions_get_the_curated_english_answer(question, confidence, ids):
+    """The English buttons send English wording; it must hit the same curated answers."""
+    r = client.post("/curator/ask", json={"question": question, "lang": "en"})
+    body = r.json()
+    assert r.status_code == 200 and body["degraded"] is True
+    assert body["confidence"] == confidence
+    assert body["exhibit_ids"] == ids
+    assert "teleporter" not in body["answer"].lower()
+
+
 def test_jury_questions_are_absent_from_the_catalogue():
     """The trap is a real trap: no exhibit mentions a teleporter or Lyon."""
     assert not any(

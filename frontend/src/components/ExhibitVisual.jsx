@@ -1,37 +1,41 @@
 // Shared exhibit image with a never-broken fallback.
 // Images are resolved by convention: /exhibits/<id>.webp (the API "image"
 // field is contract-only and points at files that do not exist). Alt text:
-// frontend/public/exhibits/alts.json when present, else the name.
+// frontend/public/exhibits/alts.json (French) or alts-en.json (English) when
+// present, else the name, which the API already gives in the right language.
 import { useEffect, useState } from 'react'
+import { useLanguage } from '../language.js'
 import { roomAccent, roomGradient } from '../museum.js'
 import { sampleAccent } from '../visuals.js'
 
-let altsCache = null
+const altsCache = {}
 
-function loadAlts() {
-  if (!altsCache) {
-    altsCache = fetch(`${import.meta.env.BASE_URL}exhibits/alts.json`)
+function loadAlts(language) {
+  const file = language === 'en' ? 'alts-en.json' : 'alts.json'
+  if (!altsCache[file]) {
+    altsCache[file] = fetch(`${import.meta.env.BASE_URL}exhibits/${file}`)
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({}))
   }
-  return altsCache
+  return altsCache[file]
 }
 
 export default function ExhibitVisual({ exhibit, room, className = '', eager = false }) {
   const [failed, setFailed] = useState(null)
   const [loaded, setLoaded] = useState(null)
   const [altText, setAltText] = useState(exhibit.name)
+  const language = useLanguage()
 
   useEffect(() => {
     let alive = true
     setAltText(exhibit.name)
-    loadAlts().then((map) => {
+    loadAlts(language).then((map) => {
       if (alive && map[exhibit.id]) setAltText(map[exhibit.id])
     })
     return () => {
       alive = false
     }
-  }, [exhibit.id, exhibit.name])
+  }, [exhibit.id, exhibit.name, language])
 
   const accent = roomAccent(room)
   const cls = `exhibit-visual ${loaded === exhibit.id ? 'image-loaded' : ''} ${className}`.trim()
