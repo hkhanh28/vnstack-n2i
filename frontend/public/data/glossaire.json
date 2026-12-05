@@ -52,7 +52,7 @@
     "term": "Cellule souche",
     "term_en": "Stem cell",
     "definition": "Une cellule souche peut se renouveler et produire certains types de cellules spécialisées.",
-    "definition_en": "A stem cell can renew itself and produce certain types of specialized cells.",
+    "definition_en": "A stem cell can renew itself and produce certain types of specialised cells.",
     "exhibit_id": "reprogramming-2006",
     "sources": [
       "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
@@ -64,7 +64,7 @@
     "term": "Différenciation",
     "term_en": "Differentiation",
     "definition": "La différenciation est le processus par lequel une cellule acquiert des fonctions spécialisées.",
-    "definition_en": "Differentiation is the process by which a cell acquires specialized functions.",
+    "definition_en": "Differentiation is the process by which a cell acquires specialised functions.",
     "exhibit_id": "reprogramming-2006",
     "sources": [
       "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
@@ -111,7 +111,7 @@
     "term": "Guide moléculaire",
     "term_en": "Molecular guide",
     "definition": "Un guide moléculaire aide l'enzyme Cas9 à reconnaître une séquence choisie du matériel génétique.",
-    "definition_en": "A molecular guide helps the Cas9 enzyme recognize a chosen sequence of genetic material.",
+    "definition_en": "A molecular guide helps the Cas9 enzyme recognise a chosen sequence of genetic material.",
     "exhibit_id": "crispr-2012",
     "sources": [
       "https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf"
@@ -134,7 +134,7 @@
     "term": "Lymphocyte T",
     "term_en": "T cell",
     "definition": "Un lymphocyte T est une cellule du système immunitaire dont certains traitements modifient les capacités de reconnaissance.",
-    "definition_en": "A T cell is a cell of the immune system; some treatments modify its ability to recognize targets.",
+    "definition_en": "A T cell is a cell of the immune system; some treatments modify its ability to recognise targets.",
     "exhibit_id": "car-t-2017",
     "sources": [
       "https://www.cancer.gov/news-events/cancer-currents-blog/2017/tisagenlecleucel-fda-childhood-leukemia",
@@ -167,9 +167,9 @@
   {
     "id": "emergency-use",
     "term": "Autorisation d'urgence",
-    "term_en": "Emergency authorization",
+    "term_en": "Emergency authorisation",
     "definition": "Une autorisation d'urgence permet un usage dans un cadre réglementaire distinct d'une approbation complète.",
-    "definition_en": "An emergency authorization allows use within a regulatory framework that is separate from full approval.",
+    "definition_en": "An emergency authorisation allows use within a regulatory framework that is separate from full approval.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
       "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
@@ -179,9 +179,9 @@
   {
     "id": "conditional-authorisation",
     "term": "Autorisation conditionnelle",
-    "term_en": "Conditional authorization",
+    "term_en": "Conditional authorisation",
     "definition": "Une autorisation conditionnelle impose notamment la fourniture de données supplémentaires après la décision initiale.",
-    "definition_en": "A conditional authorization requires, among other things, that additional data be provided after the initial decision.",
+    "definition_en": "A conditional authorisation requires, among other things, that additional data be provided after the initial decision.",
     "exhibit_id": "ebola-vaccine-2019",
     "sources": [
       "https://www.ema.europa.eu/en/medicines/human/EPAR/ervebo"
@@ -192,7 +192,7 @@
     "term": "Vaccin",
     "term_en": "Vaccine",
     "definition": "Un vaccin prépare le système immunitaire à reconnaître un agent infectieux ou certains de ses composants.",
-    "definition_en": "A vaccine prepares the immune system to recognize an infectious agent or some of its components.",
+    "definition_en": "A vaccine prepares the immune system to recognise an infectious agent or some of its components.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
       "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
@@ -428,9 +428,9 @@
   {
     "id": "levelised-cost",
     "term": "Coût actualisé de l'électricité",
-    "term_en": "Levelized cost of electricity",
+    "term_en": "Levelised cost of electricity",
     "definition": "Le coût actualisé compare des dépenses et une production électrique sur la durée de vie d'une installation.",
-    "definition_en": "The levelized cost compares spending and electricity output over the lifetime of an installation.",
+    "definition_en": "The levelised cost compares spending and electricity output over the lifetime of an installation.",
     "exhibit_id": "solar-cost-2019",
     "sources": [
       "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"

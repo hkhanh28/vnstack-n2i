@@ -60,3 +60,18 @@ def test_mcp_get_exhibit_error_does_not_echo_control_characters():
         mcp_server.get_exhibit("\x1b[31m")
     assert "\x1b" not in str(err.value)
     assert "\\x1b" in str(err.value)
+
+
+@pytest.mark.parametrize("path", ["/health", "/"])
+def test_head_answers_for_uptime_probes(path):
+    r = client.head(path)
+    assert r.status_code == 200
+    assert r.content == b""
+
+
+def test_cors_preflight_only_offers_the_methods_the_api_uses():
+    r = client.options("/curator/ask", headers={
+        "Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"})
+    assert r.status_code == 200
+    allowed = {m.strip() for m in r.headers["access-control-allow-methods"].split(",")}
+    assert allowed == {"GET", "POST"}
