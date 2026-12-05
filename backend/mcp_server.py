@@ -39,6 +39,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 
 import ai_client
 import store
+from curl_text import escape_terminal_text
 
 logger = logging.getLogger("mcp.http")
 
@@ -221,7 +222,7 @@ def get_exhibit(exhibit_id: str) -> dict[str, Any]:
         raise ToolError("exhibit_id must be a non-empty string")
     ex = store.get_exhibit(exhibit_id)
     if ex is None:
-        raise ToolError(f"exhibit not found: {exhibit_id}")
+        raise ToolError(f"exhibit not found: {escape_terminal_text(exhibit_id)[:120]}")
     return ex
 
 

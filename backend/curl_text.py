@@ -464,6 +464,11 @@ def store_room_of(exhibit_id: str) -> str:
 _UA_RE = re.compile(r"(curl|wget|httpie)", re.IGNORECASE)
 
 
+def is_terminal_agent(user_agent: str | None) -> bool:
+    """True only for terminal clients (curl, wget, httpie), whatever they accept."""
+    return bool(_UA_RE.search(user_agent or ""))
+
+
 def is_curl_request(user_agent: str | None, accept: str | None) -> bool:
     """True for curl/wget/httpie clients, or anything that does not want HTML."""
     return bool(_UA_RE.search(user_agent or "")) or "text/html" not in (accept or "").lower()
