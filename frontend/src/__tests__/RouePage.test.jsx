@@ -107,12 +107,21 @@ describe('RouePage', () => {
     expect(await screen.findByText('Solar Skin')).toBeTruthy()
     expect(screen.getByText('Année 2031')).toBeTruthy()
     expect(screen.getByText(/\+3 jetons/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Voir la fiche de l’objet' }).getAttribute('href')).toBe('/exhibit/solar-skin')
 
     // the request carried the session id stored in localStorage
     const sessionId = localStorage.getItem('vnstack.wheel.session')
     expect(sessionId).toBeTruthy()
     const spinCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/wheel/spin'))
     expect(String(spinCall[0])).toContain(`session_id=${sessionId}`)
+  })
+
+  it('uses the singular for a single token', async () => {
+    vi.stubGlobal('fetch', mockFetchFor({ ok: true, status: 200, json: async () => ({ ...SPIN_RESPONSE, tokens_won: 1 }) }))
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Tourner la roue' }))
+    expect(await screen.findByText(/\+1 jeton\b/)).toBeTruthy()
+    expect(screen.queryByText(/\+1 jetons/)).toBeNull()
   })
 
   it('stops the wheel on the room of the drawn exhibit', async () => {

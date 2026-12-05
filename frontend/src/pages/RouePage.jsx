@@ -416,11 +416,12 @@ export default function RouePage() {
                 <h2>{exhibit ? exhibit.name : result.exhibit_id}</h2>
                 <p className="roue-card-meta">
                   {exhibit ? (roomNames ? roomNames[exhibit.room] : t(`rooms.${exhibit.room}`)) : ''}
-                  {' · '}{t('roue.tokensWon', { tokens: result.tokens_won })}
+                  {' · '}{t((language === 'en' ? result.tokens_won === 1 : result.tokens_won < 2) ? 'roue.tokenWon' : 'roue.tokensWon', { tokens: result.tokens_won })}
                   {result.allInSum !== undefined && (
                     <span className="roue-allin-sum">{t('roue.allInSum', { sum: result.allInSum })}</span>
                   )}
                 </p>
+                {exhibit && <Link to={`/exhibit/${exhibit.id}`} className="roue-card-link">{t('roue.seeExhibit')}</Link>}
               </div>
 
               {result.jackpot && (
