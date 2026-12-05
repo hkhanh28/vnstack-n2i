@@ -79,3 +79,12 @@ describe.each(['fr', 'en'])('explanation pages in %s', (language) => {
     if (jury) expect(rest.at(-1).className).toBe('jury-section')
   })
 })
+
+
+describe.each(['fr', 'en'])('page titles in %s', (language) => {
+  it('end with the museum name, like the history pages', async () => {
+    renderAt('#/no-such-page', language)
+    const suffix = language === 'en' ? ' — Museum 2006–2046' : ' — Musée 2006–2046'
+    await vi.waitFor(() => expect(document.title).toBe(translate(language, 'notfound.title') + suffix))
+  })
+})

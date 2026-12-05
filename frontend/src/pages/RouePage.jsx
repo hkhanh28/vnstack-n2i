@@ -236,7 +236,7 @@ function Wheel({ rotation, spinning, reduced }) {
 
 export default function RouePage() {
   const t = useT(), language = useLanguage()
-  usePageTitle(t('roue.docTitle'))
+  usePageTitle(t('hist.docTitle', { title: t('roue.docTitle') }))
 
   const [sessionId] = useState(() => getSessionId())
   const roomsState = useFetch('/rooms')

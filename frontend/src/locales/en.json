@@ -71,7 +71,7 @@
   "method.limitsText": "The model can be wrong, especially about dates. The museum records remain the source of truth: when in doubt, check the exhibit record. The guide never cites an exhibit that is not in the catalogue.",
   "method.degradedTitle": "Degraded mode",
   "method.degradedText": "When the AI is unavailable — missing key, cap reached, provider outage, answer too slow — the guide falls back to a keyword search of the records and says so clearly with the “Simplified answer (AI unavailable)” badge. The museum never stops.",
-  "how.docTitle": "How it works? — The museum guide",
+  "how.docTitle": "How it works — The museum guide",
   "how.title": "How does it work?",
   "how.back": "Back to home",
   "how.lead": "Everything about the museum guide (Copilot): what it does, what it knows, its limits.",

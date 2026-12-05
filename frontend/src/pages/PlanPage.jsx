@@ -32,7 +32,7 @@ function trail(spot) {
 
 export default function PlanPage() {
   const language = useLanguage(), t = useT(), navigate = useNavigate()
-  usePageTitle(t('plan.docTitle'))
+  usePageTitle(t('hist.docTitle', { title: t('plan.docTitle') }))
   const rooms = useFetch('/rooms'), reduced = useReducedMotion()
   const [active, setActive] = useState(null)
   const [current, setCurrent] = useState('foyer'), [path, setPath] = useState([])

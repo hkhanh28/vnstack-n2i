@@ -44,7 +44,7 @@ export default function ExhibitPage() {
   )
   const isKids = register === 'kids'
 
-  usePageTitle(detail.status === 'ok' ? detail.data.name : t('exhibit.docTitle'))
+  usePageTitle(t('hist.docTitle', { title: detail.status === 'ok' ? detail.data.name : t('exhibit.docTitle') }))
 
   useEffect(() => {
     if (!lightbox) return
