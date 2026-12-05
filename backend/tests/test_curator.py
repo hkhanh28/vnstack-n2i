@@ -447,3 +447,24 @@ def test_timeout_reads_its_environment_override(monkeypatch):
     assert ai_client._env_float("AI_TIMEOUT_SECONDS", 15.0) == 15.0
     monkeypatch.delenv("AI_TIMEOUT_SECONDS")
     assert ai_client._env_float("AI_TIMEOUT_SECONDS", 15.0) == 15.0
+
+
+def test_rate_limit_counts_each_visitor_behind_the_proxy(mock_provider, monkeypatch):
+    """On Render every request comes from the proxy; X-Forwarded-For names the visitor."""
+    monkeypatch.setattr(ai_client, "RATE_PER_MIN", 1)
+    monkeypatch.setattr(ai_client, "DAILY_CAP", 10_000)
+    mock_provider(VALID_JSON)
+    ask = lambda forwarded: client.post(  # noqa: E731
+        "/curator/ask", json={"question": "q"}, headers={"X-Forwarded-For": forwarded}
+    ).json()["degraded"]
+    assert ask("203.0.113.1") is False
+    assert ask("203.0.113.2") is False          # another visitor, own allowance
+    assert ask("203.0.113.1") is True           # same visitor, over 1/min
+    # A client cannot choose its bucket: the proxy's address comes last.
+    assert ask("198.51.100.9, 203.0.113.1") is True
+
+
+def test_rate_limit_buckets_forget_past_minutes(monkeypatch):
+    monkeypatch.setattr(ai_client, "_minute_buckets", {f"ip{i}": ("old", 1) for i in range(5001)})
+    assert ai_client.rate_limited("fresh") is False
+    assert list(ai_client._minute_buckets) == ["fresh"]

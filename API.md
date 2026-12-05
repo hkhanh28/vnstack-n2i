@@ -60,7 +60,8 @@ voiced by backend/data/fallback_answers.json (degraded_notice, no_match,
 per-room narration) over the keyword search results.
 The answer must admit uncertainty when the museum has no matching exhibit.
 Optional request fields: "register": "kids"|"adult", "lang": "fr"|"en".
-Past the per-IP rate (10/min) or the daily cap (300), the answer is degraded
+Past the per-IP rate (10/min; the IP is the last X-Forwarded-For entry, set by
+Render's proxy, else the socket address) or the daily cap (300), the answer is degraded
 (200), not a 429.
 
 ## GET /api/ai/status

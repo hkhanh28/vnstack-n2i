@@ -200,6 +200,22 @@ def test_souvenir_rate_limit_per_ip(monkeypatch):
     assert client.get("/memory").json()["count"] == 2
 
 
+def test_souvenir_rate_limit_is_per_visitor_behind_the_proxy(monkeypatch):
+    monkeypatch.setattr(memoire, "POSTS_PER_MIN", 1)
+    post = lambda ip: client.post(  # noqa: E731
+        "/souvenir", data={"expo": "solar-skin"}, headers={"X-Forwarded-For": ip}
+    ).status_code
+    assert post("203.0.113.7") == 200
+    assert post("203.0.113.8") == 200
+    assert post("203.0.113.7") == 429
+
+
+def test_souvenir_buckets_forget_past_minutes(monkeypatch):
+    monkeypatch.setattr(memoire, "_minute_buckets", {f"ip{i}": ("old", 1) for i in range(5001)})
+    assert memoire.rate_limited("fresh") is False
+    assert list(memoire._minute_buckets) == ["fresh"]
+
+
 def test_text_souvenir_shows_up_in_the_memory_counter():
     """A free-text souvenir does not revive an exhibit, but the website
     header must still show that the museum received it."""

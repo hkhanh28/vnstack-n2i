@@ -138,6 +138,9 @@ def rate_limited(client_ip: str) -> bool:
     key = _utc_minute()
     entry = _minute_buckets.get(client_ip)
     if entry is None or entry[0] != key:
+        if len(_minute_buckets) > 5000:  # forget visitors from past minutes
+            for ip in [ip for ip, (minute, _) in _minute_buckets.items() if minute != key]:
+                del _minute_buckets[ip]
         _minute_buckets[client_ip] = (key, 1)
         return False
     if entry[1] >= RATE_PER_MIN:

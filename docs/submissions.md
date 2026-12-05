@@ -67,7 +67,7 @@ Détail complet, exemples de résultats et configuration client dans
 [docs/MCP.md](MCP.md).
 
 **Verifie le 2026-12-05 03:20 (CET), par : `cd backend && python3 -m pytest -q`**
-(tous les tests MCP passent au milieu de la suite complète : **273 passed**).
+(tous les tests MCP passent au milieu de la suite complète : **277 passed**).
 
 ---
 
@@ -163,7 +163,7 @@ mise d'argent réel, aucune mécanique extérieure.
 **Pour la tester** : ouvrez https://vnstack-n2i.vercel.app/#/roue, tournez la
 roue, ouvrez la fiche proposée, relancez.
 
-**Verifie le 2026-12-05 03:20 (CET), par : `cd backend && python3 -m pytest -q tests/test_wheel_logic.py`** (les tests du moteur de tirage — jetons, série, jackpot, limite — passent dans la suite complète : **273 passed**).
+**Verifie le 2026-12-05 03:20 (CET), par : `cd backend && python3 -m pytest -q tests/test_wheel_logic.py`** (les tests du moteur de tirage — jetons, série, jackpot, limite — passent dans la suite complète : **277 passed**).
 
 ---
 
@@ -205,7 +205,7 @@ tests tournée sans clé IA.
 curl -sS http://localhost:8000/curator/ask -H 'Content-Type: application/json' -d '{"question":"Parlez-moi du Solar Skin"}'
 ```
 
-**Verifie le 2026-12-05 03:20 (CET), par : `cd backend && python3 -m pytest -q tests/test_curator.py`** (tests du mode dégradé sans clé IA, dans la suite complète : **273 passed**).
+**Verifie le 2026-12-05 03:20 (CET), par : `cd backend && python3 -m pytest -q tests/test_curator.py`** (tests du mode dégradé sans clé IA, dans la suite complète : **277 passed**).
 
 ---
 
@@ -228,7 +228,7 @@ dégradé de l'IA), tests de l'interface, lint et compilation.
   SonarCloud stocké dans les secrets. Le workflow CI complémentaire
   (`.github/workflows/ci.yml`) exécute les tests backend avec couverture,
   les tests frontend, le lint et la compilation.
-- **Tests** : `cd backend && python3 -m pytest -q` → **273 passed, 50 subtests** ;
+- **Tests** : `cd backend && python3 -m pytest -q` → **277 passed, 50 subtests** ;
   `cd frontend && npm test -- --run` → **350 tests, 52 fichiers**. Lint
   (`eslint --max-warnings 0`) et build passent.
 - **Contrôle des données** : `python backend/validate_data.py` valide les
@@ -244,7 +244,7 @@ d'inscription. Les douze problèmes relevés par SonarCloud sur le code neuf
 ont été corrigés sans aucune exclusion de règle ni de couverture.
 
 **Verifie le 2026-12-05 03:20 (CET), par : `cd backend && python3 -m pytest -q ; cd ../frontend && npm test -- --run && npm run lint && npm run build`**
-(résultat constaté : **273 passed + 50 subtests** côté backend, **350 tests /
+(résultat constaté : **277 passed + 50 subtests** côté backend, **350 tests /
 52 fichiers** côté frontend, lint propre, build OK).
 
 ---
