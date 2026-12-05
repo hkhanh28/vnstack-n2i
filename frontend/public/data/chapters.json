@@ -2,6 +2,7 @@
   {
     "id": "pandemic-night",
     "title": "La nuit où le monde s'est arrêté",
+    "title_en": "The night the world stopped",
     "language": "fr",
     "kind": "documentary_narrative",
     "introduction": "Le titre de ce chapitre désigne une rupture vécue de façons différentes. Il ne prétend pas que tous les pays se sont arrêtés ensemble. Suivons plutôt des objets précis : une image, une date, une instruction et un flacon. Chacun ne raconte qu'une partie de la pandémie.",
@@ -338,6 +339,7 @@
   {
     "id": "seeing-invisible",
     "title": "Voir l'invisible",
+    "title_en": "Seeing the invisible",
     "language": "fr",
     "kind": "documentary_narrative",
     "introduction": "Une passerelle jaune, une ligne blanche dans un désert et un anneau orange. Ces trois images ne donnent pas accès au ciel de la même façon. Entre le détecteur, le signal et sa représentation, des équipes doivent établir ce que leurs instruments permettent de conclure.",
@@ -682,6 +684,7 @@
   {
     "id": "leaving-earth",
     "title": "Quitter la Terre",
+    "title_en": "Leaving Earth",
     "language": "fr",
     "kind": "documentary_narrative",
     "introduction": "La fusée quitte le sol, puis l'image du lancement s'arrête. Les objets de ce chapitre demandent de regarder après cette coupure. Un étage doit revenir, une capsule doit être retrouvée et un miroir doit se déplier. Partir ne désigne qu'une opération parmi celles qui rendent une mission possible.",
@@ -1022,6 +1025,7 @@
   {
     "id": "repairing-life",
     "title": "Réparer le vivant",
+    "title_en": "Repairing life",
     "language": "fr",
     "kind": "documentary_narrative",
     "introduction": "Des contours verts entourent des formes roses et violettes. Cette colonie de cellules est une image de recherche, pas le portrait d'une guérison. Pour rejoindre un traitement, le trajet doit passer par des questions différentes : comprendre une fonction, modifier une cellule, suivre des patients et définir une indication.",
@@ -1369,6 +1373,7 @@
   {
     "id": "climate-years",
     "title": "Le climat, année après année",
+    "title_en": "The climate, year after year",
     "language": "fr",
     "kind": "documentary_narrative",
     "introduction": "Des mains jointes au-dessus d'une table, des cellules bleues sur un panneau, une chambre de métal éclairée. Ces images permettent de raconter des décisions et des expériences. Elles ne donnent pas, à elles seules, le bilan du climat. Ce chapitre garde les réussites techniques à côté des mesures qui continuent de les mettre à l'épreuve.",

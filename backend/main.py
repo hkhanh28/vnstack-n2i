@@ -56,7 +56,7 @@ app.add_middleware(
     # No cookies are used, so credentials stay off.
     allow_origin_regex=r"https://vnstack-n2i(-(git-[a-z0-9-]+|[a-z0-9]+)-vnstack-n2i)?\.vercel\.app",
     allow_credentials=False,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -110,7 +110,8 @@ def _site_url(request: Request) -> str:
     return str(request.base_url).rstrip("/")
 
 
-@app.get("/health")
+# HEAD too: uptime monitors often probe with HEAD.
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
@@ -330,7 +331,7 @@ def _terminal_width(request: Request) -> int:
     return width
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def root(request: Request):
     ua = request.headers.get("user-agent", "")
     accept = request.headers.get("accept", "")

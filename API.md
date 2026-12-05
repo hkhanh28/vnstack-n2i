@@ -3,8 +3,10 @@ Both AI agents must follow this file exactly. Only the team leader edits it.
 
 ## Basics
 - Dev base URL: http://localhost:8000. Production: VITE_API_URL in the frontend.
-- JSON in, JSON out, snake_case. CORS: http://localhost:5173, the deployed frontend URL
-  and this Vercel team's preview builds (*-vnstack-n2i.vercel.app); no credentials.
+- JSON in, JSON out, snake_case. CORS (GET and POST only, no credentials):
+  http://localhost:5173 (or CORS_ORIGINS), https://vnstack-n2i.vercel.app and this
+  Vercel team's preview builds, vnstack-n2i-<hash>-vnstack-n2i.vercel.app and
+  vnstack-n2i-git-<branch>-vnstack-n2i.vercel.app.
 - Error format (4xx/5xx): { "error": "short human readable message" }. This
   also covers the framework's own errors: unknown route 404, wrong method 405
   (with an Allow header), unreadable JSON body 400, invalid fields 422.
@@ -19,7 +21,7 @@ Both AI agents must follow this file exactly. Only the team leader edits it.
   (name, summary, story, impact, fragment, description, audio, kids,
   description_longue) are swapped to their English values.
 
-## GET /health  ->  { "status": "ok" }
+## GET /health  ->  { "status": "ok" }   (HEAD /health and HEAD / answer 200 for uptime probes)
 
 ## GET /rooms
 Response 200: [ { "id": "energy", "name": "Energy", "description": "...", "name_en": "Energy", "description_en": "...", "exhibit_count": 6 } ]
@@ -71,7 +73,12 @@ server state). Server-side collections exist only for AI visitors, through
 the MCP tools add_to_collection and get_collection (see below).
 
 ## GET /wheel/spin?session_id=...   (casino mechanic: "Wheel of Time")
-Response 200: { "year": 2031, "exhibit_id": "solar-skin", "tokens_won": 3, "tokens_total": 15 }
+Response 200: { "year": 2031, "exhibit_id": "solar-skin", "tokens_won": 3, "tokens_total": 15,
+  "streak": 1, "jackpot": false, "mise": 4, "mise_budget": 16,
+  "ai_comment": "string", "ai_comment_degraded": true }
+streak = same year spun in a row; jackpot (streak >= 2) adds "jackpot_message";
+mise = spins used this hour (this one included), mise_budget = spins left;
+ai_comment = the guide's one-line comment (degraded text when the AI is off).
 Per-session limit: 20 spins/hour -> 429 { "error": "spin limit reached" }.
 Missing session_id -> 422 { "error": "invalid request" }.
 
@@ -91,7 +98,8 @@ Response 404: { "error": "question not found" }
   screens. Colours on by default, off with ?nocolor=1.
 - Terminal screens (always text/plain, every client): GET /salles, /salle/{id},
   /expo/{id}, /memoire; POST /souvenir (form expo=<id>, 30/min/IP, 429 when
-  over); GET /memory -> JSON { "count": N, "total": 36 }.
+  over); GET /memory -> JSON { "count": N, "total": 36, "notes": M } (M = free-text
+  souvenirs left with POST /souvenir texte=...).
 - Unknown path with a terminal User-Agent (curl|wget|httpie): 404 text/plain
   that points to / and /salles. Other clients get the JSON error.
 

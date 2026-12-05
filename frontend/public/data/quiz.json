@@ -30,7 +30,7 @@
     "question_en": "True or false: The teams announced the boson after photographing a motionless particle.",
     "answer": false,
     "explanation": "Les expériences analysent notamment les produits de désintégration et leur répartition. Elles ne présentent pas un portrait ordinaire du boson.",
-    "explanation_en": "The experiments analyze, among other things, the decay products and how they are distributed. They do not show an ordinary portrait of the boson.",
+    "explanation_en": "The experiments analyse, among other things, the decay products and how they are distributed. They do not show an ordinary portrait of the boson.",
     "exhibit_id": "higgs-2012",
     "sources": [
       "https://cms.cern/news/observation-new-particle-mass-125-gev",
@@ -53,10 +53,10 @@
   {
     "id": "q05",
     "question": "Vrai ou faux : L'anneau orange de M87 est une photographie prise par une caméra de couleurs ordinaires.",
-    "question_en": "True or false: The orange ring of M87 is a photograph taken by an ordinary color camera.",
+    "question_en": "True or false: The orange ring of M87 is a photograph taken by an ordinary colour camera.",
     "answer": false,
     "explanation": "L'image est reconstruite à partir de mesures radio de plusieurs télescopes. Les couleurs servent à présenter ces mesures.",
-    "explanation_en": "The image is reconstructed from radio measurements made by several telescopes. The colors are there to present those measurements.",
+    "explanation_en": "The image is reconstructed from radio measurements made by several telescopes. The colours are there to present those measurements.",
     "exhibit_id": "black-hole-image-2019",
     "sources": [
       "https://www.eso.org/public/images/eso1907a/",
@@ -69,7 +69,7 @@
     "question_en": "True or false: The 82% drop means that every household bill falls by the same amount.",
     "answer": false,
     "explanation": "Le chiffre concerne le coût actualisé de production de grandes installations solaires entre 2010 et 2019. Il ne décrit pas chaque facture.",
-    "explanation_en": "The figure concerns the levelized cost of generating electricity in large solar plants between 2010 and 2019. It does not describe every bill.",
+    "explanation_en": "The figure concerns the levelised cost of generating electricity in large solar plants between 2010 and 2019. It does not describe every bill.",
     "exhibit_id": "solar-cost-2019",
     "sources": [
       "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
@@ -232,10 +232,10 @@
   {
     "id": "q19",
     "question": "Vrai ou faux : Une autorisation britannique rend automatiquement un traitement disponible dans tous les pays.",
-    "question_en": "True or false: A UK authorization automatically makes a treatment available in every country.",
+    "question_en": "True or false: A UK authorisation automatically makes a treatment available in every country.",
     "answer": false,
     "explanation": "Une décision concerne un cadre et une indication précis. L'accès dans d'autres pays demande d'autres décisions et une organisation des soins.",
-    "explanation_en": "A decision covers a specific framework and indication. Access in other countries requires other decisions and organized care.",
+    "explanation_en": "A decision covers a specific framework and indication. Access in other countries requires other decisions and organised care.",
     "exhibit_id": "casgevy-2023",
     "sources": [
       "https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia"
