@@ -192,9 +192,11 @@ main.container {
   border-radius: var(--radius);
   background: var(--surface);
   margin: 1rem 0;
+  flex-wrap: wrap;
 }
 
 .state p { margin: 0.2rem 0; }
+.state-slow { flex-basis: 100%; }
 .state-title { font-weight: 700; margin: 0 0 0.2rem; }
 .state-detail { color: var(--muted); }
 

@@ -1,16 +1,27 @@
 // Small shared UI pieces: loading/error states and plural helper.
 // No image assets exist (backend serves JSON only), so the catalog uses
 // typography — catalog numbers and year badges — instead of thumbnails.
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from './i18n.js'
 import MuseumArtwork from './components/MuseumArtwork.jsx'
 
+// The API sleeps on a free host: after a few seconds of loading, say so,
+// so a first visitor waits for the wake-up instead of leaving.
+export const SLOW_LOADING_MS = 5000
+
 export function Loading() {
   const t = useT()
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SLOW_LOADING_MS)
+    return () => clearTimeout(timer)
+  }, [])
   return (
     <div className="state" role="status" aria-live="polite">
       <span className="spinner" aria-hidden="true" />
       {t('ui.loading')}
+      {slow && <p className="state-detail state-slow">{t('ui.loadingSlow')}</p>}
     </div>
   )
 }
