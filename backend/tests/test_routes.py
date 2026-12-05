@@ -351,3 +351,12 @@ def test_root_plaintext_for_curl():
 def test_root_plaintext_without_html_accept():
     r = client.get("/", headers={"Accept": "application/json"})
     assert r.headers["content-type"].startswith("text/plain")
+
+
+def test_feeds_link_to_the_public_site_not_to_the_api():
+    feed = client.get("/feed.xml").text
+    assert "<link>https://vnstack-n2i.vercel.app/#/exhibit/solar-skin</link>" in feed
+    assert "testserver" not in feed
+    assert "https://vnstack-n2i.vercel.app/" in client.get("/sitemap.xml").text
+    ld = client.get("/exhibits/solar-skin.json-ld").json()
+    assert ld["url"] == "https://vnstack-n2i.vercel.app/#/exhibit/solar-skin"

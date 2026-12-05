@@ -68,6 +68,25 @@ def test_wrapping_strips_ansi_before_measuring_and_keeps_hyphens():
     assert curl_text.wrap("indivisible" * 12, 60) == ["indivisible" * 12]
 
 
+@pytest.mark.parametrize("width", [60, 80])
+def test_souvenir_reply_fits_the_requested_width(width):
+    response = TestClient(main.app).post(
+        f"/souvenir?width={width}&nocolor=1",
+        data={"expo": "solar-skin"},
+        headers={"User-Agent": "curl/8", "X-Museum-Origin": "https://vnstack-n2i.vercel.app"},
+    )
+    assert response.status_code == 200
+    assert max(map(len, response.text.splitlines())) <= width
+
+
+@pytest.mark.parametrize("width", [1, 40, 59])
+def test_narrow_widths_get_the_intact_60_column_layout(width):
+    response = TestClient(main.app).get("/", params={"width": width, "nocolor": 1})
+    lines = response.text.splitlines()
+    assert len(lines[0]) == 60
+    assert max(map(len, lines)) <= 60
+
+
 def test_width_defaults_to_80():
     response = TestClient(main.app).get("/salles?nocolor=1")
     assert len(response.text.splitlines()[0]) == 80

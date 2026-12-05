@@ -110,8 +110,14 @@ def _lang(request: Request) -> str:
     )
 
 
+# The public museum (feeds, sitemap and JSON-LD link to its pages, not to
+# this API, whose own "/#/exhibit/..." would only show the API home page).
+SITE_URL = (os.environ.get("SITE_URL") or "https://vnstack-n2i.vercel.app").rstrip("/")
+
+
 def _site_url(request: Request) -> str:
-    return str(request.base_url).rstrip("/")
+    origin = request.headers.get("x-museum-origin", "")
+    return origin if re.fullmatch(SITE_ORIGIN_RE, origin) else SITE_URL
 
 
 # HEAD too: uptime monitors often probe with HEAD.
@@ -358,7 +364,10 @@ def _terminal_width(request: Request) -> int:
         raise HTTPException(status_code=400, detail="La largeur doit être un entier positif.")
     if not 1 <= width <= 500:
         raise HTTPException(status_code=400, detail="La largeur doit être comprise entre 1 et 500.")
-    return width
+    # Below 60 columns the copyable curl commands (full https URLs) and the
+    # tables cannot fit, so narrow terminals get the 60-column layout intact
+    # rather than broken rows.
+    return max(width, 60)
 
 
 @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
