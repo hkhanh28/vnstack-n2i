@@ -43,7 +43,6 @@
   "nav.kidMode": "Kid mode",
   "nav.kidOn": "Kid mode on",
   "nav.adultOn": "Adult mode on",
-  "brand.label": "The Museum of Human Achievements",
   "brand.prefix": "The Museum of Human Achievement",
   "brand.fading": "s",
   "footer.name": "Nuit de l’Info 2026 — VNStack",
@@ -109,7 +108,6 @@
   "jury.title": "Test the Copilot: 3 questions for the jury",
   "jury.intro": "Click a question: the guide answers in the chat window. The expected answer is recalled in one line for comparison.",
   "jury.expectedLabel": "Expected answer:",
-  "jury.askAria": "Ask the guide: {question}",
   "memory.label": "Museum memory: {pct}%",
   "memory.collective": "Collective memory: {value}",
   "memory.notes": " · {n} note(s) left",
@@ -229,7 +227,7 @@
   "exhibit.docTitle": "Exhibit",
   "exhibit.backHome": "Back to home",
   "exhibit.backRoom": "Back to the room",
-  "exhibit.zoomAria": "Enlarge the image of {name}",
+  "exhibit.zoomAria": "{year} · {name} · enlarge the image",
   "exhibit.year": "Year {year}",
   "exhibit.clickHint": "Click the image to take a closer look.",
   "exhibit.imageDescription": "Detailed image description",
@@ -319,8 +317,8 @@
   "plan.h1": "Six rooms to explore.",
   "plan.intro": "Follow the trails from the entrance. Each island hides a part of what we have achieved, and what we may lose.",
   "plan.mapAria": "Map of the six rooms",
-  "plan.roomAria": "Room {number} · {name} · {count} objects",
-  "plan.roomKicker": "ROOM",
+  "plan.roomAria": "Room {number} · {count} objects · {name}",
+  "plan.roomKicker": "ROOM {number} · {count} OBJECTS",
   "plan.objects": "objects",
   "plan.entrance": "ENTRANCE",
   "plan.chart": "CHART OF THE MUSEUM",
@@ -424,5 +422,6 @@
   "voice.stoppedError": "The reading stopped.",
   "voice.notSupported": "Voice reading is not available in this browser.",
   "roue.tokenWon": "+{tokens} token",
-  "roue.seeExhibit": "See this object"
+  "roue.seeExhibit": "See this object",
+  "jury.askHint": "ask the guide"
 }

@@ -18,7 +18,7 @@ export default function MilestonePage() {
         <LocalText className="history-lead" item={item} field={reading.field(item)} language={language} />
         {item.kind === 'projection' && <aside className="history-notice"><h2>{t('milestone.editorial')}</h2><LocalText item={item} field="editorial_note" language={language} /></aside>}
         <HistoryImage key={item.id} item={item} detailed />
-        <Sources sources={item.sources} />
+        <Sources sources={item.sources} heading="h2" />
         {item.verified_on && <p>{t('milestone.verified')} <time dateTime={item.verified_on}>{new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${item.verified_on}T12:00:00Z`))}</time></p>}
       </div>}
     </DataState>

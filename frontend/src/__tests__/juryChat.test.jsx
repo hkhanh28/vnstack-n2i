@@ -42,7 +42,7 @@ it('clicking a jury button on /methode opens the chat with the question sent', a
   ).toBeTruthy()
 
   const question = JURY_QUESTIONS[0].question
-  fireEvent.click(screen.getByRole('button', { name: `Poser au guide : ${question}` }))
+  fireEvent.click(screen.getByRole('button', { name: `${question} · poser au guide` }))
 
   // The chat widget opens and the question is sent as a user message.
   const dialog = await screen.findByRole('dialog', { name: 'Guide du musée' })

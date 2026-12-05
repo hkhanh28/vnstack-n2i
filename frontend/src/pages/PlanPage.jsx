@@ -100,7 +100,7 @@ export default function PlanPage() {
           const color = roomAccent(room.id)
           const goRoom = () => navigate(`/room/${room.id}`)
           return <g key={room.id} className={`island${active === room.id ? ' is-active' : ''}`} role="link" tabIndex={0}
-            aria-label={t('plan.roomAria', { number: i + 1, name: room.name, count: room.exhibit_count })}
+            aria-label={t('plan.roomAria', { number: String(i + 1).padStart(2, '0'), name: room.name, count: room.exhibit_count })}
             onMouseEnter={() => setActive(room.id)} onMouseLeave={() => setActive(null)}
             onFocus={() => setActive(room.id)} onBlur={() => setActive(null)}
             onClick={goRoom} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goRoom() } }}>
@@ -110,8 +110,8 @@ export default function PlanPage() {
             <circle cx={s.x} cy={s.y} r={s.r} fill="none" stroke={color} strokeWidth="6" />
             <circle cx={s.x} cy={s.y} r={s.r + 14} fill="none" stroke="#3B2A12" strokeWidth="1.5" strokeDasharray="3 6" />
             <g transform={`translate(${s.x} ${s.y + s.r + 34})`}>
-              <rect x="-96" y="-22" width="192" height="46" rx="3" fill="#2B1F0E" opacity=".92" />
-              <text className="isl-kicker" y="-5" textAnchor="middle">{t('plan.roomKicker')} {String(i + 1).padStart(2, '0')} · {room.exhibit_count}</text>
+              <rect x="-116" y="-22" width="232" height="46" rx="3" fill="#2B1F0E" opacity=".92" />
+              <text className="isl-kicker" y="-5" textAnchor="middle">{t('plan.roomKicker', { number: String(i + 1).padStart(2, '0'), count: room.exhibit_count })}</text>{' '}
               <text className="isl-name" y="15" textAnchor="middle">{room.name}</text>
             </g>
           </g>

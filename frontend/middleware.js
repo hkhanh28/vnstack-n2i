@@ -11,28 +11,34 @@ const UPSTREAM = 'https://vnstack-api.onrender.com'
 // never see this path (they fall through to the SPA below).
 const UPSTREAM_TIMEOUT_MS = 7000
 
-const FALLBACK = new Response(
-  [
-    'Museum of the Future — VNStack (ennuagement : le serveur du musée se réveille).'.slice(0, 79),
-    '',
-    'Réessayez dans quelques secondes, ou ouvrez le musée dans un navigateur :',
-    '  plutôt que curl vers le site Web, gardez la navigation normale.',
-  ].join('\n') + '\n',
-  {
+// A Response body can be read only once, so build a fresh one per request.
+const FALLBACK_TEXT = [
+  'Musée des réussites de l’humanité — VNStack',
+  '',
+  'Le serveur du musée se réveille (hébergement gratuit, environ 30 s).',
+  'Réessayez dans un instant : curl https://vnstack-n2i.vercel.app/',
+  'The museum server is waking up. Please try again in about 30 seconds.',
+].join('\n') + '\n'
+
+function fallbackResponse() {
+  return new Response(FALLBACK_TEXT, {
     status: 503,
-    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
-  },
-)
+    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '30' },
+  })
+}
 
 export default async function middleware(request) {
   const ua = (request.headers.get('user-agent') || '').toLowerCase()
   const accept = (request.headers.get('accept') || '').toLowerCase()
-  const wantsText = /curl|wget|httpie/.test(ua) || (accept && !accept.includes('text/html'))
+  // Link-preview bots (Discord, Slack, WhatsApp...) often send Accept: */*;
+  // they must get the HTML page and its Open Graph tags, not the terminal map.
+  const previewBot = /bot\b|bot\/|crawler|spider|facebookexternalhit|whatsapp|embedly|preview/.test(ua)
+  const wantsText = /curl|wget|httpie/.test(ua) || (!previewBot && accept && !accept.includes('text/html'))
   if (!wantsText) return // browsers fall through to the SPA
 
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS)
   try {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS)
     const url = new URL(request.url)
     const target = UPSTREAM + url.pathname + url.search
     const upstream = await fetch(target, {
@@ -45,7 +51,6 @@ export default async function middleware(request) {
       },
       body: ['GET', 'HEAD'].includes(request.method) ? undefined : await request.text(),
     })
-    clearTimeout(timer)
     return new Response(upstream.body, {
       status: upstream.status,
       headers: {
@@ -53,8 +58,10 @@ export default async function middleware(request) {
         'cache-control': 'no-store',
       },
     })
-  } catch (err) {
+  } catch {
     // Upstream cold, down, or timed out: never hand curl an HTML error.
-    return FALLBACK
+    return fallbackResponse()
+  } finally {
+    clearTimeout(timer)
   }
 }

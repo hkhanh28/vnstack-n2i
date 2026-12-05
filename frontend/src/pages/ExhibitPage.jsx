@@ -101,13 +101,13 @@ export default function ExhibitPage() {
           type="button"
           ref={heroRef}
           className="exhibit-hero-btn"
-          aria-label={t('exhibit.zoomAria', { name: data.name })}
+          aria-label={t('exhibit.zoomAria', { year: t('exhibit.year', { year: data.year }), name: data.name })}
           onClick={() => { revealStore.revealExhibit(data.id); setLightbox(true) }}
         >
           <ExhibitVisual exhibit={data} room={data.room} className="vis-hero" eager />
           <span className="exhibit-overlay" aria-hidden="true" />
           <span className="exhibit-overlay-content">
-            <span className="badge">{t('exhibit.year', { year: data.year })}</span>
+            <span className="badge">{t('exhibit.year', { year: data.year })}</span>{' '}
             <span className="exhibit-overlay-title" lang={language}>{data.name}</span>
           </span>
         </button>

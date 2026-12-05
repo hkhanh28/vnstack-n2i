@@ -334,7 +334,8 @@ def test_root_html_for_browser():
     r = client.get("/", headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"})
     assert r.status_code == 200
     assert "text/html" in r.headers["content-type"]
-    assert "Museum" in r.text
+    assert "Musée des réussites de l’humanité" in r.text
+    assert "https://vnstack-n2i.vercel.app/" in r.text
 
 
 def test_root_plaintext_for_curl():

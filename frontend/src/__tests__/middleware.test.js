@@ -33,6 +33,12 @@ describe('edge middleware — curl-moi ça', () => {
     expect(result).toBeUndefined()
   })
 
+  it('lets link-preview bots fall through to the HTML page', async () => {
+    for (const ua of ['Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)', 'Slackbot-LinkExpanding 1.0', 'WhatsApp/2.23', 'facebookexternalhit/1.1']) {
+      expect(await middleware(fakeRequest({ headers: { 'user-agent': ua, accept: '*/*' } }))).toBeUndefined()
+    }
+  })
+
   it('returns plain text, never HTML, when the upstream times out', async () => {
     vi.stubGlobal(
       'fetch',
@@ -48,6 +54,16 @@ describe('edge middleware — curl-moi ça', () => {
     expect(response.status).toBe(503)
     expect(response.headers.get('content-type')).toMatch(/^text\/plain/)
     expect(await response.text()).not.toMatch(/<html/i)
+  })
+
+  it('answers every cold request, not only the first one', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('fetch failed'))))
+    for (let i = 0; i < 3; i += 1) {
+      const response = await middleware(fakeRequest({ headers: { 'user-agent': 'curl/8', accept: '*/*' } }))
+      expect(response.status).toBe(503)
+      expect(response.headers.get('retry-after')).toBe('30')
+      expect(await response.text()).toMatch(/se réveille/)
+    }
   })
 
   it('fails fast: answers under the timeout window when cold', async () => {
