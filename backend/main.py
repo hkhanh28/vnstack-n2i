@@ -51,8 +51,11 @@ app = FastAPI(title="VNStack Museum of the Future", version="0.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_load_origins(),
-    allow_origin_regex=r"https://vnstack-n2i(-[a-z0-9-]+)*\.vercel\.app",
-    allow_credentials=True,
+    # Production plus this Vercel team's preview builds only:
+    # vnstack-n2i-<hash>-vnstack-n2i.vercel.app, vnstack-n2i-git-<branch>-vnstack-n2i.vercel.app.
+    # No cookies are used, so credentials stay off.
+    allow_origin_regex=r"https://vnstack-n2i(-(git-[a-z0-9-]+|[a-z0-9]+)-vnstack-n2i)?\.vercel\.app",
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

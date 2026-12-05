@@ -25,12 +25,12 @@ def test_health():
     assert r.json() == {"status": "ok"}
 
 
-def test_cors_accepts_vercel_previews():
-    """Any https://vnstack-n2i*.vercel.app origin is allowed (preview builds)."""
+def test_cors_accepts_production_and_team_previews():
+    """Production and this Vercel team's preview builds are allowed."""
     for origin in (
         "https://vnstack-n2i.vercel.app",
-        "https://vnstack-n2i-preview-42.vercel.app",
-        "https://vnstack-n2i-khoa-redesign.vercel.app",
+        "https://vnstack-n2i-8uvjpzd7p-vnstack-n2i.vercel.app",
+        "https://vnstack-n2i-git-claude-translate-exhibit-extras-vnstack-n2i.vercel.app",
     ):
         r = client.options(
             "/rooms",
@@ -41,12 +41,25 @@ def test_cors_accepts_vercel_previews():
         )
         assert r.status_code == 200
         assert r.headers.get("access-control-allow-origin") == origin
-    # a look-alike domain stays blocked
+    # look-alike domains and other Vercel teams stay blocked
+    for origin in (
+        "https://vnstack-n2i.vercel.app.evil.example",
+        "https://vnstack-n2i-git-x-team.vercel.app",
+        "https://vnstack-n2i-copy.vercel.app",
+    ):
+        r = client.options(
+            "/rooms",
+            headers={"Origin": origin, "Access-Control-Request-Method": "GET"},
+        )
+        assert r.headers.get("access-control-allow-origin") is None
+
+
+def test_cors_never_allows_credentials():
     r = client.options(
         "/rooms",
-        headers={"Origin": "https://vnstack-n2i.vercel.app.evil.example"},
+        headers={"Origin": "https://vnstack-n2i.vercel.app", "Access-Control-Request-Method": "GET"},
     )
-    assert r.headers.get("access-control-allow-origin") is None
+    assert r.headers.get("access-control-allow-credentials") is None
 
 
 # --------------------------------------------------------------------------- #
