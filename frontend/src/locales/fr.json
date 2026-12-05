@@ -43,7 +43,6 @@
   "nav.kidMode": "Mode enfant",
   "nav.kidOn": "Mode enfant activé",
   "nav.adultOn": "Mode adulte activé",
-  "brand.label": "Le Musée des Réussites de l’Humanité",
   "brand.prefix": "Le Musée des Réussites de l’Humanit",
   "brand.fading": "é",
   "footer.name": "Nuit de l’Info 2026 — VNStack",
@@ -109,7 +108,6 @@
   "jury.title": "Testez le Copilote : 3 questions pour le jury",
   "jury.intro": "Cliquez sur une question : le guide répond dans la fenêtre de chat. La réponse attendue est rappelée en une ligne pour comparer.",
   "jury.expectedLabel": "Réponse attendue :",
-  "jury.askAria": "Poser au guide : {question}",
   "memory.label": "Mémoire du musée : {pct} %",
   "memory.collective": "Mémoire collective : {value}",
   "memory.notes": " · {n} mot(s) laissé(s)",
@@ -229,7 +227,7 @@
   "exhibit.docTitle": "Exposition",
   "exhibit.backHome": "Retour à l’accueil",
   "exhibit.backRoom": "Retour à la salle",
-  "exhibit.zoomAria": "Agrandir l’image de {name}",
+  "exhibit.zoomAria": "{year} · {name} · agrandir l’image",
   "exhibit.year": "Année {year}",
   "exhibit.clickHint": "Cliquez sur l’image pour regarder de plus près.",
   "exhibit.imageDescription": "Description détaillée de l’image",
@@ -319,8 +317,8 @@
   "plan.h1": "Six salles à explorer.",
   "plan.intro": "Suivez les sentiers depuis l’entrée. Chaque île garde une part de ce que nous avons accompli, et de ce que nous pourrions perdre.",
   "plan.mapAria": "Carte des six salles",
-  "plan.roomAria": "Salle {number} · {name} · {count} objets",
-  "plan.roomKicker": "SALLE",
+  "plan.roomAria": "Salle {number} · {count} objets · {name}",
+  "plan.roomKicker": "SALLE {number} · {count} OBJETS",
   "plan.objects": "objets",
   "plan.entrance": "ENTRÉE",
   "plan.chart": "CARTE DU MUSÉE",
@@ -424,5 +422,6 @@
   "voice.stoppedError": "La lecture s’est arrêtée.",
   "voice.notSupported": "La lecture vocale n’est pas disponible sur ce navigateur.",
   "roue.tokenWon": "+{tokens} jeton",
-  "roue.seeExhibit": "Voir la fiche de l’objet"
+  "roue.seeExhibit": "Voir la fiche de l’objet",
+  "jury.askHint": "poser au guide"
 }

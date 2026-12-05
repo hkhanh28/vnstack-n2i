@@ -5,7 +5,7 @@ import { useLanguage } from '../language.js'
 
 // "Testez le Copilote : 3 questions pour le jury" — one clickable question
 // per demo case (normal / uncertainty / trap). The buttons are native
-// <button> elements (keyboard accessible), each with an aria-label, and they
+// <button> elements (keyboard accessible), named by their visible question, and they
 // open the floating chat widget with the question already sent. The expected
 // answer is shown in one line so the jury can judge the guide's reply.
 // NOTE: the question/expected strings come from ../juryQuestions.js (French
@@ -29,11 +29,11 @@ export default function JuryQuestions() {
               <button
                 type="button"
                 className="jury-question"
-                aria-label={t('jury.askAria', { question })}
                 onClick={() => ask(question)}
               >
                 <span className="jury-number" aria-hidden="true">{i + 1}</span>
-                {question}
+                {question}{' '}
+                <span className="sr-only">· {t('jury.askHint')}</span>
               </button>
               <p className="jury-expected">
                 <span className="jury-expected-label">{t('jury.expectedLabel')}</span>{' '}

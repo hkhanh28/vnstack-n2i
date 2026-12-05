@@ -1,4 +1,4 @@
-"""VNStack backend — Museum of the Future (FastAPI).
+"""VNStack backend — Musée des réussites de l'humanité (FastAPI).
 
 Read-only museum API (GET /health, /rooms, /exhibits, /exhibits/{id}),
 search + related + timeline + exports, the AI curator POST /curator/ask,
@@ -46,7 +46,7 @@ def _load_origins() -> list[str]:
     return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
 
 
-app = FastAPI(title="VNStack Museum of the Future", version="0.2.0")
+app = FastAPI(title="VNStack — Musée des réussites de l'humanité (API)", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -348,13 +348,18 @@ def root(request: Request):
         return PlainTextResponse(body, media_type="text/plain; charset=utf-8")
     return HTMLResponse(
         """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Museum of the Future — VNStack</title>
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:3rem auto;padding:0 1rem;line-height:1.6}
-h1{color:#0b5}a{color:#07c}</style></head>
-<body><h1>Museum of the Future</h1>
-<p>Welcome to the <b>Wheel of Time</b> — an interactive museum of the future (VNStack, Nuit de l'Info 2026).</p>
-<p>API: <a href="/rooms">/rooms</a> · <a href="/exhibits">/exhibits</a> ·
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API · Musée des réussites de l’humanité — VNStack</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:3rem auto;padding:0 1rem;line-height:1.6;color:#0b1b4a}
+a{color:#002395}code{background:#f1ede4;padding:.1rem .3rem}</style></head>
+<body><h1>API du Musée des réussites de l’humanité</h1>
+<p>Vous êtes sur l’API du musée (équipe VNStack, Nuit de l’Info 2026).
+Le musée se visite ici : <a href="https://vnstack-n2i.vercel.app/">vnstack-n2i.vercel.app</a>.</p>
+<p lang="en">This is the museum's API. Visit the museum at
+<a href="https://vnstack-n2i.vercel.app/">vnstack-n2i.vercel.app</a>.</p>
+<p>API : <a href="/rooms">/rooms</a> · <a href="/exhibits">/exhibits</a> ·
 <a href="/exhibits/solar-skin">/exhibits/solar-skin</a> · <a href="/docs">/docs</a></p>
+<p>Terminal : <code>curl https://vnstack-n2i.vercel.app/</code></p>
 </body></html>"""
     )
 

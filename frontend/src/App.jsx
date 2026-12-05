@@ -218,7 +218,7 @@ function MuseumBrand() {
     events.forEach((name) => window.addEventListener(name, active, { passive: true }))
     return () => { clearTimeout(timer); events.forEach((name) => window.removeEventListener(name, active)) }
   }, [reduced])
-  return <Link to="/" className={`site-brand${idle ? ' museum-idle' : ''}`} aria-label={t('brand.label')}><span aria-hidden="true">{t('brand.prefix')}<span className="fading-letter">{t('brand.fading')}</span></span></Link>
+  return <Link to="/" className={`site-brand${idle ? ' museum-idle' : ''}`} >{t('brand.prefix')}<span className="fading-letter">{t('brand.fading')}</span></Link>
 }
 
 // --------------------------------------------------------------------------- //

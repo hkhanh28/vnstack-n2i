@@ -22,7 +22,7 @@ it('renders the 3 jury buttons with their questions', () => {
   ).toBeTruthy()
   JURY_QUESTIONS.forEach((item) => {
     expect(
-      screen.getByRole('button', { name: `Poser au guide : ${item.question}` })
+      screen.getByRole('button', { name: `${item.question} · poser au guide` })
     ).toBeTruthy()
   })
   // one button per jury question, no more
@@ -40,7 +40,7 @@ it('shows the expected answer in one line for each question', () => {
 it('sends the question to the chat store when a button is clicked', () => {
   render(<JuryQuestions />)
   fireEvent.click(
-    screen.getByRole('button', { name: `Poser au guide : ${JURY_QUESTIONS[2].question}` })
+    screen.getByRole('button', { name: `${JURY_QUESTIONS[2].question} · poser au guide` })
   )
   expect(ask).toHaveBeenCalledTimes(1)
   expect(ask).toHaveBeenCalledWith(JURY_QUESTIONS[2].question)
@@ -53,10 +53,10 @@ it('shows and sends the English wording when the site is in English', async () =
   try {
     render(<JuryQuestions />)
     for (const item of JURY_QUESTIONS) {
-      expect(screen.getByRole('button', { name: `Ask the guide: ${item.question_en}` })).toBeTruthy()
+      expect(screen.getByRole('button', { name: `${item.question_en} · ask the guide` })).toBeTruthy()
       expect(screen.getByText(item.expected_en)).toBeTruthy()
     }
-    fireEvent.click(screen.getByRole('button', { name: `Ask the guide: ${JURY_QUESTIONS[2].question_en}` }))
+    fireEvent.click(screen.getByRole('button', { name: `${JURY_QUESTIONS[2].question_en} · ask the guide` }))
     expect(ask).toHaveBeenCalledWith(JURY_QUESTIONS[2].question_en)
   } finally {
     act(() => language.setLanguage('fr'))

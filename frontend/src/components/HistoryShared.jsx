@@ -39,8 +39,8 @@ export function EmptyState() { const t = useT(); return <div role="status" class
 export function KindBadge({ item }) { const t = useT(); return <span className={`history-badge ${item.kind === 'projection' ? 'history-projection' : ''}`}>{t(item.kind === 'projection' ? 'hist.projection' : 'hist.documented')}</span> }
 export function RoomBadge({ room }) { const t = useT(); return <span className={`history-badge history-room-${room}`}>{t(`rooms.${room}`) || room}</span> }
 export function RoomName({ room }) { const t = useT(); return t(`rooms.${room}`) || room }
-export function Sources({ sources = [] }) {
+export function Sources({ sources = [], heading: Heading = 'h3' }) {
   const t = useT()
   if (!sources.length) return null
-  return <section className="history-sources"><h3>{t('hist.sources')}</h3><ul>{sources.map((url, i) => <li key={`${url}-${i}`}><a href={url} target="_blank" rel="noopener noreferrer">{t('hist.source')} {i + 1} · {new URL(url).hostname}</a></li>)}</ul></section>
+  return <section className="history-sources"><Heading>{t('hist.sources')}</Heading><ul>{sources.map((url, i) => <li key={`${url}-${i}`}><a href={url} target="_blank" rel="noopener noreferrer">{t('hist.source')} {i + 1} · {new URL(url).hostname}</a></li>)}</ul></section>
 }

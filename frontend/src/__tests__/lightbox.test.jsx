@@ -9,7 +9,7 @@ it('opens a modal, keeps Tab on its close control, and restores focus on Escape'
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }))
   HTMLDialogElement.prototype.showModal = vi.fn(function () { this.setAttribute('open', '') })
   render(<MemoryRouter initialEntries={['/exhibit/alphabet-de-terre']}><Routes><Route path="/exhibit/:id" element={<ExhibitPage />} /></Routes></MemoryRouter>)
-  const hero = screen.getByRole('button', { name: /Agrandir l’image/ })
+  const hero = screen.getByRole('button', { name: 'Année 2030 · Alphabet de terre · agrandir l’image' })
   hero.focus(); fireEvent.click(hero)
   expect(screen.getByRole('dialog')).toBeTruthy()
   const close = screen.getByRole('button', { name: /Fermer/ })
