@@ -2,7 +2,9 @@
   {
     "id": "genome",
     "term": "Génome",
+    "term_en": "Genome",
     "definition": "Le génome est l'ensemble du matériel génétique d'un organisme.",
+    "definition_en": "The genome is the complete set of an organism's genetic material.",
     "exhibit_id": "gapless-genome-2022",
     "sources": [
       "https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome",
@@ -12,7 +14,9 @@
   {
     "id": "dna",
     "term": "ADN",
+    "term_en": "DNA",
     "definition": "L'acide désoxyribonucléique, appelé ADN, porte des informations génétiques dans les cellules.",
+    "definition_en": "Deoxyribonucleic acid, known as DNA, carries genetic information in cells.",
     "exhibit_id": "genome-cost-2015",
     "sources": [
       "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost",
@@ -22,7 +26,9 @@
   {
     "id": "messenger-rna",
     "term": "ARN messager",
+    "term_en": "Messenger RNA",
     "definition": "L'acide ribonucléique messager transporte une instruction que la cellule utilise pour produire une protéine.",
+    "definition_en": "Messenger ribonucleic acid carries an instruction that the cell uses to make a protein.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
       "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
@@ -32,7 +38,9 @@
   {
     "id": "protein",
     "term": "Protéine",
+    "term_en": "Protein",
     "definition": "Une protéine est une molécule dont la structure contribue à ses fonctions dans le vivant.",
+    "definition_en": "A protein is a molecule whose structure contributes to its functions in living things.",
     "exhibit_id": "alphafold-2020",
     "sources": [
       "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
@@ -42,7 +50,9 @@
   {
     "id": "stem-cell",
     "term": "Cellule souche",
+    "term_en": "Stem cell",
     "definition": "Une cellule souche peut se renouveler et produire certains types de cellules spécialisées.",
+    "definition_en": "A stem cell can renew itself and produce certain types of specialized cells.",
     "exhibit_id": "reprogramming-2006",
     "sources": [
       "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
@@ -52,7 +62,9 @@
   {
     "id": "differentiation",
     "term": "Différenciation",
+    "term_en": "Differentiation",
     "definition": "La différenciation est le processus par lequel une cellule acquiert des fonctions spécialisées.",
+    "definition_en": "Differentiation is the process by which a cell acquires specialized functions.",
     "exhibit_id": "reprogramming-2006",
     "sources": [
       "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
@@ -62,7 +74,9 @@
   {
     "id": "reprogramming",
     "term": "Reprogrammation cellulaire",
+    "term_en": "Cell reprogramming",
     "definition": "La reprogrammation modifie l'état d'une cellule pour lui faire retrouver certaines propriétés de cellules souches.",
+    "definition_en": "Reprogramming changes the state of a cell so that it regains some properties of stem cells.",
     "exhibit_id": "reprogramming-2006",
     "sources": [
       "https://www.nobelprize.org/prizes/medicine/2012/advanced-information/",
@@ -72,7 +86,9 @@
   {
     "id": "enzyme",
     "term": "Enzyme",
+    "term_en": "Enzyme",
     "definition": "Une enzyme est une molécule qui facilite une réaction chimique dans le vivant.",
+    "definition_en": "An enzyme is a molecule that helps a chemical reaction happen in living things.",
     "exhibit_id": "crispr-2012",
     "sources": [
       "https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf"
@@ -81,7 +97,9 @@
   {
     "id": "genetic-sequence",
     "term": "Séquence génétique",
+    "term_en": "Genetic sequence",
     "definition": "Une séquence génétique décrit l'ordre des unités qui composent un fragment de matériel génétique.",
+    "definition_en": "A genetic sequence describes the order of the units that make up a fragment of genetic material.",
     "exhibit_id": "genome-cost-2015",
     "sources": [
       "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost",
@@ -91,7 +109,9 @@
   {
     "id": "genetic-guide",
     "term": "Guide moléculaire",
+    "term_en": "Molecular guide",
     "definition": "Un guide moléculaire aide l'enzyme Cas9 à reconnaître une séquence choisie du matériel génétique.",
+    "definition_en": "A molecular guide helps the Cas9 enzyme recognize a chosen sequence of genetic material.",
     "exhibit_id": "crispr-2012",
     "sources": [
       "https://www.nobelprize.org/uploads/2020/10/press-chemistryprize2020.pdf"
@@ -100,7 +120,9 @@
   {
     "id": "gene-therapy",
     "term": "Thérapie génique",
+    "term_en": "Gene therapy",
     "definition": "Une thérapie génique utilise une intervention sur l'information génétique pour traiter une maladie définie.",
+    "definition_en": "Gene therapy acts on genetic information to treat a defined disease.",
     "exhibit_id": "retinal-gene-therapy-2018",
     "sources": [
       "https://www.ema.europa.eu/en/medicines/human/orphan-designations/eu-3-12-981",
@@ -110,7 +132,9 @@
   {
     "id": "t-cell",
     "term": "Lymphocyte T",
+    "term_en": "T cell",
     "definition": "Un lymphocyte T est une cellule du système immunitaire dont certains traitements modifient les capacités de reconnaissance.",
+    "definition_en": "A T cell is a cell of the immune system; some treatments modify its ability to recognize targets.",
     "exhibit_id": "car-t-2017",
     "sources": [
       "https://www.cancer.gov/news-events/cancer-currents-blog/2017/tisagenlecleucel-fda-childhood-leukemia",
@@ -120,7 +144,9 @@
   {
     "id": "retina",
     "term": "Rétine",
+    "term_en": "Retina",
     "definition": "La rétine est un tissu de l'œil contenant des cellules sensibles à la lumière.",
+    "definition_en": "The retina is a tissue of the eye that contains light-sensitive cells.",
     "exhibit_id": "retinal-prosthesis-2013",
     "sources": [
       "https://www.nei.nih.gov/research-and-training/research-news/nei-funded-device-people-rp-gets-fda-approval",
@@ -130,7 +156,9 @@
   {
     "id": "clinical-trial",
     "term": "Essai clinique",
+    "term_en": "Clinical trial",
     "definition": "Un essai clinique étudie une intervention chez des personnes selon un protocole et un suivi définis.",
+    "definition_en": "A clinical trial studies an intervention in people according to a defined protocol and follow-up.",
     "exhibit_id": "crispr-clinical-2020",
     "sources": [
       "https://www.nejm.org/doi/full/10.1056/NEJMoa2031054"
@@ -139,7 +167,9 @@
   {
     "id": "emergency-use",
     "term": "Autorisation d'urgence",
+    "term_en": "Emergency authorization",
     "definition": "Une autorisation d'urgence permet un usage dans un cadre réglementaire distinct d'une approbation complète.",
+    "definition_en": "An emergency authorization allows use within a regulatory framework that is separate from full approval.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
       "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
@@ -149,7 +179,9 @@
   {
     "id": "conditional-authorisation",
     "term": "Autorisation conditionnelle",
+    "term_en": "Conditional authorization",
     "definition": "Une autorisation conditionnelle impose notamment la fourniture de données supplémentaires après la décision initiale.",
+    "definition_en": "A conditional authorization requires, among other things, that additional data be provided after the initial decision.",
     "exhibit_id": "ebola-vaccine-2019",
     "sources": [
       "https://www.ema.europa.eu/en/medicines/human/EPAR/ervebo"
@@ -158,7 +190,9 @@
   {
     "id": "vaccine",
     "term": "Vaccin",
+    "term_en": "Vaccine",
     "definition": "Un vaccin prépare le système immunitaire à reconnaître un agent infectieux ou certains de ses composants.",
+    "definition_en": "A vaccine prepares the immune system to recognize an infectious agent or some of its components.",
     "exhibit_id": "mrna-vaccines-2020",
     "sources": [
       "https://www.cdc.gov/mmwr/volumes/69/wr/mm6950e2.htm",
@@ -168,7 +202,9 @@
   {
     "id": "virus",
     "term": "Virus",
+    "term_en": "Virus",
     "definition": "Un virus dépend de cellules qu'il infecte pour se multiplier.",
+    "definition_en": "A virus depends on the cells it infects in order to multiply.",
     "exhibit_id": "pandemic-2020",
     "sources": [
       "https://www.who.int/europe/emergencies/situations/COVID-19",
@@ -178,7 +214,9 @@
   {
     "id": "epidemic",
     "term": "Épidémie",
+    "term_en": "Epidemic",
     "definition": "Une épidémie correspond à une propagation de maladie dépassant le niveau attendu dans une population donnée.",
+    "definition_en": "An epidemic is a spread of disease beyond the level expected in a given population.",
     "exhibit_id": "pandemic-2020",
     "sources": [
       "https://www.who.int/europe/emergencies/situations/COVID-19",
@@ -188,7 +226,9 @@
   {
     "id": "pandemic",
     "term": "Pandémie",
+    "term_en": "Pandemic",
     "definition": "Une pandémie est une épidémie qui s'étend à de nombreux pays ou régions du monde.",
+    "definition_en": "A pandemic is an epidemic that spreads to many countries or regions of the world.",
     "exhibit_id": "pandemic-2020",
     "sources": [
       "https://www.who.int/europe/emergencies/situations/COVID-19",
@@ -198,7 +238,9 @@
   {
     "id": "accelerator",
     "term": "Accélérateur de particules",
+    "term_en": "Particle accelerator",
     "definition": "Un accélérateur fournit de l'énergie à des particules pour les faire circuler ou entrer en collision.",
+    "definition_en": "An accelerator gives energy to particles so that they circulate or collide.",
     "exhibit_id": "lhc-first-beam-2008",
     "sources": [
       "https://home.cern/science/accelerators/large-hadron-collider/",
@@ -208,7 +250,9 @@
   {
     "id": "proton",
     "term": "Proton",
+    "term_en": "Proton",
     "definition": "Un proton est une particule chargée positivement présente dans le noyau des atomes.",
+    "definition_en": "A proton is a positively charged particle found in the nucleus of atoms.",
     "exhibit_id": "lhc-first-beam-2008",
     "sources": [
       "https://home.cern/science/accelerators/large-hadron-collider/",
@@ -218,7 +262,9 @@
   {
     "id": "higgs-boson",
     "term": "Boson de Higgs",
+    "term_en": "Higgs boson",
     "definition": "Le boson de Higgs est une particule associée au champ de Higgs étudiée grâce aux résultats de collisions.",
+    "definition_en": "The Higgs boson is a particle associated with the Higgs field, studied through the results of collisions.",
     "exhibit_id": "higgs-2012",
     "sources": [
       "https://cms.cern/news/observation-new-particle-mass-125-gev",
@@ -228,7 +274,9 @@
   {
     "id": "decay",
     "term": "Désintégration",
+    "term_en": "Decay",
     "definition": "Une désintégration transforme une particule instable en d'autres particules que les instruments peuvent chercher à mesurer.",
+    "definition_en": "A decay turns an unstable particle into other particles that instruments can try to measure.",
     "exhibit_id": "higgs-2012",
     "sources": [
       "https://cms.cern/news/observation-new-particle-mass-125-gev",
@@ -238,7 +286,9 @@
   {
     "id": "gravitational-wave",
     "term": "Onde gravitationnelle",
+    "term_en": "Gravitational wave",
     "definition": "Une onde gravitationnelle est une perturbation de l'espace-temps qui se propage depuis certains événements astrophysiques.",
+    "definition_en": "A gravitational wave is a disturbance of spacetime that travels outward from certain astrophysical events.",
     "exhibit_id": "ligo-announcement-2016",
     "sources": [
       "https://www.ligo.caltech.edu/page/press-release-gw150914",
@@ -248,7 +298,9 @@
   {
     "id": "black-hole",
     "term": "Trou noir",
+    "term_en": "Black hole",
     "definition": "Un trou noir est une région dont la gravité empêche la lumière de ressortir au-delà d'une limite appelée horizon.",
+    "definition_en": "A black hole is a region whose gravity stops light from escaping beyond a boundary called the horizon.",
     "exhibit_id": "black-hole-image-2019",
     "sources": [
       "https://www.eso.org/public/images/eso1907a/",
@@ -258,7 +310,9 @@
   {
     "id": "neutron-star",
     "term": "Étoile à neutrons",
+    "term_en": "Neutron star",
     "definition": "Une étoile à neutrons est un objet compact issu de l'effondrement du cœur de certaines étoiles.",
+    "definition_en": "A neutron star is a compact object left by the collapse of the core of certain stars.",
     "exhibit_id": "neutron-stars-2017",
     "sources": [
       "https://www.ligo.caltech.edu/page/press-release-gw170817",
@@ -268,7 +322,9 @@
   {
     "id": "interferometer",
     "term": "Interféromètre",
+    "term_en": "Interferometer",
     "definition": "Un interféromètre compare des ondes pour mesurer des différences que leur superposition rend détectables.",
+    "definition_en": "An interferometer compares waves to measure differences that their superposition makes detectable.",
     "exhibit_id": "ligo-announcement-2016",
     "sources": [
       "https://www.ligo.caltech.edu/page/press-release-gw150914",
@@ -278,7 +334,9 @@
   {
     "id": "radio-telescope",
     "term": "Radiotélescope",
+    "term_en": "Radio telescope",
     "definition": "Un radiotélescope recueille des ondes radio venant du ciel.",
+    "definition_en": "A radio telescope collects radio waves coming from the sky.",
     "exhibit_id": "black-hole-image-2019",
     "sources": [
       "https://www.eso.org/public/images/eso1907a/",
@@ -288,7 +346,9 @@
   {
     "id": "infrared",
     "term": "Infrarouge",
+    "term_en": "Infrared",
     "definition": "L'infrarouge est un domaine de lumière dont les longueurs d'onde dépassent celles du rouge visible.",
+    "definition_en": "Infrared is a range of light whose wavelengths are longer than those of visible red.",
     "exhibit_id": "webb-images-2022",
     "sources": [
       "https://www.nasa.gov/news-release/nasa-reveals-webb-telescopes-first-images-of-unseen-universe/",
@@ -298,7 +358,9 @@
   {
     "id": "orbit",
     "term": "Orbite",
+    "term_en": "Orbit",
     "definition": "Une orbite est la trajectoire suivie par un objet autour d'un autre sous l'effet de la gravité.",
+    "definition_en": "An orbit is the path an object follows around another under the effect of gravity.",
     "exhibit_id": "juno-arrival-2016",
     "sources": [
       "https://www.jpl.nasa.gov/missions/juno/",
@@ -308,7 +370,9 @@
   {
     "id": "rocket-stage",
     "term": "Étage de fusée",
+    "term_en": "Rocket stage",
     "definition": "Un étage est une partie du lanceur qui assure une phase de propulsion avant d'être séparée ou arrêtée.",
+    "definition_en": "A stage is a part of the launcher that provides one phase of propulsion before it is separated or shut down.",
     "exhibit_id": "falcon-landing-2015",
     "sources": [
       "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/"
@@ -317,7 +381,9 @@
   {
     "id": "orbiter",
     "term": "Orbiteur",
+    "term_en": "Orbiter",
     "definition": "Un orbiteur est un véhicule spatial conçu pour étudier un astre en restant en orbite autour de lui.",
+    "definition_en": "An orbiter is a spacecraft designed to study a celestial body while staying in orbit around it.",
     "exhibit_id": "juno-arrival-2016",
     "sources": [
       "https://www.jpl.nasa.gov/missions/juno/",
@@ -327,7 +393,9 @@
   {
     "id": "lander",
     "term": "Atterrisseur",
+    "term_en": "Lander",
     "definition": "Un atterrisseur est un véhicule conçu pour rejoindre la surface d'un astre et y fonctionner.",
+    "definition_en": "A lander is a vehicle designed to reach the surface of a celestial body and work there.",
     "exhibit_id": "philae-2014",
     "sources": [
       "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_and_Philae_one_year_since_landing_on_a_comet",
@@ -337,7 +405,9 @@
   {
     "id": "sample-return",
     "term": "Retour d'échantillons",
+    "term_en": "Sample return",
     "definition": "Un retour d'échantillons rapporte sur Terre de la matière prélevée ailleurs pour l'étudier avec des instruments terrestres.",
+    "definition_en": "A sample return brings material collected elsewhere back to Earth so it can be studied with instruments on Earth.",
     "exhibit_id": "stardust-2006",
     "sources": [
       "https://science.nasa.gov/mission/stardust/",
@@ -347,7 +417,9 @@
   {
     "id": "photovoltaic",
     "term": "Photovoltaïque",
+    "term_en": "Photovoltaic",
     "definition": "Un matériau photovoltaïque transforme une partie de la lumière reçue en électricité.",
+    "definition_en": "A photovoltaic material turns part of the light it receives into electricity.",
     "exhibit_id": "solar-cost-2019",
     "sources": [
       "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
@@ -356,7 +428,9 @@
   {
     "id": "levelised-cost",
     "term": "Coût actualisé de l'électricité",
+    "term_en": "Levelized cost of electricity",
     "definition": "Le coût actualisé compare des dépenses et une production électrique sur la durée de vie d'une installation.",
+    "definition_en": "The levelized cost compares spending and electricity output over the lifetime of an installation.",
     "exhibit_id": "solar-cost-2019",
     "sources": [
       "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2020/Jun/IRENA_Power_Generation_Costs_2019.pdf"
@@ -365,7 +439,9 @@
   {
     "id": "fusion",
     "term": "Fusion nucléaire",
+    "term_en": "Nuclear fusion",
     "definition": "La fusion réunit des noyaux atomiques légers et peut libérer de l'énergie selon les réactions réalisées.",
+    "definition_en": "Fusion joins light atomic nuclei and can release energy, depending on the reactions achieved.",
     "exhibit_id": "fusion-ignition-2022",
     "sources": [
       "https://annual.llnl.gov/fy-2022/national-ignition-facility-2022",
@@ -375,7 +451,9 @@
   {
     "id": "national-contribution",
     "term": "Contribution nationale",
+    "term_en": "Nationally determined contribution",
     "definition": "Une contribution nationale décrit les engagements climatiques qu'un pays communique dans le cadre de l'accord de Paris.",
+    "definition_en": "A nationally determined contribution describes the climate commitments a country communicates under the Paris Agreement.",
     "exhibit_id": "paris-agreement-2015",
     "sources": [
       "https://unfccc.int/news/finale-cop21",
@@ -385,7 +463,9 @@
   {
     "id": "uncertainty",
     "term": "Incertitude",
+    "term_en": "Uncertainty",
     "definition": "Une incertitude indique les limites d'une estimation ou d'une mesure plutôt qu'une certitude absente de ses données.",
+    "definition_en": "An uncertainty states the limits of an estimate or a measurement, rather than claiming a certainty its data do not have.",
     "exhibit_id": "alphafold-2020",
     "sources": [
       "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
